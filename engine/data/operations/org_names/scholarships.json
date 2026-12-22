@@ -7338,6 +7338,83 @@
    "state": "named",
    "url": "https://medfor.eu/"
   },
+  "memphis.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "rejected": {
+     "https://www.memphis.edu/_resources/favicons/favicon.svg": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.memphis.edu/_resources/favicons/apple-touch-icon.png"
+   },
+   "name": "The University of Memphis",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.memphis.edu/"
+  },
+  "merconsortium.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://merconsortium.eu/wp-content/uploads/2026/11/cropped-sosMER-180x180.jpg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://merconsortium.eu/"
+  },
+  "mesd.edu.umontpellier.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://edu.umontpellier.fr/wp-content/blogs.dir/1/files/2019/12/logo-um-mini-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mesd.edu.umontpellier.fr/"
+  },
+  "mespom.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://mespom.eu/sites/all/themes/zingaro/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "MESPOM",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://mespom.eu/"
+  },
+  "mfat.govt.nz": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.mfat.govt.nz/resources/manifest/icon-144x144.png": "unreadable",
+     "https://www.mfat.govt.nz/resources/manifest/icon-32x32.png": "unreadable",
+     "https://www.nzscholarships.govt.nz/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.mfat.govt.nz:443/"
+  },
   "mhec.maryland.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -7353,6 +7430,66 @@
    "state": "named",
    "url": "https://mhec.maryland.gov/Pages/default.aspx"
   },
+  "microscom.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://microscom.eu/wp-content/uploads/2024/04/favicon-touch.png"
+   },
+   "name": "Microscom",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://microscom.eu/"
+  },
+  "militaryscholar.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.fisherhouse.org/site/templates/img/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Fisher House™ Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.fisherhouse.org/programs/scholarship-programs/"
+  },
+  "minneapolis.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://minneapolis.edu/themes/custom/oc_patterns/favicons/apple-touch-icon.png"
+   },
+   "name": "Minneapolis Community & Technical College",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://minneapolis.edu/"
+  },
+  "mipdal.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1645,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://mipdal.eu/wp-content/uploads/2024/08/240122-MIPDaL-Logo-horizontal-txt-right-rgb.png"
+   },
+   "name": "MIPDaL",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mipdal.eu/"
+  },
   "mit.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7367,6 +7504,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://web.mit.edu/"
+  },
+  "mmeg.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://assets.squarespace.com/universal/default-favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "name": "MMEG",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mmeg.org/"
   },
   "mnstate.edu": {
    "checked_at": "2026-12-19",
@@ -7404,6 +7556,115 @@
    "state": "no_name",
    "url": "https://www.mbs-education.com/international/en/"
   },
+  "moreheadcain.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://moreheadcain.org/"
+  },
+  "morphophen.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://morphophen.eu/wp-content/uploads/FAVICON.svg"
+   },
+   "name": "MorphoPHEN",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://morphophen.eu/"
+  },
+  "movetia.ch": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "Movetia",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://movetia.ch/"
+  },
+  "ms2master.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://static.parastorage.com/client/pfavico.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "MS^2 Master",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ms2master.com/"
+  },
+  "msc-frp.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://msc-frp.org/wp-content/uploads/2020/12/frp-logo.svg"
+   },
+   "name": "University of Minho",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://msc-frp.org/"
+  },
+  "msc-norisk.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://msc-norisk.org/wp-content/uploads/2023/11/cropped-FavIcon-NoRisk-cores-scaled-1-180x180.jpg"
+   },
+   "name": "Norisk",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://msc-norisk.org/"
+  },
+  "msc-terra.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://msc-terra.org/wp-content/uploads/2025/09/TERRA-logo-icon.svg"
+   },
+   "name": "MSC TERRA",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://msc-terra.org/"
+  },
+  "msc-waves.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 310,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://msc-waves.eu/media/yootheme/cache/f9/MSc%20WAVES%20tekst-f9ecc68d.png"
+   },
+   "name": "MSc WAVES",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://msc-waves.eu/"
+  },
   "msfinancialaid.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7418,6 +7679,51 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.msfinancialaid.org/"
+  },
+  "msoe.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.msoe.edu/apple-touch-icon.png"
+   },
+   "name": "Milwaukee School of Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.msoe.edu/"
+  },
+  "mtcp.kln.gov.my": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 730,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://mtcp.kln.gov.my/assets3/img/logov2.png"
+   },
+   "name": "MTCP",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://mtcp.kln.gov.my/"
+  },
+  "mtt.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 200,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://mtt.org/app/uploads/2019/02/cropped-mtt-s-favicon-200x200.png"
+   },
+   "name": "MTT-S",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mtt.org/"
   },
   "mtu.edu": {
    "checked_at": "2026-12-18",
@@ -7434,6 +7740,51 @@
    "state": "named",
    "url": "https://www.mtu.edu/"
   },
+  "multicom-em.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 800,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://multicom-em.eu/wp-content/uploads/cuadrado-azul.png"
+   },
+   "name": "MULTICOM",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://multicom-em.eu/"
+  },
+  "multidiverse.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://static.parastorage.com/client/pfavico.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "MultiDiverse",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.multidiverse.eu/"
+  },
+  "multiphase-master.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 263,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://multiphase-master.eu/images/custom/favicon.png"
+   },
+   "name": "Multiphase Master",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://multiphase-master.eu/"
+  },
   "mun.ca": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7449,6 +7800,108 @@
    "state": "named",
    "url": "https://mun.ca/"
   },
+  "mundusjournalism.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://mundusjournalism.com/apple-touch-icon.png": "http_404",
+     "https://mundusjournalism.com/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mundusjournalism.com/"
+  },
+  "mundusmapp.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.mundusmapp.org/wp-content/uploads/2020/03/cropped-favicon-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.mundusmapp.org/"
+  },
+  "munich-aerospace.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.munich-aerospace.de/wp-content/uploads/2023/06/Logo_MunichAerospace.jpg"
+   },
+   "name": "Munich Aerospace",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.munich-aerospace.de/"
+  },
+  "murcs.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://murcs.eu/wp-content/uploads/MUrCS-favicon-2.png": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://murcs.eu/"
+  },
+  "myscheme.gov.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.myscheme.in/images/myscheme-logo.svg"
+   },
+   "name": "myScheme",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.myscheme.gov.in:443/"
+  },
+  "naacp.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://naacp.org/themes/custom/naacp/logo.svg"
+   },
+   "name": "NAACP",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://naacp.org/"
+  },
+  "nabainc.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://i0.wp.com/nabainc.org/wp-content/uploads/2022/05/NABA-icon-512-x-512px.png?fit=180%2C180&"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://nabainc.org/"
+  },
   "nabjonline.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7463,6 +7916,51 @@
    "source": "home_title",
    "state": "named",
    "url": "https://nabjonline.org/"
+  },
+  "nacme.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.nacme.org/scs/extensions/Saralux/M360_NACME_Theme/26.7.0/img/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "name": "NACME",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nacme.org"
+  },
+  "nadaciatatrabanky.sk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.nadaciatatrabanky.sk/wp-content/themes/nadacia/public/i/favicon/nadacia/favicon.svg"
+   },
+   "name": "Nadácia Tatra banky",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nadaciatatrabanky.sk/"
+  },
+  "nahj.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 200,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nahj.org/wp-content/uploads/2021/01/favicon-200x200.png"
+   },
+   "name": "National Association of Hispanic Journalists",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nahj.org/"
   },
   "napier.ac.uk": {
    "checked_at": "2026-12-19",
@@ -7500,6 +7998,90 @@
    "source": "home_title",
    "state": "named",
    "url": "https://nawa.gov.pl/"
+  },
+  "nbmbaa.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 110,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://nbmbaa.org/wp-content/uploads/thegem/logos/logo_6f739a6223783a0a124d55484edab2e7_1x.png"
+   },
+   "name": "NBMBAA",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nbmbaa.org/"
+  },
+  "nbna.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 3450,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://nbna.org/wp-content/uploads/2024/10/NBNA-Logo-Updated.png"
+   },
+   "name": "National Black Nurses Association",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nbna.org/"
+  },
+  "nccommunityfoundation.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 900,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.nccommunityfoundation.org/wp-content/uploads/2024/02/NCCF-logo_color-1.png"
+   },
+   "name": "North Carolina Community Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nccommunityfoundation.org/"
+  },
+  "ncert.nic.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://ncert.nic.in/images/logo/NCERT.png": "too_large",
+     "https://ncert.nic.in/images/ncertlogonew1.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "NCERT",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ncert.nic.in/"
+  },
+  "ncl.ac.uk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.ncl.ac.uk/apple-touch-icon.png": "http_404",
+     "https://www.ncl.ac.uk/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Newcastle University",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.ncl.ac.uk/"
+  },
+  "neurasmus.u-bordeaux.fr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://neurasmus.u-bordeaux.fr/"
   },
   "nfb.org": {
    "checked_at": "2026-12-19",
