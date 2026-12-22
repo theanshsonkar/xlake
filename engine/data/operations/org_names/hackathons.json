@@ -100,6 +100,20 @@
    "state": "fetch_failed",
    "url": "https://acmatcmu.com/"
   },
+  "agentathon-27.vercel.app": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://agentathon-27.vercel.app/images/agentathon-mark.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://agentathon-27.vercel.app/"
+  },
   "agentverse.uclai.co.uk": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -724,6 +738,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://datahacks.ds3ucsd.com/"
+  },
+  "day-zero.co.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1254,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://day-zero.co.in/dayzero-logo.jpg"
+   },
+   "name": "DAY ZERO 2027",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://day-zero.co.in/"
   },
   "defy.daocommunity.in": {
    "checked_at": "2026-12-20",
@@ -1480,6 +1509,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://hackathon.homingo.co.in/"
+  },
+  "hackathon.jmvertextechnologies.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hackathon.jmvertextechnologies.com/static/assets/jm-vertex-mark.png"
+   },
+   "name": "VERTEX INNOVATE 2027",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hackathon.jmvertextechnologies.com/"
   },
   "hackathon.sdslabs.co": {
    "checked_at": "2026-12-20",
