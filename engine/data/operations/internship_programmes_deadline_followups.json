@@ -1265,8 +1265,8 @@
  },
  "internship_programmes-bench-www-whitehouse-gov-a16c75": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://whitehouse.gov/internships/apply"
  },
@@ -1392,10 +1392,10 @@
  },
  "internship_programmes-list-hub-pnnl-internships-pnnl-national-security-internship-progra-1cee3b8f": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "internship_programmes-list-hub-pnnl-internships-pnnl-safeguards-internship-program-c5dc37c3": {
   "outcome": "found",
