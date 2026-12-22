@@ -90,6 +90,12 @@ Greenhouse's `updated_at` fallback, a future date, or one years before the row w
 `pay` (`export_d1.pay_of`, `jobmeta.served_pay`) is `{min, max, currency, period}` only as the employer's own posting
 states it; an unknown currency or period or an implausible range is dropped, never repaired.
 
+`company_tags` (`core/company_tags`) labels a posting `yc` (the company is listed active or public in Y Combinator's
+public directory) and `startup` (listed active). `pipeline/company_tags` reads the directory weekly (a step of
+`list-leads.yml`) into `data/operations/company_tags.json`, with the registry boards confirmed by a posting that names
+the company's website. A row matches by confirmed board, else company domain, else an exact long name that is also the
+website name. A failed or much smaller read changes nothing.
+
 Jobs and internships carry role facts from `core/roles.py` (pure, deterministic, multilingual titles): `family`
 (one of `roles.FAMILIES`, `other` when the title is unclear; the board's team is only a fallback, then weak title
 words such as AI, IT, data, network, a bare "Engineer"), `level`

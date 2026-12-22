@@ -74,7 +74,8 @@ def _category_owner(category: str) -> Owner:
 
 _FIXED_OWNERS = (
     Owner("hub-seeds", _ops(*("generated_seeds/{}.json".format(stem) for stem in HUB_SEED_STEMS))),
-    Owner("list-leads", _ops("list_leads.json", "generated_seeds/list_*.json"), propagate_deletions=True),
+    Owner("list-leads", _ops("list_leads.json", "company_tags.json", "generated_seeds/list_*.json"),
+          propagate_deletions=True),
     Owner("cc-discovery", _ops("cc_discovery_cache.json", "generated_seeds/cc_*.json"), propagate_deletions=True),
     Owner("reu-leads", _ops("reu_leads.json", "generated_seeds/reu_*.json")),
     Owner("university-programmes", _ops("university_scan.json", "generated_seeds/uni_*.json")),

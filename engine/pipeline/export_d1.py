@@ -14,7 +14,7 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import aggregators, audience, jobmeta, lifecycle, tech_field  # noqa: E402
+from core import aggregators, audience, company_tags, jobmeta, lifecycle, tech_field  # noqa: E402
 from pipeline import publish_supabase as ps  # noqa: E402
 from categories.programme_enrich import is_placeholder  # noqa: E402
 from pipeline.rowshape import scrub, to_standard  # noqa: E402
@@ -37,7 +37,8 @@ TABLE_SCHEMA = """CREATE TABLE IF NOT EXISTS opportunities (
   last_confirmed TEXT, recheck_reason TEXT,
   audience TEXT, experience_required TEXT,
   scope TEXT,
-  pay TEXT
+  pay TEXT,
+  company_tags TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_deadline_checked ON opportunities(deadline, last_checked DESC);
 CREATE INDEX IF NOT EXISTS ix_opens_coalesce ON opportunities(COALESCE(expected_opens, opens));
@@ -123,7 +124,7 @@ COLUMNS = (
     "duration", "cost_to_apply", "proof_quote", "proof_url", "proof_kind",
     "first_seen", "last_checked", "family", "city", "topics", "tech",
     "last_confirmed", "recheck_reason", "audience", "experience_required",
-    "scope", "pay",
+    "scope", "pay", "company_tags",
 )
 # Columns added after the first D1 schema (role facts of jobs and internships,
 # core.roles; ``topics`` of programme rows): sync_d1 adds them to an existing table, and
@@ -149,10 +150,12 @@ COLUMNS = (
 # in ``core.audience.SERVED_INSTITUTION_SCOPES`` (entrance awards; the rest: rule
 # ``single_institution``); readers label them and rank them after programmes open to everyone. Unindexed and unsearched; only rows that carry an institution scope are rewritten (once).
 ADDED_COLUMNS = ("family", "city", "topics", "tech", "last_confirmed", "recheck_reason",
-                 "audience", "experience_required", "scope", "pay")
+                 "audience", "experience_required", "scope", "pay", "company_tags")
 # ``pay`` (core.jobmeta.served_pay): one JSON object {min, max, currency, period} on job and
 # internship rows whose employer's own posting states it, NULL on every other row. Neither
 # indexed nor searched; only rows that state pay are rewritten (once).
+# ``company_tags`` (core.company_tags): a JSON list ("startup", "yc") on job and internship rows of a company
+# with official evidence, NULL on every other row. Neither indexed nor searched.
 # SQL type of an added column (sync_d1.add_columns); TEXT when not named.
 ADDED_COLUMN_TYPES = {"tech": "INTEGER"}
 # Record types whose rows carry ``tech`` (publish_supabase.record_type).
@@ -191,6 +194,7 @@ def to_record(row: dict) -> Optional[Dict[str, Any]]:
         "tech": tech_of(row, s),
         "scope": scope_of(row),
         "pay": pay_of(row, s),
+        "company_tags": company_tags_of(row, s),
     })
     return {k: rec.get(k) for k in COLUMNS}
 
@@ -211,6 +215,14 @@ def pay_of(row: dict, std: Dict[str, Any]) -> Optional[str]:
         return None
     pay = jobmeta.served_pay(row, std.get("country"))
     return _json(pay) if pay else None
+
+
+def company_tags_of(row: dict, std: Dict[str, Any]) -> Optional[str]:
+    """The company labels of a job or internship row (core.company_tags), else None."""
+    if ps.record_type(row) not in POSTING_RECORD_TYPES:
+        return None
+    found = company_tags.row_tags(row, std.get("org"))
+    return _json(found) if found else None
 
 
 def scope_of(row: dict) -> Optional[str]:
