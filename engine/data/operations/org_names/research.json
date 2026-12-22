@@ -8632,6 +8632,21 @@
    "state": "fetch_failed",
    "url": "https://r-ccs.riken.jp/"
   },
+  "rcac.purdue.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.rcac.purdue.edu/themes/rcac2024/images/favicon/apple-icon-180x180.png"
+   },
+   "name": "RCAC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.rcac.purdue.edu/"
+  },
   "reeu.tennessee.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8669,6 +8684,13 @@
    "state": "named",
    "url": "https://research.berkeley.edu/"
   },
+  "research.csc.ncsu.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://research.csc.ncsu.edu/"
+  },
   "research.google": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -8685,17 +8707,28 @@
    "url": "https://research.google/"
   },
   "research.gov": {
-   "checked_at": "2026-12-18",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-22",
     "px": 244,
+    "rejected": {
+     "https://www.research.gov/common/images/MFAResearchGovBanner.png": "too_large"
+    },
     "source": "row",
     "state": "crisp",
     "url": "https://resources.research.gov/common/images/logo.png"
    },
-   "retry_after": "2027-02-16",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.research.gov/research-web/"
+  },
+  "research.ku.edu.tr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://research.ku.edu.tr/"
   },
   "research.nvidia.com": {
    "checked_at": "2026-12-18",
@@ -8713,6 +8746,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.nvidia.com/en-us/research/"
+  },
+  "research.sanfordhealth.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://research.sanfordhealth.org/favicons/research/apple-touch-icon.png?v=87542e3f13843b17"
+   },
+   "name": "Sanford Research",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://research.sanfordhealth.org/"
   },
   "research.umgccc.org": {
    "checked_at": "2026-12-20",
@@ -8765,6 +8813,13 @@
    "state": "named",
    "url": "https://researchops.web.illinois.edu/"
   },
+  "reu-hpc.clarkson.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://reu-hpc.clarkson.edu/"
+  },
   "reu.cct.lsu.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8781,6 +8836,50 @@
    "state": "named",
    "url": "https://reu.cct.lsu.edu/"
   },
+  "reu.charlotte.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://reu.charlotte.edu/wp-content/uploads/sites/969/2022/12/cropped-All-in-C-1-180x180.png"
+   },
+   "name": "UNC Charlotte",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://reu.charlotte.edu/"
+  },
+  "reu.cs.umn.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://reu.cs.umn.edu/themes/custom/folwell/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://reu.cs.umn.edu/"
+  },
+  "reu.dimacs.rutgers.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://dimacs.rutgers.edu/images/sampledata/cassiopeia/nasa3-400.jpg"
+   },
+   "name": "DIMACS",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://dimacs.rutgers.edu/reu-main"
+  },
   "reu.eng.ua.edu": {
    "checked_at": "2026-12-21",
    "logo": {
@@ -8795,6 +8894,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://reu.eng.ua.edu/"
+  },
+  "reu.ncsa.illinois.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://cdn.brand.illinois.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Illinois",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://reu.ncsa.illinois.edu/"
+  },
+  "reu.neuroscience.gatech.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://reu.neuroscience.gatech.edu/themes/contrib/gt_theme/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Neuroscience Research Experience for Undergraduates (REU)",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://reu.neuroscience.gatech.edu/"
   },
   "reu.rice.edu": {
    "checked_at": "2026-12-21",
@@ -8825,6 +8954,21 @@
    "state": "no_name",
    "url": "https://reuncsu.wordpress.ncsu.edu/"
   },
+  "rhodes.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.rhodes.edu/sites/default/files/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Rhodes College",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.rhodes.edu/"
+  },
   "rig-internships.de": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8847,6 +8991,20 @@
    "state": "fetch_failed",
    "url": "https://riken.jp/"
   },
+  "riss.ri.cmu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 516,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://riss.ri.cmu.edu/wp-content/uploads/2022/05/RISS-Logo.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://riss.ri.cmu.edu/"
+  },
   "rit.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -8861,6 +9019,35 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.rit.edu/"
+  },
+  "rlead.rice.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 135,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "http://blogs.rice.edu/wp-content/themes/rice_ws/images/logo_rice3.gif"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://rlead.rice.edu/"
+  },
+  "robotics.umd.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://robotics.umd.edu/sites/robotics.umd.edu/files/favicon_0.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Maryland Robotics Center",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://robotics.umd.edu/"
   },
   "rochester.edu": {
    "checked_at": "2026-12-20",
@@ -8892,6 +9079,50 @@
    "state": "named",
    "url": "https://www.rockefeller.edu/"
   },
+  "rosettacommons.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 255,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://rosettacommons.org/wp-content/uploads/2023/06/rosetta-commons-logo.png"
+   },
+   "name": "Rosetta Commons",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rosettacommons.org/"
+  },
+  "rossprogram.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://rossprogram.org/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://rossprogram.org/"
+  },
+  "rrcat.gov.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 156,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.rrcat.gov.in/head/tooplate_logo.png"
+   },
+   "name": "Raja Ramanna Centre for Advanced Technology",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.rrcat.gov.in/"
+  },
   "rri.res.in": {
    "fail_count": 3,
    "last_attempt": "2026-12-21",
@@ -8905,6 +9136,28 @@
    "retry_after": "2026-12-24",
    "state": "fetch_failed",
    "url": "https://s.u-tokyo.ac.jp/"
+  },
+  "saha.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.saha.ac.in/web/"
+  },
+  "saide.iitrpr.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://saide.iitrpr.ac.in/icon.svg?icon.0gnz_q51p-.ja.svg": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "sAIDE",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://saide.iitrpr.ac.in/"
   },
   "salisbury.edu": {
    "checked_at": "2026-12-20",
@@ -8921,6 +9174,21 @@
    "state": "named",
    "url": "https://www.salisbury.edu/"
   },
+  "salk.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 200,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.salk.edu/wp-content/uploads/2024/07/salk-logo-512-200x200.png"
+   },
+   "name": "Salk Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.salk.edu/"
+  },
   "santafe.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -8935,6 +9203,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://santafe.edu/"
+  },
+  "sc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://sc.edu/_global_resources/img/usc_logo_horizontal_rgb_g_rev.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://sc.edu/"
   },
   "scholarships.uw.edu": {
    "checked_at": "2026-12-20",
@@ -8966,6 +9248,21 @@
    "state": "named",
    "url": "https://school.wakehealth.edu/"
   },
+  "science.indianapolis.iu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://assets.iu.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "School of Science",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://science.indianapolis.iu.edu/"
+  },
   "science.osti.gov": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8980,6 +9277,36 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://science.osti.gov/"
+  },
+  "science.psu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://science.psu.edu/themes/contrib/science_theme/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Eberly College of Science",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://science.psu.edu/"
+  },
+  "science.yalecollege.yale.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 228,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://science.yalecollege.yale.edu/sites/all/themes/yalenew_base/images/touch-icon-228.png"
+   },
+   "name": "Science & Quantitative Reasoning Education",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://science.yalecollege.yale.edu/"
   },
   "sciences.ugresearch.ucla.edu": {
    "checked_at": "2026-12-20",
@@ -8997,6 +9324,65 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://sciences.ugresearch.ucla.edu/"
+  },
+  "sdsc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.sdsc.edu/_files/images/favicon.svg"
+   },
+   "name": "San Diego Supercomputer Center",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.sdsc.edu/"
+  },
+  "sdstate.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.sdstate.edu/themes/custom/jackrabbit/logo.svg"
+   },
+   "name": "South Dakota State University",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.sdstate.edu/"
+  },
+  "seagrant.psu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://seagrant.psu.edu/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://seagrant.psu.edu/"
+  },
+  "seas.harvard.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 128,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://seas.harvard.edu/themes/custom/seas/favicon.ico"
+   },
+   "name": "President and Fellows of Harvard College",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://seas.harvard.edu/"
   },
   "seattlechildrens.org": {
    "checked_at": "2026-12-21",
@@ -9028,6 +9414,51 @@
    "state": "no_name",
    "url": "https://selfgraduate.ku.edu/"
   },
+  "seng.hkust.edu.hk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://seng.hkust.edu.hk/sites/default/files/2026-03/seng-logo-en.png"
+   },
+   "name": "HKUST ENGINEERING",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://seng.hkust.edu.hk/"
+  },
+  "serc.res.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://serc.res.in/sites/default/files/favicon_0.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "CSIR Structural Engineering Research Centre",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://serc.res.in/"
+  },
+  "seti.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.seti.org/favicon.svg"
+   },
+   "name": "SETI Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.seti.org/"
+  },
   "sevilletareu.wordpress.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -9055,6 +9486,21 @@
    "state": "no_name",
    "url": "https://sfp.caltech.edu/"
   },
+  "shadow.doctorsinitaly.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 500,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://shadow.doctorsinitaly.com/cdn/shop/files/EXT_DoctorsinItaly_Logo_Full_Primary.png?v=1768509107&width=500"
+   },
+   "name": "Doctors in Italy",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://shadow.doctorsinitaly.com/"
+  },
   "simonsfoundation.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -9070,12 +9516,42 @@
    "state": "named",
    "url": "https://www.simonsfoundation.org/"
   },
+  "simr.stanford.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://simr.stanford.edu/etc/clientlibs/sm/images/favicon.svg"
+   },
+   "name": "SIMR",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://simr.stanford.edu/"
+  },
   "sinica.edu.tw": {
    "fail_count": 2,
    "last_attempt": "2026-12-21",
    "retry_after": "2026-12-23",
    "state": "fetch_failed",
    "url": "https://sinica.edu.tw/"
+  },
+  "siteman.wustl.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://siteman.washu.edu/app/themes/siteman-cancer-center/assets/icons/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Siteman Cancer Center",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://siteman.washu.edu/"
   },
   "sites.bu.edu": {
    "checked_at": "2026-12-20",
@@ -9092,6 +9568,35 @@
    "state": "named",
    "url": "https://sites.bu.edu/"
   },
+  "sites.miamioh.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sites.miamioh.edu/wp-content/uploads/2024/09/cropped-wp-icon-180x180.png"
+   },
+   "name": "Miami University WordPress Sites",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://sites.miamioh.edu/"
+  },
+  "sites.miis.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://bpb-us-e2.wpmucdn.com/sites.middlebury.edu/dist/c/12/files/2023/08/favicon.png": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://sites.middlebury.edu/middblogs/"
+  },
   "sites.psu.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -9105,6 +9610,51 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://sites.psu.edu/"
+  },
+  "sites.rutgers.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sites.rutgers.edu/apple-touch-icon.png"
+   },
+   "name": "Rutgers University Websites Made Easy",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sites.rutgers.edu/"
+  },
+  "sites.uab.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-w2.wpmucdn.com/sites.uab.edu/dist/c/1/files/2025/03/cropped-favicon-180x180.png"
+   },
+   "name": "The University of Alabama at Birmingham",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://sites.uab.edu/"
+  },
+  "sites.uwm.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://sites.uwm.edu/wp-content/themes/uwmwebidlite/images/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "UWM CampusPress WordPress",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sites.uwm.edu/"
   },
   "sloankettering.edu": {
    "checked_at": "2026-12-20",
