@@ -8039,6 +8039,18 @@
    "state": "fetch_failed",
    "url": "https://www.old.iopb.res.in/"
   },
+  "onsa.asu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "ASU",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://onsa.asu.edu/"
+  },
   "orau.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8054,6 +8066,65 @@
    "state": "named",
    "url": "https://orau.org/"
   },
+  "osc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 554,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.osc.edu/sites/osc.edu/themes/contrib/osc/logo.png"
+   },
+   "name": "Ohio Supercomputer Center",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.osc.edu/"
+  },
+  "our.unc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://our.unc.edu/wp-content/themes/heelium/assets/img/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Office for Undergraduate Research",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://our.unc.edu/"
+  },
+  "oxfordml.school": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.oxfordml.school/favicon.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Oxford ML School",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.oxfordml.school/"
+  },
+  "pages.charlotte.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.pages.charlotte.edu/"
+  },
+  "people.iitism.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://people.iitism.ac.in/"
+  },
   "phd.pages.ist.ac.at": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8067,6 +8138,29 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://phd.pages.ist.ac.at/"
+  },
+  "phd.pages.ista.ac.at": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://phd.pages.ista.ac.at/apple-touch-icon.png": "http_404",
+     "https://phd.pages.ista.ac.at/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Graduate School Homepage ISTA",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://phd.pages.ista.ac.at/"
+  },
+  "phy.cam.ac.uk": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://phy.cam.ac.uk/"
   },
   "phys.k-state.edu": {
    "checked_at": "2026-12-21",
@@ -8083,6 +8177,174 @@
    "state": "named",
    "url": "https://www.phys.k-state.edu/"
   },
+  "phys.ksu.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://phys.ksu.edu/"
+  },
+  "phys.ufl.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 64,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://phys.ufl.edu/wp-content/themes/ufl-main-uni/img/favicon/favicon-blue_1.png"
+   },
+   "name": "University of Florida",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://phys.ufl.edu/"
+  },
+  "phys.vt.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://phys.vt.edu/"
+  },
+  "physics-engineering-biology.yale.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://physics-engineering-biology.yale.edu/profiles/custom/yalesites_profile/modules/custom/ys_media/images/favicons/apple-touch-icon.png"
+   },
+   "name": "Yale University",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://physics-engineering-biology.yale.edu/"
+  },
+  "physics.georgetown.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 120,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://physics.georgetown.edu/wp-content/themes/wp-theme-whnu/images/icons/apple-touch-icon.png"
+   },
+   "name": "Department of Physics",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://physics.georgetown.edu/"
+  },
+  "physics.howard.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://physics.howard.edu/themes/contrib/hu_general/idfive-component-library/build/img/site-logo-white3.svg"
+   },
+   "name": "Howard University Physics Department",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://physics.howard.edu/"
+  },
+  "physics.illinois.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://physics.illinois.edu/"
+  },
+  "physics.nd.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.nd.edu/images/webclips/default/webclip-512.png"
+   },
+   "name": "Department of Physics and Astronomy",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://physics.nd.edu/"
+  },
+  "physics.osu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://physics.osu.edu/modules/contrib/bux/dist/images/osu-logos/navbar/osu-navbar.svg"
+   },
+   "name": "Department of Physics",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://physics.osu.edu/"
+  },
+  "physics.uark.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "Physics",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://physics.uark.edu/"
+  },
+  "physics.utah.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.physics.utah.edu/wp-content/themes/umctheme3/img/icons/apple-touch-icon.png"
+   },
+   "name": "Department of Physics & Astronomy",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.physics.utah.edu/"
+  },
+  "physics.washu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://physics.washu.edu/themes/custom/olympian9/favicon.ico"
+   },
+   "name": "Department of Physics",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://physics.washu.edu/"
+  },
+  "physics.wooster.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://physics.wooster.edu/wp-content/uploads/2021/09/Logomark_3c-300x300.png"
+   },
+   "name": "Wooster Physics",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://physics.wooster.edu/"
+  },
   "pitt.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -8098,6 +8360,20 @@
    "state": "named",
    "url": "https://www.pitt.edu/"
   },
+  "pks.mpg.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 154,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.pks.mpg.de/_assets/29c7597e6118c3654ab47d95f2560500/img/logo-mpg.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.pks.mpg.de/"
+  },
   "plantgenomics.natsci.msu.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8112,6 +8388,22 @@
    "source": "home_title",
    "state": "named",
    "url": "https://plantgenomics.natsci.msu.edu/"
+  },
+  "pme.uchicago.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://pme.uchicago.edu/themes/custom/sd_base/favicon.ico": "small_32",
+     "https://pme.uchicago.edu/themes/custom/sd_base/images/_logo.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "UChicago PME",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://pme.uchicago.edu/"
   },
   "polytechnique.edu": {
    "checked_at": "2026-12-19",
@@ -8143,6 +8435,28 @@
    "state": "named",
    "url": "https://www.postgraduate.study.cam.ac.uk/"
   },
+  "pratt.duke.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://pratt.duke.edu/"
+  },
+  "pritzker.uchicago.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://d54gi6idwcev6.cloudfront.net/themes/custom/uccollege_anon/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "The University of Chicago",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://pritzker.uchicago.edu/"
+  },
   "prl.res.in": {
    "fail_count": 3,
    "last_attempt": "2026-12-22",
@@ -8163,6 +8477,48 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://programmes.polytechnique.edu/"
+  },
+  "promys-europe.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://promys-europe.org/wp-content/uploads/2021/11/cropped-promys-europe-favicon-180x180.png"
+   },
+   "name": "PROMYS Europe",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://promys-europe.org/"
+  },
+  "promys.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://promys.org/wp-content/uploads/2021/10/cropped-promys-favicon-180x180.png"
+   },
+   "name": "PROMYS",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://promys.org/"
+  },
+  "psi.ch": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "state": "failed"
+   },
+   "name": "Paul Scherrer Institute PSI",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.psi.ch/en"
   },
   "psu.edu": {
    "checked_at": "2026-12-20",
@@ -8193,6 +8549,88 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.psych.txst.edu/"
+  },
+  "psych.wisc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://psych.wisc.edu/wp-content/themes/uw-theme-gutenberg/assets/images/favicon.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://psych.wisc.edu/"
+  },
+  "psychology.wvu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://psychology.wvu.edu/apple-touch-icon.png": "http_404",
+     "https://psychology.wvu.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Department of Psychology at West Virginia University",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://psychology.wvu.edu/"
+  },
+  "psychresearchlist.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.psychresearchlist.com/uploads/5/6/7/7/56770745/screenshot-2024-10-05-at-11-22-30-am-copy.png"
+   },
+   "name": "PsychResearchList",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.psychresearchlist.com/"
+  },
+  "pvamu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 542,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.pvamu.edu/wp-content/uploads/2026/08/PVAMU-150.png"
+   },
+   "name": "PVAMU",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.pvamu.edu/"
+  },
+  "quantumsurf.caltech.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 220,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://quantumsurf.caltech.edu/static/core/img/apple-touch-icon.png?v=7.17.5"
+   },
+   "name": "QuantumSURF",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://quantumsurf.caltech.edu/"
+  },
+  "r-ccs.riken.jp": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://r-ccs.riken.jp/"
   },
   "reeu.tennessee.edu": {
    "checked_at": "2026-12-20",

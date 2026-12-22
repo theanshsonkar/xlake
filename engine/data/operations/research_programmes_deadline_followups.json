@@ -23,10 +23,70 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-amgen-scholars": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-asia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-amgen-scholars-at-duke": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-amgen-scholars-australia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-columbia": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-harvard-hms": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-nih": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-stanford": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-us": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-wustl": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-amgen-scholars-yale": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-anu-mathematical-sciences-institute-summer-research-program": {
@@ -43,8 +103,8 @@
  },
  "research-bench-biosciences-stanford-edu-e63969": {
   "outcome": "found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/"
  },
@@ -159,8 +219,8 @@
  },
  "research-bose-institute-summer-research-programme": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.bose.res.in/linked-objects/posters/SRP-2026_Advertisement.pdf"
  },
@@ -178,15 +238,15 @@
  },
  "research-bu-urop": {
   "outcome": "found",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-21",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.bu.edu/urop/get-involved/deadlines/"
  },
  "research-caltech-amgen-scholars": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/amgen_scholars/application_information"
  },
@@ -202,17 +262,31 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-caltech-summer-undergraduate-research-fellowships-surf": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
+ },
+ "research-caltech-surf": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
+ },
  "research-caltech-surf-jpl": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/surfjpl/application-information"
  },
  "research-caltech-surf-sfp": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
  },
@@ -356,8 +430,9 @@
  },
  "research-cern-openlab-prog": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-cern-short-term-internship": {
   "outcome": "not_found",
@@ -367,8 +442,9 @@
  },
  "research-cern-summer-student": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-cern-summer-studentship": {
   "outcome": "not_found",
@@ -646,8 +722,8 @@
  },
  "research-eso-summer-research-programme": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html"
  },
@@ -705,6 +781,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-harvard-amgen-scholars-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-harvard-seas-summer-research-programs-for-undergraduate": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -719,8 +801,8 @@
  },
  "research-hcii-summer-undergraduate-research-program": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://hcii.cmu.edu/summer-research-program/application"
  },
@@ -739,8 +821,8 @@
  },
  "research-hkust-engineering-summer-camp": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://seng.hkust.edu.hk/academics/research-postgraduate/summer-camp/application-guidelines"
  },
@@ -806,6 +888,12 @@
   "retry_after": "2027-01-04",
   "method": 2
  },
+ "research-hub-beta-nsf-gov-funding-opportunities-e080e3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-hub-biology-cornell-edu-research-summer-fb86d6": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -819,11 +907,10 @@
   "method": 2
  },
  "research-hub-biology-mit-edu-outreach-msrp-f4ffce": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://biology.mit.edu/graduate/prospective-students/application-process/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-bioreu-eku-edu-0e1d59": {
   "outcome": "not_found",
@@ -833,8 +920,8 @@
  },
  "research-hub-biosciences-stanford-edu-prospective-diversity-25ba50": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/the-ssrp-amgen-scholars-program-application/"
  },
@@ -930,8 +1017,8 @@
  },
  "research-hub-endure-wustl-edu-142c2a": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://endure.wustl.edu/apply/"
  },
@@ -1009,11 +1096,10 @@
   "method": 2
  },
  "research-hub-gsbs-utsouthwestern-edu-research-opportunities-8a86de": {
-  "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
-  "method": 2,
-  "url": "https://gsbs.utsouthwestern.edu/application-and-admissions/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-hennge-com-global-gip-html-94fd88": {
   "outcome": "blocked",
@@ -1029,11 +1115,10 @@
   "method": 2
  },
  "research-hub-hosting-astro-cornell-edu-specialprograms-reu-9f1449": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://astro.cornell.edu/graduate-how-to-apply"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-hr-ubc-ca-working-ubc-faculty-titles-ranks-and-descriptions-ea3292": {
   "outcome": "not_found",
@@ -1043,8 +1128,8 @@
  },
  "research-hub-hsrpkm-bwh-harvard-edu-dd832a": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://hsrpkm.bwh.harvard.edu/program/"
  },
@@ -1056,8 +1141,8 @@
  },
  "research-hub-huggingface-co-coherelabs-65fbae": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-hunterresearchscholars-rockefeller-edu-294e2b": {
@@ -1077,6 +1162,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-imprs-ls-opencampus-net-en-maxsip-application-info-e15b41": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-injury-research-chop-edu-training-opportunities-reu-2976a1": {
@@ -1122,11 +1213,10 @@
   "method": 2
  },
  "research-hub-math-boisestate-edu-reu-08ad2f": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://www.boisestate.edu/admissions/apply/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-mathily-org-mathilyest-a55a22": {
   "outcome": "not_found",
@@ -1142,15 +1232,15 @@
  },
  "research-hub-mcb-berkeley-edu-undergrad-summer-947151": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://mcb.berkeley.edu/undergrad/research/research/timeline"
  },
  "research-hub-med-miami-edu-graduate-studies-miamisurf-c80a2d": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://med.miami.edu/graduate-studies/miamisurf/application-requirements"
  },
@@ -1180,8 +1270,8 @@
  },
  "research-hub-medicine-iu-edu-research-training-programs-d89f9e": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://medicine.iu.edu/research/training-programs/residency/application"
  },
@@ -1278,11 +1368,10 @@
   "method": 2
  },
  "research-hub-phd-pages-ist-ac-at-isternship-ecc7c5": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://phd.pages.ist.ac.at/phd-application-admission/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-pratt-duke-edu-undergrad-reu-22a9a1": {
   "outcome": "not_found",
@@ -1400,10 +1489,17 @@
  },
  "research-hub-selfgraduate-ku-edu-099027": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://selfgraduate.ku.edu/scholarship-application"
+ },
+ "research-hub-sfp-caltech-edu-undergraduate-research-programs-5622a9": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information"
  },
  "research-hub-shadow-doctorsinitaly-com-one-health-florence-7d18b4": {
   "outcome": "not_found",
@@ -1450,8 +1546,9 @@
  },
  "research-hub-sure-gatech-edu-apply-400d26": {
   "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
   "url": "https://sure.gatech.edu/frequently-asked-questions"
  },
  "research-hub-susnano-wisc-edu-reu-b5521c": {
@@ -1515,6 +1612,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-uw-edu-urs-0e8541": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-hub-vicc-org-research-programs-8f72d5": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -1561,6 +1664,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-www-aier-org-opportunities-at-aier-b3884d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-hub-www-aises-org-content-aire-57a382": {
@@ -1652,6 +1761,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-barc-gov-in-student-1e9922": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-hub-www-bigelow-org-education-reu-423b69": {
   "outcome": "not_found",
   "checked_on": "2026-12-21",
@@ -1690,24 +1805,23 @@
  },
  "research-hub-www-bu-edu-photonics-reu-276d98": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.bu.edu/photonics-programs/reu/apply/"
  },
  "research-hub-www-bu-edu-photonics-reu-overview-d17170": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.bu.edu/photonics-programs/reu/apply/"
  },
  "research-hub-www-bu-edu-urop-opportunities-1adb2b": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://www.bu.edu/urop/get-involved/deadlines/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-www-bumc-bu-edu-gms-academics-8868c2": {
   "outcome": "not_found",
@@ -1829,6 +1943,18 @@
   "retry_after": "2026-12-09",
   "fail_count": 1
  },
+ "research-hub-www-dodhbcumiinternship-com-about-d2d246": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-hub-www-dssgfellowship-org-fde356": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-hub-www-duq-edu-academics-schools-d6b97d": {
   "outcome": "not_found",
   "checked_on": "2026-12-21",
@@ -1927,8 +2053,8 @@
  },
  "research-hub-www-hertzfoundation-org-the-fellowship-911b37": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.hertzfoundation.org/hertz-fellowship/apply/"
  },
@@ -1952,8 +2078,8 @@
  },
  "research-hub-www-hzdr-de-db-cms-013d3e": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.hzdr.de/db/Cms?pNid=2538"
  },
@@ -1965,15 +2091,15 @@
  },
  "research-hub-www-iesbrainresearch-org-fellowships-61e987": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.iesbrainresearch.org/application"
  },
  "research-hub-www-iesbrainresearch-org-programs-htm-804aed": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.iesbrainresearch.org/application"
  },
@@ -2034,15 +2160,21 @@
  },
  "research-hub-www-iitgoa-ac-in-intern-form-php-d409b9": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
+ },
+ "research-hub-www-imperial-ac-uk-urop-what-is-urop-7cf1b5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-www-imprs-celldevosys-de-join-internships-729364": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://imprs.mpi-cbg.de/23803/FAQs"
  },
@@ -2065,11 +2197,10 @@
   "method": 2
  },
  "research-hub-www-ipd-uw-edu-join-us-529b1e": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://www.ipd.uw.edu/undergraduate-research/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-www-iris-edu-internship-a9b435": {
   "outcome": "not_found",
@@ -2109,8 +2240,8 @@
  },
  "research-hub-www-k-u-tokyo-ac-jp-en-education-5ce252": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.k.u-tokyo.ac.jp:443/en/education/for_undergraduate/how_to_apply/"
  },
@@ -2182,15 +2313,15 @@
  },
  "research-hub-www-montana-edu-mbi-reu-f6a741": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-www-mskcc-org-hcp-education-training-medical-students-6cb7b2": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs"
  },
@@ -2224,6 +2355,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-www-nm-org-about-us-workforce-development-aed0c7": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-hub-www-nsf-gov-crssprgm-reu-7f9600": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2244,8 +2381,9 @@
  },
  "research-hub-www-oist-jp-admissions-research-internship-132f2c": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-www-phys-ksu-edu-reu-5bdbe3": {
   "outcome": "not_found",
@@ -2308,6 +2446,13 @@
   "method": 2,
   "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
  },
+ "research-hub-www-santafe-edu-engage-learn-e272ae": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.santafe.edu/engage/learn/programs/undergraduate-complexity-research/faq"
+ },
  "research-hub-www-sci-sdsu-edu-math-reu-index-html-b4aae8": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2328,8 +2473,8 @@
  },
  "research-hub-www-southalabama-edu-programs-our-6ed29b": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.southalabama.edu/programs/our/surf-schedule.html"
  },
@@ -2347,8 +2492,8 @@
  },
  "research-hub-www-tceq-texas-gov-jobs-mickeyleland-8170e6": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.tceq.texas.gov/jobs/mickey-leland-environmental-internship-program-mleip/dates"
  },
@@ -2360,8 +2505,8 @@
  },
  "research-hub-www-televisionacademy-com-foundation-programs-f25784": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.televisionacademy.com/foundation/programs/internships/summer"
  },
@@ -2409,8 +2554,8 @@
  },
  "research-hub-www-uab-edu-medicine-sibs-bacf1e": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.uab.edu/medicine/sibs/how-to-apply"
  },
@@ -2446,11 +2591,10 @@
   "method": 2
  },
  "research-hub-www-utexas-edu-ugs-our-bfa25d": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://undergraduates.utexas.edu/bridging-disciplines-programs/important-dates-deadlines"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-www-utmb-edu-ctd-home-180abb": {
   "outcome": "not_found",
@@ -2465,11 +2609,10 @@
   "method": 2
  },
  "research-hub-www-utsouthwestern-edu-education-graduate-school-663a69": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://gsbs.utsouthwestern.edu/application-and-admissions/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-www-utsouthwestern-edu-education-graduate-school-7503dc": {
   "outcome": "not_found",
@@ -2532,9 +2675,11 @@
   "method": 2
  },
  "research-ias-srfp-main": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.ias.ac.in/public/Resources/News/SRFP2027_Announcement.pdf"
  },
  "research-ibab-internship": {
   "outcome": "blocked",
@@ -2600,10 +2745,10 @@
  },
  "research-iiser-bhopal-internship-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-iiser-thiruvananthapuram-summer-visiting-students-programme": {
   "outcome": "fetch_failed",
@@ -2673,6 +2818,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "research-ill-esrf-summer-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-illinois-space-grant-undergraduate-research-opportunity-program-uiuc-students": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -2685,10 +2836,22 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-imperial-ai-and-autonomous-industrial-systems-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-imperial-personal-robotics-lab-undergraduate-research": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-imperial-robotics-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-imperial-urop": {
@@ -2713,6 +2876,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-in-csir-cftri-internship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-in-csir-imtech-summer-research-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-in-csir-serc-professor-g-s-ramaswamy-internship-for-undergraduate-dual-degree-stude": {
@@ -2784,8 +2959,8 @@
  },
  "research-in-nit-silchar-satyendra-nath-bose-summer-internship-programme": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.nits.ac.in/storage/files/2026-summer-internship-advertisement-at-nit-silchar.pdf"
  },
@@ -2864,8 +3039,8 @@
  },
  "research-ista-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-15",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://phd.pages.ista.ac.at/apply/"
  },
@@ -2903,6 +3078,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-13",
   "retry_after": "2026-12-27",
+  "method": 2
+ },
+ "research-jncasr-summer-research-fellowship-programme-srfp": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-johns-hopkins-apl-internships": {
@@ -2966,10 +3147,167 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-leiden-frontiers-of-modern-physics-summer-school": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.universiteitleiden.nl/en/education/study-programmes/summer-schools/frontiers-of-modern-physics/application"
+ },
  "research-lincoln-lab-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-california-institute-of-t-9b838dd5": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-columbia-university-b970bed0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-duke-university-8e0c7eb6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-eidgen-ssische-technische-453699e6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-howard-university-39eec760": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-institut-pasteur-france-d9092d20": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-international-institution-e18f3e42": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-johns-hopkins-university-42a8b7d0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-karolinska-institutet-swe-b9e8a4dc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-kyoto-university-japan-bec29e32": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-ludwig-maximilians-univer-2cb52ddb": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-national-university-of-si-42825049": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-stanford-university-03e3ed46": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-the-university-of-tokyo-j-e9b03664": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-tsinghua-university-china-f0de07fc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-073cd43d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-2a910362": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-california-67b7a5fc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-cambridge-u-80dd996b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-melbourne-a01e8d84": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-north-carol-ca3f9ec3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-university-of-toronto-d9a98ede": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-ut-southwestern-medical-c-acf418ac": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-washington-university-in-0dac9586": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-list-hub-amgen-scholars-hosts-amgen-scholars-yale-university-80281f1f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-list-hub-broad-students-mit-undergraduate-research-opportunities-8aa10c01": {
@@ -3024,8 +3362,8 @@
  },
  "research-llnl-data-science-summer-institute-dssi": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://data-science.llnl.gov/dssi/apply"
  },
@@ -3153,8 +3491,8 @@
  },
  "research-nasa-jpl-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program"
  },
@@ -3257,8 +3595,9 @@
  },
  "research-nist-surf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-nit-surathkal-student-internship-under-isea-project": {
   "outcome": "not_found",
@@ -3268,8 +3607,8 @@
  },
  "research-noaa-epp-msi": {
   "outcome": "found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.noaa.gov/office-education/epp-msi/undergraduate-scholarship/prospective/faq"
  },
@@ -3325,6 +3664,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-nsf-reu-sites": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-ntu-ccds-global-attachment-programmes": {
@@ -3394,6 +3739,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-prl-summer-internship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-purdue-summer-research-opportunity-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -3412,6 +3763,13 @@
   "retry_after": "2026-12-29",
   "method": 2
  },
+ "research-research-experiences-for-undergraduates-in-software-engineering-reuse": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.cmu.edu/scs/s3d/reuse/faq.html"
+ },
  "research-research-science-institute": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -3426,8 +3784,8 @@
  },
  "research-reu-2050828-buee-blog-brooklyn-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://buee.blog.brooklyn.edu/apply-here/"
  },
@@ -3451,8 +3809,8 @@
  },
  "research-reu-2150515-london-ucdavis-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://london.ucdavis.edu/~reu/application.html"
  },
@@ -3506,8 +3864,8 @@
  },
  "research-reu-2348889-physics-wooster-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://physics.wooster.edu/reu/application/"
  },
@@ -3544,8 +3902,8 @@
  },
  "research-reu-2349225-sites-rutgers-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://sites.rutgers.edu/celleng/applications/"
  },
@@ -3593,8 +3951,8 @@
  },
  "research-reu-2349407-www-hws-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.hws.edu/academics/microplastic-reu/faq.aspx"
  },
@@ -3622,6 +3980,13 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "research-reu-2349534-www-math-emory-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "http://www.math.emory.edu/site/cmds-reuret/apply/"
+ },
  "research-reu-2349546-www-binghamton-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
@@ -3630,8 +3995,8 @@
  },
  "research-reu-2349585-www-utoledo-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.utoledo.edu/nsm/physast/programs/reu/application.html"
  },
@@ -3649,8 +4014,8 @@
  },
  "research-reu-2439984-www-math-kent-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.math.kent.edu/~soprunova/reu/application.html"
  },
@@ -3684,6 +4049,12 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "research-reu-2447229-summerreu-wp-txstate-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-reu-2447323-wisp-physics-wisc-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
@@ -3692,8 +4063,8 @@
  },
  "research-reu-2447342-dimacs-rutgers-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://dimacs.rutgers.edu/apply-to-the-dimacs-reu"
  },
@@ -3747,8 +4118,8 @@
  },
  "research-reu-2447752-sites-uwm-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://sites.uwm.edu/reu/apply/"
  },
@@ -3771,6 +4142,12 @@
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
+ "research-reu-2547997-coastal-ecu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-reu-2548093-engineering-uga-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -3783,10 +4160,16 @@
   "retry_after": "2026-12-29",
   "method": 2
  },
+ "research-reu-2548175-bsc-ua-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-reu-2548274-rlead-rice-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://rlead.blogs.rice.edu/how-to-apply/"
  },
@@ -3836,8 +4219,8 @@
  },
  "research-reu-cornell-astro": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://astro.cornell.edu/graduate-how-to-apply"
  },
@@ -3867,8 +4250,8 @@
  },
  "research-reu-iu-animalbehavior": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-reu-psu-geopeers": {
@@ -3890,11 +4273,10 @@
   "method": 2
  },
  "research-reu-stanford-mse": {
-  "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
-  "method": 2,
-  "url": "https://mse.stanford.edu/academics-admissions/timelines-and-decisions"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-reu-tufts-bio": {
   "outcome": "not_found",
@@ -3910,8 +4292,15 @@
  },
  "research-reu-uconn-math": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-reu-uiuc-digitalag": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-reu-umces": {
   "outcome": "not_found",
@@ -3945,8 +4334,8 @@
  },
  "research-riken-center-for-brain-science-summer-program": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://cbs.riken.jp/en/summer/apply.html"
  },
@@ -3998,6 +4387,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "research-santa-fe-institute-complex-systems-summer-school": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "research-serb-international-research-experience": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -4019,15 +4414,15 @@
  },
  "research-simons-summer-research-program": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.stonybrook.edu/simons/apply/index.html"
  },
  "research-simula-courses-and-summer-schools": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.simula.no/education/courses-summer-schools/communicating-scientific-research-course"
  },
@@ -4075,8 +4470,8 @@
  },
  "research-srfp-indian-academies": {
   "outcome": "found",
-  "checked_on": "2026-12-13",
-  "retry_after": "2026-12-14",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.ias.ac.in/public/Resources/News/SRFP2027_Announcement.pdf"
  },
@@ -4088,8 +4483,8 @@
  },
  "research-stanford-ssrp": {
   "outcome": "found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-16",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/the-ssrp-amgen-scholars-program-application/"
  },
@@ -4100,18 +4495,23 @@
   "method": 2
  },
  "research-stevens-ai-research-summer-fellowship": {
-  "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
-  "method": 2,
-  "url": "https://www.stevens.edu/admissions/application-deadlines"
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-stony-brook-physics-reu": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.stonybrook.edu/commcms/physics-reu/_includes/apply.php"
+ },
+ "research-summer-research-fellowship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-summer-research-internships-warwick-statistics": {
   "outcome": "not_found",
@@ -4128,8 +4528,8 @@
  },
  "research-surf-rochester-scholars": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.urmc.rochester.edu/education/graduate/summer-scholars/how-to-apply"
  },
@@ -4137,6 +4537,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-surf-uiuc": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-sussex-physics-summer-school": {
@@ -4147,8 +4553,8 @@
  },
  "research-technion-summer-research-program-in-science-and-engineering": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://int.technion.ac.il/programs/summer-research-program-in-science-and-engineering/application-requirements-and-deadlines/"
  },
@@ -4180,6 +4586,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "research-uconn-mathematics-reu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-uiowa-medicine-summer-undergraduate-research-programs": {
@@ -4229,6 +4641,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-useqip-undergraduate-school-on-experimental-quantum-information-processing": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "research-usf-sees-reu-site-on-hardware-security": {
