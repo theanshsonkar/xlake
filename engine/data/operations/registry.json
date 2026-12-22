@@ -26462,6 +26462,78 @@
   "company_domain": "amazon.com"
  },
  {
+  "platform": "amazon",
+  "token": "IND",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (IND)",
+  "company_domain": "amazon.com"
+ },
+ {
+  "platform": "amazon",
+  "token": "GBR",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (GBR)",
+  "company_domain": "amazon.com"
+ },
+ {
+  "platform": "amazon",
+  "token": "DEU",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (DEU)",
+  "company_domain": "amazon.com"
+ },
+ {
+  "platform": "amazon",
+  "token": "CAN",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (CAN)",
+  "company_domain": "amazon.com"
+ },
+ {
+  "platform": "amazon",
+  "token": "SGP",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (SGP)",
+  "company_domain": "amazon.com"
+ },
+ {
+  "platform": "amazon",
+  "token": "AUS",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (AUS)",
+  "company_domain": "amazon.com"
+ },
+ {
+  "platform": "amazon",
+  "token": "IRL",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (IRL)",
+  "company_domain": "amazon.com"
+ },
+ {
+  "platform": "amazon",
+  "token": "FRA",
+  "company": "Amazon",
+  "segment": "big_tech",
+  "source": "manual-verified",
+  "evidence": "https://www.amazon.jobs/robots.txt allows search.json; country read of amazon.jobs (FRA)",
+  "company_domain": "amazon.com"
+ },
+ {
   "platform": "ashby",
   "token": "granted",
   "company": "Granted",
