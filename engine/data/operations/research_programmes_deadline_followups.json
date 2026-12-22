@@ -991,10 +991,10 @@
  },
  "research-hub-grad-arizona-edu-odi-uroc-bf6557": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-grad-arizona-edu-uroc-sri-a0be52": {
   "outcome": "not_found",
@@ -1017,10 +1017,10 @@
  },
  "research-hub-hennge-com-global-gip-html-94fd88": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-hfsctx-gov-internship-opportunities-dfcbae": {
   "outcome": "not_found",
@@ -1068,10 +1068,10 @@
  },
  "research-hub-iaeste-org-internships-1be801": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-ict-usc-edu-academics-internships-5d700e": {
   "outcome": "not_found",
@@ -1205,10 +1205,10 @@
  },
  "research-hub-medicine-utah-edu-pediatrics-research-df31c8": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-mhir-org-education-training-undergraduate-summer-student-res-7becf1": {
   "outcome": "not_found",
@@ -1236,8 +1236,8 @@
  },
  "research-hub-murap-unc-edu-8b298a": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -1425,8 +1425,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -1641,10 +1641,10 @@
  },
  "research-hub-www-auburn-edu-cosam-departments-fccf71": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-hub-www-augusta-edu-gradstudies-star-831591": {
   "outcome": "not_found",
@@ -1764,11 +1764,10 @@
   "method": 2
  },
  "research-hub-www-cei-washington-edu-training-cebr-b53507": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
-  "method": 2,
-  "fail_count": 2
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "research-hub-www-cientificolatino-com-reu-0aa882": {
   "outcome": "not_found",
@@ -1992,10 +1991,10 @@
  },
  "research-hub-www-iiserb-ac-in-fb7b98": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-www-iiserkol-ac-in-07e7f1": {
   "outcome": "not_found",
@@ -2298,8 +2297,8 @@
  },
  "research-hub-www-s-u-tokyo-ac-jp-en-utrip-4f55c5": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
  },
@@ -2411,8 +2410,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -2533,17 +2532,17 @@
  },
  "research-ibab-internship": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-ibab-research-training-programmes": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-icmr-nirt-internship-and-dissertation-programme": {
   "outcome": "not_found",
@@ -3197,10 +3196,10 @@
  },
  "research-ncra-visiting-students-research-programme-vsrp": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-ncra-vsrp-site": {
   "outcome": "not_found",
@@ -3787,10 +3786,10 @@
  },
  "research-reu-2548349-weissman-baruch-cuny-edu": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-reu-2548403-www-phys-k-state-edu": {
   "outcome": "not_found",

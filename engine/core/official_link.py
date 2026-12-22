@@ -39,6 +39,7 @@ QUOTE_MAX = 300
 MIN_TOKEN = 3            # shortest distinctive title token
 MIN_ORG_TOKEN = 4        # shortest organiser name token (as in the hackathon site finder)
 TITLE_RATIO = 0.6        # share of distinctive title tokens the page must carry (3+ tokens)
+MIN_EVENT_NAME = 5       # shortest event name that can identify a sub-domain or path
 
 
 def _load_rules(path: str = RULES_PATH) -> Dict[str, Any]:
@@ -61,6 +62,9 @@ _LD = re.compile(r'<script\b[^>]*type\s*=\s*["\']application/ld\+json["\'][^>]*>
 _TITLE_TAG = re.compile(r"<title\b[^>]*>(.*?)</title\s*>", re.I | re.S)
 _WORD = re.compile(r"[a-z0-9]+")
 _YEAR = re.compile(r"^(19|20)\d\d$")
+_ACADEMIC = re.compile(r"\.(edu|ac)(\.[a-z]{2})?$")
+_REFERRAL = re.compile(r"/referral\b|^/r/[^/]+/?$", re.I)
+_TEXT_URL = re.compile(r"""(?<![="'\w/])https?://[^\s<>"'()\[\]{},]+""", re.I)
 _ORG_KEYS = ("organizer", "organiser", "hiringOrganization", "publisher", "sponsor", "funder", "provider")
 
 
@@ -88,8 +92,11 @@ def clean_url(url: Any) -> Optional[str]:
     url = _html.unescape(url).strip()
     if url.startswith("//"):
         url = "https:" + url
-    parts = urlsplit(url)
-    if parts.scheme.lower() not in ("http", "https") or not parts.hostname:
+    try:
+        parts = urlsplit(url)
+        if parts.scheme.lower() not in ("http", "https") or not parts.hostname:
+            return None
+    except ValueError:  # a malformed link on a page ("http://[..."): no link
         return None
     query = "&".join(p for p in parts.query.split("&") if p and not p.lower().startswith(_TRACKING_PARAMS))
     return urlunsplit((parts.scheme.lower(), parts.netloc, parts.path, query, ""))
@@ -142,6 +149,18 @@ def _label_matches(reg: str, tokens: Iterable[str]) -> bool:
     return bool(label) and any(len(t) >= MIN_ORG_TOKEN and (t == label or t in label) for t in tokens)
 
 
+def is_referral_url(url: Any) -> bool:
+    """A personal referral or invite link (``/r/CODE``, ``/auth/referral``): never an official page."""
+    return bool(_REFERRAL.search(urlsplit(str(url or "")).path))
+
+
+def _named_in_url(url: str, tokens: Iterable[str]) -> bool:
+    """A distinctive title token sits in the host or path (candidate ranking only, never evidence)."""
+    parts = urlsplit(url)
+    target = _squash((parts.hostname or "") + parts.path)
+    return any(len(t) >= MIN_EVENT_NAME and t in target for t in tokens)
+
+
 def _declared(organiser_domain: Any) -> str:
     reg = registrable(str(organiser_domain or "").lstrip("@"))
     if not reg or reg in FREE_MAIL_DOMAINS or is_excluded_host(reg):
@@ -183,7 +202,7 @@ def extract_candidates(html: Any) -> List[Dict[str, str]]:
     """Every usable, non-excluded absolute link on a listing page, first occurrence first.
 
     Each candidate is ``{"url", "via"}`` with ``via`` one of ``jsonld_organizer``, ``jsonld``,
-    ``meta``, ``anchor``."""
+    ``meta``, ``anchor``, ``text`` (a URL written out in the text)."""
     if not isinstance(html, str) or not html:
         return []
     found: List[tuple] = []
@@ -194,6 +213,7 @@ def extract_candidates(html: Any) -> List[Dict[str, str]]:
         if attrs.get("content", "").strip().lower().startswith(("http://", "https://", "//")):
             found.append((attrs["content"], "meta"))
     found.extend((u, "anchor") for u in _HREF.findall(html))
+    found.extend((u.rstrip(".;:!"), "text") for u in _TEXT_URL.findall(html))
     out: Dict[str, Dict[str, str]] = {}
     for raw, via in found:
         url = clean_url(raw)
@@ -207,12 +227,32 @@ def extract_candidates(html: Any) -> List[Dict[str, str]]:
     return list(out.values())
 
 
+def _squash(text: str) -> str:
+    return "".join(_words(text))
+
+
+def event_host_basis(url: Any, names: Iterable[str]) -> Optional[str]:
+    """The URL itself belongs to an event called one of ``names`` (squashed, 5+ characters):
+    ``event_subdomain`` when a sub-domain label is the name (``electrothon.nith.ac.in``), ``event_path``
+    when a path segment is the name on an academic domain (``gdg.nith.ac.in/peakhacks``); else None."""
+    wanted = {n for n in names if len(n) >= MIN_EVENT_NAME}
+    host, reg = aggregators.host_of(url), registrable(url)
+    if not wanted or not host or not reg:
+        return None
+    if host != reg and host.endswith("." + reg):
+        if any(_squash(label) in wanted for label in host[:-len(reg) - 1].split(".")):
+            return "event_subdomain"
+    if _ACADEMIC.search(reg) and any(_squash(s) in wanted for s in urlsplit(str(url)).path.split("/")):
+        return "event_path"
+    return None
+
+
 def rank_candidates(candidates: Iterable[Any], organiser: Any = None, organiser_domain: Any = None,
                     title: Any = None) -> List[Dict[str, Any]]:
     """Candidates that plausibly belong to the organiser, best first (stable for ties).
 
     Score: declared organiser domain 3, organiser name in the domain 2, a distinctive title token
-    in the domain (the event's own site) 1, plus 1 for a JSON-LD organiser link (which alone
+    in the domain (the event's own site) or in its sub-domain or path 1, plus 1 for a JSON-LD organiser link (which alone
     scores 2). Unmatched candidates are dropped."""
     declared = _declared(organiser_domain)
     org = organiser_tokens(organiser)
@@ -226,7 +266,7 @@ def rank_candidates(candidates: Iterable[Any], organiser: Any = None, organiser_
             continue
         reg = registrable(url)
         score = 3 if declared and reg == declared else 2 if _label_matches(reg, org) else \
-            1 if _label_matches(reg, titles) else 0
+            1 if _label_matches(reg, titles) or _named_in_url(url, titles) else 0
         if cand.get("via") == "jsonld_organizer":
             score = max(score + 1, 2)
         if score:
@@ -305,15 +345,18 @@ def is_parked(page: Any) -> bool:
 
 
 def confirm(page: Any, title: Any, organiser: Any, candidate_url: Any, organiser_domain: Any = None,
-            today: Optional[date] = None) -> Optional[Dict[str, Any]]:
+            today: Optional[date] = None, event_names: Iterable[str] = ()) -> Optional[Dict[str, Any]]:
     """Evidence that ``candidate_url``'s page is this opportunity's official page, else None.
 
     Needs (1) the title: ``_title_needed`` of its distinctive tokens appear on the page, and
     (2) the organiser: a name token on the page, or the candidate's registrable domain matching
     the declared organiser domain, an organiser token or a distinctive title token. Aggregator,
-    excluded (including domain marketplaces) and parked pages are never confirmed. Deterministic; no per-site rules."""
+    excluded (including domain marketplaces) and parked pages are never confirmed. ``event_names`` also lets
+    ``event_host_basis`` stand for the organiser (events only, see ``event_domains.confirm_event``).
+    Deterministic; no per-site rules."""
     url = clean_url(candidate_url)
-    if not url or not isinstance(page, str) or not page.strip() or is_excluded_host(aggregators.host_of(url)):
+    if not url or not isinstance(page, str) or not page.strip() or is_excluded_host(aggregators.host_of(url)) \
+            or is_referral_url(url):
         return None
     if is_parked(page):
         return None
@@ -335,7 +378,9 @@ def confirm(page: Any, title: Any, organiser: Any, candidate_url: Any, organiser
     elif _label_matches(reg, [t for t in tokens if len(t) >= MIN_ORG_TOKEN]):
         basis = "event_domain"
     else:
-        return None
+        basis = event_host_basis(url, event_names)
+        if not basis:
+            return None
     quote = _quote(text, matched)
     if not quote:
         return None

@@ -17,7 +17,7 @@ from urllib import error, request
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 
 from core import aggregators, lifecycle, name_match, robots, shards, unstop_facts
-from core.official_link import find_official_site
+from core.official_link import extract_candidates, find_official_site, rank_candidates
 from core.paths import OPERATIONS_DIR, OPPORTUNITIES_PATH
 
 
@@ -387,6 +387,7 @@ def build_row(
     participants=None,
     deadline_basis=None,
     official_site=None,
+    official_candidates=None,
     team_min=None,
     team_max=None,
     tracks=None,
@@ -418,6 +419,7 @@ def build_row(
         "source_kind": source_kind,
         "listed_on": [{"name": source, "url": listing_url}],
         "official_site": site,
+        "official_candidates": official_candidates if site else None,
         "team_min": team_min if isinstance(team_min, int) and team_min > 0 else None,
         "team_max": team_max if isinstance(team_max, int) and team_max > 0 else None,
         "tracks": [t for t in (tracks or []) if t] or None,
@@ -896,6 +898,12 @@ def _unstop_location_details(item):
     return (", ".join(city_parts + ([country_name] if country_name else [])) or None), country_name
 
 
+def _site_candidates(html, organizer, organizer_domain, title):
+    """The listing's other likely event pages (besides ``official_site``); None when there is only one."""
+    ranked = rank_candidates(extract_candidates(html), organizer, organizer_domain, title)
+    return [c["url"] for c in ranked[1:3]] or None
+
+
 def normalize_unstop(raw_list, checked_at):
     today = _checked_date(checked_at)
     rows = []
@@ -968,6 +976,7 @@ def normalize_unstop(raw_list, checked_at):
                 "skills": [s.get("skill_name") or s.get("skill") for s in (item.get("required_skills") or []) if isinstance(s, dict) and (s.get("skill_name") or s.get("skill"))][:12],
             },
             official_site=find_official_site(item.get("details"), organizer, organizer_domain, item.get("title")),
+            official_candidates=_site_candidates(item.get("details"), organizer, organizer_domain, item.get("title")),
             logo_url=logo,
             organizer_domain=organizer_domain,
             country=country,

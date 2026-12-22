@@ -61,6 +61,9 @@ SELF_COST = 1  # rows one ledger UPSERT writes; recorded with the chunk it follo
 TURSO_PREFIX = backends.TURSO + ":"
 TURSO_DAILY_CAP = 300_000
 TURSO_CAP_ENV = "TURSO_ACCOUNT_DAILY_CAP"
+# Part of the Turso day only programme keys may spend. Posting keys stop at the cap minus this, and a programme key may
+# always use what is left of it, so one large load of job postings never leaves grants or scholarships unsaved.
+TURSO_PROGRAMME_RESERVE = 80_000
 SELF_KEY_TURSO = "ledger:turso"  # D1 key: the ledger writes made for Turso keys
 SELF_COST_TURSO = 2  # rows the two-row UPSERT of a Turso chunk writes (on D1)
 # Keys that count something other than rows written (``rows:senior``: new rollout jobs sent today).
@@ -81,10 +84,17 @@ ADD2_SQL = ("INSERT INTO write_ledger (day, key, written) VALUES (?, ?, ?), (?, 
 class Spent(NamedTuple):
     key: int    # real rows written today under this key
     total: int  # real rows written today under every key of the same backend
+    programmes: int = 0  # the part of ``total`` written under programme keys (not ``is_posting``)
 
 
 def backend_of(key: str) -> str:
     return backends.TURSO if key.startswith(TURSO_PREFIX) else backends.D1
+
+
+def is_posting(key: str) -> bool:
+    """Whether a Turso key writes job or internship postings (a sweep shard, or upkeep of their databases).
+    The internship programmes shard is a programme category that shares the internships database."""
+    return "internships-programmes" not in key and any(part.startswith(("jobs", "xlake-jobs", "xlake-internships")) for part in key.split(":"))
 
 
 def key_for(key: str, backend: str) -> str:
@@ -122,8 +132,8 @@ def turso_cap_from_env() -> int:
 
 def spent(day_rows: Dict[str, int], key: str) -> Spent:
     b = backend_of(key)
-    return Spent(day_rows.get(key, 0), sum(v for k, v in day_rows.items()
-                                           if backend_of(k) == b and not k.startswith(COUNT_PREFIX)))
+    rows = {k: v for k, v in day_rows.items() if backend_of(k) == b and not k.startswith(COUNT_PREFIX)}
+    return Spent(day_rows.get(key, 0), sum(rows.values()), sum(v for k, v in rows.items() if not is_posting(k)))
 
 
 def add(query: Query, day: str, key: str, n: int) -> None:
@@ -141,13 +151,24 @@ def record(query: Query, day: str, key: str, n: int) -> int:
     return int(n) + SELF_COST
 
 
-def room(s: Spent, daily_cap: int, account_cap: int) -> int:
+def account_room(s: Spent, account_cap: int, key: str = "") -> int:
+    """Rows the backend's account cap still leaves for ``key``. On Turso a reserve is kept for programmes
+    (``TURSO_PROGRAMME_RESERVE``, at most half the cap); on D1 every key shares one cap."""
+    if backend_of(key) != backends.TURSO:
+        return account_cap - s.total
+    reserve = min(TURSO_PROGRAMME_RESERVE, account_cap // 2)
+    if is_posting(key):
+        return account_cap - reserve - (s.total - s.programmes) - max(0, s.programmes - reserve)
+    return max(account_cap - s.total, reserve - s.programmes)
+
+
+def room(s: Spent, daily_cap: int, account_cap: int, key: str = "") -> int:
     """Rows this key may still write today."""
-    return max(0, min(daily_cap - s.key, account_cap - s.total))
+    return max(0, min(daily_cap - s.key, account_room(s, account_cap, key)))
 
 
-def effective(per_run: int, daily_cap: int, account_cap: int, s: Spent) -> int:
-    return max(0, min(per_run, room(s, daily_cap, account_cap)))
+def effective(per_run: int, daily_cap: int, account_cap: int, s: Spent, key: str = "") -> int:
+    return max(0, min(per_run, room(s, daily_cap, account_cap, key)))
 
 
 def _missing_table(e: Exception) -> bool:
@@ -243,7 +264,7 @@ class Meter:
             return
         self.state = OK
         self.spent = self.latest = spent(rows, key)
-        self.budget = effective(per_run, daily_cap, ledger.cap(key), self.spent)
+        self.budget = effective(per_run, daily_cap, ledger.cap(key), self.spent, key)
 
     def written(self, n: int) -> Optional[int]:
         """Record ``n`` real rows just written; -> rows this key may still write today
@@ -260,7 +281,7 @@ class Meter:
             self.state = UNAVAILABLE
             return None
         self.latest = spent(rows, self.key)
-        return room(self.latest, self.daily_cap, self.ledger.cap(self.key))
+        return room(self.latest, self.daily_cap, self.ledger.cap(self.key), self.key)
 
     def fields(self, suffix: str = "") -> str:
         """Summary-line fields (spent as read at the start); ``suffix`` tells two pools apart."""

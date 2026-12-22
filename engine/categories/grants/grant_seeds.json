@@ -2153,5 +2153,1132 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "Global"
+ },
+ {
+  "source_id": "grant-sigplan-pac-conference-travel-support",
+  "programme_id": "grant-sigplan-pac-conference-travel-support",
+  "programme_name": "SIGPLAN PAC Conference Travel Support",
+  "organizer": "ACM SIGPLAN",
+  "official_url": "https://www.sigplan.org/PAC/",
+  "allowed_path_hints": [
+   "PAC"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-acm-w-scholarships-for-attendance-at-research-conferences",
+  "programme_id": "grant-acm-w-scholarships-for-attendance-at-research-conferences",
+  "programme_name": "ACM-W Scholarships for Attendance at Research Conferences",
+  "organizer": "ACM-W",
+  "official_url": "https://women.acm.org/scholarships/",
+  "allowed_path_hints": [
+   "scholarships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-ieee-computer-society-scholarships-and-awards",
+  "programme_id": "grant-ieee-computer-society-scholarships-and-awards",
+  "programme_name": "IEEE Computer Society Scholarships and Awards",
+  "organizer": "IEEE Computer Society",
+  "official_url": "https://www.computer.org/volunteering/awards/scholarships",
+  "allowed_path_hints": [
+   "volunteering/awards/scholarships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-asa-student-paper-competition-travel",
+  "programme_id": "grant-asa-student-paper-competition-travel",
+  "programme_name": "ASA Student Paper Competition Travel",
+  "organizer": "American Statistical Association",
+  "official_url": "https://community.amstat.org/jointscsg-section/awards/student-paper-competition",
+  "allowed_path_hints": [
+   "jointscsg-section/awards/student-paper-competition"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-ibro-travel-grants",
+  "programme_id": "grant-ibro-travel-grants",
+  "programme_name": "IBRO Travel Grants",
+  "organizer": "International Brain Research Organization",
+  "official_url": "https://ibro.org/grant/travel-grants/",
+  "allowed_path_hints": [
+   "grant/travel-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-embo-travel-grants",
+  "programme_id": "grant-embo-travel-grants",
+  "programme_name": "EMBO Travel Grants",
+  "organizer": "EMBO",
+  "official_url": "https://www.embo.org/funding/fellowships-grants-and-career-support/travel-grants/",
+  "allowed_path_hints": [
+   "funding/fellowships-grants-and-career-support/travel-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-embo-scientific-exchange-grants",
+  "programme_id": "grant-embo-scientific-exchange-grants",
+  "programme_name": "EMBO Scientific Exchange Grants",
+  "organizer": "EMBO",
+  "official_url": "https://www.embo.org/funding/fellowships-grants-and-career-support/scientific-exchange-grants/",
+  "allowed_path_hints": [
+   "funding/fellowships-grants-and-career-support/scientific-exchange-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-febs-short-term-fellowships",
+  "programme_id": "grant-febs-short-term-fellowships",
+  "programme_name": "FEBS Short-Term Fellowships",
+  "organizer": "FEBS",
+  "official_url": "https://www.febs.org/our-activities/fellowships/febs-short-term-fellowships/",
+  "allowed_path_hints": [
+   "our-activities/fellowships/febs-short-term-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-biochemical-society-travel-grants",
+  "programme_id": "grant-biochemical-society-travel-grants",
+  "programme_name": "Biochemical Society Travel Grants",
+  "organizer": "Biochemical Society",
+  "official_url": "https://www.biochemistry.org/grants-and-awards/grants-and-bursaries/general-travel-grants/",
+  "allowed_path_hints": [
+   "grants-and-awards/grants-and-bursaries/general-travel-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-microbiology-society-grants",
+  "programme_id": "grant-microbiology-society-grants",
+  "programme_name": "Microbiology Society Grants",
+  "organizer": "Microbiology Society",
+  "official_url": "https://microbiologysociety.org/grants-prizes/grants.html",
+  "allowed_path_hints": [
+   "grants-prizes/grants.html"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-ssrc-international-dissertation-research-fellowship",
+  "programme_id": "grant-ssrc-international-dissertation-research-fellowship",
+  "programme_name": "SSRC International Dissertation Research Fellowship",
+  "organizer": "SSRC",
+  "official_url": "https://www.ssrc.org/programs/idrf/",
+  "allowed_path_hints": [
+   "programs/idrf"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-clir-mellon-fellowships-for-dissertation-research",
+  "programme_id": "grant-clir-mellon-fellowships-for-dissertation-research",
+  "programme_name": "CLIR Mellon Fellowships for Dissertation Research",
+  "organizer": "CLIR",
+  "official_url": "https://www.clir.org/fellowships/mellon/",
+  "allowed_path_hints": [
+   "fellowships/mellon"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-american-philosophical-society-lewis-and-clark-fund",
+  "programme_id": "grant-american-philosophical-society-lewis-and-clark-fund",
+  "programme_name": "American Philosophical Society Lewis and Clark Fund",
+  "organizer": "American Philosophical Society",
+  "official_url": "https://www.amphilsoc.org/grants/lewis-and-clark-fund-exploration-and-field-research",
+  "allowed_path_hints": [
+   "grants/lewis-and-clark-fund-exploration-and-field-research"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-american-philosophical-society-franklin-research-grants",
+  "programme_id": "grant-american-philosophical-society-franklin-research-grants",
+  "programme_name": "American Philosophical Society Franklin Research Grants",
+  "organizer": "American Philosophical Society",
+  "official_url": "https://www.amphilsoc.org/grants/franklin-research-grants",
+  "allowed_path_hints": [
+   "grants/franklin-research-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-american-philosophical-society-phillips-fund-for-native-american-resea",
+  "programme_id": "grant-american-philosophical-society-phillips-fund-for-native-american-resea",
+  "programme_name": "American Philosophical Society Phillips Fund for Native American Research",
+  "organizer": "American Philosophical Society",
+  "official_url": "https://www.amphilsoc.org/grants/phillips-fund-native-american-research",
+  "allowed_path_hints": [
+   "grants/phillips-fund-native-american-research"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-american-society-of-mammalogists-grants-in-aid",
+  "programme_id": "grant-american-society-of-mammalogists-grants-in-aid",
+  "programme_name": "American Society of Mammalogists Grants-in-Aid",
+  "organizer": "ASM",
+  "official_url": "https://www.mammalsociety.org/committees/grants-aid",
+  "allowed_path_hints": [
+   "committees/grants-aid"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-botanical-society-of-america-student-awards",
+  "programme_id": "grant-botanical-society-of-america-student-awards",
+  "programme_name": "Botanical Society of America Student Awards",
+  "organizer": "Botanical Society of America",
+  "official_url": "https://botany.org/home/awards/awards-for-students.html",
+  "allowed_path_hints": [
+   "home/awards/awards-for-students.html"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-sse-graduate-research-excellence-grants",
+  "programme_id": "grant-sse-graduate-research-excellence-grants",
+  "programme_name": "SSE Graduate Research Excellence Grants",
+  "organizer": "SSE",
+  "official_url": "https://www.evolutionsociety.org/content/society-awards-and-prizes/graduate-research-excellence-grants.html",
+  "allowed_path_hints": [
+   "content/society-awards-and-prizes/graduate-research-excellence-grants.html"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-fund-for-investigative-journalism-grants",
+  "programme_id": "grant-fund-for-investigative-journalism-grants",
+  "programme_name": "Fund for Investigative Journalism Grants",
+  "organizer": "Fund for Investigative Journalism",
+  "official_url": "https://fij.org/grants/",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-iwmf-reporting-grants",
+  "programme_id": "grant-iwmf-reporting-grants",
+  "programme_name": "IWMF Reporting Grants",
+  "organizer": "International Women's Media Foundation",
+  "official_url": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/",
+  "allowed_path_hints": [
+   "programs/howard-g-buffett-fund-for-women-journalists"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-ij4eu-freelancer-support-scheme",
+  "programme_id": "grant-ij4eu-freelancer-support-scheme",
+  "programme_name": "IJ4EU Freelancer Support Scheme",
+  "organizer": "IJ4EU",
+  "official_url": "https://www.investigativejournalismforeu.net/grants/freelancer-support-scheme",
+  "allowed_path_hints": [
+   "grants/freelancer-support-scheme"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-foss-united-grants",
+  "programme_id": "grant-foss-united-grants",
+  "programme_name": "FOSS United Grants",
+  "organizer": "FOSS United Foundation",
+  "official_url": "https://fossunited.org/grants",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "grant-sovereign-tech-fellowship",
+  "programme_id": "grant-sovereign-tech-fellowship",
+  "programme_name": "Sovereign Tech Fellowship",
+  "organizer": "Sovereign Tech Agency",
+  "official_url": "https://www.sovereign.tech/programs/fellowship",
+  "allowed_path_hints": [
+   "programs/fellowship"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-gnome-travel-sponsorship",
+  "programme_id": "grant-gnome-travel-sponsorship",
+  "programme_name": "GNOME Travel Sponsorship",
+  "organizer": "GNOME Foundation",
+  "official_url": "https://handbook.gnome.org/events/travel.html",
+  "allowed_path_hints": [
+   "events/travel.html"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-python-software-foundation-travel-grants-pycon-us",
+  "programme_id": "grant-python-software-foundation-travel-grants-pycon-us",
+  "programme_name": "Python Software Foundation Travel Grants PyCon US",
+  "organizer": "PSF",
+  "official_url": "https://us.pycon.org/2027/attend/travel-grants/",
+  "allowed_path_hints": [
+   "2027/attend/travel-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-numfocus-small-development-grants",
+  "programme_id": "grant-numfocus-small-development-grants",
+  "programme_name": "NumFOCUS Small Development Grants",
+  "organizer": "NumFOCUS",
+  "official_url": "https://numfocus.org/programs/small-development-grants",
+  "allowed_path_hints": [
+   "programs/small-development-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-apache-travel-assistance",
+  "programme_id": "grant-apache-travel-assistance",
+  "programme_name": "Apache Travel Assistance",
+  "organizer": "Apache Software Foundation",
+  "official_url": "https://tac.apache.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-internet-society-foundation-research-grants",
+  "programme_id": "grant-internet-society-foundation-research-grants",
+  "programme_name": "Internet Society Foundation Research Grants",
+  "organizer": "Internet Society Foundation",
+  "official_url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/",
+  "allowed_path_hints": [
+   "grant-programme/research-grant-programme"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-apnic-isif-asia-grants",
+  "programme_id": "grant-apnic-isif-asia-grants",
+  "programme_name": "APNIC ISIF Asia Grants",
+  "organizer": "APNIC Foundation",
+  "official_url": "https://apnic.foundation/programs/isif-asia/",
+  "allowed_path_hints": [
+   "programs/isif-asia"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-ripe-ncc-community-projects-fund",
+  "programme_id": "grant-ripe-ncc-community-projects-fund",
+  "programme_name": "RIPE NCC Community Projects Fund",
+  "organizer": "RIPE NCC",
+  "official_url": "https://www.ripe.net/community/community-initiatives/cpf/",
+  "allowed_path_hints": [
+   "community/community-initiatives/cpf"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-icann-fellowship-program",
+  "programme_id": "grant-icann-fellowship-program",
+  "programme_name": "ICANN Fellowship Program",
+  "organizer": "ICANN",
+  "official_url": "https://www.icann.org/fellowshipprogram",
+  "allowed_path_hints": [
+   "fellowshipprogram"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-code-for-science-and-society-event-fund",
+  "programme_id": "grant-code-for-science-and-society-event-fund",
+  "programme_name": "Code for Science and Society Event Fund",
+  "organizer": "CS&S",
+  "official_url": "https://eventfund.codeforscience.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-emergent-ventures",
+  "programme_id": "grant-emergent-ventures",
+  "programme_name": "Emergent Ventures",
+  "organizer": "Mercatus Center",
+  "official_url": "https://www.mercatus.org/emergent-ventures",
+  "allowed_path_hints": [
+   "emergent-ventures"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-awesome-without-borders",
+  "programme_id": "grant-awesome-without-borders",
+  "programme_name": "Awesome Without Borders",
+  "organizer": "Harnisch Foundation",
+  "official_url": "https://www.awesomewithoutborders.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-echoing-green-fellowship",
+  "programme_id": "grant-echoing-green-fellowship",
+  "programme_name": "Echoing Green Fellowship",
+  "organizer": "Echoing Green",
+  "official_url": "https://echoinggreen.org/fellowship/",
+  "allowed_path_hints": [
+   "fellowship"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-cartier-women-s-initiative",
+  "programme_id": "grant-cartier-women-s-initiative",
+  "programme_name": "Cartier Women's Initiative",
+  "organizer": "Cartier",
+  "official_url": "https://www.cartierwomensinitiative.com/awards",
+  "allowed_path_hints": [
+   "awards"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-amber-grant-for-women",
+  "programme_id": "grant-amber-grant-for-women",
+  "programme_name": "Amber Grant for Women",
+  "organizer": "WomensNet",
+  "official_url": "https://ambergrantsforwomen.com/get-an-amber-grant/",
+  "allowed_path_hints": [
+   "get-an-amber-grant"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-nase-growth-grants",
+  "programme_id": "grant-nase-growth-grants",
+  "programme_name": "NASE Growth Grants",
+  "organizer": "NASE",
+  "official_url": "https://www.nase.org/become-a-member/member-benefits/business-resources/growth-grants",
+  "allowed_path_hints": [
+   "become-a-member/member-benefits/business-resources/growth-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-freed-fellowship-grant",
+  "programme_id": "grant-freed-fellowship-grant",
+  "programme_name": "Freed Fellowship Grant",
+  "organizer": "Freed Fellowship",
+  "official_url": "https://www.freedfellowship.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-unltd-awards-for-social-entrepreneurs",
+  "programme_id": "grant-unltd-awards-for-social-entrepreneurs",
+  "programme_name": "UnLtd Awards for Social Entrepreneurs",
+  "organizer": "UnLtd",
+  "official_url": "https://www.unltd.org.uk/awards",
+  "allowed_path_hints": [
+   "awards"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-startup-india-seed-fund-scheme",
+  "programme_id": "grant-startup-india-seed-fund-scheme",
+  "programme_name": "Startup India Seed Fund Scheme",
+  "organizer": "DPIIT",
+  "official_url": "https://seedfund.startupindia.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "grant-horizon-europe-women-techeu",
+  "programme_id": "grant-horizon-europe-women-techeu",
+  "programme_name": "Horizon Europe Women TechEU",
+  "organizer": "European Innovation Council",
+  "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/european-innovation-ecosystems/women-techeu_en",
+  "allowed_path_hints": [
+   "eic-funding-opportunities/european-innovation-ecosystems/women-techeu_en"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-openai-cybersecurity-grant-program",
+  "programme_id": "grant-openai-cybersecurity-grant-program",
+  "programme_name": "OpenAI Cybersecurity Grant Program",
+  "organizer": "OpenAI",
+  "official_url": "https://openai.com/index/openai-cybersecurity-grant-program/",
+  "allowed_path_hints": [
+   "index/openai-cybersecurity-grant-program"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-anthropic-ai-for-science-program",
+  "programme_id": "grant-anthropic-ai-for-science-program",
+  "programme_name": "Anthropic AI for Science Program",
+  "organizer": "Anthropic",
+  "official_url": "https://www.anthropic.com/news/ai-for-science-program",
+  "allowed_path_hints": [
+   "news/ai-for-science-program"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-google-tpu-research-cloud",
+  "programme_id": "grant-google-tpu-research-cloud",
+  "programme_name": "Google TPU Research Cloud",
+  "organizer": "Google",
+  "official_url": "https://sites.research.google/trc/about/",
+  "allowed_path_hints": [
+   "trc/about"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-lambda-research-grant",
+  "programme_id": "grant-lambda-research-grant",
+  "programme_name": "Lambda Research Grant",
+  "organizer": "Lambda",
+  "official_url": "https://lambda.ai/research",
+  "allowed_path_hints": [
+   "research"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-modal-academic-credits",
+  "programme_id": "grant-modal-academic-credits",
+  "programme_name": "Modal Academic Credits",
+  "organizer": "Modal",
+  "official_url": "https://modal.com/academics",
+  "allowed_path_hints": [
+   "academics"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-nvidia-graduate-fellowship",
+  "programme_id": "grant-nvidia-graduate-fellowship",
+  "programme_name": "NVIDIA Graduate Fellowship",
+  "organizer": "NVIDIA",
+  "official_url": "https://research.nvidia.com/graduate-fellowships",
+  "allowed_path_hints": [
+   "graduate-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-ea-infrastructure-fund",
+  "programme_id": "grant-ea-infrastructure-fund",
+  "programme_name": "EA Infrastructure Fund",
+  "organizer": "EA Funds",
+  "official_url": "https://funds.effectivealtruism.org/funds/ea-community",
+  "allowed_path_hints": [
+   "funds/ea-community"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-biophysical-society-travel-awards",
+  "programme_id": "grant-biophysical-society-travel-awards",
+  "programme_name": "Biophysical Society Travel Awards",
+  "organizer": "Biophysical Society",
+  "official_url": "https://www.biophysics.org/awards-funding/travel-awards",
+  "allowed_path_hints": [
+   "awards-funding/travel-awards"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-society-for-classical-studies-grants",
+  "programme_id": "grant-society-for-classical-studies-grants",
+  "programme_name": "Society for Classical Studies Grants",
+  "organizer": "SCS",
+  "official_url": "https://classicalstudies.org/awards-and-fellowships",
+  "allowed_path_hints": [
+   "awards-and-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-bibliographical-society-of-america-fellowships",
+  "programme_id": "grant-bibliographical-society-of-america-fellowships",
+  "programme_name": "Bibliographical Society of America Fellowships",
+  "organizer": "BSA",
+  "official_url": "https://bibsocamer.org/awards/fellowships/",
+  "allowed_path_hints": [
+   "awards/fellowships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-harry-frank-guggenheim-emerging-scholars-awards",
+  "programme_id": "grant-harry-frank-guggenheim-emerging-scholars-awards",
+  "programme_name": "Harry Frank Guggenheim Emerging Scholars Awards",
+  "organizer": "Harry Frank Guggenheim Foundation",
+  "official_url": "https://www.hfg.org/emerging-scholars/",
+  "allowed_path_hints": [
+   "emerging-scholars"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-horowitz-foundation-social-policy-grants",
+  "programme_id": "grant-horowitz-foundation-social-policy-grants",
+  "programme_name": "Horowitz Foundation Social Policy Grants",
+  "organizer": "Horowitz Foundation for Social Policy",
+  "official_url": "https://www.horowitz-foundation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-washington-center-for-equitable-growth-grants",
+  "programme_id": "grant-washington-center-for-equitable-growth-grants",
+  "programme_name": "Washington Center for Equitable Growth Grants",
+  "organizer": "Equitable Growth",
+  "official_url": "https://equitablegrowth.org/grants/",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-w-e-upjohn-early-career-research-awards",
+  "programme_id": "grant-w-e-upjohn-early-career-research-awards",
+  "programme_name": "W.E. Upjohn Early Career Research Awards",
+  "organizer": "Upjohn Institute",
+  "official_url": "https://www.upjohn.org/early-career-research-awards",
+  "allowed_path_hints": [
+   "early-career-research-awards"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-jacob-k-javits-and-dirksen-congressional-research-grants",
+  "programme_id": "grant-jacob-k-javits-and-dirksen-congressional-research-grants",
+  "programme_name": "Jacob K. Javits and Dirksen Congressional Research Grants",
+  "organizer": "Dirksen Congressional Center",
+  "official_url": "https://dirksencenter.org/grants/",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-truman-library-research-grants",
+  "programme_id": "grant-truman-library-research-grants",
+  "programme_name": "Truman Library Research Grants",
+  "organizer": "Harry S. Truman Library Institute",
+  "official_url": "https://www.trumanlibraryinstitute.org/research-grants/",
+  "allowed_path_hints": [
+   "research-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-rockefeller-archive-center-research-stipends",
+  "programme_id": "grant-rockefeller-archive-center-research-stipends",
+  "programme_name": "Rockefeller Archive Center Research Stipends",
+  "organizer": "Rockefeller Archive Center",
+  "official_url": "https://rockarch.org/collections/research-stipends/",
+  "allowed_path_hints": [
+   "collections/research-stipends"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-hagley-exploratory-research-grants",
+  "programme_id": "grant-hagley-exploratory-research-grants",
+  "programme_name": "Hagley Exploratory Research Grants",
+  "organizer": "Hagley Museum and Library",
+  "official_url": "https://www.hagley.org/research/grants-fellowships",
+  "allowed_path_hints": [
+   "research/grants-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-newberry-library-short-term-fellowships",
+  "programme_id": "grant-newberry-library-short-term-fellowships",
+  "programme_name": "Newberry Library Short-Term Fellowships",
+  "organizer": "Newberry Library",
+  "official_url": "https://www.newberry.org/research/fellowships",
+  "allowed_path_hints": [
+   "research/fellowships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-harry-ransom-center-fellowships",
+  "programme_id": "grant-harry-ransom-center-fellowships",
+  "programme_name": "Harry Ransom Center Fellowships",
+  "organizer": "Harry Ransom Center",
+  "official_url": "https://www.hrc.utexas.edu/fellowships/",
+  "allowed_path_hints": [
+   "fellowships"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-kone-foundation-grants",
+  "programme_id": "grant-kone-foundation-grants",
+  "programme_name": "Kone Foundation Grants",
+  "organizer": "Kone Foundation",
+  "official_url": "https://koneensaatio.fi/en/grants/",
+  "allowed_path_hints": [
+   "en/grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-fct-phd-studentships",
+  "programme_id": "grant-fct-phd-studentships",
+  "programme_name": "FCT PhD Studentships",
+  "organizer": "FCT",
+  "official_url": "https://www.fct.pt/en/financiamento/programas-de-financiamento/bolsas/",
+  "allowed_path_hints": [
+   "en/financiamento/programas-de-financiamento/bolsas"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-government-of-ireland-postgraduate-scholarship-programme",
+  "programme_id": "grant-government-of-ireland-postgraduate-scholarship-programme",
+  "programme_name": "Government of Ireland Postgraduate Scholarship Programme",
+  "organizer": "Research Ireland",
+  "official_url": "https://www.researchireland.ie/funding/government-of-ireland-postgraduate/",
+  "allowed_path_hints": [
+   "funding/government-of-ireland-postgraduate"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-icssr-research-projects",
+  "programme_id": "grant-icssr-research-projects",
+  "programme_name": "ICSSR Research Projects",
+  "organizer": "ICSSR",
+  "official_url": "https://icssr.org/research-projects",
+  "allowed_path_hints": [
+   "research-projects"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "India"
+ },
+ {
+  "source_id": "grant-grace-hopper-celebration-scholarship",
+  "programme_id": "grant-grace-hopper-celebration-scholarship",
+  "programme_name": "Grace Hopper Celebration Scholarship",
+  "organizer": "AnitaB.org",
+  "official_url": "https://ghc.anitab.org/awards-programs/",
+  "allowed_path_hints": [
+   "awards-programs"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-gitcoin-grants",
+  "programme_id": "grant-gitcoin-grants",
+  "programme_name": "Gitcoin Grants",
+  "organizer": "Gitcoin",
+  "official_url": "https://www.gitcoin.co/program",
+  "allowed_path_hints": [
+   "program"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-opensats-grants",
+  "programme_id": "grant-opensats-grants",
+  "programme_name": "OpenSats Grants",
+  "organizer": "OpenSats",
+  "official_url": "https://opensats.org/apply",
+  "allowed_path_hints": [
+   "apply"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-brink-bitcoin-developer-grants",
+  "programme_id": "grant-brink-bitcoin-developer-grants",
+  "programme_name": "Brink Bitcoin Developer Grants",
+  "organizer": "Brink",
+  "official_url": "https://brink.dev/programs",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-human-rights-foundation-bitcoin-development-fund",
+  "programme_id": "grant-human-rights-foundation-bitcoin-development-fund",
+  "programme_name": "Human Rights Foundation Bitcoin Development Fund",
+  "organizer": "Human Rights Foundation",
+  "official_url": "https://hrf.org/programs/bitcoin-development-fund/",
+  "allowed_path_hints": [
+   "programs/bitcoin-development-fund"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-blender-development-fund-grants",
+  "programme_id": "grant-blender-development-fund-grants",
+  "programme_name": "Blender Development Fund Grants",
+  "organizer": "Blender Foundation",
+  "official_url": "https://fund.blender.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-julia-seasons-of-contributions",
+  "programme_id": "grant-julia-seasons-of-contributions",
+  "programme_name": "Julia Seasons of Contributions",
+  "organizer": "The Julia Language",
+  "official_url": "https://julialang.org/jsoc/",
+  "allowed_path_hints": [
+   "jsoc"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-perl-foundation-grants",
+  "programme_id": "grant-perl-foundation-grants",
+  "programme_name": "Perl Foundation Grants",
+  "organizer": "The Perl and Raku Foundation",
+  "official_url": "https://www.perlfoundation.org/grants.html",
+  "allowed_path_hints": [
+   "grants.html"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-rails-foundation-grants",
+  "programme_id": "grant-rails-foundation-grants",
+  "programme_name": "Rails Foundation Grants",
+  "organizer": "Ruby Central",
+  "official_url": "https://rubycentral.org/open-source/",
+  "allowed_path_hints": [
+   "open-source"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-creative-capital-award",
+  "programme_id": "grant-creative-capital-award",
+  "programme_name": "Creative Capital Award",
+  "organizer": "Creative Capital",
+  "official_url": "https://creative-capital.org/creative-capital-award/",
+  "allowed_path_hints": [
+   "creative-capital-award"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-puffin-foundation-grants",
+  "programme_id": "grant-puffin-foundation-grants",
+  "programme_name": "Puffin Foundation Grants",
+  "organizer": "Puffin Foundation",
+  "official_url": "https://www.puffinfoundation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "US"
+ },
+ {
+  "source_id": "grant-national-geographic-society-grants",
+  "programme_id": "grant-national-geographic-society-grants",
+  "programme_name": "National Geographic Society Grants",
+  "organizer": "National Geographic Society",
+  "official_url": "https://www.nationalgeographic.org/society/grants-and-investments/",
+  "allowed_path_hints": [
+   "society/grants-and-investments"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-conservation-food-and-health-foundation-grants",
+  "programme_id": "grant-conservation-food-and-health-foundation-grants",
+  "programme_name": "Conservation, Food and Health Foundation Grants",
+  "organizer": "CFHF",
+  "official_url": "https://cfhfoundation.grantsmanagement08.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-climate-change-ai-grant-calls",
+  "programme_id": "grant-climate-change-ai-grant-calls",
+  "programme_name": "Climate Change AI Grant Calls",
+  "organizer": "Climate Change AI",
+  "official_url": "https://www.climatechange.ai/calls",
+  "allowed_path_hints": [
+   "calls"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-amazon-trainium-research-awards",
+  "programme_id": "grant-amazon-trainium-research-awards",
+  "programme_name": "Amazon Trainium Research Awards",
+  "organizer": "Amazon",
+  "official_url": "https://aws.amazon.com/ai/machine-learning/trainium/research/",
+  "allowed_path_hints": [
+   "ai/machine-learning/trainium/research"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-cost-open-call",
+  "programme_id": "grant-cost-open-call",
+  "programme_name": "COST Open Call",
+  "organizer": "COST Association",
+  "official_url": "https://www.cost.eu/funding/open-call-a-simple-one-step-application-process/",
+  "allowed_path_hints": [
+   "funding/open-call-a-simple-one-step-application-process"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-european-solidarity-corps-solidarity-projects",
+  "programme_id": "grant-european-solidarity-corps-solidarity-projects",
+  "programme_name": "European Solidarity Corps Solidarity Projects",
+  "organizer": "European Commission",
+  "official_url": "https://youth.europa.eu/solidarity_en",
+  "allowed_path_hints": [
+   "solidarity_en"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-culture-moves-europe",
+  "programme_id": "grant-culture-moves-europe",
+  "programme_name": "Culture Moves Europe",
+  "organizer": "Goethe-Institut",
+  "official_url": "https://culture.ec.europa.eu/creative-europe/creative-europe-culture-strand/culture-moves-europe",
+  "allowed_path_hints": [
+   "creative-europe/creative-europe-culture-strand/culture-moves-europe"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-churchill-fellowship",
+  "programme_id": "grant-churchill-fellowship",
+  "programme_name": "Churchill Fellowship",
+  "organizer": "Churchill Fellowship",
+  "official_url": "https://www.churchillfellowship.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-royal-society-research-grants",
+  "programme_id": "grant-royal-society-research-grants",
+  "programme_name": "Royal Society Research Grants",
+  "organizer": "The Royal Society",
+  "official_url": "https://royalsociety.org/grants/research-grants/",
+  "allowed_path_hints": [
+   "grants/research-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-british-society-for-immunology-travel-grants",
+  "programme_id": "grant-british-society-for-immunology-travel-grants",
+  "programme_name": "British Society for Immunology Travel Grants",
+  "organizer": "BSI",
+  "official_url": "https://www.immunology.org/grants",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-mineralogical-society-bursaries",
+  "programme_id": "grant-mineralogical-society-bursaries",
+  "programme_name": "Mineralogical Society Bursaries",
+  "organizer": "Mineralogical Society",
+  "official_url": "https://www.minersoc.org/bursaries.html",
+  "allowed_path_hints": [
+   "bursaries.html"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-palaeontological-association-grants",
+  "programme_id": "grant-palaeontological-association-grants",
+  "programme_name": "Palaeontological Association Grants",
+  "organizer": "Palaeontological Association",
+  "official_url": "https://www.palass.org/awards-grants/grants",
+  "allowed_path_hints": [
+   "awards-grants/grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official",
+  "region_hint": "UK"
+ },
+ {
+  "source_id": "grant-twas-research-grants",
+  "programme_id": "grant-twas-research-grants",
+  "programme_name": "TWAS Research Grants",
+  "organizer": "TWAS",
+  "official_url": "https://twas.org/opportunities/research-grants",
+  "allowed_path_hints": [
+   "opportunities/research-grants"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-sundance-documentary-fund",
+  "programme_id": "grant-sundance-documentary-fund",
+  "programme_name": "Sundance Documentary Fund",
+  "organizer": "Sundance Institute",
+  "official_url": "https://www.sundance.org/programs/documentary-film/",
+  "allowed_path_hints": [
+   "programs/documentary-film"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
+ },
+ {
+  "source_id": "grant-ida-documentary-grants",
+  "programme_id": "grant-ida-documentary-grants",
+  "programme_name": "IDA Documentary Grants",
+  "organizer": "International Documentary Association",
+  "official_url": "https://www.documentary.org/funding",
+  "allowed_path_hints": [
+   "funding"
+  ],
+  "check_cadence": "monthly",
+  "source_kind": "official"
  }
 ]

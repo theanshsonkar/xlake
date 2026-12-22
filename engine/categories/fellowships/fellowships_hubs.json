@@ -6053,5 +6053,401 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-tarbell-fellowship-for-ai-journalism",
+    "programme_id": "fellowship-tarbell-fellowship-for-ai-journalism",
+    "programme_name": "Tarbell Fellowship for AI Journalism",
+    "organizer": "Tarbell Center for AI Journalism",
+    "official_url": "https://www.tarbellcenter.org/fellowship",
+    "allowed_path_hints": [
+      "fellowship"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-horizon-institute-public-service-fellowship",
+    "programme_id": "fellowship-horizon-institute-public-service-fellowship",
+    "programme_name": "Horizon Institute Public Service Fellowship",
+    "organizer": "Horizon Institute for Public Service",
+    "official_url": "https://horizonpublicservice.org/applications-open-for-2027-horizon-fellowship/",
+    "allowed_path_hints": [
+      "applications-open-for-2027-horizon-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-techcongress-fellowship",
+    "programme_id": "fellowship-techcongress-fellowship",
+    "programme_name": "TechCongress Fellowship",
+    "organizer": "TechCongress",
+    "official_url": "https://techcongress.io/apply",
+    "allowed_path_hints": [
+      "apply"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-era-ai-fellowship",
+    "programme_id": "fellowship-era-ai-fellowship",
+    "programme_name": "ERA AI Fellowship",
+    "organizer": "ERA Cambridge",
+    "official_url": "https://erafellowship.org/fellowship",
+    "allowed_path_hints": [
+      "fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-lasr-labs",
+    "programme_id": "fellowship-lasr-labs",
+    "programme_name": "LASR Labs",
+    "organizer": "LASR Labs",
+    "official_url": "https://www.lasrlabs.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-spar-research-program",
+    "programme_id": "fellowship-spar-research-program",
+    "programme_name": "SPAR Research Program",
+    "organizer": "SPAR",
+    "official_url": "https://sparai.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-mars-mentorship-for-alignment-research-students",
+    "programme_id": "fellowship-mars-mentorship-for-alignment-research-students",
+    "programme_name": "MARS Mentorship for Alignment Research Students",
+    "organizer": "Cambridge AI Safety Hub",
+    "official_url": "https://caish.org/mars",
+    "allowed_path_hints": [
+      "mars"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "UK"
+  },
+  {
+    "source_id": "fellowship-arthur-f-burns-fellowship",
+    "programme_id": "fellowship-arthur-f-burns-fellowship",
+    "programme_name": "Arthur F. Burns Fellowship",
+    "organizer": "International Journalists' Programmes",
+    "official_url": "https://www.icfj.org/our-work/arthur-f-burns-fellowship",
+    "allowed_path_hints": [
+      "our-work/arthur-f-burns-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-ijp-fellowships",
+    "programme_id": "fellowship-ijp-fellowships",
+    "programme_name": "IJP Fellowships",
+    "organizer": "Internationale Journalisten-Programme",
+    "official_url": "https://www.ijp.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-bundestag-international-parliamentary-scholarship",
+    "programme_id": "fellowship-bundestag-international-parliamentary-scholarship",
+    "programme_name": "Bundestag International Parliamentary Scholarship",
+    "organizer": "German Bundestag",
+    "official_url": "https://www.bundestag.de/en/europe/international/exchange/ips",
+    "allowed_path_hints": [
+      "en/europe/international/exchange/ips"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-german-chancellor-fellowship",
+    "programme_id": "fellowship-german-chancellor-fellowship",
+    "programme_name": "German Chancellor Fellowship",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/german-chancellor-fellowship",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/german-chancellor-fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-henriette-herz-scouting",
+    "programme_id": "fellowship-henriette-herz-scouting",
+    "programme_name": "Henriette Herz Scouting",
+    "organizer": "Alexander von Humboldt Foundation",
+    "official_url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/henriette-herz-scouting-programme",
+    "allowed_path_hints": [
+      "en/apply/sponsorship-programmes/henriette-herz-scouting-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-walter-benjamin-programme",
+    "programme_id": "fellowship-walter-benjamin-programme",
+    "programme_name": "Walter Benjamin Programme",
+    "organizer": "DFG",
+    "official_url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/walter-benjamin",
+    "allowed_path_hints": [
+      "en/research-funding/funding-opportunities/programmes/individual/walter-benjamin"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-green-talents-award",
+    "programme_id": "fellowship-green-talents-award",
+    "programme_name": "Green Talents Award",
+    "organizer": "German Federal Research Ministry",
+    "official_url": "https://www.greentalents.de/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-digitalservice-fellowships",
+    "programme_id": "fellowship-digitalservice-fellowships",
+    "programme_name": "DigitalService Fellowships",
+    "organizer": "DigitalService",
+    "official_url": "https://digitalservice.bund.de/en/fellowships",
+    "allowed_path_hints": [
+      "en/fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-work4germany-fellowship",
+    "programme_id": "fellowship-work4germany-fellowship",
+    "programme_name": "Work4Germany Fellowship",
+    "organizer": "DigitalService",
+    "official_url": "https://digitalservice.bund.de/fellowships/work4germany",
+    "allowed_path_hints": [
+      "fellowships/work4germany"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-eui-max-weber-fellowships",
+    "programme_id": "fellowship-eui-max-weber-fellowships",
+    "programme_name": "EUI Max Weber Fellowships",
+    "organizer": "European University Institute",
+    "official_url": "https://www.eui.eu/en/academic-units/max-weber-programme-for-postdoctoral-studies",
+    "allowed_path_hints": [
+      "en/academic-units/max-weber-programme-for-postdoctoral-studies"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-american-academy-in-berlin-prize",
+    "programme_id": "fellowship-american-academy-in-berlin-prize",
+    "programme_name": "American Academy in Berlin Prize",
+    "organizer": "American Academy in Berlin",
+    "official_url": "https://www.americanacademy.de/apply/",
+    "allowed_path_hints": [
+      "apply"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "Europe"
+  },
+  {
+    "source_id": "fellowship-new-india-foundation-fellowship",
+    "programme_id": "fellowship-new-india-foundation-fellowship",
+    "programme_name": "New India Foundation Fellowship",
+    "organizer": "New India Foundation",
+    "official_url": "https://www.newindiafoundation.org/fellowships",
+    "allowed_path_hints": [
+      "fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India"
+  },
+  {
+    "source_id": "fellowship-ai2050-early-career-fellowship",
+    "programme_id": "fellowship-ai2050-early-career-fellowship",
+    "programme_name": "AI2050 Early Career Fellowship",
+    "organizer": "Schmidt Sciences",
+    "official_url": "https://ai2050.schmidtsciences.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-santa-fe-institute-complexity-postdoctoral-fellowship",
+    "programme_id": "fellowship-santa-fe-institute-complexity-postdoctoral-fellowship",
+    "programme_name": "Santa Fe Institute Complexity Postdoctoral Fellowship",
+    "organizer": "Santa Fe Institute",
+    "official_url": "https://www.santafe.edu/sfifellowship",
+    "allowed_path_hints": [
+      "sfifellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-noaa-climate-and-global-change-postdoctoral-fellowship",
+    "programme_id": "fellowship-noaa-climate-and-global-change-postdoctoral-fellowship",
+    "programme_name": "NOAA Climate and Global Change Postdoctoral Fellowship",
+    "organizer": "UCAR CPAESS",
+    "official_url": "https://cpaess.ucar.edu/cgc",
+    "allowed_path_hints": [
+      "cgc"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-life-sciences-research-foundation",
+    "programme_id": "fellowship-life-sciences-research-foundation",
+    "programme_name": "Life Sciences Research Foundation",
+    "organizer": "LSRF",
+    "official_url": "https://www.lsrf.org/apply",
+    "allowed_path_hints": [
+      "apply"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-damon-runyon-fellowship",
+    "programme_id": "fellowship-damon-runyon-fellowship",
+    "programme_name": "Damon Runyon Fellowship",
+    "organizer": "Damon Runyon Cancer Research Foundation",
+    "official_url": "https://www.damonrunyon.org/for-scientists/application-guidelines/fellowship",
+    "allowed_path_hints": [
+      "for-scientists/application-guidelines/fellowship"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-helen-hay-whitney-fellowship",
+    "programme_id": "fellowship-helen-hay-whitney-fellowship",
+    "programme_name": "Helen Hay Whitney Fellowship",
+    "organizer": "Helen Hay Whitney Foundation",
+    "official_url": "https://www.hhwf.org/research-fellowship",
+    "allowed_path_hints": [
+      "research-fellowship"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-burroughs-wellcome-postdoctoral-enrichment-program",
+    "programme_id": "fellowship-burroughs-wellcome-postdoctoral-enrichment-program",
+    "programme_name": "Burroughs Wellcome Postdoctoral Enrichment Program",
+    "organizer": "Burroughs Wellcome Fund",
+    "official_url": "https://www.bwfund.org/funding-opportunities/diversity-in-science/postdoctoral-enrichment-program/",
+    "allowed_path_hints": [
+      "funding-opportunities/diversity-in-science/postdoctoral-enrichment-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-rise-global-talent",
+    "programme_id": "fellowship-rise-global-talent",
+    "programme_name": "Rise Global Talent",
+    "organizer": "Rise for the World",
+    "official_url": "https://www.risefortheworld.org/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-fulbright-schuman-program",
+    "programme_id": "fellowship-fulbright-schuman-program",
+    "programme_name": "Fulbright Schuman Program",
+    "organizer": "Fulbright Commission Belgium",
+    "official_url": "https://www.fulbrightschuman.eu/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-ccst-science-fellows",
+    "programme_id": "fellowship-ccst-science-fellows",
+    "programme_name": "CCST Science Fellows",
+    "organizer": "California Council on Science and Technology",
+    "official_url": "https://ccst.us/ccst-science-fellows-program/",
+    "allowed_path_hints": [
+      "ccst-science-fellows-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-coding-it-forward-fellowship",
+    "programme_id": "fellowship-coding-it-forward-fellowship",
+    "programme_name": "Coding it Forward Fellowship",
+    "organizer": "Coding it Forward",
+    "official_url": "https://codingitforward.com/fellowship",
+    "allowed_path_hints": [
+      "fellowship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-us-digital-corps",
+    "programme_id": "fellowship-us-digital-corps",
+    "programme_name": "US Digital Corps",
+    "organizer": "GSA",
+    "official_url": "https://digitalcorps.gsa.gov/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US"
+  },
+  {
+    "source_id": "fellowship-echidna-global-scholars",
+    "programme_id": "fellowship-echidna-global-scholars",
+    "programme_name": "Echidna Global Scholars",
+    "organizer": "Brookings",
+    "official_url": "https://www.brookings.edu/about-the-echidna-global-scholars-program/",
+    "allowed_path_hints": [
+      "about-the-echidna-global-scholars-program"
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-yale-world-fellows",
+    "programme_id": "fellowship-yale-world-fellows",
+    "programme_name": "Yale World Fellows",
+    "organizer": "Yale University",
+    "official_url": "https://worldfellows.yale.edu/",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly"
+  },
+  {
+    "source_id": "fellowship-reagan-fascell-democracy-fellowship",
+    "programme_id": "fellowship-reagan-fascell-democracy-fellowship",
+    "programme_name": "Reagan-Fascell Democracy Fellowship",
+    "organizer": "National Endowment for Democracy",
+    "official_url": "https://www.ned.org/fellowships/",
+    "allowed_path_hints": [
+      "fellowships"
+    ],
+    "check_cadence": "monthly"
   }
 ]

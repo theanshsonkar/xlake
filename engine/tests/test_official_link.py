@@ -34,7 +34,7 @@ LISTING = """
 OFFICIAL_PAGE = """
 <html><head><title>CodeStorm 2027 | Acme</title></head><body>
 <h1>CodeStorm 2027</h1>
-<p>CodeStorm is Acme's annual 36-hour build sprint for students.</p>
+<p>CodeStorm is Acme's annual 36-hour hackathon for students.</p>
 <p>Registration deadline: January 15, 2027.</p>
 </body></html>
 """
@@ -215,7 +215,7 @@ class Runner(unittest.TestCase):
 
     def test_not_refetched_until_retry_date(self):
         row = hack_row(official_link={"outcome": "not_confirmed", "listing": hack_row()["application_url"],
-                                      "retry_after": "2027-01-05"})
+                                      "rules": run.EVENT_RULES, "retry_after": "2027-01-05"})
         calls = []
         counts = recover([row], {}, calls)
         self.assertEqual((calls, counts["skipped_until"]), ([], 1))

@@ -94,6 +94,10 @@ def _rx(words: str, cjk: str = "") -> "re.Pattern[str]":
 # Engineer" is sales, "AI-Enabled Copywriter" is content. So compound role nouns
 # come first, then non-technical role nouns, then technical specialties, and the
 # generic software title last ("Software Engineer, Backend" is sde_backend).
+# "developer" after these words develops something other than software (food, courses, donors, land).
+_NOT_CODE = "".join(r"(?<!\b%s\s)" % w for w in (
+    "food", "recipe", "formulation", "fragrance", "color", "colour", "materials", "course", "courseware", "curriculum",
+    "training", "learning", "instructional", "relationship", "market", "land", "property", "estate", "franchise"))
 _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     # --- 0. other work that carries a tech word -----------------------------
     # Narrow forms only: a word such as "lab", "testing", "front end", "swift" or "AI" alone does not
@@ -388,7 +392,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"事務|物流|采购|运营")),
     # --- 5. generic software title (only when no specialty above matched) -----
     ("sde_general", _rx(
-        r"software|sde|swe|sde\s*-?\s*(?:i{1,3}|[1-3])|programmer|programming|developer|coder|"
+        r"software|sde|swe|sde\s*-?\s*(?:i{1,3}|[1-3])|programmer|programming|" + _NOT_CODE + r"developer|coder|"
         r"member\s+of\s+(?:the\s+)?technical\s+staff|mts|founding\s+engineer|product\s+engineer|"
         r"forward[\s-]+deployed\s+(?:\w+\s+)?engineer\w*|applications?\s+(?:engineer\w*|develop\w*)|solutions?\s+(?:engineer\w*|architect\w*)|compiler|sw\s+(?:engineer\w*|develop\w*)|anwendungsentwickl\w*|"
         r"entwickler\w*|softwareentwickl\w*|desarrollador\w*|developpeur\w*|sviluppatore|programador\w*|"

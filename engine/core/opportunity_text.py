@@ -66,6 +66,8 @@ _DEADLINE_EXCLUSION_TOKENS = (
     "supervisor", "the requests", "change request", "extension request",
     # After a decision, not an application: "All appeals must be submitted before April 9".
     "appeal", "objection", "complaint", "grievance",
+    # A selected applicant's answer: "Deadline to accept/decline travel grants".
+    "accept/decline", "accept or decline",
 )
 
 ORGANIZER_WINDOW_TOKENS = (
@@ -155,6 +157,19 @@ _CLOSED_PATTERNS = (
     re.compile(r"\bno\s+longer\s+accepting\s+applications?\b", re.I),
     re.compile(r"\bclosed\s+for\s+(?:20\d{2}(?:\s*/\s*20\d{2})?|the\s+20\d{2}\s+(?:cohort|cycle))\b", re.I),
 )
+
+# The programme itself is over ("The final call of X closed on October 1st 2024", "No more new applications are
+# sought for this fund"). A date elsewhere on such a page (a site-wide "Next deadline" banner) is another programme's.
+_ENDED_PATTERN = re.compile(
+    r"\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
+    r"|\bno\s+(?:more\s+)?(?:new\s+)?app?lications\s+are\s+(?:being\s+)?(?:sought|accepted)\s+for\s+this\b"
+    r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b", re.I)
+
+
+def ended_quote(text: str) -> Optional[str]:
+    """The sentence saying the programme takes no applications any more, else None."""
+    return next((_clean_quote(s) for _, _, s in _sentences(text or "") if _ENDED_PATTERN.search(s)), None)
+
 
 _GENERIC_CLOSED_PATTERN = re.compile(r"\bnow\s+closed\b", re.I)
 
@@ -527,6 +542,20 @@ def _closed_not_ahead(parsed: Dict, token: str, nearby_year: NearbyYear, today: 
     return dict(parsed, start=redo[0]["start"], end=redo[0]["end"], inferred=True)
 
 
+def _same_day_with_year(parsed: Dict, sentence: str, today: Optional[date], order: str) -> Dict:
+    """"February 19, 2027: applications close at 23:59 on February 19th": a yearless day takes the year the same
+    sentence states for that very day, before any year near it."""
+    if re.search(r"\b20\d{2}\b", parsed["quote"]) or parsed["start"] != parsed["end"]:
+        return parsed
+    day = parsed["start"]
+    for other in parse_dates(sentence, None, today, order=order):
+        value = other["start"]
+        if value == other["end"] and (value.month, value.day) == (day.month, day.day) \
+                and str(value.year) in other["quote"]:
+            return dict(parsed, start=value, end=value)
+    return parsed
+
+
 def _deadline_candidate(sentence: str, nearby_year: NearbyYear = None, today: Optional[date] = None,
                         order: str = MONTH_FIRST) -> Optional[Dict]:
     """Return the first non-excluded deadline cue with a nearby date."""
@@ -534,7 +563,7 @@ def _deadline_candidate(sentence: str, nearby_year: NearbyYear = None, today: Op
         tail = sentence[cue_end:min(len(sentence), cue_end + 100)]
         past = bool(_PAST_HINT.search(sentence[max(0, cue_start - 30):cue_end] + " " + tail))
         for parsed in parse_dates(tail, nearby_year, today, past, order):
-            parsed = _closed_not_ahead(parsed, token, nearby_year, today, order)
+            parsed = _same_day_with_year(_closed_not_ahead(parsed, token, nearby_year, today, order), sentence, today, order)
             date_start = cue_end + parsed["span"][0]
             before_date = sentence[max(0, date_start - 60):date_start].casefold()
             if any(exclusion in before_date for exclusion in _DEADLINE_EXCLUSION_TOKENS):
@@ -737,6 +766,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     programme start) never becomes a deadline. A single date labelled only as an
     opening becomes an ``opening_only`` window (an opening date, never a close),
     listed after every window that has a close."""
+    if ended_quote(text):
+        return []
     candidates: List[Dict] = []
     normalized = _ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))
     if order == ORDER_UNKNOWN:
@@ -1003,6 +1034,9 @@ def is_quality_evidence(quote: Optional[str]) -> bool:
 
 def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str]]:
     """Return a high-confidence sentence-scoped lexical status, if present."""
+    ended = ended_quote(text)
+    if ended:
+        return "closed", ended
     for _, _, sentence in _sentences(text):
         lowered = sentence.casefold()
         relevant = any(token in lowered for token in _LEXICAL_RELEVANCE_TOKENS)
@@ -1408,6 +1442,8 @@ DATE_ROLE_CUES = {
     "event": re.compile(
         # Longer phrases first: "screening begins" must not stop at "screening".
         r"\b(?:screening|review|interviews?|selection|evaluation)\s+(?:will\s+)?(?:starts?|begins?)\b"
+        # A selected applicant's answer, not an application.
+        r"|\bdeadline\s+to\s+(?:accept|decline)\b"
         r"|\b(?:program(?:me)?|fellowship|internship|cohort|course|camp|batch|term)s?\s+"
         r"(?:will\s+)?(?:starts?|begins?|dates?|period|runs?)\b"
         r"|\bevents?\b|\bceremon(?:y|ies)\b|\bresults?\b|\binterviews?\b|\bannounce\w*|\bnotif\w*|\bdecisions?\b"

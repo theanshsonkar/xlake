@@ -232,8 +232,8 @@
  },
  "scholarship-asia-jds": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://jds-scholarship.org/country/laos/index.html"
  },
@@ -2588,8 +2588,8 @@
  },
  "scholarship-ieee-pes": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "scholarship-ieee-ras-education-outreach-and-career": {
@@ -5141,6 +5141,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "scholarship-us-cameron-impact": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "scholarship-us-coca-cola-ptk": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -5225,6 +5231,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "scholarship-us-ok-promise": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "scholarship-us-or-opportunity": {
@@ -6583,8 +6595,8 @@
  },
  "scholarships-hub-www-sbfi-admin-ch-en-swiss-government-excellence-scholarship-bee670": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
@@ -9601,10 +9613,10 @@
  },
  "scholarships-list-award-sydney-farrand-science-scholarship-2d533585": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-sydney-fass-aboriginal-and-torres-strait-island-00f32691": {
   "outcome": "not_found",
@@ -10049,10 +10061,10 @@
  },
  "scholarships-list-award-sydney-nsw-rna-research-and-training-network-sc-e52a83d6": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-24",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-sydney-patricia-long-scholarship-618e1f16": {
   "outcome": "not_found",

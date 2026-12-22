@@ -187,8 +187,8 @@
  },
  "grant-dst-nidhi-prayas": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-dst-nidhi-seed-support-system": {
@@ -841,10 +841,10 @@
  },
  "grants-hub-fapesp-br-sprint-chamada2026-b96e27": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grants-hub-fellowship-mlh-com-f5df6d": {
   "outcome": "not_found",
@@ -914,8 +914,8 @@
  },
  "grants-hub-lanterngrants-com-6f3dee": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://lanterngrants.com/deadlines"
  },

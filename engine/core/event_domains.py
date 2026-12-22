@@ -14,6 +14,8 @@ deterministically and decides whether a guessed page is the event's page.
   * ``candidate_hosts(...)``: ``<label>.<tld>`` over a small fixed TLD list, plus
     ``<label>.<organiser domain>`` when the organiser's domain is declared; at most ``MAX_HOSTS``.
     The pipeline resolves each in DNS first and fetches only hosts that exist.
+  * ``confirm_event(page, row facts, url)``: the test for a linked (not guessed) hackathon page:
+    ``official_link.confirm`` plus a hackathon cue and this edition's year or dates.
   * ``confirm_guess(page, row facts, url)``: ``official_link.confirm`` (title tokens AND organiser,
     quote) plus guards a guess needs because its domain was built from the title: the title must
     be named on the page outside mentions of the host itself (a parked "nwhacks.io is for sale"
@@ -140,16 +142,21 @@ def _without_host_mentions(text: str, url: str) -> str:
 _H1 = re.compile(r"<h1\b[^>]*>(.*?)</h1\s*>", re.I | re.S)
 
 
-def _head_names_event(page: str, title: Any, organiser: Any, url: str) -> bool:
-    """The page's title, og:title or h1 carries a hackathon cue and the event's title tokens
-    (an organiser's homepage that merely mentions the event elsewhere does not)."""
-    heads = [m for m in ol._TITLE_TAG.findall(page)] + _H1.findall(page)
+def _heads(page: str) -> List[str]:
+    """The page's own headings: title, h1 and og:title."""
+    heads = list(ol._TITLE_TAG.findall(page)) + _H1.findall(page)
     for tag in ol._META.findall(page):
         attrs = {k.lower(): v for k, v in ol._ATTR.findall(tag)}
         if (attrs.get("property") or attrs.get("name") or "").lower() == "og:title":
             heads.append(attrs.get("content", ""))
-    for head in heads:
-        text = _without_host_mentions(ol.pagetext.to_text(head) if "<" in head else head, url)
+    return [ol.pagetext.to_text(h) if "<" in h else h for h in heads]
+
+
+def _head_names_event(page: str, title: Any, organiser: Any, url: str) -> bool:
+    """The page's title, og:title or h1 carries a hackathon cue and the event's title tokens
+    (an organiser's homepage that merely mentions the event elsewhere does not)."""
+    for head in _heads(page):
+        text = _without_host_mentions(head, url)
         if _EVENT_CUE.search(text.casefold()) and ol.names_title(text, title, organiser):
             return True
     return False
@@ -175,6 +182,51 @@ def states_row_date(text: str, dates: Iterable[Any]) -> bool:
         if re.search(r"\b%s\s+%s\b|\b%s\s+(?:of\s+)?%s\b" % (mon, day, day, mon), low):
             return True
     return False
+
+
+_TITLE_YEAR = re.compile(r"(?<![0-9])(?:20(\d\d)|2k(\d\d))(?![0-9])", re.I)
+_COPYRIGHT = re.compile(r"(?:\u00a9|&copy;|\(c\)|copyright)\s*(?:\d{4}\s*[-\u2013]\s*)?\d{4}", re.I)
+
+
+def _edition_years(title: Any, dates: List[Any]) -> set:
+    """The year in the title, else the years of the row's end and deadline."""
+    return {"20%s" % (a or b) for a, b in _TITLE_YEAR.findall(str(title or ""))} \
+        or {str(d.year) for d in _row_dates(dates[1:])}
+
+
+def _headed_another_year(page: str, title: Any, dates: List[Any]) -> bool:
+    """The page's own title, og:title or h1 names only other years: a past (or other) edition."""
+    stated = {"20%s" % (a or b) for head in _heads(page) for a, b in _TITLE_YEAR.findall(head)}
+    return bool(stated) and not stated & _edition_years(title, dates)
+
+
+def states_edition(text: str, title: Any, dates: Iterable[Any]) -> bool:
+    """The page is about this edition: it states the edition's year (the year in the title, else of the
+    row's end or deadline; ``dates`` are start, end, deadline) or one of the row's dates. A copyright
+    line's year is not an edition."""
+    dates = list(dates)
+    years = _edition_years(title, dates)
+    words = set(ol._words(_COPYRIGHT.sub(" ", text)))
+    if any(y in words or "2k%s" % y[2:] in words for y in years):
+        return True
+    return states_row_date(text, dates)
+
+
+def confirm_event(page: Any, title: Any, organiser: Any, url: Any, dates: Iterable[Any] = (),
+                  organiser_domain: Any = None, today: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """Evidence that a linked page is this hackathon's own page, else None: ``official_link.confirm``
+    (name and organiser or the event's own domain, sub-domain or academic path), and the page reads as an
+    event page (hackathon cue) and states this edition (``states_edition``). An organiser's home or
+    product page that does not mention the event fails."""
+    dates = list(dates)
+    evidence = ol.confirm(page, title, organiser, url, organiser_domain, today, event_labels(title, organiser))
+    if not evidence:
+        return None
+    text = _without_host_mentions(ol._page_text(page), evidence["url"])
+    if not _EVENT_CUE.search(text.casefold()) or not states_edition(text, title, dates) \
+            or _headed_another_year(page, title, dates):
+        return None
+    return evidence
 
 
 def confirm_guess(page: Any, title: Any, organiser: Any, url: Any, dates: Iterable[Any] = (),

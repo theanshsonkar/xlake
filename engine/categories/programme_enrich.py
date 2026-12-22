@@ -1137,22 +1137,61 @@ def extract_covers(text: str) -> List[str]:
     return found
 
 
+# A count of years is also how a page states its history ("for 30 years"), an age or a time window. It is a
+# duration only when the sentence ties the number to the award's own length, and never above 7 years (the
+# longest study programmes and research grants).
+_MAX_DURATION = {"day": 366, "week": 104, "month": 84, "year": 7}
+_TENURE_BEFORE = re.compile(
+    r"(?:\b(?:duration|tenure|term|period|length)\b[^.;]{0,30}?|\b(?:lasts?|lasting|runs? for|awarded for|funded for|"
+    r"funding for|support(?:ed)? for|appointment (?:is )?for|appointed for|for (?:a )?(?:period|term) of|for up to|"
+    r"for a maximum of|up to|a maximum of|spread over|payable over)\s*)$", re.I)
+_TENURE_AFTER = re.compile(
+    r"^\s*(?:[- ]long\b|(?:full[- ]time |part[- ]time |funded |postdoctoral |doctoral |phd |research )?"
+    r"(?:fellowships?|programme|program|grants?|awards?|appointments?|positions?|scholarships?|studentships?|"
+    r"contracts?|residency|terms?|duration|period)\b|of (?:funding|support)\b)", re.I)
+_PAST_TENSE_BEFORE = re.compile(
+    r"\b(?:past|last|previous|next|first|every|over the|more than|for over|nearly|almost|celebrat\w+|"
+    r"history of|in the)\s*$", re.I)
+
+
+def _is_tenure(sentence: str, match: "re.Match", amount: str, unit: str) -> bool:
+    if max(int(n) for n in amount.split("-")) > _MAX_DURATION[unit]:
+        return False
+    if unit != "year":
+        return True
+    before, after = sentence[:match.start(1)], sentence[match.end(2):]
+    after = after[1:] if after[:1] == "s" else after
+    if _PAST_TENSE_BEFORE.search(before):
+        return False
+    hyphenated = sentence[match.end(1):match.start(2)] == "-"  # "a 2-year ..." is never a history
+    return bool(hyphenated or _TENURE_BEFORE.search(before) or _TENURE_AFTER.search(after))
+
+
 def extract_duration(text: str) -> Optional[str]:
     for sentence in _sentence_split((text or "").replace("\xa0", " ")):
         if len(sentence) > 300 or not _DURATION_CUE.search(sentence):
             continue
         if re.search(r"\b(?:deadline|notif\w+|within|before|after|prior|ago|cycle|reference|older|years? of age|years? old|experience)\b", sentence, re.I):
             continue
-        match = _DURATION.search(sentence)
-        if match:
+        for match in _DURATION.finditer(sentence):
             amount = re.sub(r"\s*(?:-|–|to)\s*", "-", match.group(1))
             unit = match.group(2).lower()
+            if not _is_tenure(sentence, match, amount, unit):
+                continue
             if amount == "1":
                 return "1 " + unit
             if "-" not in amount and unit == "day" and int(amount) > 31:
                 continue
             return "{} {}s".format(amount, unit)
     return None
+
+
+def plausible_duration(value: Optional[str]) -> Optional[str]:
+    """A stored duration as it may be served: a value longer than any award lasts is dropped."""
+    match = re.match(r"\s*(?:(\d+)\s*(?:-|–|to)\s*)?(\d+)\s*-?\s*(day|week|month|year)s?\b", str(value or ""), re.I)
+    if match and int(match.group(2)) > _MAX_DURATION[match.group(3).lower()]:
+        return None
+    return value
 
 
 def extract_gender(text: str) -> Optional[str]:
