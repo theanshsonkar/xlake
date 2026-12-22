@@ -33,7 +33,7 @@ def item(**kw):
 
 def row(url="https://www.chevening.org/apply", **kw):
     r = {"record_type": "programme", "category": "scholarship", "programme_name": "Chevening Scholarships",
-         "official_url": url, "application_url": url, "programme_status": "open", "deadline": "2026-12-20",
+         "official_url": url, "application_url": url, "programme_status": "open", "deadline": "2099-12-20",
          "last_checked_at": RECENT, "is_live": True}
     r.update(kw)
     return lake(r, TODAY)
