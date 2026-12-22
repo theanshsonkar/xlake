@@ -31,7 +31,7 @@ import unicodedata
 import urllib.parse
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from core import filters, jobmeta, quality
+from core import filters, jobmeta, occupations, quality
 
 # --------------------------------------------------------------------------- #
 # Vocabulary
@@ -95,6 +95,46 @@ def _rx(words: str, cjk: str = "") -> "re.Pattern[str]":
 # come first, then non-technical role nouns, then technical specialties, and the
 # generic software title last ("Software Engineer, Backend" is sde_backend).
 _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
+    # --- 0. other work that carries a tech word -----------------------------
+    # Narrow forms only: a word such as "lab", "testing", "front end", "swift" or "AI" alone does not
+    # make a shop, trade, care or desk job a tech one.
+    ("healthcare", _rx(
+        r"telemetry\s+(?:monitor\w*\s+)?tech\w*|(?:medical|clinical)\s+lab(?:oratory)?\s+(?:scientist|technologist|technician|"
+        r"assistant|associate|specialist)|x-?ray\s+technologist|technician[\s.-]+(?:medical\s+)?laboratory|clinical\s+laboratory|lab\s+assistant(?=.*\b(?:histology|specimen|analytical))")),
+    ("healthcare", re.compile(
+        # Bench work of a life-science lab; never when the title names computing or electronics.
+        r"^(?!.*\b(?:software|computer|computing|data|electronics?|hardware|robot\w*|semiconductor|photonics?|optic\w*|"
+        r"engineer\w*|ai|ml|informatics?|bioinformatic\w*|statistic\w*)\b)(?=.*\b(?:biolog\w*|genetics?|biochem\w*|"
+        r"chemistry|medicine|medical|clinical|patholog\w*|immunolog\w*|neuro\w*|cancer|oncolog\w*|cardiolog\w*|"
+        r"animal|plant|entomolog\w*|microbiolog\w*|nursing|agricultur\w*|genomics?|surgery|orthop\w*|histology|toxicology|specimen)\b)"
+        r".*\b(?:lab(?:oratory)?|research)\s+(?:specialist|technician|technologist|assistant|coordinator|administrator)\b|\blab(?:oratory)?\s+assistant\b.*\b(?:histology|toxicology|specimen)\b")),
+    ("healthcare", _rx(r"clinical\s+research\s+(?:associate|coordinator|administrator|assistant)|"
+                       r"lab(?:oratory)?\s+specialist(?=.*\b(?:biochem\w*|genetics?|biolog\w*))")),
+    ("skilled_trades", _rx(
+        r"freezer\s+operator|special\s+inspector|quality\s+assurance\s+inspectors|materials?\s+testing\s+tech\w*|truck\s+driver|kfz-?\s*mechatroniker\w*|(?:construction|material\w*|emissions|field)[\s-]+testing\s+"
+        r"(?:\w+\s+)?(?:technician|lead|leader)|field[\s-]testing\s+lead|emissions\s+testing|electrical\s+testing\s+technician|"
+        r"hvac\s+tester|(?:qa|qc|qa\s*/\s*qc|quality\s+(?:assurance|control))\s+inspector|civil\s+craft\s+\w+")),
+    ("hospitality_retail", _rx(r"floral\s+designer|optical\s+(?:associate|manager)|hardware\s+(?:clerk|associate)")),
+    ("hospitality_retail", re.compile(
+        # A shop's front end (the tills), written as two words and naming no web work.
+        r"^(?!.*\b(?:developers?|engineers?|engineering|development|web|software|react\w*|angular|vue|javascript|ui|tech\w*|"
+        r"architect)\b)(?=.*\bfront[\s-]end\b)(?=.*\b(?:manager|supervisor|associates?|clerk|leader|department|dept|entry\s+level|"
+        r"person|cashier|coordinator|planning|checkout|bagger)\b)")),
+    ("finance", _rx(r"cyber\s+broker|wholesale\s+product\s+specialist|regulatory\s+business\s+analyst|finance\s+project\s+team")),
+    ("operations", _rx(
+        r"physical\s+security(?!.*engineer)|(?:staff\s+)?buyer[\s,]+(?:for\s+)?(?:pcb|power\s+electronics)\S*|category\s+management[\s,-]+it|"
+        r"(?:environment\w*[\s,]+)?health[\s,]*(?:and|&)\s*safety\s+(?:\(ehs\)\s+)?(?:advisor|officer|coordinator|specialist)")),
+    ("sales", re.compile(
+        r"^(?!.*\b(?:engineer\w*|developer|scientist|architect)\b).*\b(?:sales\s+representative|"
+        r"business\s+development\s+manager|account\s+executive)\b.*\b(?:data|ai|artificial\s+intelligence|cloud|cyber\w*|security)\b|"
+        r"^(?!.*\b(?:engineer\w*|developer|scientist|architect)\b).*\b(?:data|ai|cloud|cyber\w*)\b.*\b"
+        r"(?:sales\s+representative|account\s+executive)\b")),
+    ("marketing_growth", _rx(r"brand\s+ambassador")),
+    ("content", re.compile(
+        # Task work teaching a model a language or a profession: no tech role named.
+        r"^(?!.*\b(?:developers?|engineers?|data|computer|software|database|machine\s+learning)\b).*(?:\b(?:fluent\s+speakers?|graduates?|"
+        r"accountants?|experts?)\b.*\bai\s+training\b|\bai\s+research\s+participants?\b|\bresidents\s*-\s*ai\s+trainers\b|\bpsychometrician\b.*\bai\s+training\b|\bdata\s+contributor\b.*\bai\b)")),
+    ("core_engineering", _rx(r"low[\s-]+observab\w*")),
     # --- 1. compound role nouns that name the job outright -------------------
     ("security", _rx(
         r"cyber\s*-?\s*security|cyber\w*|infosec|security\s+research\w*|sicurezza\s+informatica|securite\s+informatique|ciberseguridad|seguridad\s+informatica|"
@@ -359,7 +399,7 @@ _WEAK_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     ("embedded_hardware", _rx(r"robot\w*|gpu|cpu|hbm|mosfet|optic\w*|optique|optronique|laser|radar|signal\s+processing|"
                               r"traitement\s+du\s+signal|5g|vran|microsystem\w*|avionique|servomecan\w*")),
     ("data_analytics", _rx(r"data(?!\s+cent(?:er|re))|datos|donnees|daten|analytics|gis|geospatial|geoint|reporting\s+(?:specialist|analyst)")),
-    ("devops_sre_cloud", _rx(r"(?<!talent\s)(?<!provider\s)network(?!\s+company)\w*|storage|virtuali[sz]ation|reseaux?|redes|data\s+cent(?:er|re)s?|"
+    ("devops_sre_cloud", _rx(r"(?<!talent\s)(?<!provider\s)network(?!\s+company)\w*|storage|virtuali[sz]ation|reseaux?|redes|"
                              r"server\s+administ\w*")),
     ("it_support", _rx(r"it|information\s+(?:systems?|services|technology)|is\s+technology|sap|servicenow|erp|informati\w*|"
                        r"systems?\s+analyst|tech(?:nology)?\s+support")),
@@ -372,16 +412,27 @@ _WEAK_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"工程师|工程師|技术员|研发")),
 )
 
+# An application to nothing in particular (talent pool, general or spontaneous application): neither a
+# job nor an internship, whatever family its words name. A job about talent pools is still a job.
+_APPLICATION_POOL = (
+    r"(?:talent\s+(?:network|pool|community)|communaute\s+de\s+talents|(?:banco|bolsa|pool|rede)\s+de\s+talentos|"
+    r"vivier\s+de\s+(?:talents|candidats)|talentpool)(?!\s+(?:manager|lead|specialist|coordinator|partner))|"
+    r"banco\s+de\s+curriculos|cadastro\s+(?:de\s+)?reserva|candidatura\s+(?:espontanea|spontanea|autocandidatura)|"
+    r"autocandidatura|candidature\s+spontanee|initiativbewerbung\w*|open\s+sollicitatie|send\s+us\s+your\s+(?:cv|resume)|"
+    r"(?:general|open|spontaneous|unsolicited|speculative)\s+applications?(?:\s+form)?|"
+    r"expressions?\s+of\s+interest|job\s+not\s+listed|resume\s+bank|general\s+interest|future\s+potential\s+openings|"
+    r"^future\s+opportunities")
+
 # Last, for titles nothing above named (so no classified title ever changes): trades, desks and
 # applications that carry no role noun the rules know. Order matters as above.
 _FALLBACK_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     # an application to nothing in particular is no job: a talent pool or a board seat
     ("hr_people", _rx(
-        r"talent\s+(?:network|pool|community|development)|communaute\s+de\s+talents|general\s+applications?(?:\s+form)?|"
+        _APPLICATION_POOL + r"|talent\s+(?:network|pool|community|development)|communaute\s+de\s+talents|general\s+applications?(?:\s+form)?|"
         r"expressions?\s+of\s+interest|job\s+not\s+listed|board\s+of\s+directors|board\s+(?:member|directorship|seat)|"
         r"non-?executive\s+director|people\s+relations|employee\s+experience|culture\s+(?:and|&)\s+engagement")),
     ("security", _rx(r"enterprise\s+security|security\s+intern\w*")),
-    ("research_science", _rx(r"research\s+assistants|research\s+associates")),
+    ("research_science", _rx(r"(?<!agricultural\s)(?:research\s+assistants|research\s+associates)")),
     ("healthcare", _rx(
         r"practitioner|hematology|therapists|medecin\w*|mediateur\s+en\s+sante|medical\s+(?:va|assistants)|"
         r"prior\s+authorization|rehabilitation|clinic\s+associate|healthcare\s+careers")),
@@ -434,6 +485,14 @@ _HEAD_ROLE = re.compile(
     r"owner|researcher|physicist|technologist|sde|swe|sdet|devops|sre|mts|member\s+of\s+(?:the\s+)?technical\s+staff)\b")
 
 
+# A tech role noun beside a trade, care, money or shop word ("Driver Development Engineer", "Nurse
+# Informatics Developer", "Tax Technology Developer", "Kernel Driver"): the tech role is the job.
+_TECH_ROLE = _rx(
+    r"(?:software|informatics|technology|systems?|kernel|device\s+drivers?|drivers?\s+development)\s+"
+    r"(?:(?:development|design)\s+)?(?:engineers?|developers?)|kernel\s+(?:\w+\s+)?drivers?")
+_DOMAIN_WORD_FAMILIES = frozenset(("healthcare", "finance", "skilled_trades", "hospitality_retail", "operations"))
+
+
 def _rule_family(t: str) -> Optional[str]:
     """The first strong title rule matching the folded text, or None."""
     for fam, rx in _FAMILY_RULES:
@@ -447,11 +506,11 @@ def row_family(row: dict) -> str:
     return family_of(row.get("title") or "", row.get("team") or row.get("department"))
 
 
-# Titles with an intern word that are no internship: an application to nothing in particular (talent
-# pool, board seat) or the staff job of running or recruiting for an internship programme.
+_NOT_A_POSTING = _rx(_APPLICATION_POOL)
+# Titles with an intern word that are no internship: a pool, a board seat, or the staff job of running
+# or recruiting for an internship programme.
 _NOT_AN_INTERNSHIP = _rx(
-    r"talent\s+(?:network|pool|community)|communaute\s+de\s+talents|general\s+applications?(?:\s+form)?|"
-    r"expressions?\s+of\s+interest|job\s+not\s+listed|board\s+of\s+directors|board\s+(?:member|directorship|seat)|"
+    _APPLICATION_POOL + r"|board\s+of\s+directors|board\s+(?:member|directorship|seat)|"
     r"non-?executive\s+director|"
     r"intern(?:ship)?s?\s+(?:programs?|programmes?)\s+(?:manager|coordinator|director|lead|specialist|recruiter|administrator)|"
     r"intern(?:ship)?\s+(?:coordinator|recruiter)|"
@@ -461,11 +520,15 @@ _NOT_AN_INTERNSHIP = _rx(
 
 def served_family(family: Optional[str], internship: bool = False, title: Optional[str] = None) -> bool:
     """Whether a posting of this family is served. Full-time jobs: a tech family, or no family named.
-    Internships: every family (tech is ranked first by the readers), unless ``title`` is no internship."""
+    Internships: every family (tech is ranked first by the readers), unless ``title`` is no internship.
+    A talent pool or general application is never served (``_NOT_A_POSTING``)."""
+    t = fold(title or "")
+    if _NOT_A_POSTING.search(t):
+        return False
     if family in TECH_FAMILIES:
         return True
     if internship:
-        return not _NOT_AN_INTERNSHIP.search(fold(title or ""))
+        return not _NOT_AN_INTERNSHIP.search(t)
     return family in (None, UNKNOWN_FAMILY)
 
 
@@ -482,12 +545,15 @@ def named_family(title: Optional[str]) -> Optional[str]:
         head_fam = _rule_family(head) if head != t and _HEAD_ROLE.search(head) else None
         if head_fam in TECH_FAMILIES:
             return head_fam
+        if fam in _DOMAIN_WORD_FAMILIES and _TECH_ROLE.search(t):
+            return "sde_general"
     return fam
 
 
 def family_of(title: Optional[str], department: Optional[str] = None) -> str:
     """The role family named by the title; else by the department; else by a weak
-    technical word in the title (``_WEAK_RULES``); else by ``_FALLBACK_RULES``; else ``other``."""
+    technical word in the title (``_WEAK_RULES``); else by ``_FALLBACK_RULES``; else by the non-tech
+    occupation tables (``core.occupations``); else ``other``."""
     fam = named_family(title)
     if fam is not None:
         return fam
@@ -505,7 +571,7 @@ def family_of(title: Optional[str], department: Optional[str] = None) -> str:
     for fam, rx in _FALLBACK_RULES:
         if rx.search(t):
             return fam
-    return UNKNOWN_FAMILY
+    return occupations.occupation_family(t) or UNKNOWN_FAMILY
 
 
 # --------------------------------------------------------------------------- #
