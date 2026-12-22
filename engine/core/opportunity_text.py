@@ -40,7 +40,8 @@ APPLICANT_DEADLINE_TOKENS = (
     "applications close", "application close", "applications closed", "application closed",
     "closes on", "close on", "closing date", "last date", "last day to apply",
     "last day for applications", "due date", "due by", "due on", "submit by",
-    "submitted by", "received by", "apply until", "applications until",
+    "submitted by", "received by", "submitted no later than", "received no later than", "apply no later than",
+    "apply until", "applications until",
     "open until", "accepted until", "accepting applications until", "available until",
     "open through", "open thru", "accepted through", "accepting applications through",
     "closing of online registration", "closing of registration", "closing of applications",
@@ -154,7 +155,7 @@ _CLOSED_PATTERNS = (
     # applications (or nominations), at most a short "for ..." phrase between.
     re.compile(r"\b(?:applications?|nominations)\s+(?:for\s+[^.;:,]{1,60}?\s+)?(?:are|is)\s+"
                r"(?:now\s+|currently\s+)?closed\b", re.I),
-    re.compile(r"\bno\s+longer\s+accepting\s+applications?\b", re.I),
+    re.compile(r"\bno\s+longer\s+accepting\s+(?:new\s+)?applications?\b", re.I),
     re.compile(r"\bnot\s+(?:currently\s+)?(?:open\s+for|accepting)\s+(?:new\s+)?applications?\b", re.I),
     re.compile(r"\bclosed\s+for\s+(?:20\d{2}(?:\s*/\s*20\d{2})?|the\s+20\d{2}\s+(?:cohort|cycle))\b", re.I),
     # "The application portal for 2026/2027 has closed for this cycle", "the application period ... is closed";
@@ -162,6 +163,8 @@ _CLOSED_PATTERNS = (
     re.compile(r"^(?:(?!\b(?:once|after|when|whenever|if|until|before|unless)\b).)*?\b(?:application|nomination|submission)s?\s+"
                r"(?:period|window|portal|round|cycle)\b[^.;:]{0,60}?\b(?:is|has)\s+(?:now\s+|officially\s+|currently\s+)?closed\b"
                r"(?![^.]*\b(?:will|to)\s+(?:re-?)?open\b)", re.I),
+    re.compile(r"^(?:(?!\b(?:once|after|when|whenever|if|until|before|unless)\b).)*?\bapplication\s+deadline\s+"
+               r"(?:for\s+[^.;:,]{1,60}?\s+)?has\s+(?:now\s+)?passed\b", re.I),
     re.compile(r"\bwill\s+not\s+(?:re-?)?open\s+for\s+the\s+20\d{2}\s+(?:call|round|cycle|competition)\b", re.I),
 )
 
@@ -1097,6 +1100,7 @@ _OPEN_NOW_PATTERNS = (
     re.compile(r"\b(?:now|currently)\s+(?:accepting|taking)\s+applications?\b", re.I),
     re.compile(r"\bcall\s+for\s+applications?\s+(?:is\s+)?(?:now\s+)?open\b", re.I),
     re.compile(r"\bapply\s+now\s+for\b", re.I),
+    re.compile(r"\bapplication\s+(?:portal|window)\s+is\s+(?:now\s+|currently\s+)?open\b(?!\s+(?:on|in|from|soon))", re.I),
     re.compile(r"\bapplication\s+period\s*:\s*open\b(?!\s+(?:on|in|from|soon))", re.I),
 )
 

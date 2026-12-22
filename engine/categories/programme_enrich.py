@@ -1361,11 +1361,11 @@ def is_discontinued(text: str) -> bool:
     return bool(_DISCONTINUED.search(_ROUND_ENDED.sub(" ", text or "")))
 
 
-def is_recurring_programme(text: str, last_deadline: Optional[date], today: date) -> bool:
+def is_recurring_programme(text: str, last_deadline: Optional[date], today: date, year_stated: bool = True) -> bool:
     if is_discontinued(text):
         return False
     age = (today - last_deadline).days if last_deadline is not None else None
-    if age is not None and age > 800:
+    if age is not None and age > 800 and year_stated:
         return False  # more than two yearly cycles without a new date: not expected again from this page
     if age is not None and age <= 400:
         return True

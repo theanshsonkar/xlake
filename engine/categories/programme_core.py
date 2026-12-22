@@ -1165,7 +1165,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
             return record, _observation(seed, checked, status, "official page says applications are closed", evidence)
         if status == "closed" and windows and config.next_cycle and formal:
             last_deadline = windows[0]["end"]
-            if enrich.is_recurring_programme(text, last_deadline, today):
+            if enrich.is_recurring_programme(text, last_deadline, today,
+                                             str(last_deadline.year) in str(windows[0].get("quote") or "")):
                 hint = enrich.next_cycle_hint(text, last_deadline, today)
                 evidence = {
                     "programme_status": _evidence(windows[0]["quote"], seed["official_url"]),

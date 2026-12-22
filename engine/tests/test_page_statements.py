@@ -84,3 +84,18 @@ class Funding(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MoreWordings(unittest.TestCase):
+    def test_closed_and_open(self):
+        self.assertEqual(_lexical_status("The application deadline has passed.", TODAY)[0], "closed")
+        self.assertEqual(_lexical_status("We are no longer accepting new applications.", TODAY)[0], "closed")
+        self.assertIsNone(_lexical_status("If the application deadline has passed, contact the office.", TODAY)[0])
+        self.assertEqual(_lexical_status("The application portal is now open.", TODAY)[0], "open")
+
+    def test_no_later_than_is_a_deadline(self):
+        windows = detect_applicant_windows("Applications must be submitted no later than March 1, 2027.", today=TODAY)
+        self.assertEqual([w["end"] for w in windows], [date(2027, 3, 1)])
+
+    def test_a_guessed_year_never_retires_a_recurring_programme(self):
+        self.assertTrue(enrich.is_recurring_programme("An annual award.", date(2024, 2, 1), TODAY, year_stated=False))
