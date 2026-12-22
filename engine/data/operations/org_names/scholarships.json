@@ -1231,6 +1231,21 @@
    "state": "no_name",
    "url": "https://beineckescholarship.org/"
   },
+  "beittrust.org.uk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 664,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://beittrust.org.uk/wp-content/uploads/2019/12/cropped-logo_and_text_tras2.png"
+   },
+   "name": "The Beit Trust",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://beittrust.org.uk/"
+  },
   "bennett.edu.in": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4312,6 +4327,21 @@
    "state": "named",
    "url": "https://www.fulbright.ca/"
   },
+  "fulbright.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://fulbright.de/apple-touch-icon.png"
+   },
+   "name": "Deutsch-Amerikanische Fulbright-Kommission",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://fulbright.de/"
+  },
   "fulbright.org.au": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4355,6 +4385,21 @@
    "rules": 2,
    "state": "no_name",
    "url": "https://us.fulbrightonline.org/"
+  },
+  "fundforeducationabroad.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://fundforeducationabroad.org/wp-content/uploads/2020/11/cropped-favicon-180x180.gif"
+   },
+   "name": "Fund for Education Abroad",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fundforeducationabroad.org/"
   },
   "future.utoronto.ca": {
    "checked_at": "2026-12-18",
@@ -4431,6 +4476,13 @@
    "state": "named",
    "url": "https://www.geeksforgeeks.org/"
   },
+  "gem-msc.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://gem-msc.eu/"
+  },
   "gemfellowship.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4444,6 +4496,50 @@
    "rules": 2,
    "state": "no_name",
    "url": "https://www.gemfellowship.org/"
+  },
+  "gemmaerasmusmundus.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://gemmaerasmusmundus.eu/sites/master/gemma/public/template-extra/logosbeneficaireserasmusright_withthesupport_0.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://gemmaerasmusmundus.eu/"
+  },
+  "geoplanet-impg.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 114,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://geoplanet-impg.eu/uas/GEOPLANET-IMPG/LOGO/GeoPlaNet.png"
+   },
+   "name": "GeoPlaNet International master",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://geoplanet-impg.eu/"
+  },
+  "georgiamining.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://georgiamining.org/apple-touch-icon.png"
+   },
+   "name": "Georgia Mining Association",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://georgiamining.org/"
   },
   "geosociety.org": {
    "checked_at": "2026-12-20",
@@ -4459,6 +4555,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://www.geosociety.org/"
+  },
+  "gerda-henkel-stiftung.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.gerda-henkel-stiftung.de/img/ghs_logo_stiftung.svg?v=20260112a"
+   },
+   "name": "Gerda Henkel Stiftung",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.gerda-henkel-stiftung.de/"
   },
   "gfsd.onlineapplications.net": {
    "checked_at": "2026-12-19",
@@ -4485,6 +4596,117 @@
    "state": "no_name",
    "url": "https://www.gilmanscholarship.org/"
   },
+  "giving.kit.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.giving.kit.edu/img/intern/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "KIT",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.giving.kit.edu/"
+  },
+  "global-coop.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://global-coop.eu/"
+  },
+  "global-minds.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://global-minds.eu/wp-content/uploads/2017/02/cropped-GMLogoSmBrdr-copy-1-180x180.png"
+   },
+   "name": "Global-MINDS",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://global-minds.eu/"
+  },
+  "globalstudies-masters.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 355,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://globalstudies-masters.eu/wp-content/uploads/2020/03/EMGS-1.png"
+   },
+   "name": "European Master in Global Studies",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://globalstudies-masters.eu/"
+  },
+  "globe-master.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://globe-master.eu/wp-content/uploads/2024/08/globe.icon_-300x300.png"
+   },
+   "name": "Globe",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://globe-master.eu/"
+  },
+  "globed.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://globed.eu/app/uploads/2026/11/cropped-icon-192-180x180.webp"
+   },
+   "name": "Globed",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://globed.eu/"
+  },
+  "goarmy.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.goarmy.com/etc.clientlibs/goarmy/clientlibs/clientlib-site/resources/static/images/armystar.svg"
+   },
+   "name": "United States Army",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.goarmy.com/"
+  },
+  "gob.mx": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 752,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.gob.mx/resources/img/logo_gob_mx.png?pfdrid_c=false&uid=c4aaac25-ad26-4530-9e33-3ab0148d247b"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.gob.mx/"
+  },
   "gograd.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4498,6 +4720,36 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://gograd.org/"
+  },
+  "goldenkey.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 119,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.goldenkey.org/wp-content/uploads/2019/04/golden-key-seal.png"
+   },
+   "name": "GoldenKey",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.goldenkey.org/"
+  },
+  "goldwaterscholarship.gov": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://goldwaterscholarship.gov/wp-content/uploads/goldwater-logo-lockup.png"
+   },
+   "name": "Barry Goldwater Scholarship & Excellence in Education Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://goldwaterscholarship.gov/"
   },
   "govforamerica.org": {
    "checked_at": "2026-12-20",
@@ -4514,6 +4766,174 @@
    "state": "named",
    "url": "https://www.govforamerica.org/"
   },
+  "graduate-plus.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://graduate-plus.fr/wp-content/uploads/2025/10/cropped-cropped-logotype-rond-180x180.png"
+   },
+   "name": "Graduate Plus",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://graduate-plus.fr/"
+  },
+  "grainger.illinois.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://cdn.brand.illinois.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "The Grainger College of Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://grainger.illinois.edu/"
+  },
+  "greatmindsinstem.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1519,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://greatmindsinstem.org/wp-content/uploads/2021/08/Corp_Logo.png"
+   },
+   "name": "Great Minds in STEM",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://greatmindsinstem.org/"
+  },
+  "greenanomaster.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 64,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_64,w_64,q_auto/178529/250158_219514.png"
+   },
+   "name": "GREENANO Erasmus Mundus Joint Master",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.greenanomaster.eu/"
+  },
+  "grenoble-inp.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 137,
+    "rejected": {
+     "https://www.grenoble-inp.fr/android-chrome-192x192.png": "http_404",
+     "https://www.grenoble-inp.fr/android-chrome-512x512.png": "http_404"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.grenoble-inp.fr/uas/alias1/LOGO/Grenoble-INP-Etablissement-120px.png"
+   },
+   "name": "Grenoble INP",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.grenoble-inp.fr/"
+  },
+  "groundwatermaster.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/34746e_7f7de21f67504b1f890a256714cccca0%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/34746e_7f7de21f67504b1f890a256714cccca0%7Emv2.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.groundwatermaster.eu/"
+  },
+  "haaga-helia.fi": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 537,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.haaga-helia.fi/themes/custom/hh/logo.png"
+   },
+   "name": "Haaga-Helia",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.haaga-helia.fi/fi"
+  },
+  "hacu.net": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 166,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hacu.net/wp-content/uploads/2024/10/DOJ-logo.png"
+   },
+   "name": "HACU",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hacu.net/"
+  },
+  "harchhatravratti.highereduhry.ac.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://harchhatravratti.highereduhry.ac.in/img/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://harchhatravratti.highereduhry.ac.in/"
+  },
+  "harrisburg.psu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.psu.edu/psu-edu-assets/images/shared/psu-mark.svg"
+   },
+   "name": "Penn State Harrisburg",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://harrisburg.psu.edu/"
+  },
+  "hea.ie": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://hea.ie/assets/uploads/2025/09/cropped-HEA-Short-Logo-ENG_Colour-180x180.jpg": "too_large",
+     "https://hea.ie/assets/uploads/2025/09/cropped-HEA-Short-Logo-ENG_Colour-192x192.jpg": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Higher Education Authority",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hea.ie/"
+  },
   "heab.state.wi.us": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4528,6 +4948,81 @@
    "source": "home_title",
    "state": "named",
    "url": "https://heab.state.wi.us/"
+  },
+  "hec.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.hec.edu/themes/custom/hec_theme/logo.svg"
+   },
+   "name": "HEC Paris",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hec.edu/en"
+  },
+  "hedenielsensfond.dk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 988,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.hedenielsensfond.dk/themes/hedenielsen/images/fhnf-logo.png"
+   },
+   "name": "Familien Hede Nielsens Fond",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hedenielsensfond.dk/"
+  },
+  "highered.texas.gov": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 183,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.highered.texas.gov/wp-content/uploads/2024/09/cropped-THECB-logo-primary-2c_onWhite-RGB@1x.png"
+   },
+   "name": "Texas Higher Education Coordinating Board",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.highered.texas.gov/"
+  },
+  "hispanicheritage.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 456,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hispanicheritage.org/wp-content/uploads/2023/06/HH_Logo_Only.png"
+   },
+   "name": "Hispanic Heritage Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hispanicheritage.org/"
+  },
+  "hkdir.no": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 142,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://hkdir.no/Images/favicon.png"
+   },
+   "name": "HK-dir",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hkdir.no/"
   },
   "hluce.org": {
    "checked_at": "2026-12-18",
@@ -4566,6 +5061,35 @@
    "state": "fetch_failed",
    "url": "https://hsf.net/"
   },
+  "hss.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.hss.de/fileadmin/user_upload/HSS/Bilder/hss_logo.svg"
+   },
+   "name": "HSS",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.hss.de/"
+  },
+  "humanresponse.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://humanresponse.eu/wp-content/uploads/2026/06/cropped-favicon-180x180.jpg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://humanresponse.eu/"
+  },
   "humboldt-foundation.de": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4584,6 +5108,21 @@
    "state": "named",
    "url": "https://www.humboldt-foundation.de/"
   },
+  "humboldt.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.humboldt.edu/themes/humboldt/images/Logo.svg"
+   },
+   "name": "Cal Poly Humboldt",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.humboldt.edu/"
+  },
   "hw.ac.uk": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4598,6 +5137,49 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://hw.ac.uk/"
+  },
+  "hygieiamaster.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 639,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.hygieiamaster.eu/images/lusofona.square-xl.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.hygieiamaster.eu/"
+  },
+  "hysetmaster.polito.it": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hysetmaster.polito.it/storage/favicon/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://hysetmaster.polito.it/"
+  },
+  "i-mesc.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://i-mesc.eu/typo3temp/assets/_processed_/a/1/csm_Logo-I-MESC_9a7871ffa8.png"
+   },
+   "name": "i-MESC an Erasmus Mundus Joint Master",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://i-mesc.eu/"
   },
   "ieee-itss.org": {
    "checked_at": "2026-12-18",
