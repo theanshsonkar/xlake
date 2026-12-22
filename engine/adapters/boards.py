@@ -40,7 +40,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, FrozenSet, List, Optional, Tuple
 
-from core import (bot_challenge, filters, unstop_facts, cache, jobmeta, pacing, read_scope, read_state,
+from core import (bot_challenge, filters, unstop_facts, cache, jobmeta, pacing, read_scope, read_state, roles,
                   robots, webfetch)
 
 # One identity for the whole engine, defined in robots.py so that the name we
@@ -400,9 +400,15 @@ def _meta(**kw) -> Dict:
     return {k: v for k, v in kw.items() if v not in (None, "", [], {})}
 
 
+def _lake_text(text: Optional[str]) -> Optional[str]:
+    """The part of a posting's plain text the lake keeps."""
+    return (text or "")[:DESC_LAKE_MAX] or None
+
+
 def _finish_meta(m: Dict, title: str, description: Optional[str], location: str) -> Dict:
     """Fill employment_type / workplace / salary / level from text when the
-    ATS did not give them structurally. Structured values always win."""
+    ATS did not give them structurally. Structured values always win.
+    ``description``: the posting's whole text, not the lake's cut copy (pay is stated late)."""
     et = jobmeta.employment_from_title(title)
     if et in ("internship", "apprenticeship"):
         # Title evidence beats a generic ATS "Full time" on programme postings.
@@ -410,7 +416,7 @@ def _finish_meta(m: Dict, title: str, description: Optional[str], location: str)
     elif et and not m.get("employment_type"):
         m["employment_type"] = et
     if not m.get("workplace"):
-        wp = jobmeta.workplace_from_text(title, location)
+        wp = roles.workplace_of(location, title) or jobmeta.stated_workplace(description)
         if wp:
             m["workplace"] = wp
     if "salary_min" not in m and description:
@@ -436,7 +442,7 @@ def _greenhouse(token: str) -> BoardResult:
     for j in jobs:
         title = j.get("title") or ""
         location = (j.get("location") or {}).get("name") or ""
-        desc = strip_html(j.get("content"), DESC_LAKE_MAX) or None
+        text = strip_html(j.get("content"))
         md = {}
         for item in j.get("metadata") or []:
             if not isinstance(item, dict):
@@ -469,8 +475,8 @@ def _greenhouse(token: str) -> BoardResult:
                 location,
                 j.get("absolute_url") or "",
                 j.get("updated_at") or "",
-                description=desc,
-                meta=_finish_meta(md, title, desc, location),
+                description=_lake_text(text),
+                meta=_finish_meta(md, title, text, location),
             )
         )
     # Greenhouse returns the whole board in one response and reports meta.total.
@@ -1035,8 +1041,11 @@ def _lever(token: str) -> BoardResult:
         cat = j.get("categories") or {}
         title = j.get("text") or ""
         location = cat.get("location") or ""
-        desc = jobmeta.clean_text(j.get("descriptionPlain") or j.get("description"),
-                                  DESC_LAKE_MAX) or None
+        text = jobmeta.clean_text(" ".join(str(x or "") for x in (
+            j.get("descriptionPlain") or j.get("description"),
+            " ".join("{} {}".format(b.get("text") or "", b.get("content") or "")
+                     for b in j.get("lists") or [] if isinstance(b, dict)),
+            j.get("additionalPlain") or j.get("additional"))))
         md = _meta(
             employment_type=jobmeta.norm_employment_type(cat.get("commitment")),
             workplace=jobmeta.norm_workplace(j.get("workplaceType")),
@@ -1057,8 +1066,8 @@ def _lever(token: str) -> BoardResult:
                 location,
                 j.get("hostedUrl") or j.get("applyUrl") or "",
                 str(j.get("createdAt") or ""),
-                description=desc,
-                meta=_finish_meta(md, title, desc, location),
+                description=_lake_text(text),
+                meta=_finish_meta(md, title, text, location),
             )
         )
     return r
@@ -1081,8 +1090,7 @@ def _ashby(token: str) -> BoardResult:
             continue
         title = j.get("title") or ""
         location = j.get("location") or ""
-        desc = jobmeta.clean_text(
-            j.get("descriptionPlain") or j.get("descriptionHtml"), DESC_LAKE_MAX) or None
+        text = jobmeta.clean_text(j.get("descriptionPlain") or j.get("descriptionHtml"))
         workplace = jobmeta.norm_workplace(j.get("workplaceType"))
         if not workplace and j.get("isRemote") is True:
             workplace = "remote"
@@ -1112,8 +1120,8 @@ def _ashby(token: str) -> BoardResult:
                 location,
                 j.get("jobUrl") or j.get("applyUrl") or "",
                 j.get("publishedAt") or "",
-                description=desc,
-                meta=_finish_meta(md, title, desc, location),
+                description=_lake_text(text),
+                meta=_finish_meta(md, title, text, location),
             )
         )
     return r
@@ -1232,14 +1240,9 @@ def _workable(token: str) -> BoardResult:
         if not location and j.get("telecommuting"):
             location = "Remote"
         title = j.get("title") or ""
-        desc = jobmeta.clean_text(j.get("description"), DESC_LAKE_MAX) or None
-        workplace = None
-        if j.get("telecommuting"):
-            workplace = "remote"
-        else:
-            workplace = jobmeta.workplace_from_text(title, (desc or "")[:600])
-            if not workplace and (j.get("city") or j.get("country")):
-                workplace = "onsite"
+        text = jobmeta.clean_text(j.get("description"))
+        # The feed only says whether a job is remote: onsite or hybrid is never assumed.
+        workplace = "remote" if j.get("telecommuting") else None
         md = _meta(
             employment_type=jobmeta.norm_employment_type(j.get("employment_type")),
             workplace=workplace,
@@ -1258,8 +1261,8 @@ def _workable(token: str) -> BoardResult:
                 location,
                 j.get("url") or j.get("application_url") or "",
                 j.get("published_on") or "",
-                description=desc,
-                meta=_finish_meta(md, title, desc, location),
+                description=_lake_text(text),
+                meta=_finish_meta(md, title, text, location),
             )
         )
     return r
@@ -1364,7 +1367,8 @@ def workday_detail(token: str, external_path: str) -> Dict:
     if err or not isinstance(data, dict):
         return {}
     info = data.get("jobPostingInfo") or {}
-    desc = jobmeta.clean_text(info.get("jobDescription"), DESC_LAKE_MAX) or None
+    text = jobmeta.clean_text(info.get("jobDescription"))
+    desc = _lake_text(text)
     remote = info.get("remoteType")
     out = _meta(
         description=desc,
@@ -1378,7 +1382,7 @@ def workday_detail(token: str, external_path: str) -> Dict:
              else {}).get("name"), tenant) or None,
     )
     if desc:
-        for k, v in jobmeta.parse_salary_text(desc).items():
+        for k, v in jobmeta.parse_salary_text(text).items():
             out.setdefault(k, v)
     return out
 
@@ -1423,8 +1427,7 @@ def _recruitee(token: str) -> BoardResult:
         location = "; ".join(dict.fromkeys(x for x in places if x)) or ", ".join(
             x for x in (j.get("city"), j.get("country")) if x)
         title = j.get("title") or ""
-        desc = jobmeta.clean_text("{} {}".format(j.get("description") or "", j.get("requirements") or ""),
-                                  DESC_LAKE_MAX) or None
+        text = jobmeta.clean_text("{} {}".format(j.get("description") or "", j.get("requirements") or ""))
         md = _meta(
             employment_type=jobmeta.norm_employment_type(j.get("employment_type_code")),
             workplace=_recruitee_workplace(j),
@@ -1444,8 +1447,8 @@ def _recruitee(token: str) -> BoardResult:
                 location,
                 j.get("careers_url") or j.get("careers_apply_url") or "",
                 j.get("published_at") or "",
-                description=desc,
-                meta=_finish_meta(md, title, desc, location),
+                description=_lake_text(text),
+                meta=_finish_meta(md, title, text, location),
             )
         )
     return r
@@ -2240,7 +2243,7 @@ def successfactors_page(page: str) -> Dict:
                 pass
     text = " ".join(_sf_element(page, d.end(), d.group(1)) for d in _SF_DESC_RE.finditer(page))
     return _meta(title=title, location="; ".join(dict.fromkeys(x for x in places if x)), posted_at=posted,
-                 description=jobmeta.clean_text(text, DESC_LAKE_MAX) or None)
+                 description=jobmeta.clean_text(text) or None)
 
 
 def successfactors_detail(url: str) -> Dict:
@@ -2252,6 +2255,7 @@ def successfactors_detail(url: str) -> Dict:
     if out.get("description"):
         for k, v in jobmeta.parse_salary_text(out["description"]).items():
             out.setdefault(k, v)
+        out["description"] = _lake_text(out["description"])
     return out
 
 
@@ -2807,15 +2811,15 @@ def _phenom_jsonld_posting(token: str, page_url: str, jp: dict,
     head, _, tail = page_url.partition("/job/")
     seq = tail.split("/", 1)[0]
     md = jobmeta.jsonld_meta(jp)
-    desc = jobmeta.clean_text(jp.get("description"), DESC_LAKE_MAX) or None
+    text = jobmeta.clean_text(jp.get("description"))
     meta = {k: v for k, v in md.items() if k != "company_display_name"}
     meta["read_scopes"] = _jsonld_countries(jp, countries)
     return Posting(
         # The same URL form as the search listing (/job/{jobSeqNo}, no title
         # slug), so a board reads under one identity whichever route ran.
         "phenom", token, jid or seq, title, location, "{}/job/{}".format(head, seq),
-        md.get("posted_at") or "", description=desc,
-        meta=_finish_meta(_meta(**meta), title, desc, location),
+        md.get("posted_at") or "", description=_lake_text(text),
+        meta=_finish_meta(_meta(**meta), title, text, location),
     )
 
 
@@ -3031,10 +3035,10 @@ def phenom_detail(url: str) -> Dict:
         return {}
     out = {k: v for k, v in jobmeta.jsonld_meta(jobs[0]).items()
            if k not in ("company_display_name", "company_domain")}
-    desc = jobmeta.clean_text(jobs[0].get("description"), DESC_LAKE_MAX)
-    if desc:
-        out["description"] = desc
-        for k, v in jobmeta.parse_salary_text(desc).items():
+    text = jobmeta.clean_text(jobs[0].get("description"))
+    if text:
+        out["description"] = _lake_text(text)
+        for k, v in jobmeta.parse_salary_text(text).items():
             out.setdefault(k, v)
     return out
 
@@ -3493,7 +3497,7 @@ def _kula(token: str) -> BoardResult:
         desc = ats.get("job_description")
         if isinstance(desc, str) and desc.startswith("$"):
             desc = texts.get(desc[1:])
-        desc = jobmeta.clean_text(desc, DESC_LAKE_MAX) or None
+        text = jobmeta.clean_text(desc)
         dept = ats.get("ats_department")
         md = _meta(
             employment_type=jobmeta.norm_employment_type(
@@ -3518,9 +3522,9 @@ def _kula(token: str) -> BoardResult:
                 location,
                 "{}/{}".format(board, urllib.parse.quote(job_id, safe="")),
                 str(j.get("launch_at") or ""),
-                description=desc,
+                description=_lake_text(text),
                 locations=locations or None,
-                meta=_finish_meta(md, title, desc, location),
+                meta=_finish_meta(md, title, text, location),
             )
         )
     return r

@@ -138,6 +138,27 @@ def workplace_from_text(*texts) -> Optional[str]:
     return None
 
 
+# The posting's own sentence or labelled field naming where the work is done. Only these
+# forms: a passing "hybrid cloud", "remote sensing" or "our remote-first company" says nothing
+# about this job, and two different answers in one text are no answer.
+_WORKPLACE_WORD = r"(hybrid|remote|on[\s-]?site)"
+_WORKPLACE_STATEMENTS = tuple(re.compile(p, re.I) for p in (
+    r"\b(?:workplace type|remote type|work arrangement|work model|work mode|location type)\s*[:\u2013-]\s*"
+    r"(?:fully |100% )?" + _WORKPLACE_WORD + r"\b",
+    r"\bthis (?:role|position|job) (?:is|will be|has been designed as)\s+(?:an? )?['\u2018\u2019\"]?(?:fully |100% )?"
+    + _WORKPLACE_WORD + r"\b(?!\s*(?:or|and|eligible|friendly|optional|/|cloud|sensing))",
+    r"\bthis is an? (?:full[- ]time,? )?(?:fully |100% )?" + _WORKPLACE_WORD + r"\s+(?:role|position|job)\b",
+    r"\bthis (?:role|position) requires (?:you )?to (?:be|work) (?:fully )?(on[\s-]?site)\b",
+))
+
+
+def stated_workplace(text: Optional[str]) -> Optional[str]:
+    """remote | hybrid | onsite as the posting's text states it for this job, else None."""
+    found = {norm_workplace(m.group(1).lower().replace("-", " ").replace("onsite", "on site"))
+             for rx in _WORKPLACE_STATEMENTS for m in rx.finditer(text or "")}
+    return found.pop() if len(found) == 1 else None
+
+
 _TITLE_EMPLOYMENT = (
     (re.compile(r"\b(interns?|internships?|co-?op|working student|werkstudent)\b", re.I), "internship"),
     (re.compile(r"\bapprentice(ship)?\b", re.I), "apprenticeship"),
@@ -249,10 +270,9 @@ _INTERVALS = (("hour", ("hour", "/hr", "/h", "per hr", "hourly")),
 
 def _interval_of(text: str) -> Optional[str]:
     t = (text or "").lower()
-    for name, keys in _INTERVALS:
-        if any(k in t for k in keys):
-            return name
-    return None
+    # The period named first: "per month, 40 hours a week" is monthly pay.
+    found = [(t.find(k), name) for name, keys in _INTERVALS for k in keys if k in t]
+    return min(found, key=lambda f: f[0])[1] if found else None
 
 
 def norm_interval(value) -> Optional[str]:
@@ -289,10 +309,39 @@ def salary_fields(lo, hi, currency, interval) -> Dict:
 _BONUS = re.compile(r"\b(?:sign(?:ing)?[\s-]*(?:on)?|referral|retention|relocation|joining)\s+(?:bonus|package|allowance|assistance|incentive)\b", re.I)
 
 
+# A range with no stated period that the words around it give to something else: "Costs are
+# often $500K-$800K per patient", a budget or a deal size a role manages.
+_NOT_PAY = re.compile(r"\b(?:costs?|budgets?|revenue|funding|raised|valuation|portfolio|deals?|contracts? (?:valued?|sizes?)|"
+                      r"acv|arr|spend|savings?|per (?:patient|customer|client|user|unit|project|deal))\b", re.I)
+
+
+# Where the posting itself says its dollars are US dollars.
+_SAYS_USD = re.compile(r"US\$|\bUSD\b|U\.?S\.? dollars?", re.I)
+
+
+# Said just before a range: it counts pay that is not certain, or is not pay.
+_NOT_BASE = re.compile(r"\bote\b|on[\s-]target|total\s+(?:target|cash|comp\w*|rewards?)|"
+                       r"target\s+(?:annual\s+)?comp\w*|annual\s+target|"
+                       r"(?:bonus|equity|stock|rsus?|reimbursement|allowance|401\s?\(?k\)?)\b[^.$£€₹]{0,25}$", re.I)
+
+
 def parse_salary_text(text: Optional[str]) -> Dict:
-    """Find the first explicit currency range ('$120,000 - $150,000') in text."""
-    if not text:
+    """The pay range a text states: {} when it states none, or several different ones in one
+    currency and period (which applies is not told). Find an explicit currency range ('$120,000 - $150,000') in text. Read the whole
+    posting text, not a cut copy: pay is usually stated near its end. ``salary_bare_dollar``
+    marks a currency read from a bare "$" in a text that never says US dollars."""
+    ranges = _stated_ranges(text or "")
+    if not ranges:
         return {}
+    first = ranges[0]
+    same = {(f["salary_min"], f["salary_max"]) for f in ranges
+            if all(f.get(k) == first.get(k) for k in ("salary_currency", "salary_interval"))}
+    return first if len(same) == 1 else {}
+
+
+def _stated_ranges(text: str) -> List[Dict]:
+    """Every range of ``text`` that reads as pay, in order."""
+    found: List[Dict] = []
     for m in _RANGE_RE.finditer(text):
         tail = m.group("tail") or ""
         if re.match(r"\s*(million|billion|m\b|bn\b|b\b|%|employees|users|customers)", tail, re.I):
@@ -306,12 +355,21 @@ def parse_salary_text(text: Optional[str]) -> Dict:
             lo *= 1000
         if m.group("bk") or (m.group("ak") and hi < 1000):
             hi *= 1000
+        if m.group("bk") and not m.group("ak") and lo < 1000 and lo * 1000 <= hi:
+            lo *= 1000  # "$55-60k": the k is both amounts'
         if lo > hi:
             continue
         # "$5,000 - $7,500 sign-on bonus" is not the pay.
         if _BONUS.search(tail) or _BONUS.search(re.split(r"[.;\n]", text[max(0, m.start() - 40):m.start()])[-1]):
             continue
-        interval = _interval_of(tail) or ("year" if lo >= 8000 else None)
+        clause = re.split(r"[.;\n]\s", text[max(0, m.start() - 60):m.start()])[-1]
+        if _NOT_BASE.search(clause):
+            continue
+        interval = _interval_of(tail)
+        if not interval and lo >= 8000:
+            if _NOT_PAY.search(clause) or _NOT_PAY.search(tail):
+                continue
+            interval = "year"
         if interval == "year" and lo < 8000:
             continue
         # "$138,000 - $208,000 CAD": the code written after the range names the dollar.
@@ -319,8 +377,10 @@ def parse_salary_text(text: Optional[str]) -> Dict:
         cur = code.group(1) if code and m.group("c1") == "$" else _CURRENCY.get((m.group("c1") or "").lower())
         fields = salary_fields(lo, hi, cur, interval)
         if fields:
-            return fields
-    return {}
+            if m.group("c1") == "$" and not code and (m.group("c2") or "$") == "$" and not _SAYS_USD.search(text):
+                fields["salary_bare_dollar"] = True
+            found.append(fields)
+    return found
 
 
 # --------------------------------------------------------------------------- #
@@ -365,7 +425,7 @@ def posted_date(row: dict, today: Optional[str] = None) -> Optional[str]:
 PAY_PLATFORMS = frozenset((
     "greenhouse", "lever", "ashby", "workable", "workday", "smartrecruiters", "personio",
     "recruitee", "keka", "amazon", "eightfold", "successfactors", "phenom", "zohorecruit",
-    "darwinbox", "kula", "oracle", "careersite",
+    "darwinbox", "kula", "oracle", "careersite", "gem", "breezy", "teamtailor",
 ))
 # Rough units per US dollar. Used only to judge whether an amount is plausible for its
 # period; no converted amount is ever served. A currency not listed here is not known.
@@ -375,6 +435,7 @@ _PER_USD = {"USD": 1.0, "CAD": 1.4, "AUD": 1.5, "NZD": 1.7, "SGD": 1.35, "HKD": 
 _LOW_WAGE_CURRENCIES = frozenset(("INR", "BRL", "MXN", "ZAR", "PLN"))
 _PER_YEAR = {"year": 1, "month": 12, "week": 52, "day": 260, "hour": 2080}
 _PAY_MAX_USD_YEAR = 1_000_000
+_PAY_MAX_USD_MONTH = 30_000  # more a month is a yearly amount under the wrong label
 _PAY_MAX_SPREAD = 5  # max / min of one stated range
 
 
@@ -386,15 +447,17 @@ def _amount(value):
 
 # Where "$" alone is read as another dollar or a peso.
 _OTHER_DOLLAR_COUNTRIES = frozenset(("CA", "AU", "NZ", "SG", "HK", "MX", "AR", "CL", "CO", "TW"))
-_SAYS_USD = re.compile(r"US\$|\bUSD\b|U\.?S\.? dollars?", re.I)
 
 
 def bare_dollar(row: dict, country: Optional[str]) -> bool:
     """The row's "USD" is only our reading of a bare "$" in the posting's text, for a job in a
     country with a dollar or peso of its own: the currency is not stated."""
+    if str(row.get("salary_currency") or "").upper() != "USD" or country not in _OTHER_DOLLAR_COUNTRIES:
+        return False
+    if row.get("salary_bare_dollar"):  # read so from the whole text, which the lake's copy may cut short
+        return True
     text = row.get("description") or ""
-    if (str(row.get("salary_currency") or "").upper() != "USD" or country not in _OTHER_DOLLAR_COUNTRIES
-            or _SAYS_USD.search(text)):
+    if _SAYS_USD.search(text):
         return False
     return parse_salary_text(text).get("salary_min") == _amount(row.get("salary_min"))
 
@@ -420,6 +483,8 @@ def served_pay(row: dict, country: Optional[str] = None) -> Optional[Dict]:
         floor = 15_000 if period == "year" else 5_000
     yearly = _PER_YEAR[period] / _PER_USD[cur]
     if lo * yearly < floor or hi * yearly > _PAY_MAX_USD_YEAR:
+        return None
+    if period == "month" and hi / _PER_USD[cur] > _PAY_MAX_USD_MONTH:
         return None
     return {"min": lo, "max": hi, "currency": cur, "period": period}
 

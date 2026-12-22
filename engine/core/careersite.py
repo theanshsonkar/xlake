@@ -120,11 +120,10 @@ def parse_job_page(page: str) -> Optional[Dict]:
     facts = {k: v for k, v in jobmeta.jsonld_meta(jp).items()
              if k not in ("company_display_name", "company_domain")}
     block = _DESC_RE.search(page or "")
-    description = jobmeta.clean_text(
-        jp.get("description") or (block.group(1) if block else ""), DESC_MAX)
-    if description:
-        facts["description"] = description
-        for k, v in jobmeta.parse_salary_text(description).items():
+    text = jobmeta.clean_text(jp.get("description") or (block.group(1) if block else ""))
+    if text:
+        facts["description"] = text[:DESC_MAX]
+        for k, v in jobmeta.parse_salary_text(text).items():
             facts.setdefault(k, v)
     facts.update(title=title, location=location, requisition=req, apply=apply)
     return {k: v for k, v in facts.items() if v not in (None, "")}

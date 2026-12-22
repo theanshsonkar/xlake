@@ -704,7 +704,7 @@ def level_of(title: Optional[str], *, internship: bool = False, employment_type:
         return "entry"
     exp = _number(experience_min)
     if exp is not None:
-        return "entry" if exp <= 1 else "mid" if exp < 5 else "senior"
+        return _band(exp)
     if stage == "early":
         return "entry"
     if stage == "senior":
@@ -1091,12 +1091,75 @@ def job_country(row: dict) -> Optional[str]:
             or _BUCKET_COUNTRY.get(row.get("location_bucket")) or country_of(loc))
 
 
+# Words that make a number of years a wish, not a requirement, and a course's length.
+_WISHED = re.compile(r"prefer|nice[\s-]to[\s-]have|desirable|desired|ideally|bonus|a\s+plus|advantage", re.I)
+# A part of a larger requirement in the same sentence ("8 years, of which 3 leading"), and a
+# posting that hires at several grades.
+_PART_OF = re.compile(r"(?:\bof\s+which\b|\bincluding\b|,\s*with\b)[^.;•*]{0,30}$", re.I)
+_SEVERAL_GRADES = re.compile(r"(?:based|depending)\s+on\s+(?:the\s+)?(?:job\s+)?(?:level|grade)\b|multiple\s+levels", re.I)
+_COURSE_LENGTH = re.compile(r"^[\s-]*(?:college|university|degree|program|course|diploma|bachelor)", re.I)
+
+
+def _requirement_lows(text: str) -> Tuple[List[float], bool]:
+    """(minimums of the years a text speaks of, whether any is required rather than only
+    wished for), from ``filters.experience_signals`` without the lengths of courses."""
+    flat = " ".join(text.split())
+    lows, required, at, whole = [], False, 0, None
+    for low, _high, quote in filters.experience_signals(flat)[0]:
+        i = flat.find(quote, at)
+        i = flat.find(quote) if i < 0 else i
+        at = i + len(quote)
+        before = re.split(r"[.;•]\s", flat[max(0, i - 80):i])[-1]
+        after = re.split(r"[.;•]\s", flat[at:at + 60])[0]
+        if low > 25 or _COURSE_LENGTH.search(after):
+            continue
+        if whole and low <= whole[0] and _PART_OF.search(flat[whole[1]:i]):
+            continue
+        whole = (low, at)
+        lows.append(low)
+        required = required or not (_WISHED.search(before) or _WISHED.search(after))
+    return lows, required
+
+
+def required_years(text: Optional[str]) -> Tuple[bool, Optional[float]]:
+    """(stated, years): whether a posting's text speaks of years of experience, and the minimum
+    its level may be read from. Several numbers (one per skill, degree or grade, wished ones
+    too) count only when all read as the same level and one of them is required; otherwise
+    nothing says which holds: (True, None)."""
+    if not text or not filters.experience_signals(text)[0]:
+        return False, None
+    lows, required = _requirement_lows(text)
+    if _SEVERAL_GRADES.search(text):
+        return True, None
+    if not required or len({_band(low) for low in lows}) != 1:
+        return True, None
+    return True, min(lows)
+
+
+def _band(years: float) -> str:
+    """The level a number of required years reads as."""
+    return "entry" if years <= 1 else "mid" if years < 5 else "senior"
+
+
 def row_level(row: dict, record_type: Optional[str] = None) -> Optional[str]:
     """The seniority one job or internship lake row is served with (``level_of`` on its stored fields)."""
     internship = record_type == "internship" or row.get("is_internship") is True
+    stated, years = required_years(row.get("description"))
+    # The sweep's stage is read from the same years: it cannot settle what they leave open.
+    stage = None if stated and years is None else row.get("stage_resolved")
     return level_of(row.get("title") or "", internship=internship, employment_type=row.get("employment_type"),
-                    experience_min=row.get("experience_min"), stage=row.get("stage_resolved"),
+                    experience_min=years if stated else row.get("experience_min"), stage=stage,
                     board_level=row.get("level"))
+
+
+# A stored value its board's list cannot state (rows swept before the adapter stopped assuming it):
+# Workable's feed flags remote only.
+_ASSUMED_WORKPLACE = frozenset((("workable", "onsite"),))
+
+
+def _structured_workplace(row: dict) -> Any:
+    value = row.get("workplace")
+    return None if (row.get("platform"), value) in _ASSUMED_WORKPLACE else value
 
 
 def facts(row: dict, country: Optional[str] = None, record_type: Optional[str] = None) -> Dict[str, Optional[str]]:
@@ -1107,6 +1170,6 @@ def facts(row: dict, country: Optional[str] = None, record_type: Optional[str] =
     return {
         "family": row_family(row),
         "level": row_level(row, record_type),
-        "workplace": workplace_of(row.get("location"), title, row.get("workplace")),
+        "workplace": workplace_of(row.get("location"), title, _structured_workplace(row)),
         "city": city_of(row.get("location"), country),
     }

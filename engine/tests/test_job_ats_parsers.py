@@ -121,7 +121,7 @@ class WorkableTest(unittest.TestCase):
         self.assertEqual(p.meta["posted_at"], "2026-10-07")
         self.assertEqual(p.meta["company_display_name"], "1Kosmos")
         self.assertEqual(p.meta["team"], "Engineering")
-        self.assertEqual(p.meta["workplace"], "onsite")
+        self.assertNotIn("workplace", p.meta)  # the feed only says whether a job is remote
 
     def test_account_domain_from_description_needs_name_match(self):
         data = {"name": "Acme Labs", "description": "Visit https://www.acmelabs.io or https://partner.com",

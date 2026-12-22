@@ -1,0 +1,122 @@
+"""Facts read from a posting's own text: pay, workplace and required years."""
+import unittest
+from unittest import mock
+
+from adapters import boards
+from core import jobmeta, roles
+
+
+class PayTextTest(unittest.TestCase):
+    def pay(self, text):
+        f = jobmeta.parse_salary_text(text)
+        return (f.get("salary_min"), f.get("salary_max"), f.get("salary_interval"))
+
+    def test_one_k_after_the_range_is_both_amounts(self):
+        self.assertEqual(self.pay("Salary £35-45k, depending on experience"), (35000, 45000, "year"))
+
+    def test_amounts_the_text_gives_to_something_else_are_no_pay(self):
+        self.assertEqual(self.pay("Costs are often $500K-$800K per patient"), (None, None, None))
+        self.assertEqual(self.pay("You will own a budget of $100,000 - $300,000"), (None, None, None))
+
+    def test_several_different_ranges_state_none(self):
+        self.assertEqual(self.pay("California: $110,000 - $150,000. Washington: $100,000 - $140,000."),
+                         (None, None, None))
+        self.assertEqual(self.pay("NY $90,000 - $99,000; SF $90,000 - $99,000")[1], 99000)
+
+    def test_variable_pay_is_not_the_pay(self):
+        for text in ("On target earnings: $156,000 - $222,000", "Annual target compensation: €65,000–€85,000",
+                     "Annual bonus of $5,000 - $10,000",
+                     "Equity: $100,000 - $200,000"):
+            self.assertEqual(self.pay(text), (None, None, None), text)
+
+    def test_a_monthly_amount_the_size_of_a_year_is_not_served(self):
+        row = {"platform": "teamtailor", "salary_min": 41000, "salary_max": 50000,
+               "salary_currency": "EUR", "salary_interval": "month"}
+        self.assertIsNone(jobmeta.served_pay(row, "FR"))
+
+    def test_the_period_named_first_counts(self):
+        self.assertEqual(self.pay("Pay: €4,300 - 5,300 per month, 40 hour weeks")[2], "month")
+
+    def test_a_bare_dollar_is_marked_from_the_whole_text(self):
+        self.assertTrue(jobmeta.parse_salary_text("Range $90,000 - $120,000")["salary_bare_dollar"])
+        for text in ("Range $90,000 - $120,000 USD", "All pay is in US dollars. $90,000 - $120,000"):
+            self.assertNotIn("salary_bare_dollar", jobmeta.parse_salary_text(text))
+        row = {"salary_currency": "USD", "salary_bare_dollar": True, "description": "cut copy"}
+        self.assertTrue(jobmeta.bare_dollar(row, "CA"))
+
+    def test_employer_boards_state_pay(self):
+        for platform in ("teamtailor", "gem", "breezy"):
+            row = {"platform": platform, "salary_min": 40000, "salary_max": 50000,
+                   "salary_currency": "EUR", "salary_interval": "year"}
+            self.assertIsNotNone(jobmeta.served_pay(row, "FR"))
+
+    def test_pay_stated_after_the_lake_cut_is_read(self):
+        text = "Intro. " * 1200 + "The salary range is $90,000 - $120,000 per year."
+        data = {"jobs": [{"id": 1, "title": "Engineer", "content": text, "absolute_url": "https://x.example/1"}]}
+        with mock.patch.object(boards, "_request", return_value=(200, data, None)):
+            p = boards._greenhouse("x").postings[0]
+        self.assertEqual(p.meta["salary_max"], 120000)
+        self.assertEqual(len(p.description), boards.DESC_LAKE_MAX)
+
+
+class StatedWorkplaceTest(unittest.TestCase):
+    def test_statements(self):
+        for text, want in (
+                ("This role has been designed as 'Hybrid' with 2 days in the office", "hybrid"),
+                ("Workplace type : Hybrid Working", "hybrid"),
+                ("This is a full-time, hybrid role in Austin", "hybrid"),
+                ("This role requires you to be onsite", "onsite"),
+                ("This position is fully remote.", "remote")):
+            self.assertEqual(jobmeta.stated_workplace(text), want, text)
+
+    def test_no_statement(self):
+        for text in ("This is not a remote or hybrid position", "We build hybrid cloud and remote sensing tools",
+                     "We are a remote-first company", "This role is remote or hybrid",
+                     "This role is on-site. Remote type: Remote", "Remote Type: No", "", None):
+            self.assertIsNone(jobmeta.stated_workplace(text), text)
+
+    def test_distributed_systems_is_not_remote(self):
+        md = boards._finish_meta({}, "Engineer, Distributed Systems", None, "Atlanta, GA")
+        self.assertNotIn("workplace", md)
+
+    def test_workable_stored_onsite_was_assumed(self):
+        row = {"title": "Engineer", "location": "Pune, India", "workplace": "onsite", "platform": "workable"}
+        self.assertIsNone(roles.facts(row)["workplace"])
+        self.assertEqual(roles.facts(dict(row, platform="lever"))["workplace"], "onsite")
+
+
+class RequiredYearsTest(unittest.TestCase):
+    def level(self, description, title="Data Engineer", **row):
+        return roles.row_level(dict(row, title=title, description=description))
+
+    def test_one_band(self):
+        self.assertEqual(self.level("2+ years of experience. 3+ years of experience with SQL."), "mid")
+        self.assertEqual(self.level("1+ years of experience."), "entry")
+
+    def test_requirements_of_different_levels_say_nothing(self):
+        self.assertIsNone(self.level("7+ years of experience. 4+ years of experience with Python.",
+                                     stage_resolved="senior"))
+        self.assertIsNone(self.level("5+ years of experience. 1+ years of experience with Go.", experience_min=1))
+
+    def test_a_part_of_a_requirement_does_not_count_apart(self):
+        self.assertEqual(self.level("10+ years of engineering experience, with 3+ years leading teams."), "senior")
+
+    def test_degree_alternatives_are_no_parts(self):
+        self.assertIsNone(self.level("B.S. with a minimum of 5 years of experience or M.S. with 3 years of experience"))
+
+    def test_several_grades_say_nothing(self):
+        self.assertIsNone(self.level("6+ years of experience, depending on level."))
+
+    def test_wished_years_and_course_lengths_are_no_requirement(self):
+        self.assertIsNone(self.level("Preferred: 8+ years of experience."))
+        self.assertIsNone(self.level("A 4 year college degree and relevant experience."))
+
+    def test_without_text_the_stored_minimum_stands(self):
+        self.assertEqual(self.level(None, experience_min=6), "senior")
+
+    def test_the_title_still_decides_first(self):
+        self.assertEqual(self.level("8+ years of experience.", title="Junior Data Engineer"), "entry")
+
+
+if __name__ == "__main__":
+    unittest.main()

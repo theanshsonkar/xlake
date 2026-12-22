@@ -65,7 +65,7 @@ INDIA_SOURCE_PLATFORMS = {"unstop", "keka", "darwinbox"}
 # extra.* by pipeline.publish_supabase).
 META_KEYS = (
     "employment_type", "workplace", "salary_min", "salary_max", "salary_currency",
-    "salary_text", "salary_interval", "posted_at", "deadline", "level", "team",
+    "salary_text", "salary_interval", "salary_bare_dollar", "posted_at", "deadline", "level", "team",
     "company_display_name", "company_domain", "logo_url",
     "skills", "gender", "eligibility", "openings", "funding", "source_kind",
     "listed_on", "official_url", "description", "views", "participants",
