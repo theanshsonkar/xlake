@@ -1418,19 +1418,47 @@ def _recruitee(token: str) -> BoardResult:
         r.error = "unexpected_shape"
         return r
     for j in offers:
-        bits = [j.get("city") or "", j.get("country") or ""]
+        places = [", ".join(x for x in (p.get("city"), p.get("country")) if x)
+                  for p in (j.get("locations") or []) if isinstance(p, dict)]
+        location = "; ".join(dict.fromkeys(x for x in places if x)) or ", ".join(
+            x for x in (j.get("city"), j.get("country")) if x)
+        title = j.get("title") or ""
+        desc = jobmeta.clean_text("{} {}".format(j.get("description") or "", j.get("requirements") or ""),
+                                  DESC_LAKE_MAX) or None
+        md = _meta(
+            employment_type=jobmeta.norm_employment_type(j.get("employment_type_code")),
+            workplace=_recruitee_workplace(j),
+            posted_at=jobmeta.to_iso(j.get("published_at")),
+            team=j.get("department"),
+        )
+        pay = j.get("salary") or {}
+        amounts = [float(x) if re.fullmatch(r"\d+(?:\.\d+)?", str(x)) else None
+                   for x in (pay.get("min"), pay.get("max"))]
+        md.update(jobmeta.salary_fields(*amounts, pay.get("currency"), pay.get("period")))
         r.postings.append(
             Posting(
                 "recruitee",
                 token,
                 str(j.get("id") or ""),
-                j.get("title") or "",
-                ", ".join(x for x in bits if x),
+                title,
+                location,
                 j.get("careers_url") or j.get("careers_apply_url") or "",
                 j.get("published_at") or "",
+                description=desc,
+                meta=_finish_meta(md, title, desc, location),
             )
         )
     return r
+
+
+def _recruitee_workplace(job: dict) -> Optional[str]:
+    """The workplace Recruitee's own flags name; None when they name none or both ends."""
+    if job.get("hybrid"):
+        return "hybrid"
+    remote, on_site = bool(job.get("remote")), bool(job.get("on_site"))
+    if remote == on_site:
+        return None
+    return "remote" if remote else "onsite"
 
 
 KEKA_GUID_RE = re.compile(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
