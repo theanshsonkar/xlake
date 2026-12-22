@@ -335,11 +335,20 @@ def _level_of(values: Any) -> List[str]:
     return [lv for lv in _LEVEL_ORDER if lv in found]
 
 
-def _audience_level(level: List[str], kind: Optional[str]) -> List[str]:
+# A title that names a PhD-level award: a doctorate being studied for, never a postdoc ("PhD Award", "Junior
+# Research Fellowship"). A title that also says postdoc, post-doctoral or post-PhD is not one.
+_PHD_TITLE = re.compile(r"\b(?:ph\.?\s?d\b|doctoral\b|junior research fellow)", re.I)
+_POSTDOC_TITLE = re.compile(r"\bpost[- ]?(?:docs?\b|doctoral|ph\.?\s?d)", re.I)
+
+
+def _audience_level(level: List[str], kind: Optional[str], title: Optional[str] = None) -> List[str]:
     """``level`` made to agree with the programme's audience kind (``core.audience``): a school programme
     carries ``high_school``; a postdoc programme carries ``postdoc`` instead of ``grad`` or ``undergrad`` (a degree
-    word in its text, "a bachelor's and a PhD", names the applicants' past degrees, not their level)."""
+    word in its text, "a bachelor's and a PhD", names the applicants' past degrees, not their level). A title naming
+    a PhD-level award (``_PHD_TITLE``) is ``grad``, whatever else the page's text mentions."""
     found = set(level)
+    if _PHD_TITLE.search(title or "") and not _POSTDOC_TITLE.search(title or ""):
+        return [lv for lv in _LEVEL_ORDER if lv in (found - {"postdoc"}) | {"grad"}]
     if kind == audience_rules.SCHOOL:
         found.add("high_school")
     elif kind == audience_rules.POSTDOC:
@@ -705,7 +714,7 @@ def to_standard(row: dict) -> Dict[str, Any]:
                 out["deadline"] = None
     out.update(audience_fields(row, t, title))
     if out["audience"]:
-        out["level"] = _audience_level(out["level"], out["audience"])
+        out["level"] = _audience_level(out["level"], out["audience"], title)
     out["eligibility"] = _eligibility(row, out["level"], t)
     out["last_checked"] = _first(row.get("last_checked_at"), row.get("last_seen"), row.get("checked_at"))
     # The last successful read that found the row (core.lifecycle.last_confirmed) and, on a

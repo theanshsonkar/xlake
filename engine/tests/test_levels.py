@@ -124,6 +124,18 @@ class Name(unittest.TestCase):
         self.assertEqual(L.page_levels(page, "Graduate Research Fellowship")[0], [UG, GR])
 
 
+class PhdTitlesAreNotPostdoc(unittest.TestCase):
+    def test_a_phd_level_title_is_grad(self):
+        from pipeline.rowshape import _audience_level
+        for title in ("Microsoft Research India PhD Award", "ICAR Junior Research Fellowships (JRF)", "Doctoral Fellowship"):
+            self.assertEqual(_audience_level(["grad", "postdoc"], "postdoc", title), ["grad"], title)
+
+    def test_postdoc_titles_keep_their_level(self):
+        from pipeline.rowshape import _audience_level
+        for title in ("National Post-Doctoral Fellowship", "PhD and Postdoctoral Fellowship", "Post-PhD Grant", "Ramanujan Fellowship"):
+            self.assertIn("postdoc", _audience_level(["grad"], "postdoc", title), title)
+
+
 if __name__ == "__main__":
     unittest.main()
 
