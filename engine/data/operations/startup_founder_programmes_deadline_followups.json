@@ -103,10 +103,10 @@
  },
  "startup-cloudflare-launchpad": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup-collegiate-inventors": {
   "outcome": "not_found",
@@ -1088,10 +1088,22 @@
   "retry_after": "2027-01-03",
   "method": 2
  },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-f02d9c00": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-95c8a3e1": {
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-98b5b82f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-skilling-and-livelih-cf282cf6": {
