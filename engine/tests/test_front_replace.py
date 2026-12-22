@@ -163,10 +163,10 @@ class ConfirmTest(unittest.TestCase):
                 "location": "Austin, TX", "url": "https://careers.acme.com/job/a/1",
                 "last_seen": NOW, "is_duplicate": False}
         lifecycle.initial(copy, lifecycle.OPEN, NOW)
-        peer = dedupe.twin_index([copy])
+        peer = dedupe.twin_index([copy])["rows"]
         dedupe.mark_duplicates(rows, peers=peer)
         self.assertFalse(mine["is_duplicate"])
-        dedupe.mark_duplicates([copy], peers=dedupe.twin_index(rows))
+        dedupe.mark_duplicates([copy], peers=dedupe.twin_index(rows)["rows"])
         self.assertTrue(copy["is_duplicate"])
 
 
