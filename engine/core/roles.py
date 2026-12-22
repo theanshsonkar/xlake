@@ -114,6 +114,16 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
         r"freezer\s+operator|special\s+inspector|quality\s+assurance\s+inspectors|materials?\s+testing\s+tech\w*|truck\s+driver|kfz-?\s*mechatroniker\w*|(?:construction|material\w*|emissions|field)[\s-]+testing\s+"
         r"(?:\w+\s+)?(?:technician|lead|leader)|field[\s-]testing\s+lead|emissions\s+testing|electrical\s+testing\s+technician|"
         r"hvac\s+tester|(?:qa|qc|qa\s*/\s*qc|quality\s+(?:assurance|control))\s+inspector|civil\s+craft\s+\w+")),
+    # Buildings, plants and roads are engineered; a chip plant's front end is a production line; soil and
+    # concrete are tested in a lab. None of these is product design, front-end code or software testing.
+    ("core_engineering", _rx(
+        r"(?<!dram )(?<!pcb )(?<!analog )(?<!layout )(?:architectural|civil(?:\s+(?:3d|cad|engineering))?|electrical|mechanical|structural|structural\s+revit|piping|p&id|"
+        r"(?:fire|life)\s+(?:protection|safety)|transportation|highways?|roadway|bridge|rail|track|substation|"
+        r"landscape|hvac|plumbing|cad|telecom\s+network)\s+design(?:er)?s?\b(?!.*\b(?:pcb|ecad|asic|chip|silicon|environment|embedded)\b)|"
+        r"design\s+manager\w*\W+(?:\w+\W+){0,3}(?:water|wastewater|wind|renewables|rail|highways|data\s+cent(?:er|re)s?)|"
+        r"(?:construction\s+)?materials?\s+testing|testing\W+(?:and|&|/)?\s*(?:commission\w*|adjusting)|non-?destructive\s+testing|"
+        r"front[\s-]?end\s+(?:cpie|central|manufacturing|materials|inbound|capital|expansion)")),
+    ("hospitality_retail", _rx(r"food\s+safety")),
     ("hospitality_retail", _rx(r"floral\s+designer|optical\s+(?:associate|manager)|hardware\s+(?:clerk|associate)")),
     ("hospitality_retail", re.compile(
         # A shop's front end (the tills), written as two words and naming no web work.

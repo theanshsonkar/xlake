@@ -44,7 +44,7 @@ class ConfigTest(unittest.TestCase):
         on = job_scope.load()
         self.assertEqual(on.levels, frozenset(job_scope.ALLOWED))
         self.assertEqual(roles.TECH_FAMILIES - on.families, {"core_engineering", "research_science", "it_support"})
-        self.assertEqual(on.new_rows_per_day, 4000)
+        self.assertEqual(on.new_rows_per_day, 24000)
 
     def test_missing_file_is_off_and_bad_values_fail(self):
         self.assertEqual(job_scope.load("/nonexistent.json"), job_scope.OFF)
