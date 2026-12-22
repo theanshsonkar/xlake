@@ -2301,5 +2301,40 @@
   "company": "Sysco",
   "count": 0,
   "reason": "mostly_non_tech"
+ },
+ {
+  "platform": "ashby",
+  "token": "alpacahealth",
+  "company": "alpacahealth",
+  "count": 428,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "ashby",
+  "token": "lilt-production",
+  "company": "lilt-production",
+  "count": 450,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "mediabrands",
+  "company": "mediabrands",
+  "count": 211,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "stone",
+  "company": "stone",
+  "count": 208,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "loenbro",
+  "company": "loenbro",
+  "count": 403,
+  "reason": "outlier_count>=200"
  }
 ]
