@@ -2208,6 +2208,13 @@
    "state": "named",
    "url": "https://www.colostate.edu/"
   },
+  "columbia.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://columbia.edu/"
+  },
   "compadre.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4084,41 +4091,45 @@
    "url": "https://grad.uiowa.edu/"
   },
   "gradsch.osu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 0,
     "source": "header_img",
     "state": "crisp",
     "url": "https://gradsch.osu.edu/modules/contrib/bux/dist/images/osu-logos/navbar/osu-navbar.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "The Ohio State University",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://gradsch.osu.edu/"
   },
   "gradschool.psu.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://gradschool.psu.edu/assets/img/favicon/icon.svg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://gradschool.psu.edu/"
   },
   "gradschool.umd.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 64,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://gradschool.umd.edu/themes/contrib/umd_terp/favicon.ico"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://gradschool.umd.edu/"
   },
@@ -4137,6 +4148,21 @@
    "state": "named",
    "url": "https://gradschool.weill.cornell.edu/"
   },
+  "gradstudies.musc.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/image_mm92lu8uqd1pl64qa937agao1n/?content-disposition=inline"
+   },
+   "name": "MUSC College of Graduate Studies",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://gradstudies.musc.edu/"
+  },
   "graduate.dartmouth.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4151,6 +4177,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://guarinigrad.dartmouth.edu/"
+  },
+  "graduate.engineering.asu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 196,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://engineering.asu.edu/wp-content/uploads/sites/36/2018/12/favicon-196x196.png"
+   },
+   "name": "Ira A. Fulton Schools of Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://engineering.asu.edu/degrees/graduate/"
   },
   "graduate.indiana.edu": {
    "checked_at": "2026-12-19",
@@ -4248,15 +4289,16 @@
    "url": "https://www.gvsu.edu/"
   },
   "gw.iucaa.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://www.gw.iucaa.in/wp-content/uploads/2016/02/cropped-logo-1-180x180.jpg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.gw.iucaa.in/"
   },
@@ -4336,23 +4378,55 @@
    "url": "https://harvardforest.fas.harvard.edu/"
   },
   "haystack.mit.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-24",
    "state": "fetch_failed",
    "url": "https://haystack.mit.edu/"
   },
-  "hcii.cmu.edu": {
-   "checked_at": "2026-12-19",
+  "hbs.edu": {
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.hbs.edu/static-assets/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Harvard Business School",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hbs.edu/"
+  },
+  "hcc.harvard.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.hcc.harvard.edu/icons/favicon.svg"
+   },
+   "name": "Harvard Cancer Consortium",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hcc.harvard.edu/"
+  },
+  "hcii.cmu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
     "px": 72,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://hcii.cmu.edu/sites/default/files/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "HCII",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://hcii.cmu.edu/"
   },
   "hea-www.harvard.edu": {
@@ -4451,6 +4525,24 @@
    "state": "no_name",
    "url": "https://hfsctx.gov/"
   },
+  "hiprc.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 82,
+    "rejected": {
+     "https://hiprc.org/": "type"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hiprc.org/wp-content/uploads/2020/05/favicon.png"
+   },
+   "name": "Harborview Injury Prevention & Research Center",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hiprc.org/"
+  },
   "hms.harvard.edu": {
    "fail_count": 3,
    "last_attempt": "2026-12-22",
@@ -4458,16 +4550,32 @@
    "state": "fetch_failed",
    "url": "https://hms.harvard.edu/"
   },
-  "home.cern": {
-   "checked_at": "2026-12-19",
+  "hmsc.oregonstate.edu": {
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://hmsc.oregonstate.edu/themes/custom/madrone/logo.svg"
+   },
+   "name": "Hatfield Marine Science Center",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hmsc.oregonstate.edu/"
+  },
+  "home.cern": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://home.cern/wp-content/uploads/2026/05/cropped-favicon-cern-180x180.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://home.cern/"
   },
@@ -4556,6 +4664,39 @@
    "state": "no_name",
    "url": "https://hsrpkm.bwh.harvard.edu/"
   },
+  "hss.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 65,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.hss.edu/globalassets/images/logos/hss-logo-flat.gif"
+   },
+   "name": "Hospital for Special Surgery",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hss.edu/"
+  },
+  "hubmapconsortium.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 192,
+    "rejected": {
+     "https://hubmapconsortium.org/wp-content/uploads/2026/09/hubmap2.png": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://hubmapconsortium.org/wp-content/uploads/2019/01/android-icon-192x192-1.png"
+   },
+   "name": "HuBMAP Consortium",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hubmapconsortium.org/"
+  },
   "hws.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4572,15 +4713,16 @@
    "url": "https://www.hws.edu/"
   },
   "iacs.res.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 665,
     "source": "header_img",
     "state": "crisp",
     "url": "https://iacs.res.in/images/logo-h.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://iacs.res.in/"
   },
@@ -4618,16 +4760,18 @@
    "url": "https://www.ibab.ac.in/"
   },
   "icahn.mssm.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 300,
     "source": "row",
     "state": "crisp",
     "url": "https://icahn.mssm.edu/files/ISMMS/Assets/Media/MountSinai_IcahnSchool_Logo.jpg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "Icahn School of Medicine",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://icahn.mssm.edu/"
   },
   "icer-acres.msu.edu": {
@@ -4706,9 +4850,9 @@
    "url": "https://ifk.ac.at/"
   },
   "igcar.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-24",
    "state": "fetch_failed",
    "url": "https://igcar.gov.in/"
   },
@@ -4730,15 +4874,16 @@
    "url": "https://iiap.res.in/"
   },
   "iiim.res.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 204,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://iiim.res.in/wp-content/uploads/2026/02/new_iiim_logo26-204x204.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://iiim.res.in/"
   },
@@ -4773,15 +4918,16 @@
    "url": "https://iiitd.ac.in/"
   },
   "iiits.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 105,
     "source": "ld_logo",
     "state": "crisp",
     "url": "https://iiits.ac.in/iiits-content/uploads/2020/04/logo1.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://iiits.ac.in/"
   },
@@ -4799,6 +4945,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://iiitvadodara.ac.in/"
+  },
+  "iinano.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.iinano.org/app/themes/iin/dist/images/favicon/favicon-144.png"
+   },
+   "name": "International Institute for Nanotechnology",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.iinano.org/"
   },
   "iiserb.ac.in": {
    "checked_at": "2026-12-18",
@@ -4838,22 +4999,24 @@
    "url": "https://iisermohali.ac.in/"
   },
   "iist.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 742,
     "source": "header_img",
     "state": "crisp",
     "url": "https://iist.ac.in/themes/custom/iist_bootstrap/assets/logo.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "IIST",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://iist.ac.in/"
   },
   "iit.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-24",
    "state": "fetch_failed",
    "url": "https://iit.edu/"
   },
@@ -4865,16 +5028,17 @@
    "url": "https://new.iitbbs.ac.in/"
   },
   "iitdh.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://iitdh.ac.in/sites/default/files/favicon_0.ico": "small_32",
      "https://www.iitdh.ac.in/sites/default/files/favicon_0.ico": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://iitdh.ac.in/"
   },
@@ -4894,15 +5058,16 @@
    "url": "https://iitg.ac.in/"
   },
   "iitgn.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 1883,
     "source": "header_img",
     "state": "crisp",
     "url": "https://iitgn.ac.in/assets/img/IITGN-5.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://iitgn.ac.in/"
   },
@@ -4935,16 +5100,17 @@
    "url": "https://iith.ac.in/"
   },
   "iiti.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://www.iiti.ac.in/images/iitindore.ico": "small_16",
      "https://www.iiti.ac.in/images/logo.png": "too_large"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.iiti.ac.in/"
   },
@@ -4979,9 +5145,9 @@
    "url": "https://www.iitkgp.ac.in/"
   },
   "iitm.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-24",
    "state": "fetch_failed",
    "url": "https://iitm.ac.in/"
   },
@@ -4998,15 +5164,16 @@
    "url": "https://iitmandi.ac.in/"
   },
   "ils.res.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "rejected": {
      "https://www.ils.res.in/wp-content/uploads/2023/07/favicon.ico": "small_16"
     },
     "state": "none"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://www.ils.res.in/"
   },
@@ -5102,10 +5269,17 @@
    "url": "https://inf.ethz.ch/"
   },
   "info.weizmann.ac.il": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://info.weizmann.ac.il/wp-content/uploads/2026/12/wsos-favicon.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://info.weizmann.ac.il/"
   },
   "informatics.ed.ac.uk": {
@@ -5120,6 +5294,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://informatics.ed.ac.uk/"
+  },
+  "injury.research.chop.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://injury.research.chop.edu/sites/injury.research.chop.edu/files/favicon_0.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Center for Injury Research and Prevention",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://injury.research.chop.edu/"
   },
   "innovation.tulane.edu": {
    "checked_at": "2026-12-19",
@@ -5204,16 +5393,18 @@
    "url": "https://inst.ac.in/"
   },
   "instem.res.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://instem.res.in/wp-content/themes/instem/favicon/apple-icon-180x180.png"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "inStem",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://instem.res.in/"
   },
   "int.technion.ac.il": {
@@ -5269,16 +5460,18 @@
    "url": "https://intern.usajobs.gov/search/results"
   },
   "international.iitd.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://international.iitd.ac.in/favicon.svg"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "International Relations",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://international.iitd.ac.in/"
   },
   "international.tau.ac.il": {
@@ -5297,15 +5490,16 @@
    "url": "https://international.tau.ac.il/"
   },
   "internship.iitm.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 0,
     "source": "svg_icon",
     "state": "crisp",
     "url": "https://internship.iitm.ac.in/assets-internship/images/logo.svg"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://internship.iitm.ac.in/"
   },
@@ -5325,9 +5519,9 @@
    "url": "https://www.llnl.gov/join-our-team/careers/student-internship-veteran-programs"
   },
   "iotreu.cs.ucf.edu": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 80,
     "rejected": {
      "https://iotreu.cs.ucf.edu/apple-touch-icon.png": "http_404"
@@ -5336,8 +5530,10 @@
     "state": "crisp",
     "url": "https://iotreu.cs.ucf.edu/favicon.ico"
    },
-   "retry_after": "2027-02-17",
-   "state": "no_name",
+   "name": "IOT REU",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
    "url": "https://iotreu.cs.ucf.edu/"
   },
   "ipam.ucla.edu": {
@@ -5356,9 +5552,9 @@
    "url": "https://www.ipam.ucla.edu/"
   },
   "ipc.iisc.ac.in": {
-   "checked_at": "2026-12-19",
+   "checked_at": "2026-12-22",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-22",
     "px": 720,
     "rejected": {
      "https://ipc.iisc.ac.in/includes/images/IISc_Master_Seal_Black_Transparent_small.png": "http_404"
@@ -5367,9 +5563,24 @@
     "state": "crisp",
     "url": "https://ipc.iisc.ac.in/includes/images/ipc-logo-1.png"
    },
-   "retry_after": "2027-02-17",
+   "retry_after": "2027-02-20",
+   "rules": 3,
    "state": "no_name",
    "url": "https://ipc.iisc.ac.in/"
+  },
+  "ipd.uw.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1612,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ipd.uw.edu/wp-content/uploads/2025/03/IPD-logo-UW-color-2025.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.ipd.uw.edu/"
   },
   "ir.postech.ac.kr": {
    "checked_at": "2026-12-19",
@@ -5432,6 +5643,21 @@
    "state": "named",
    "url": "https://irtsfoundation.org/"
   },
+  "ischool-inclusion.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://ischool-inclusion.org/assets/img/favicon.svg"
+   },
+   "name": "iSchool Inclusion Institute",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ischool-inclusion.org/"
+  },
   "iscrm.uw.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -5456,9 +5682,9 @@
    "url": "https://isical.ac.in/"
   },
   "isichennai.res.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 2,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-24",
    "state": "fetch_failed",
    "url": "https://isichennai.res.in/"
   },
