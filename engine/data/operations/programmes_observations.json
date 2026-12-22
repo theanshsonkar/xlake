@@ -164863,5 +164863,1942 @@
   "result": "non_actionable",
   "state": "non_actionable",
   "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "mlh-open-source",
+  "programme_id": "mlh-fellowship-open-source",
+  "official_url": "https://fellowship.mlh.io/programs/open-source",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Fellowship applications are processed on a rolling basis and close a few weeks before the start of each batch.",
+    "url": "https://fellowship.mlh.io/programs/open-source"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://fellowship.mlh.com/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://fellowship.mlh.com/apply"
+   },
+   "opening_date": {
+    "quote": "Spring 2027. Jan 25 \u2013 Apr 16, 2027. Monday, Wednesday, and Friday. 20 Hours per Week. Apply Now \u2192. What exactly is the Open Source Track.",
+    "url": "https://fellowship.mlh.io/programs/open-source"
+   },
+   "deadline": {
+    "quote": "Spring 2027. Jan 25 \u2013 Apr 16, 2027. Monday, Wednesday, and Friday. 20 Hours per Week. Apply Now \u2192. What exactly is the Open Source Track.",
+    "url": "https://fellowship.mlh.io/programs/open-source"
+   },
+   "funding": {
+    "quote": "Participants receive an educational stipend to offset costs during select programs.",
+    "url": "https://fellowship.mlh.io/programs/open-source"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "MLH is committed to building a more diverse and inclusive tech industry and providing learning opportunities to technologists who face under-representation, discrimination, or systemic bias worldwide.",
+    "url": "https://fellowship.mlh.io/programs/open-source"
+   },
+   "eligibility": {
+    "quote": "This program is open to both current and non-students with any educational background.",
+    "url": "https://fellowship.mlh.io/programs/open-source"
+   }
+  }
+ },
+ {
+  "source_id": "google-summer-of-code",
+  "programme_id": "google-summer-of-code",
+  "official_url": "https://summerofcode.withgoogle.com/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for GSoC are open from now - March 31, 2026 at 18:00 UTC.",
+    "url": "https://summerofcode.withgoogle.com/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications for GSoC are open from now - March 31, 2026 at 18:00 UTC.",
+    "url": "https://summerofcode.withgoogle.com/"
+   },
+   "deadline": {
+    "quote": "Applications for GSoC are open from now - March 31, 2026 at 18:00 UTC.",
+    "url": "https://summerofcode.withgoogle.com/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "outreachy",
+  "programme_id": "outreachy",
+  "official_url": "https://www.outreachy.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "\u270d\ud83c\udfff Intern applications accepted from February 6 to February 13, 2026.",
+    "url": "https://www.outreachy.org/"
+   },
+   "deadline": {
+    "quote": "\u270d\ud83c\udfff Intern applications accepted from February 6 to February 13, 2026.",
+    "url": "https://www.outreachy.org/"
+   },
+   "application_window": {
+    "quote": "\u270d\ud83c\udfff Intern applications accepted from February 6 to February 13, 2026.",
+    "url": "https://www.outreachy.org/"
+   }
+  }
+ },
+ {
+  "source_id": "lfx-mentorship",
+  "programme_id": "lfx-mentorship",
+  "official_url": "https://lfx.linuxfoundation.org/tools/mentorship",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Mentorship Find a Program Mentees Mentors Docs Enroll a Program Become a Mentor My Mentorship Full FAQ & documentation Mentorship Find a Program Enroll a Program Mentees Mentors Documentation LFX Self Serve LFX Insights LFX Crowdfunding About the LF",
+    "url": "https://lfx.linuxfoundation.org/tools/mentorship"
+   },
+   "programme_name": {
+    "quote": "LFX Mentorship",
+    "url": "https://lfx.linuxfoundation.org/tools/mentorship"
+   },
+   "organizer": {
+    "quote": "The Linux Foundation",
+    "url": "https://lfx.linuxfoundation.org/tools/mentorship"
+   },
+   "official_url": {
+    "quote": "https://lfx.linuxfoundation.org/tools/mentorship",
+    "url": "https://lfx.linuxfoundation.org/tools/mentorship"
+   },
+   "funding": {
+    "quote": "Many programs offer a stipend.",
+    "url": "https://lfx.linuxfoundation.org/tools/mentorship"
+   },
+   "eligibility": {
+    "quote": "You can commit consistent hours for the full term.",
+    "url": "https://lfx.linuxfoundation.org/tools/mentorship"
+   }
+  }
+ },
+ {
+  "source_id": "riscv-international-mentorship",
+  "programme_id": "riscv-international-mentorship",
+  "official_url": "https://riscv.org/community/mentorship/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "January 8 \u2013 February 7 (AOE) \u2013 Applications open for mentorships.",
+    "url": "https://riscv.org/community/mentorship/"
+   },
+   "deadline": {
+    "quote": "January 8 \u2013 February 7 (AOE) \u2013 Applications open for mentorships.",
+    "url": "https://riscv.org/community/mentorship/"
+   },
+   "application_window": {
+    "quote": "January 8 \u2013 February 7 (AOE) \u2013 Applications open for mentorships.",
+    "url": "https://riscv.org/community/mentorship/"
+   }
+  }
+ },
+ {
+  "source_id": "kde-season-of-kde",
+  "programme_id": "kde-season-of-kde",
+  "official_url": "https://season.kde.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline for the contributors applications: 2027-01-14.",
+    "url": "https://season.kde.org/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Deadline for the contributors applications: 2027-01-14.",
+    "url": "https://season.kde.org/"
+   },
+   "deadline": {
+    "quote": "Deadline for the contributors applications: 2027-01-14.",
+    "url": "https://season.kde.org/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "KDE Free Qt Foundation KDE Timeline KDE Manifesto International Websites.",
+    "url": "https://season.kde.org/"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "summer-of-bitcoin",
+  "programme_id": "summer-of-bitcoin",
+  "official_url": "https://www.summerofbitcoin.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "a global, online summer internship program focused on introducing university students to bitcoin open-source development and design.",
+    "url": "https://www.summerofbitcoin.org/"
+   },
+   "programme_name": {
+    "quote": "Summer of Bitcoin",
+    "url": "https://www.summerofbitcoin.org/"
+   },
+   "organizer": {
+    "quote": "Summer of Bitcoin",
+    "url": "https://www.summerofbitcoin.org/"
+   },
+   "official_url": {
+    "quote": "https://www.summerofbitcoin.org/",
+    "url": "https://www.summerofbitcoin.org/"
+   },
+   "funding": {
+    "quote": "Earn bitcoin as stipend.",
+    "url": "https://www.summerofbitcoin.org/"
+   }
+  }
+ },
+ {
+  "source_id": "julia-summer-of-code",
+  "programme_id": "julia-summer-of-code",
+  "official_url": "https://julialang.org/jsoc/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Julia Seasons of Contributions (JSoC) are the seasonal programs for funding and/or mentoring developers to contribute to the open source ecosystem.",
+    "url": "https://julialang.org/jsoc/"
+   },
+   "programme_name": {
+    "quote": "Julia Summer of Code",
+    "url": "https://julialang.org/jsoc/"
+   },
+   "organizer": {
+    "quote": "Julia Language",
+    "url": "https://julialang.org/jsoc/"
+   },
+   "official_url": {
+    "quote": "https://julialang.org/jsoc/",
+    "url": "https://julialang.org/jsoc/"
+   },
+   "eligibility": {
+    "quote": "Code development, documentation work, educational, sustainability, and diversity initiatives, or other types of projects are all eligible.",
+    "url": "https://julialang.org/jsoc/"
+   },
+   "application_url": {
+    "quote": "application guidelines",
+    "url": "https://julialang.org/jsoc/guidelines/"
+   }
+  }
+ },
+ {
+  "source_id": "ospp",
+  "programme_id": "ospp",
+  "official_url": "https://summer-ospp.ac.cn/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "*Upon project completion, students can continue participating in the Classic Track or the Pioneer Program.",
+    "url": "https://summer-ospp.ac.cn/"
+   },
+   "programme_name": {
+    "quote": "Open Source Promotion Plan",
+    "url": "https://summer-ospp.ac.cn/"
+   },
+   "organizer": {
+    "quote": "ISCAS",
+    "url": "https://summer-ospp.ac.cn/"
+   },
+   "official_url": {
+    "quote": "https://summer-ospp.ac.cn/",
+    "url": "https://summer-ospp.ac.cn/"
+   }
+  }
+ },
+ {
+  "source_id": "linux-kernel-mentorship",
+  "programme_id": "linux-kernel-mentorship",
+  "official_url": "https://wiki.linuxfoundation.org/lkmp",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hyperledger-mentorship",
+  "programme_id": "hyperledger-mentorship",
+  "official_url": "https://wiki.hyperledger.org/display/INTERN/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "open-mainframe-mentorship",
+  "programme_id": "open-mainframe-mentorship",
+  "official_url": "https://www.openmainframeproject.org/projects/mentorship-program",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hacktoberfest",
+  "programme_id": "hacktoberfest",
+  "official_url": "https://hacktoberfest.com/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "24-pull-requests",
+  "programme_id": "24-pull-requests",
+  "official_url": "https://24pullrequests.com/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Pharo is a dynamic reflective pure object-oriented language supporting live programming inspired by Smalltalk.",
+    "url": "https://24pullrequests.com/"
+   },
+   "programme_name": {
+    "quote": "24 Pull Requests",
+    "url": "https://24pullrequests.com/"
+   },
+   "organizer": {
+    "quote": "24 Pull Requests",
+    "url": "https://24pullrequests.com/"
+   },
+   "official_url": {
+    "quote": "https://24pullrequests.com/",
+    "url": "https://24pullrequests.com/"
+   }
+  }
+ },
+ {
+  "source_id": "igalia-coding-experience",
+  "programme_id": "igalia-coding-experience",
+  "official_url": "https://www.igalia.com/coding-experience/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Igalia Coding Experience is a grant program for people studying",
+    "url": "https://www.igalia.com/coding-experience/"
+   },
+   "programme_name": {
+    "quote": "Igalia Coding Experience",
+    "url": "https://www.igalia.com/coding-experience/"
+   },
+   "organizer": {
+    "quote": "Igalia",
+    "url": "https://www.igalia.com/coding-experience/"
+   },
+   "official_url": {
+    "quote": "https://www.igalia.com/coding-experience/",
+    "url": "https://www.igalia.com/coding-experience/"
+   }
+  }
+ },
+ {
+  "source_id": "xorg-evoc",
+  "programme_id": "xorg-evoc",
+  "official_url": "https://www.x.org/wiki/XorgEVoC/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Endless Vacation of Code (EVoC) program.",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "programme_name": {
+    "quote": "X.Org Endless Vacation of Code",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "organizer": {
+    "quote": "X.Org Foundation",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "official_url": {
+    "quote": "https://www.x.org/wiki/XorgEVoC/",
+    "url": "https://www.x.org/wiki/XorgEVoC/"
+   },
+   "application_url": {
+    "quote": "X.Org GSoC Application",
+    "url": "https://www.x.org/GSoCApplication/"
+   }
+  }
+ },
+ {
+  "source_id": "processing-foundation-fellowship",
+  "programme_id": "processing-foundation-fellowship",
+  "official_url": "https://processingfoundation.org/fellowships/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Since 2013, the Processing Foundation Fellowship has supported emerging artists, educators, and coders in imagining more just and equitable relationships with technology.",
+    "url": "https://processingfoundation.org/fellowships/"
+   },
+   "programme_name": {
+    "quote": "Processing Foundation Fellowship",
+    "url": "https://processingfoundation.org/fellowships/"
+   },
+   "organizer": {
+    "quote": "Processing Foundation",
+    "url": "https://processingfoundation.org/fellowships/"
+   },
+   "official_url": {
+    "quote": "https://processingfoundation.org/fellowships/",
+    "url": "https://processingfoundation.org/fellowships/"
+   }
+  }
+ },
+ {
+  "source_id": "fossasia-codeheat",
+  "programme_id": "fossasia-codeheat",
+  "official_url": "https://codeheat.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The contest also provides an entry point and preparation for future coding programs like the FOSSASIA Google Summer of Code.",
+    "url": "https://codeheat.org/"
+   },
+   "programme_name": {
+    "quote": "FOSSASIA Codeheat",
+    "url": "https://codeheat.org/"
+   },
+   "organizer": {
+    "quote": "FOSSASIA",
+    "url": "https://codeheat.org/"
+   },
+   "official_url": {
+    "quote": "https://codeheat.org/",
+    "url": "https://codeheat.org/"
+   },
+   "eligibility": {
+    "quote": "Eligible issues for the contest have the label \u201cCodeheat\u201d on GitHub.",
+    "url": "https://codeheat.org/"
+   }
+  }
+ },
+ {
+  "source_id": "c4gt",
+  "programme_id": "c4gt",
+  "official_url": "https://www.codeforgovtech.in/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "C4GT began in 2022 with the Dedicated Mentoring Program (DMP), where 13 contributors worked on Digital Public Goods (DPGs) projects under the guidance of experienced mentors.",
+    "url": "https://www.codeforgovtech.in/"
+   },
+   "programme_name": {
+    "quote": "Code for GovTech (C4GT)",
+    "url": "https://www.codeforgovtech.in/"
+   },
+   "organizer": {
+    "quote": "Code for GovTech",
+    "url": "https://www.codeforgovtech.in/"
+   },
+   "official_url": {
+    "quote": "https://www.codeforgovtech.in/",
+    "url": "https://www.codeforgovtech.in/"
+   }
+  }
+ },
+ {
+  "source_id": "lfx-mentorship-programme",
+  "programme_id": "lfx-mentorship-programme",
+  "official_url": "https://mentorship.linuxfoundation.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "LFX Mentorship pairs contributors with experienced project members who run modern infrastructure.",
+    "url": "https://mentorship.linuxfoundation.org/"
+   },
+   "programme_name": {
+    "quote": "LFX Mentorship",
+    "url": "https://mentorship.linuxfoundation.org/"
+   },
+   "organizer": {
+    "quote": "Linux Foundation",
+    "url": "https://mentorship.linuxfoundation.org/"
+   },
+   "official_url": {
+    "quote": "https://mentorship.linuxfoundation.org/",
+    "url": "https://mentorship.linuxfoundation.org/"
+   },
+   "funding": {
+    "quote": "Many programs offer a stipend.",
+    "url": "https://mentorship.linuxfoundation.org/"
+   },
+   "eligibility": {
+    "quote": "You can commit consistent hours for the full term.",
+    "url": "https://mentorship.linuxfoundation.org/"
+   }
+  }
+ },
+ {
+  "source_id": "numfocus-google-summer-of-code",
+  "programme_id": "numfocus-google-summer-of-code",
+  "official_url": "https://numfocus.org/programs/google-summer-code",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Google Summer of Code (GSoC) sponsors students to work full-time for 3 months on open source projects during the summer (in the northern hemisphere), supervised by a senior contributor from the mentoring organization.",
+    "url": "https://numfocus.org/programs/google-summer-code"
+   },
+   "programme_name": {
+    "quote": "NumFOCUS Google Summer of Code",
+    "url": "https://numfocus.org/programs/google-summer-code"
+   },
+   "organizer": {
+    "quote": "NumFOCUS",
+    "url": "https://numfocus.org/programs/google-summer-code"
+   },
+   "official_url": {
+    "quote": "https://numfocus.org/programs/google-summer-code",
+    "url": "https://numfocus.org/programs/google-summer-code"
+   },
+   "application_url": {
+    "quote": "Overview & How to Apply",
+    "url": "https://numfocus.org/projects-overview"
+   }
+  }
+ },
+ {
+  "source_id": "wikimedia-outreach-programs",
+  "programme_id": "wikimedia-outreach-programs",
+  "official_url": "https://www.mediawiki.org/wiki/Outreach_programs",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Wikimedia's technical community participates in several outreach programs.",
+    "url": "https://www.mediawiki.org/wiki/Outreach_programs"
+   },
+   "programme_name": {
+    "quote": "Wikimedia Outreach Programs",
+    "url": "https://www.mediawiki.org/wiki/Outreach_programs"
+   },
+   "organizer": {
+    "quote": "Wikimedia Foundation",
+    "url": "https://www.mediawiki.org/wiki/Outreach_programs"
+   },
+   "official_url": {
+    "quote": "https://www.mediawiki.org/wiki/Outreach_programs",
+    "url": "https://www.mediawiki.org/wiki/Outreach_programs"
+   }
+  }
+ },
+ {
+  "source_id": "gssoc",
+  "programme_id": "gssoc",
+  "official_url": "https://gssoc.girlscript.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "social-summer-of-code",
+  "programme_id": "social-summer-of-code",
+  "official_url": "https://socialsummerofcode.com/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "social-winter-of-code",
+  "programme_id": "social-winter-of-code",
+  "official_url": "https://swoc.in/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Registrations close: 31 Dec 2026.",
+    "url": "https://swoc.in/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Registrations close: 31 Dec 2026.",
+    "url": "https://swoc.in/"
+   },
+   "deadline": {
+    "quote": "Registrations close: 31 Dec 2026.",
+    "url": "https://swoc.in/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "A fast, flexible Python library that generates government-designated holidays for countries worldwide.",
+    "url": "https://swoc.in/"
+   },
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "fossee-summer-fellowship",
+  "programme_id": "fossee-summer-fellowship",
+  "official_url": "https://fossee.in/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Last date to apply 28 Feb, 2017.",
+    "url": "https://fossee.in/"
+   },
+   "deadline": {
+    "quote": "Last date to apply 28 Feb, 2017.",
+    "url": "https://fossee.in/"
+   }
+  }
+ },
+ {
+  "source_id": "kwoc",
+  "programme_id": "kwoc",
+  "official_url": "https://kwoc.kossiitkgp.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Kharagpur Winter of Code is a 5-week long online program for students who are new to open source software development.",
+    "url": "https://kwoc.kossiitkgp.org/"
+   },
+   "programme_name": {
+    "quote": "Kharagpur Winter of Code",
+    "url": "https://kwoc.kossiitkgp.org/"
+   },
+   "organizer": {
+    "quote": "KOSS, IIT Kharagpur",
+    "url": "https://kwoc.kossiitkgp.org/"
+   },
+   "official_url": {
+    "quote": "https://kwoc.kossiitkgp.org/",
+    "url": "https://kwoc.kossiitkgp.org/"
+   }
+  }
+ },
+ {
+  "source_id": "devscript-woc",
+  "programme_id": "devscript-woc",
+  "official_url": "https://devscript.tech/woc/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "dwoc",
+  "programme_id": "dwoc",
+  "official_url": "https://dwoc.io/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "foss-overflow",
+  "programme_id": "foss-overflow",
+  "official_url": "https://fossoverflow.dev/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "jgec-woc",
+  "programme_id": "jgec-woc",
+  "official_url": "https://jwoc.tech/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "njack-woc",
+  "programme_id": "njack-woc",
+  "official_url": "https://njackwinterofcode.github.io/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NWoC (NJACK Winter of Code) is a program by NJACK (The Official Computer Science Club of IIT Patna) that helps students understand the paradigm of Open Source contribution and gives them real world software development experience.",
+    "url": "https://njackwinterofcode.github.io/"
+   },
+   "programme_name": {
+    "quote": "NJACK Winter of Code",
+    "url": "https://njackwinterofcode.github.io/"
+   },
+   "organizer": {
+    "quote": "NJACK, IIT Patna",
+    "url": "https://njackwinterofcode.github.io/"
+   },
+   "official_url": {
+    "quote": "https://njackwinterofcode.github.io/",
+    "url": "https://njackwinterofcode.github.io/"
+   }
+  }
+ },
+ {
+  "source_id": "opencode-iiita",
+  "programme_id": "opencode-iiita",
+  "official_url": "https://opencodeiiita.github.io/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "cross-woc",
+  "programme_id": "cross-woc",
+  "official_url": "https://crosswoc.ieeedtu.in/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "summer-of-nix",
+  "programme_id": "summer-of-nix",
+  "official_url": "https://summer.nixos.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As a participant, you will learn from \u2013 and teach \u2013 your peers about widely used programming languages, software testing, technical writing, web design, and the Nix ecosystem with its various tools.",
+    "url": "https://summer.nixos.org/"
+   },
+   "programme_name": {
+    "quote": "Summer of Nix",
+    "url": "https://summer.nixos.org/"
+   },
+   "organizer": {
+    "quote": "NixOS Foundation",
+    "url": "https://summer.nixos.org/"
+   },
+   "official_url": {
+    "quote": "https://summer.nixos.org/",
+    "url": "https://summer.nixos.org/"
+   },
+   "funding": {
+    "quote": "Residents of EU member states receive the base stipend.",
+    "url": "https://summer.nixos.org/"
+   },
+   "level": {
+    "quote": "This northern-hemisphere-summer program is designed for students and early-career professionals.",
+    "url": "https://summer.nixos.org/"
+   },
+   "eligibility": {
+    "quote": "Natural persons of legal age from anywhere in the world can apply.",
+    "url": "https://summer.nixos.org/"
+   }
+  }
+ },
+ {
+  "source_id": "ethereum-protocol-fellowship",
+  "programme_id": "ethereum-protocol-fellowship",
+  "official_url": "https://ps.ethereum.foundation/fellowship",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Explore EPF Wiki \u2197 Next cohort: applications open April 2026.",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "application": {
+    "quote": "Apply to EPF \u2197",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "application_url": {
+    "quote": "Apply to EPF \u2197",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Fellows work on real projects alongside client teams and researchers, with mentorship and a monthly stipend for selected participants.",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Ten weeks of live sessions covering execution, consensus, networking, cryptography, and the research roadmap \u2014 open to everyone, no application required.",
+    "url": "https://ps.ethereum.foundation/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "sovereign-tech-fellowship",
+  "programme_id": "sovereign-tech-fellowship",
+  "official_url": "https://www.sovereign.tech/programs/fellowship",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "We accepted applications until April 6, 2026.",
+    "url": "https://www.sovereign.tech/programs/fellowship"
+   },
+   "deadline": {
+    "quote": "We accepted applications until April 6, 2026.",
+    "url": "https://www.sovereign.tech/programs/fellowship"
+   }
+  }
+ },
+ {
+  "source_id": "sequoia-oss-fellowship",
+  "programme_id": "sequoia-oss-fellowship",
+  "official_url": "https://www.sequoiacap.com/oss",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We will take applications and accept fellows on a rolling basis.",
+    "url": "https://www.sequoiacap.com/oss"
+   },
+   "application": {
+    "quote": "Apply to be a Fellow",
+    "url": "https://sequoiacap.com/oss#apply"
+   },
+   "application_url": {
+    "quote": "Apply to be a Fellow",
+    "url": "https://sequoiacap.com/oss#apply"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "djangonaut-space",
+  "programme_id": "djangonaut-space",
+  "official_url": "https://djangonaut.space/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Djangonaut Space is a free, 8-week group mentoring program where individuals will work",
+    "url": "https://djangonaut.space/"
+   },
+   "programme_name": {
+    "quote": "Djangonaut Space",
+    "url": "https://djangonaut.space/"
+   },
+   "organizer": {
+    "quote": "Djangonaut Space",
+    "url": "https://djangonaut.space/"
+   },
+   "official_url": {
+    "quote": "https://djangonaut.space/",
+    "url": "https://djangonaut.space/"
+   }
+  }
+ },
+ {
+  "source_id": "swift-mentorship",
+  "programme_id": "swift-mentorship",
+  "official_url": "https://www.swift.org/mentorship/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Mentor Interest survey deadline: June 1st: Mentee Interest survey deadline: June 15th.",
+    "url": "https://www.swift.org/mentorship/"
+   },
+   "deadline": {
+    "quote": "Mentor Interest survey deadline: June 1st: Mentee Interest survey deadline: June 15th.",
+    "url": "https://www.swift.org/mentorship/"
+   }
+  }
+ },
+ {
+  "source_id": "kubernetes-release-shadow",
+  "programme_id": "kubernetes-release-shadow",
+  "official_url": "https://github.com/kubernetes/sig-release/blob/master/release-team/shadows.md",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As such, each Shadow who is not already an org member should apply to become one with their mentoring role lead, the Release Team Lead, and/or a Release Team Subproject Lead as their sponsors.",
+    "url": "https://github.com/kubernetes/sig-release/blob/master/release-team/shadows.md"
+   },
+   "programme_name": {
+    "quote": "Kubernetes Release Shadow Program",
+    "url": "https://github.com/kubernetes/sig-release/blob/master/release-team/shadows.md"
+   },
+   "organizer": {
+    "quote": "Kubernetes (CNCF)",
+    "url": "https://github.com/kubernetes/sig-release/blob/master/release-team/shadows.md"
+   },
+   "official_url": {
+    "quote": "https://github.com/kubernetes/sig-release/blob/master/release-team/shadows.md",
+    "url": "https://github.com/kubernetes/sig-release/blob/master/release-team/shadows.md"
+   },
+   "eligibility": {
+    "quote": "The time requirements for shadows are smaller and more flexible than they are for Role Leads.",
+    "url": "https://github.com/kubernetes/sig-release/blob/master/release-team/shadows.md"
+   }
+  }
+ },
+ {
+  "source_id": "open-source-research-experience",
+  "programme_id": "open-source-research-experience",
+  "official_url": "https://ucsc-ospo.github.io/osre/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Open Source Research Experience (OSRE) program by the Open Source Program Office (OSPO) UC Santa Cruz provides support for undergraduate and graduate students contributing to open source research efforts.",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   },
+   "programme_name": {
+    "quote": "Open Source Research Experience",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   },
+   "organizer": {
+    "quote": "UC Santa Cruz Open Source Program Office",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   },
+   "official_url": {
+    "quote": "https://ucsc-ospo.github.io/osre/",
+    "url": "https://ucsc-ospo.github.io/osre/"
+   }
+  }
+ },
+ {
+  "source_id": "sktime-mentorship",
+  "programme_id": "sktime-mentorship",
+  "official_url": "https://www.sktime.net/docs/get-involved/mentoring/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We accept applications on a rolling basis and we will be in touch with you shortly!",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/"
+   },
+   "application": {
+    "quote": "How to apply",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/#how-to-apply"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/#how-to-apply"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "european-summer-of-code",
+  "programme_id": "european-summer-of-code",
+  "official_url": "https://www.esoc.dev/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadline Applications: April 1, 2026.",
+    "url": "https://www.esoc.dev/"
+   },
+   "deadline": {
+    "quote": "Deadline Applications: April 1, 2026.",
+    "url": "https://www.esoc.dev/"
+   }
+  }
+ },
+ {
+  "source_id": "google-season-of-docs",
+  "programme_id": "google-season-of-docs",
+  "official_url": "https://developers.google.com/season-of-docs",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Google Season of Docs program has concluded after six great years.",
+    "url": "https://developers.google.com/season-of-docs"
+   },
+   "programme_name": {
+    "quote": "Google Season of Docs",
+    "url": "https://developers.google.com/season-of-docs"
+   },
+   "organizer": {
+    "quote": "Google",
+    "url": "https://developers.google.com/season-of-docs"
+   },
+   "official_url": {
+    "quote": "https://developers.google.com/season-of-docs",
+    "url": "https://developers.google.com/season-of-docs"
+   }
+  }
+ },
+ {
+  "source_id": "rails-girls-summer-of-code",
+  "programme_id": "rails-girls-summer-of-code",
+  "official_url": "https://railsgirlssummerofcode.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Rails Girls Summer of Code is a global fellowship program for women and non-binary coders.",
+    "url": "https://railsgirlssummerofcode.org/"
+   },
+   "programme_name": {
+    "quote": "Rails Girls Summer of Code",
+    "url": "https://railsgirlssummerofcode.org/"
+   },
+   "organizer": {
+    "quote": "Rails Girls Summer of Code",
+    "url": "https://railsgirlssummerofcode.org/"
+   },
+   "official_url": {
+    "quote": "https://railsgirlssummerofcode.org/",
+    "url": "https://railsgirlssummerofcode.org/"
+   },
+   "application_url": {
+    "quote": "Application Guide",
+    "url": "https://railsgirlssummerofcode.org/students/application"
+   }
+  }
+ },
+ {
+  "source_id": "fossunited-hack",
+  "programme_id": "fossunited-hack",
+  "official_url": "https://fossunited.org/hack",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Grants Grants thesis All Grantees Project Grants Event Grants Fellowships Grants Directory FLOSS/Fund.",
+    "url": "https://fossunited.org/hack"
+   },
+   "programme_name": {
+    "quote": "FOSS United Hack",
+    "url": "https://fossunited.org/hack"
+   },
+   "organizer": {
+    "quote": "FOSS United",
+    "url": "https://fossunited.org/hack"
+   },
+   "official_url": {
+    "quote": "https://fossunited.org/hack",
+    "url": "https://fossunited.org/hack"
+   }
+  }
+ },
+ {
+  "source_id": "cncf-mentoring",
+  "programme_id": "cncf-mentoring",
+  "official_url": "https://github.com/cncf/mentoring",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Cloud Native Computing Foundation (CNCF) participates in a variety of mentoring programs.",
+    "url": "https://github.com/cncf/mentoring"
+   },
+   "programme_name": {
+    "quote": "CNCF Mentoring",
+    "url": "https://github.com/cncf/mentoring"
+   },
+   "organizer": {
+    "quote": "Cloud Native Computing Foundation",
+    "url": "https://github.com/cncf/mentoring"
+   },
+   "official_url": {
+    "quote": "https://github.com/cncf/mentoring",
+    "url": "https://github.com/cncf/mentoring"
+   },
+   "eligibility": {
+    "quote": "Participation in the CNCF Mentoring Program is open to anyone who is interested in learning about cloud native technologies and contributing to open source projects in the ecosystem.",
+    "url": "https://github.com/cncf/mentoring"
+   }
+  }
+ },
+ {
+  "source_id": "apache-mentoring",
+  "programme_id": "apache-mentoring",
+  "official_url": "https://community.apache.org/mentoring/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Apache Mentoring Programme",
+    "url": "https://community.apache.org/mentoring/"
+   },
+   "organizer": {
+    "quote": "The Apache Software Foundation",
+    "url": "https://community.apache.org/mentoring/"
+   },
+   "official_url": {
+    "quote": "https://community.apache.org/mentoring/",
+    "url": "https://community.apache.org/mentoring/"
+   }
+  }
+ },
+ {
+  "source_id": "kwoc",
+  "programme_id": "kwoc",
+  "official_url": "https://kwoc.kossiitkgp.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Kharagpur Winter of Code is a 5-week long online program for students who are new to open source software development.",
+    "url": "https://kwoc.kossiitkgp.org/"
+   },
+   "programme_name": {
+    "quote": "Kharagpur Winter of Code (KWoC)",
+    "url": "https://kwoc.kossiitkgp.org/"
+   },
+   "organizer": {
+    "quote": "KOSS, IIT Kharagpur",
+    "url": "https://kwoc.kossiitkgp.org/"
+   },
+   "official_url": {
+    "quote": "https://kwoc.kossiitkgp.org/",
+    "url": "https://kwoc.kossiitkgp.org/"
+   }
+  }
+ },
+ {
+  "source_id": "c4gt",
+  "programme_id": "c4gt",
+  "official_url": "https://codeforgovtech.in/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "C4GT began in 2022 with the Dedicated Mentoring Program (DMP), where 13 contributors worked on Digital Public Goods (DPGs) projects under the guidance of experienced mentors.",
+    "url": "https://codeforgovtech.in/"
+   },
+   "programme_name": {
+    "quote": "Code for GovTech (C4GT)",
+    "url": "https://codeforgovtech.in/"
+   },
+   "organizer": {
+    "quote": "Code for GovTech",
+    "url": "https://codeforgovtech.in/"
+   },
+   "official_url": {
+    "quote": "https://codeforgovtech.in/",
+    "url": "https://codeforgovtech.in/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-app-codeforgovtech-in-46f8bd",
+  "programme_id": "open_source-hub-app-codeforgovtech-in-46f8bd",
+  "official_url": "https://app.codeforgovtech.in/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Code for GovTech (C4GT) is a unique program aimed at creating India's first active open-source community of coders that can build and contribute to global Digital Public Goods.",
+    "url": "https://app.codeforgovtech.in/"
+   },
+   "programme_name": {
+    "quote": "Code for GovTech (C4GT) \u2013 Dedicated Mentoring Program",
+    "url": "https://app.codeforgovtech.in/"
+   },
+   "organizer": {
+    "quote": "app.codeforgovtech.in",
+    "url": "https://app.codeforgovtech.in/"
+   },
+   "official_url": {
+    "quote": "https://app.codeforgovtech.in/",
+    "url": "https://app.codeforgovtech.in/"
+   },
+   "funding": {
+    "quote": "Contributors will be considered for PPIs with participating entities & receive Rs 1,00,00 as stipend.",
+    "url": "https://app.codeforgovtech.in/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-app-lfx-dev-15ec40",
+  "programme_id": "open_source-hub-app-lfx-dev-15ec40",
+  "official_url": "https://app.lfx.dev/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-changelog-lfx-dev-0086fc",
+  "programme_id": "open_source-hub-changelog-lfx-dev-0086fc",
+  "official_url": "https://changelog.lfx.dev/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-dataone-org-internships-594389",
+  "programme_id": "open_source-hub-www-dataone-org-internships-594389",
+  "official_url": "https://www.dataone.org/internships",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-dev-to-a015b1",
+  "programme_id": "open_source-hub-dev-to-a015b1",
+  "official_url": "https://dev.to/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-docs-linuxfoundation-org-lfx-mentorship-fd94c6",
+  "programme_id": "open_source-hub-docs-linuxfoundation-org-lfx-mentorship-fd94c6",
+  "official_url": "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "covers working in LFX Self Serve: your mentee or mentor profile, applications, tasks, and running a program as a Program Admin.",
+    "url": "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide"
+   },
+   "programme_name": {
+    "quote": "LFX Mentorship Apply",
+    "url": "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide"
+   },
+   "organizer": {
+    "quote": "docs.linuxfoundation.org",
+    "url": "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide"
+   },
+   "official_url": {
+    "quote": "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide",
+    "url": "https://docs.linuxfoundation.org/lfx/mentorship/mentor-guide"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-egghead-io-courses-how-to-contribute-to-an-open-source-proje-fb82cf",
+  "programme_id": "open_source-hub-egghead-io-courses-how-to-contribute-to-an-open-source-proje-fb82cf",
+  "official_url": "https://egghead.io/courses/how-to-contribute-to-an-open-source-project-on-github",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-open_source-ethereum-org-contributing-translation-program-8fb22d",
+  "programme_id": "open_source-hub-ethereum-org-contributing-translation-program-8fb22d",
+  "official_url": "https://ethereum.org/contributing/translation-program",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-fellowship-mlh-io-3522d4",
+  "programme_id": "open_source-hub-fellowship-mlh-io-3522d4",
+  "official_url": "https://fellowship.mlh.io/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-fossasia-org-internship-b1fbef",
+  "programme_id": "open_source-hub-fossasia-org-internship-b1fbef",
+  "official_url": "https://fossasia.org/internship",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-freecodecamp-org-news-the-definitive-guide-to-contributi-dd8981",
+  "programme_id": "open_source-hub-www-freecodecamp-org-news-the-definitive-guide-to-contributi-dd8981",
+  "official_url": "https://www.freecodecamp.org/news/the-definitive-guide-to-contributing-to-open-source-900d5f9f2282",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-www-gsocorganizations-dev-7a7fe2",
+  "programme_id": "open_source-hub-www-gsocorganizations-dev-7a7fe2",
+  "official_url": "https://www.gsocorganizations.dev/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-hashnode-com-n-opensource-a55755",
+  "programme_id": "open_source-hub-hashnode-com-n-opensource-a55755",
+  "official_url": "https://hashnode.com/n/opensource",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-blog-announcing-project-protostar-e1c742",
+  "programme_id": "open_source-hub-huggingface-co-blog-announcing-project-protostar-e1c742",
+  "official_url": "https://huggingface.co/blog/announcing-project-protostar",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-huggingface-co-spaces-huggan-c3d553",
+  "programme_id": "open_source-hub-huggingface-co-spaces-huggan-c3d553",
+  "official_url": "https://huggingface.co/spaces/huggan/butterfly-gan",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-julialang-org-e28e9b",
+  "programme_id": "open_source-hub-julialang-org-e28e9b",
+  "official_url": "https://julialang.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-kubestellar-io-en-programs-fc713b",
+  "programme_id": "open_source-hub-kubestellar-io-en-programs-fc713b",
+  "official_url": "https://kubestellar.io/en/programs/ifos",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-lab-codingblocks-com-boss-cd97d1",
+  "programme_id": "open_source-hub-lab-codingblocks-com-boss-cd97d1",
+  "official_url": "https://lab.codingblocks.com/boss",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-lf-decentralized-trust-mentorships-github-io-mentorship-prog-ccaa43",
+  "programme_id": "open_source-hub-lf-decentralized-trust-mentorships-github-io-mentorship-prog-ccaa43",
+  "official_url": "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/main",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "31 Mar 2026 - 11 May 2026 (applicatioin portal closes at UTC 12:00 PM) mentee application period on LFX Mentorship.",
+    "url": "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/main"
+   },
+   "deadline": {
+    "quote": "31 Mar 2026 - 11 May 2026 (applicatioin portal closes at UTC 12:00 PM) mentee application period on LFX Mentorship.",
+    "url": "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/main"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-www-microsoft-com-en-us-research-1513c4",
+  "programme_id": "open_source-hub-www-microsoft-com-en-us-research-1513c4",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "RL Open-Source Fest is a global online program focused on introducing students to open-source reinforcement learning programs and software development while working alongside researchers, data scientists, and engineers on the Real World Reinforcement Learning team at Microsoft Research NYC.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest"
+   },
+   "programme_name": {
+    "quote": "Microsoft Reinforcement Learning Open Source Fest",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest"
+   },
+   "organizer": {
+    "quote": "microsoft.com",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest"
+   },
+   "funding": {
+    "quote": "Accepted students will receive a $10,000 USD stipend, or equivalent in local currency.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest"
+   },
+   "level": {
+    "quote": "To be eligible for the program, students must be enrolled in or accepted into an accredited institution including colleges, universities, Master programs, PhD programs, and undergraduate programs.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest"
+   },
+   "eligibility": {
+    "quote": "To be eligible for the program, students must be enrolled in or accepted into an accredited institution including colleges, universities, Master programs, PhD programs, and undergraduate programs.",
+    "url": "https://www.microsoft.com/en-us/research/academic-program/rl-open-source-fest"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-www-millenniumfellows-org-702885",
+  "programme_id": "open_source-hub-www-millenniumfellows-org-702885",
+  "official_url": "https://www.millenniumfellows.org/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-numfocus-org-programs-john-hunter-technology-fellowship-565dfe",
+  "programme_id": "open_source-hub-numfocus-org-programs-john-hunter-technology-fellowship-565dfe",
+  "official_url": "https://numfocus.org/programs/john-hunter-technology-fellowship",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-old-dataone-org-internships-b8a204",
+  "programme_id": "open_source-hub-old-dataone-org-internships-b8a204",
+  "official_url": "https://old.dataone.org/internships",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-openmainframeproject-org-all-projects-mentorship-program-0d9497",
+  "programme_id": "open_source-hub-www-openmainframeproject-org-all-projects-mentorship-program-0d9497",
+  "official_url": "https://www.openmainframeproject.org/all-projects/mentorship-program",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through the Open Mainframe Project Mentorship Program, mentees will be able to....",
+    "url": "https://www.openmainframeproject.org/all-projects/mentorship-program"
+   },
+   "programme_name": {
+    "quote": "Open Mainframe Project Mentorship Program",
+    "url": "https://www.openmainframeproject.org/all-projects/mentorship-program"
+   },
+   "organizer": {
+    "quote": "openmainframeproject.org",
+    "url": "https://www.openmainframeproject.org/all-projects/mentorship-program"
+   },
+   "official_url": {
+    "quote": "https://www.openmainframeproject.org/all-projects/mentorship-program",
+    "url": "https://www.openmainframeproject.org/all-projects/mentorship-program"
+   },
+   "funding": {
+    "quote": "The Open Mainframe Project provides a stipend for selected mentees.",
+    "url": "https://www.openmainframeproject.org/all-projects/mentorship-program"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-www-openmainframeproject-org-projects-internship-program-aff82f",
+  "programme_id": "open_source-hub-www-openmainframeproject-org-projects-internship-program-aff82f",
+  "official_url": "https://www.openmainframeproject.org/projects/internship-program",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-opensource-guide-720aa7",
+  "programme_id": "open_source-hub-opensource-guide-720aa7",
+  "official_url": "https://opensource.guide/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-open_source-opensource-guide-how-to-contribute-f4b61b",
+  "programme_id": "open_source-hub-opensource-guide-how-to-contribute-f4b61b",
+  "official_url": "https://opensource.guide/how-to-contribute",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-apply-0526f7",
+  "programme_id": "open_source-hub-www-outreachy-org-apply-0526f7",
+  "official_url": "https://www.outreachy.org/apply",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-apply-project-selection-7f614e",
+  "programme_id": "open_source-hub-www-outreachy-org-apply-project-selection-7f614e",
+  "official_url": "https://www.outreachy.org/apply/project-selection",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-blog-f1f3ba",
+  "programme_id": "open_source-hub-www-outreachy-org-blog-f1f3ba",
+  "official_url": "https://www.outreachy.org/blog",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-communities-cfp-5297a8",
+  "programme_id": "open_source-hub-www-outreachy-org-communities-cfp-5297a8",
+  "official_url": "https://www.outreachy.org/communities/cfp",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-outreachy-org-contact-contact-us-c0e14f",
+  "programme_id": "open_source-hub-www-outreachy-org-contact-contact-us-c0e14f",
+  "official_url": "https://www.outreachy.org/contact/contact-us",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-owasp-org-index-php-gsoc2019-ideas-33451c",
+  "programme_id": "open_source-hub-www-owasp-org-index-php-gsoc2019-ideas-33451c",
+  "official_url": "https://www.owasp.org/index.php/GSoC2019_Ideas",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-www-primary-vc-firstedition-posts-4febc4",
+  "programme_id": "open_source-hub-www-primary-vc-firstedition-posts-4febc4",
+  "official_url": "https://www.primary.vc/firstedition/posts/cohort-four-primary-nyc-founders-fellowship-open-source",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-open_source-www-python-org-psf-grants-c7a04a",
+  "programme_id": "open_source-hub-www-python-org-psf-grants-c7a04a",
+  "official_url": "https://www.python.org/psf/grants",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-rada-re-r-rsoc-html-6c8b2d",
+  "programme_id": "open_source-hub-rada-re-r-rsoc-html-6c8b2d",
+  "official_url": "http://rada.re/r/rsoc.html",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-open_source-sigmm-org-resources-software-bdaa1a",
+  "programme_id": "open_source-hub-sigmm-org-resources-software-bdaa1a",
+  "official_url": "http://sigmm.org/Resources/software/ossc",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Submitted by Anonymous on April 6, 2011 - 03:03.",
+    "url": "http://sigmm.org/Resources/software/ossc"
+   },
+   "deadline": {
+    "quote": "Submitted by Anonymous on April 6, 2011 - 03:03.",
+    "url": "http://sigmm.org/Resources/software/ossc"
+   }
+  }
+ },
+ {
+  "source_id": "hub-open_source-www-sktime-net-en-latest-522dc3",
+  "programme_id": "open_source-hub-www-sktime-net-en-latest-522dc3",
+  "official_url": "https://www.sktime.net/en/latest/get_involved/mentoring.html",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We accept applications on a rolling basis and we will be in touch with you shortly!",
+    "url": "https://www.sktime.net/en/latest/get_involved/mentoring.html"
+   },
+   "application": {
+    "quote": "How to apply",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/#how-to-apply"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://www.sktime.net/docs/get-involved/mentoring/#how-to-apply"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-open_source-stackoverflow-com-questions-tagged-12e2fa",
+  "programme_id": "open_source-hub-stackoverflow-com-questions-tagged-12e2fa",
+  "official_url": "https://stackoverflow.com/questions/tagged/open-source",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-summerofcode-withgoogle-com-how-it-works-a6dffc",
+  "programme_id": "open_source-hub-summerofcode-withgoogle-com-how-it-works-a6dffc",
+  "official_url": "https://summerofcode.withgoogle.com/how-it-works",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-supabase-com-open-source-contributing-d1c08c",
+  "programme_id": "open_source-hub-supabase-com-open-source-contributing-d1c08c",
+  "official_url": "https://supabase.com/open-source/contributing/supasquad",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-taione-org-fellowship-about-e2c2d9",
+  "programme_id": "open_source-hub-taione-org-fellowship-about-e2c2d9",
+  "official_url": "https://taione.org/fellowship/about",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-open_source-tanbirramim-github-io-open-source-radar-1fcad5",
+  "programme_id": "open_source-hub-tanbirramim-github-io-open-source-radar-1fcad5",
+  "official_url": "https://tanbirramim.github.io/open-source-radar",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-open_source-wiki-hyperledger-org-display-intern-062377",
+  "programme_id": "open_source-hub-wiki-hyperledger-org-display-intern-062377",
+  "official_url": "https://wiki.hyperledger.org/display/INTERN/How+to+Apply",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-open_source-wiki-hyperledger-org-display-intern-7fe0f6",
+  "programme_id": "open_source-hub-wiki-hyperledger-org-display-intern-7fe0f6",
+  "official_url": "https://wiki.hyperledger.org/display/INTERN/Hyperledger+Mentorship+Program",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-open_source-wiki-lfnetworking-org-display-ln-58c738",
+  "programme_id": "open_source-hub-wiki-lfnetworking-org-display-ln-58c738",
+  "official_url": "https://wiki.lfnetworking.org/display/LN/LFN+Mentorship+Program",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-open_source-yashisrani-github-io-list-of-opensource-programs-6ca97d",
+  "programme_id": "open_source-hub-yashisrani-github-io-list-of-opensource-programs-6ca97d",
+  "official_url": "https://yashisrani.github.io/List-of-OpenSource-Programs",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Open source programs and internships for 2026.",
+    "url": "https://yashisrani.github.io/List-of-OpenSource-Programs"
+   },
+   "programme_name": {
+    "quote": "Open source programs and internships for 2026",
+    "url": "https://yashisrani.github.io/List-of-OpenSource-Programs"
+   },
+   "organizer": {
+    "quote": "yashisrani.github.io",
+    "url": "https://yashisrani.github.io/List-of-OpenSource-Programs"
+   },
+   "official_url": {
+    "quote": "https://yashisrani.github.io/List-of-OpenSource-Programs",
+    "url": "https://yashisrani.github.io/List-of-OpenSource-Programs"
+   }
+  }
+ },
+ {
+  "source_id": "find-open_source-community-apache-org-866416",
+  "programme_id": "open_source-find-community-apache-org-866416",
+  "official_url": "https://community.apache.org/gsoc/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "2026-03-16: GSoC contributor application period begins.",
+    "url": "https://community.apache.org/gsoc/"
+   },
+   "deadline": {
+    "quote": "2026-03-16: GSoC contributor application period begins.",
+    "url": "https://community.apache.org/gsoc/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-open_source-gssoc-girlscript-tech-cc02db",
+  "programme_id": "open_source-bench-gssoc-girlscript-tech-cc02db",
+  "official_url": "https://gssoc.girlscript.tech/",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "bench-open_source-www-mediawiki-org-29a734",
+  "programme_id": "open_source-bench-www-mediawiki-org-29a734",
+  "official_url": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Often, the program will be a mix of free hacking time and self-organized \u201cunconference\u201d sessions.",
+    "url": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon"
+   },
+   "programme_name": {
+    "quote": "Wikimedia Hackathon",
+    "url": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon"
+   },
+   "organizer": {
+    "quote": "Wikimedia Foundation",
+    "url": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon"
+   },
+   "official_url": {
+    "quote": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon",
+    "url": "https://www.mediawiki.org/wiki/Wikimedia_Hackathon"
+   }
+  }
+ },
+ {
+  "source_id": "open_source-list-hub-fossunited-grants-foss-united-grants-thesis-a04945a1",
+  "programme_id": "open_source-list-hub-fossunited-grants-foss-united-grants-thesis-a04945a1",
+  "official_url": "https://www.fossunited.org/grants/thesis",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The FOSS United grants program aims to provide financial support to FOSS projects and events all over India.",
+    "url": "https://www.fossunited.org/grants/thesis"
+   },
+   "programme_name": {
+    "quote": "FOSS United: Grants Thesis",
+    "url": "https://www.fossunited.org/grants/thesis"
+   },
+   "organizer": {
+    "quote": "FOSS United",
+    "url": "https://www.fossunited.org/grants/thesis"
+   },
+   "official_url": {
+    "quote": "https://www.fossunited.org/grants/thesis",
+    "url": "https://www.fossunited.org/grants/thesis"
+   }
+  }
+ },
+ {
+  "source_id": "open_source-list-hub-fossunited-grants-foss-united-project-grants-0cea531a",
+  "programme_id": "open_source-list-hub-fossunited-grants-foss-united-project-grants-0cea531a",
+  "official_url": "https://www.fossunited.org/grants/projects",
+  "checked_at": "2026-12-22T15:29:19+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Grants Grants thesis All Grantees Project Grants Event Grants Fellowships Grants Directory FLOSS/Fund.",
+    "url": "https://www.fossunited.org/grants/projects"
+   },
+   "programme_name": {
+    "quote": "FOSS United: Project Grants",
+    "url": "https://www.fossunited.org/grants/projects"
+   },
+   "organizer": {
+    "quote": "FOSS United",
+    "url": "https://www.fossunited.org/grants/projects"
+   },
+   "official_url": {
+    "quote": "https://www.fossunited.org/grants/projects",
+    "url": "https://www.fossunited.org/grants/projects"
+   }
+  }
  }
 ]

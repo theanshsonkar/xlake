@@ -73,13 +73,20 @@
  },
  "hacktoberfest": {
   "outcome": "not_found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-22"
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "hyperledger-mentorship": {
   "outcome": "not_found",
   "checked_on": "2026-12-13",
   "retry_after": "2026-12-27",
+  "method": 2
+ },
+ "igalia-coding-experience": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "julia-summer-of-code": {
