@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import job_scope  # noqa: E402
 from pipeline import admit_boards
 
 
@@ -48,43 +49,54 @@ class AdmitCapAndFilterTest(unittest.TestCase):
         mapping = {("lever", t): {"count": 1, "postings": _posts("Software Intern")}
                    for t in toks}
         res, v = self._run({"lever": toks}, mapping, max_admit=2,
-                           require_early_career=True)
+                           require_tech_posting=True)
         self.assertEqual(len(res["admit_entries"]), 2)
         self.assertEqual(len(v.calls), 2)
 
     def test_non_early_career_not_admitted(self):
         mapping = {("lever", "x"): {"count": 1, "postings": _posts("Senior Associate, Tax")}}
-        res, _ = self._run({"lever": ["x"]}, mapping, require_early_career=True)
+        res, _ = self._run({"lever": ["x"]}, mapping, require_tech_posting=True)
         self.assertEqual(res["admit_entries"], [])
-        self.assertEqual(res["report"]["lever"]["no_tech_early_career"], 1)
+        self.assertEqual(res["report"]["lever"]["no_served_tech_posting"], 1)
         self.assertEqual(res["review_rows"], [])
 
     def test_non_tech_early_career_not_admitted(self):
         mapping = {("lever", "x"): {"count": 2, "postings": _posts("Sales Intern", "Marketing Intern")}}
-        res, _ = self._run({"lever": ["x"]}, mapping, require_early_career=True)
+        res, _ = self._run({"lever": ["x"]}, mapping, require_tech_posting=True)
         self.assertEqual(res["admit_entries"], [])
-        self.assertEqual(res["report"]["lever"]["no_tech_early_career"], 1)
+        self.assertEqual(res["report"]["lever"]["no_served_tech_posting"], 1)
 
     def test_one_tech_early_career_posting_is_enough(self):
         mapping = {("lever", "x"): {"count": 2, "postings": _posts("Sales Intern", "Software Engineer Intern")}}
-        res, _ = self._run({"lever": ["x"]}, mapping, require_early_career=True)
+        res, _ = self._run({"lever": ["x"]}, mapping, require_tech_posting=True)
         self.assertEqual(len(res["admit_entries"]), 1)
 
     def test_early_career_admitted(self):
         mapping = {("lever", "y"): {"count": 2,
                                     "postings": _posts("Staff Engineer", "Graduate Software Engineer")}}
-        res, _ = self._run({"lever": ["y"]}, mapping, require_early_career=True)
+        res, _ = self._run({"lever": ["y"]}, mapping, require_tech_posting=True)
         self.assertEqual(len(res["admit_entries"]), 1)
 
+
+    def test_a_senior_tech_posting_is_enough_only_when_the_rollout_serves_it(self):
+        mapping = {("lever", "s"): {"count": 1, "postings": _posts("Senior Backend Engineer")},
+                   ("lever", "u"): {"count": 1, "postings": _posts("Backend Engineer")},
+                   ("lever", "n"): {"count": 1, "postings": _posts("Senior Account Executive")}}
+        with job_scope.using(job_scope.load()):
+            res, _ = self._run({"lever": ["s", "u", "n"]}, mapping, require_tech_posting=True)
+        self.assertEqual({e["token"] for e in res["admit_entries"]}, {"s", "u"})
+        with job_scope.using(job_scope.OFF):
+            res, _ = self._run({"lever": ["s", "u"]}, mapping, require_tech_posting=True)
+        self.assertEqual(res["admit_entries"], [])
 
     def test_max_checks_caps_verifications_and_rotates(self):
         toks = ["a", "b", "c", "d"]
         mapping = {("lever", t): {"count": 1, "postings": _posts("Software Intern")}
                    for t in toks}
-        _, v = self._run({"lever": toks}, mapping, max_checks=2, require_early_career=True)
+        _, v = self._run({"lever": toks}, mapping, max_checks=2, require_tech_posting=True)
         self.assertEqual([t for _, t in v.calls], ["a", "b"])
         _, v = self._run({"lever": toks}, mapping, max_checks=2, check_offset=2,
-                         require_early_career=True)
+                         require_tech_posting=True)
         self.assertEqual([t for _, t in v.calls], ["c", "d"])
 
     def test_time_budget_defers_the_rest_per_platform(self):
@@ -92,7 +104,7 @@ class AdmitCapAndFilterTest(unittest.TestCase):
         mapping = {(p, t): {"count": 1, "postings": _posts("Software Intern")}
                    for p in ("lever", "ashby") for t in toks}
         ticks = iter(range(100))  # each clock() call advances one second
-        res, v = self._run({"lever": toks, "ashby": toks}, mapping, require_early_career=True,
+        res, v = self._run({"lever": toks, "ashby": toks}, mapping, require_tech_posting=True,
                            max_seconds_per_platform=3, clock=lambda: next(ticks))
         # Every platform gets its own budget: both are checked, neither to the end.
         for platform in ("ashby", "lever"):
@@ -104,11 +116,11 @@ class AdmitCapAndFilterTest(unittest.TestCase):
         import tempfile
         mapping = {("lever", "x"): {"count": 1, "postings": _posts("Senior Associate")},
                    ("lever", "z"): {"error": "http_404"}}
-        res, _ = self._run({"lever": ["x", "z"]}, mapping, require_early_career=True)
+        res, _ = self._run({"lever": ["x", "z"]}, mapping, require_tech_posting=True)
         path = os.path.join(tempfile.mkdtemp(), "summary.md")
         admit_boards.write_step_summary(res, "WRITE", path)
         text = open(path).read()
-        self.assertIn("no_tech_early_career=1", text)
+        self.assertIn("no_served_tech_posting=1", text)
         self.assertIn("dead=1", text)
 
 

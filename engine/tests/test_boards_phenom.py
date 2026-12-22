@@ -340,7 +340,7 @@ class AdmissionTest(unittest.TestCase):
             calls.append(token)
             return _phenom_result(token, [WD_APPLY], ["Software Engineering Intern"])
         res = admit_boards.run_admission({"phenom": [TOKEN]}, registry, list_board_fn=lb,
-                                         require_early_career=True)
+                                         require_tech_posting=True)
         self.assertEqual(res["admit_entries"], [])
         self.assertEqual(res["report"]["phenom"]["covered"], 1)
 
@@ -349,7 +349,7 @@ class AdmissionTest(unittest.TestCase):
         board = "acme.wd5.myworkdayjobs.com|acme|acme_careers"
         registry = [{"platform": "workday", "token": board, "company": "Acme Corp"}]
         res = admit_boards.run_admission(
-            {"phenom": [TOKEN]}, registry, require_early_career=True,
+            {"phenom": [TOKEN]}, registry, require_tech_posting=True,
             list_board_fn=lambda p, t: _phenom_result(t, [WD_APPLY], ["Senior Director"] * 300),
             access={"workday:" + board: "blocked"})
         [entry] = res["admit_entries"]
@@ -406,7 +406,7 @@ class AdmissionTest(unittest.TestCase):
         res = admit_boards.run_admission(
             {"phenom": [TOKEN]}, [],
             list_board_fn=lambda p, t: _phenom_result(t, [WD_APPLY], ["Graduate Engineer Trainee"]),
-            require_early_career=True)
+            require_tech_posting=True)
         [entry] = res["admit_entries"]
         self.assertEqual(entry["fronts"], ["workday:acme.wd5.myworkdayjobs.com|acme|Acme_Careers"])
 
@@ -414,9 +414,9 @@ class AdmissionTest(unittest.TestCase):
         res = admit_boards.run_admission(
             {"phenom": [TOKEN]}, [],
             list_board_fn=lambda p, t: _phenom_result(t, [], ["Senior Director, Finance"]),
-            require_early_career=True)
+            require_tech_posting=True)
         self.assertEqual(res["admit_entries"], [])
-        self.assertEqual(res["report"]["phenom"]["no_tech_early_career"], 1)
+        self.assertEqual(res["report"]["phenom"]["no_served_tech_posting"], 1)
 
     def test_board_already_read_through_a_registered_front_is_not_checked(self):
         registry = [{"platform": "phenom", "token": TOKEN,

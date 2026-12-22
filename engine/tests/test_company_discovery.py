@@ -464,7 +464,7 @@ class TestAdmissionRateLimits(unittest.TestCase):
                                    status=status, postings=posts)
 
         out = admit_boards.run_admission({"workday": tokens}, [], list_board_fn=verify,
-                                         require_early_career=True, refused_fn=lambda p: None)
+                                         require_tech_posting=True, refused_fn=lambda p: None)
         return calls, out["report"]["workday"], out
 
     def test_429_defers_only_that_cluster(self):
@@ -524,7 +524,7 @@ class TestAdmitHints(unittest.TestCase):
             return self._verifier(p, t)
 
         out = admit_boards.run_admission(caches, [], list_board_fn=verify, max_checks=1,
-                                         check_offset=1, require_early_career=True,
+                                         check_offset=1, require_tech_posting=True,
                                          refused_fn=lambda p: None, hints=hints)
         self.assertEqual(calls, ["zepto"])  # the hinted board is checked before the window
         e = out["admit_entries"][0]
@@ -540,10 +540,10 @@ class TestAdmitHints(unittest.TestCase):
             return SimpleNamespace(platform=p, token=t, count=1, error=None, postings=posts)
 
         out = admit_boards.run_admission({"lever": ["zepto"]}, [], list_board_fn=verify,
-                                         require_early_career=True, refused_fn=lambda p: None,
+                                         require_tech_posting=True, refused_fn=lambda p: None,
                                          hints=hints)
         self.assertEqual(out["admit_entries"], [])
-        self.assertEqual(out["report"]["lever"]["no_tech_early_career"], 1)
+        self.assertEqual(out["report"]["lever"]["no_served_tech_posting"], 1)
 
 
 if __name__ == "__main__":

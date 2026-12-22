@@ -28,7 +28,7 @@ if _ENGINE_ROOT not in sys.path:
 
 from adapters import boards as _boards  # noqa: E402
 from adapters.boards import list_board  # noqa: E402
-from core import jobmeta, roles  # noqa: E402
+from core import job_scope, jobmeta, roles  # noqa: E402
 from pipeline import board_names  # noqa: E402
 
 PLATFORM_POLICY = {
@@ -226,6 +226,18 @@ def is_tech_early_career_posting(p):
     return roles.family_of(title, dept) in tech_families()
 
 
+def is_served_tech_posting(p):
+    """A tech posting the lake serves: an early-career one, or one of the rollout's families whose
+    level is unstated or in the rollout (config/job_levels.json). With the rollout off, early career only."""
+    if is_tech_early_career_posting(p):
+        return True
+    scope = job_scope.current()
+    title = getattr(p, "title", "") or ""
+    if not scope.levels or roles.named_family(title) not in scope.families:
+        return False
+    return roles.level_of(title) is None or job_scope.admits_title(title)
+
+
 OUTLIER_COUNT = 200
 AGENCY_PATTERNS = (
     "agency", "staffing", "recruit", "manpower",
@@ -317,7 +329,7 @@ def _read_clean(res):
 
 def run_admission(caches, registry, list_board_fn=list_board,
                   policy=PLATFORM_POLICY, outlier=OUTLIER_COUNT,
-                  rejected=None, max_admit=None, require_early_career=False,
+                  rejected=None, max_admit=None, require_tech_posting=False,
                   max_checks=None, check_offset=0, refused_fn=platform_refusal,
                   max_consecutive_failures=MAX_CONSECUTIVE_FAILURES, hints=None,
                   max_seconds_per_platform=None, clock=time.monotonic,
@@ -381,7 +393,7 @@ def run_admission(caches, registry, list_board_fn=list_board,
             "verified": 0, "empty": 0, "dead": 0,
             "blocked": 0, "failed": 0, "deferred": 0,
             "admit": 0, "flagged": 0, "pending": 0,
-            "no_tech_early_career": 0, "covered": 0,
+            "no_served_tech_posting": 0, "covered": 0,
             "replaces_blocked": 0, "front_not_clean": 0,
         }
 
@@ -492,9 +504,9 @@ def run_admission(caches, registry, list_board_fn=list_board,
                                        "count": count, "location": "",
                                        "replaces": replaced})
                     continue
-                if require_early_career and not any(
-                        is_tech_early_career_posting(p) for p in postings):
-                    r["no_tech_early_career"] += 1
+                if require_tech_posting and not any(
+                        is_served_tech_posting(p) for p in postings):
+                    r["no_served_tech_posting"] += 1
                     continue
                 # The name the board states for its employer, else the token.
                 stated = jobmeta.real_company(
@@ -546,23 +558,23 @@ def write_step_summary(result, mode, path=None):
         return
     rep = result["report"]
     lines = ["### Board admission ({})".format(mode), "",
-             "| platform | candidates | new | checked-ok | admitted | dead | blocked | failed | deferred | empty | no tech early-career | flagged |",
+             "| platform | candidates | new | checked-ok | admitted | dead | blocked | failed | deferred | empty | no served tech posting | flagged |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     tot = collections.Counter()
     for p, r in rep.items():
         new = r["read"] - r["deduped"]
         lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
             p, r["read"], new, r["verified"], r["admit"], r["dead"], r["blocked"],
-            r["failed"], r["deferred"], r["empty"], r["no_tech_early_career"], r["flagged"]))
+            r["failed"], r["deferred"], r["empty"], r["no_served_tech_posting"], r["flagged"]))
         for k, v in (("read", r["read"]), ("new", new), ("admit", r["admit"]),
                      ("dead", r["dead"]), ("blocked", r["blocked"]),
                      ("failed", r["failed"]), ("deferred", r["deferred"]),
                      ("empty", r["empty"]),
-                     ("no_tech_early_career", r["no_tech_early_career"]), ("flagged", r["flagged"]),
+                     ("no_served_tech_posting", r["no_served_tech_posting"]), ("flagged", r["flagged"]),
                      ("covered", r.get("covered", 0))):
             tot[k] += v
     lines += ["", "candidates={read} new={new} admitted={admit}; rejected: dead={dead} "
-              "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_tech_early_career={no_tech_early_career} flagged_for_review={flagged} "
+              "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_served_tech_posting={no_served_tech_posting} flagged_for_review={flagged} "
               "covered_by_registered_board={covered}".format(**tot), ""]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
@@ -1191,7 +1203,7 @@ def main(argv=None):
     result = run_admission(caches, registry, list_board_fn=list_board,
                            access=access, fronts_fn=link_fronts.front_evidence,
                            rejected=rejected_keys, max_admit=args.max_admit,
-                           require_early_career=True,
+                           require_tech_posting=True,
                            max_checks=args.max_checks, check_offset=args.check_offset,
                            max_seconds_per_platform=args.max_seconds_per_platform,
                            hints=hints)
@@ -1214,14 +1226,14 @@ def main(argv=None):
 
     tot = {k: sum(r[k] for r in rep.values())
            for k in ("verified", "empty", "dead", "blocked", "failed", "deferred",
-                     "no_tech_early_career", "flagged", "covered", "replaces_blocked",
+                     "no_served_tech_posting", "flagged", "covered", "replaces_blocked",
                      "front_not_clean")}
     print("admission: admitted={} verified={} empty={} dead={} blocked={} failed={} "
-          "deferred={} no_tech_early_career={} flagged={} covered_by_registered_board={} "
+          "deferred={} no_served_tech_posting={} flagged={} covered_by_registered_board={} "
           "replaces_blocked_board={} front_not_clean={} per_platform={}".format(
               len(result["admit_entries"]), tot["verified"], tot["empty"],
               tot["dead"], tot["blocked"], tot["failed"], tot["deferred"],
-              tot["no_tech_early_career"], tot["flagged"], tot["covered"],
+              tot["no_served_tech_posting"], tot["flagged"], tot["covered"],
               tot["replaces_blocked"], tot["front_not_clean"],
               {p: r["admit"] for p, r in rep.items()}))
     print()

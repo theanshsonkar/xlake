@@ -36127,17 +36127,6 @@
  },
  {
   "platform": "ashby",
-  "token": "Pear-VC",
-  "company": "Pear VC",
-  "segment": "unclassified",
-  "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/Pear-VC (company-list:yc via https://www.spurtest.com/careers, verified 110 live jobs)",
-  "company_domain": "spurtest.com",
-  "name_source": "ashby-board-title",
-  "name_checked": "2026-12-22"
- },
- {
-  "platform": "ashby",
   "token": "anthrogen",
   "company": "Anthrogen",
   "segment": "unclassified",
@@ -38686,5 +38675,77 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 93 live jobs)"
+ },
+ {
+  "platform": "ashby",
+  "token": "comena",
+  "company": "Comena",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.ashbyhq.com/comena (company-list:yc via https://jobs.ashbyhq.com/comena, verified 8 live jobs)",
+  "company_domain": "comena.ai"
+ },
+ {
+  "platform": "ashby",
+  "token": "complif",
+  "company": "Complif",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.ashbyhq.com/complif (company-list:yc via https://jobs.ashbyhq.com/complif, verified 7 live jobs)",
+  "company_domain": "complif.com"
+ },
+ {
+  "platform": "ashby",
+  "token": "escape",
+  "company": "Escape",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.ashbyhq.com/escape (company-list:yc via https://escape.tech/careers, verified 8 live jobs)",
+  "company_domain": "escape.tech"
+ },
+ {
+  "platform": "ashby",
+  "token": "fours",
+  "company": "Fours",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.ashbyhq.com/fours (company-list:yc via https://www.fours.com/careers/, verified 6 live jobs)",
+  "company_domain": "fours.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "bitmovin",
+  "company": "Bitmovin",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/bitmovin (company-list:yc via https://bitmovin.com/careers/8972349002?gh_jid=8972349002, verified 10 live jobs)",
+  "company_domain": "bitmovin.com"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "orbitaloperations",
+  "company": "Orbital Operations",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/orbitaloperations (company-list:yc via https://orbitalops.tech/careers, verified 5 live jobs)",
+  "company_domain": "orbitalops.tech"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "saltsecurity",
+  "company": "Salt Security",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "job-boards.greenhouse.io/saltsecurity (company-list:yc via https://salt.security/careers, verified 13 live jobs)",
+  "company_domain": "salt.security"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "shekelmobility",
+  "company": "Shekel Mobility",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://shekelmobility.zohorecruit.com/jobs/Careers (company-list:yc via https://www.shekelmobility.com/ng/careers, verified 7 live jobs)",
+  "company_domain": "shekelmobility.com"
  }
 ]

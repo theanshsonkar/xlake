@@ -172,7 +172,7 @@ class Registration(unittest.TestCase):
         r.extra["company_display_name"] = "Acme Labs"
         r.postings = [boards.Posting("breezy", "acme", "1", "Software Engineer Intern")]
         out = admit_boards.run_admission({"breezy": ["acme"]}, [], list_board_fn=lambda p, t: r,
-                                         require_early_career=True)
+                                         require_tech_posting=True)
         self.assertEqual(out["admit_entries"][0]["company"], "Acme Labs")
 
 
