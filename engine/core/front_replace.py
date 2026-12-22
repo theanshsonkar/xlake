@@ -20,6 +20,12 @@ rows replace the board's old rows:
         the two sites provably number jobs the same way.
     Every other stale row stays served as recheck_due.
 
+The same read confirms (``present``) a blocked board's row whose requisition the careers
+site lists: the row is open again with the read's time as ``last_seen`` and keeps its
+identity, so the job keeps serving under the id it already had (the careers site's own
+copy of it is its duplicate, ``core.dedupe``). Under the same conditions as above, except
+that a listed requisition needs no complete read.
+
 A front read record (``record``) is what the career site's shard tells the board's
 shard: the front, the boards it fronts, when it was read, which scopes it read
 completely and every requisition it listed in them (all postings, kept or not). Records
@@ -57,7 +63,7 @@ def record(front: str, fronts: Sequence[str], read_at: str, coverage: Iterable[s
     """The serialisable record of one front read, None when it covered nothing.
     ``postings``: the read's postings (``meta['requisition']``, ``meta['read_scopes']``)."""
     covered = frozenset(coverage or ())
-    if not covered or not fronts:
+    if not fronts:
         return None
     reqs: Set[str] = set()
     for p in postings:
@@ -66,8 +72,10 @@ def record(front: str, fronts: Sequence[str], read_at: str, coverage: Iterable[s
         if not req:
             continue
         scopes = set(read_scope.merge(meta.get("read_scopes"), None))
-        if read_scope.WHOLE in covered or not scopes or scopes & covered:
+        if not covered or read_scope.WHOLE in covered or not scopes or scopes & covered:
             reqs.add(req)
+    if not covered and not reqs:
+        return None
     return {"front": front, "fronts": sorted({f.lower() for f in fronts}), "read_at": read_at,
             "scopes": sorted(covered), "requisitions": sorted(reqs)}
 
@@ -118,13 +126,12 @@ def _board(row: Mapping) -> str:
     return "{}:{}".format(row.get("platform"), row.get("token") or "").lower()
 
 
-def absent(rows: Sequence[Dict], reads: Mapping[str, List[FrontRead]],
-           blocked: Set[Tuple[str, str]], requisition_of) -> Dict[int, FrontRead]:
-    """``{id(row): the front read that shows it is gone}`` for rows the rule closes.
-    ``rows``: candidate rows (the caller passes only rows the sweep may judge);
-    ``requisition_of``: row -> requisition ('' when unknown; ``core.dedupe``)."""
+def _candidates(rows: Sequence[Dict], reads: Mapping[str, List[FrontRead]],
+                blocked: Set[Tuple[str, str]], requisition_of):
+    """``(row, requisition, read)`` for every row of a blocked, fronted board and every
+    read newer than the row whose numbering it provably shares (``MIN_MATCHED``)."""
     if not reads or not blocked:
-        return {}
+        return
     blocked_keys = {"{}:{}".format(p, t or "").lower() for p, t in blocked}
     # Requisitions of each board's rows, to prove the two sites share a numbering.
     board_reqs: Dict[str, Set[str]] = {}
@@ -134,7 +141,6 @@ def absent(rows: Sequence[Dict], reads: Mapping[str, List[FrontRead]],
             req = _req(requisition_of(r))
             if req:
                 board_reqs.setdefault(b, set()).add(req)
-    out: Dict[int, FrontRead] = {}
     for r in rows:
         b = _board(r)
         if b not in blocked_keys or b not in reads:
@@ -146,11 +152,31 @@ def absent(rows: Sequence[Dict], reads: Mapping[str, List[FrontRead]],
         for fr in reads[b]:
             if len(board_reqs.get(b, set()) & fr.requisitions) < MIN_MATCHED:
                 continue
-            if req in fr.requisitions or not (seen and seen < fr.read_at):
-                continue
-            if read_scope.judged(r, fr.scopes):
-                out[id(r)] = fr
-                break
+            if seen and seen < fr.read_at:
+                yield r, req, fr
+
+
+def present(rows: Sequence[Dict], reads: Mapping[str, List[FrontRead]],
+            blocked: Set[Tuple[str, str]], requisition_of) -> Dict[int, FrontRead]:
+    """``{id(row): the newest front read that lists it}`` for rows the rule confirms."""
+    out: Dict[int, FrontRead] = {}
+    for r, req, fr in _candidates(rows, reads, blocked, requisition_of):
+        if req in fr.requisitions and (id(r) not in out or fr.read_at > out[id(r)].read_at):
+            out[id(r)] = fr
+    return out
+
+
+def absent(rows: Sequence[Dict], reads: Mapping[str, List[FrontRead]],
+           blocked: Set[Tuple[str, str]], requisition_of) -> Dict[int, FrontRead]:
+    """``{id(row): the front read that shows it is gone}`` for rows the rule closes: no
+    newer front read lists it and one covered its country completely. ``rows``: candidate
+    rows (the caller passes only rows the sweep may judge); ``requisition_of``: row ->
+    requisition ('' when unknown; ``core.dedupe``)."""
+    listed = present(rows, reads, blocked, requisition_of)
+    out: Dict[int, FrontRead] = {}
+    for r, _req_, fr in _candidates(rows, reads, blocked, requisition_of):
+        if id(r) not in listed and id(r) not in out and read_scope.judged(r, fr.scopes):
+            out[id(r)] = fr
     return out
 
 

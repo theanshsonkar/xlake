@@ -328,6 +328,7 @@ def _merge_store(path: str, rows: List[Dict],
                 existing.pop("title_senior", None)
             lifecycle.transition(existing, lifecycle.SEEN_OPEN, now)  # revived: drops stale dead stamps
             existing.pop("closed_by_front", None)
+            existing.pop("confirmed_by_front", None)
             if r.get("company_name"):
                 existing["company_name"] = r["company_name"]
             # Promote only: this run's read says internship (the title rule in
@@ -376,6 +377,9 @@ def _merge_store(path: str, rows: List[Dict],
         print("   employer careers site: {} rows of blocked boards closed as {} (read completely "
               "for their country, requisition not listed)".format(
                   rstats[front_replace.NOT_ON_EMPLOYER_SITE], front_replace.NOT_ON_EMPLOYER_SITE))
+    if rstats["confirmed_by_front"]:
+        print("   employer careers site: {} rows of blocked boards confirmed (requisition "
+              "listed)".format(rstats["confirmed_by_front"]))
     if rstats["read_blocked"]:
         print("   retire guard: {} rows on boards that refused the read labelled read_blocked "
               "(recheck_due as blocked once unconfirmed for {} days)".format(
@@ -536,7 +540,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
         if entry.get("fronts"):
             rec = front_replace.record("{}:{}".format(*board), entry["fronts"],
                                        datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                       covered, r.postings)
+                                       frozenset() if r.extra.get("no_absence_evidence")
+                                       else covered, r.postings)
             if rec:
                 own_front_reads.append(rec)
 

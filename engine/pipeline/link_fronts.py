@@ -29,7 +29,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from core import dedupe, jobmeta
 from core.paths import REGISTRY_PATH
 
-FRONT_PLATFORMS = ("phenom", "eightfold")
+FRONT_PLATFORMS = ("phenom", "eightfold", "careersite")
 
 
 def board_key(platform: str, token: str) -> str:
@@ -53,6 +53,8 @@ def front_domain(entry: Dict) -> Optional[str]:
     token = entry.get("token") or ""
     if entry.get("platform") == "eightfold" and "|" in token:
         return jobmeta.registrable_domain(token.split("|", 1)[1]) or None
+    if entry.get("platform") == "careersite":
+        return own_domain("careersite", token)
     if entry.get("platform") == "phenom":
         return jobmeta.domain_from_url("https://" + token.split("|", 1)[0])
     return None
@@ -64,6 +66,8 @@ def own_domain(platform: str, token: str) -> Optional[str]:
     token = token or ""
     if platform == "eightfold" and "|" in token:
         return jobmeta.registrable_domain(token.split("|", 1)[1]) or None
+    if platform == "careersite" or (platform == "eightfold" and "." in token.split("|", 1)[0]):
+        return jobmeta.registrable_domain(token.split("|", 1)[0]) or None
     if platform in ("phenom", "successfactors"):
         return jobmeta.domain_from_url("https://" + token.split("|", 1)[0])
     return None
@@ -150,10 +154,10 @@ def boards_on_page(html: str) -> List[str]:
 def read_front(entry: Dict, list_board: Callable = None, get_page: Callable = None
                ) -> Tuple[Optional[List[str]], Optional[str]]:
     """(boards the front names, error). A failed read names nothing."""
-    if entry["platform"] == "phenom":
+    if entry["platform"] in ("phenom", "careersite"):
         from adapters.boards import list_board as _lb
         from pipeline.admit_boards import fronted_boards
-        res = (list_board or _lb)("phenom", entry["token"])
+        res = (list_board or _lb)(entry["platform"], entry["token"])
         if res.error and not res.postings:
             return None, res.error
         return fronted_boards(res), None
@@ -169,7 +173,7 @@ def read_front(entry: Dict, list_board: Callable = None, get_page: Callable = No
 def front_evidence(platform: str, token: str, res, get_page: Callable = None) -> List[str]:
     """Boards a verified career-site read names (``platform:token``): a Phenom site's apply
     links (from the read itself), an Eightfold site's own careers page. Others name none."""
-    if platform == "phenom":
+    if platform in ("phenom", "careersite"):
         from pipeline.admit_boards import fronted_boards
         return fronted_boards(res)
     if platform == "eightfold":

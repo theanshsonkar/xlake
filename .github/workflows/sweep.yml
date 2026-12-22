@@ -146,6 +146,11 @@ jobs:
           # Twin indexes of the other job shards (engine core/dedupe.twin_index): a stale copy of
           # a requisition served live on another platform is hidden. Missing = no twins known.
           aws s3 cp "s3://$AWS_S3_BUCKET/lake/twins/" data/lake/twins/ --recursive --exclude "*" --include "jobs-*.json" || echo "no twin indexes yet"
+          # Job pages of employer careers sites already read (engine adapters/careersite), so a run
+          # reads only new or changed ones. Missing = read again, within the page budget.
+          if [ "$P" = "other" ]; then
+            aws s3 cp "s3://$AWS_S3_BUCKET/lake/page_index/" data/lake/page_index/ --recursive --exclude "*" --include "*.json" || echo "no page index yet"
+          fi
           # Served programmes of the category shards (written by each category run): a job posting of a
           # served programme is hidden as its duplicate. Missing = none known.
           aws s3 cp "s3://$AWS_S3_BUCKET/lake/programme_twins/" data/lake/programme_twins/ --recursive --exclude "*" --include "*.json" || echo "no programme twin indexes yet"
@@ -157,7 +162,8 @@ jobs:
       - name: Sweep this platform's registry boards
         env:
           LAKE_WORKERS: "8"
-          LAKE_HOST_DELAY: "0.3"
+          # 'other' reads employers' own careers sites: at least a second between requests.
+          LAKE_HOST_DELAY: ${{ matrix.platform == 'other' && '1.0' || '0.3' }}
           LAKE_LIMIT: ${{ github.event.inputs.limit || '0' }}
           # workable has ~1000 boards (~12 boards/min): sweep a rotating slice per run.
           # workday: no board cap; a wall-clock budget instead (core/pacing.py). Each
@@ -203,6 +209,7 @@ jobs:
           aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.json"
           [ -f "data/lake/shards/$SHARD.hidden.json" ] && aws s3 cp "data/lake/shards/$SHARD.hidden.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.hidden.json"
           aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/archive/shards/$SHARD-$(date -u +%Y%m%dT%H%M%SZ).json"
+          if [ "$P" = "other" ] && [ -d data/lake/page_index ]; then aws s3 cp data/lake/page_index/ "s3://$AWS_S3_BUCKET/lake/page_index/" --recursive; fi
           if [ -f "data/lake/twins/$SHARD.json" ]; then aws s3 cp "data/lake/twins/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/twins/$SHARD.json"; fi
 
       # Jobs reach the plugin via Cloudflare D1. The Supabase free plan ran out of

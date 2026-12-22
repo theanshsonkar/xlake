@@ -138,11 +138,13 @@ def requisition_key(r: Dict) -> Optional[tuple]:
 def _rank(r: Dict, incumbent: bool) -> tuple:
     """Ranking facts of a row (a peer record stores them as ``rank``). A company board
     beats an aggregator listing; a live row beats a pending (listed / recheck_due) twin;
-    then the row already serving (``incumbent``: marked not-duplicate by the last run)
+    then a blocked board's row the employer's careers site confirms (``core.front_replace``:
+    it keeps its id), then the row already serving (``incumbent``: marked not-duplicate by the last run)
     keeps serving, so a recount never swaps served rows for equal twins; then the
     freshest; the URL last, so two shards ranking new twins always agree."""
     return (not aggregators.is_aggregator_url(r.get("url") or ""), lifecycle.is_live_state(r),
-            bool(incumbent), r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
+            2 if r.get("confirmed_by_front") else int(bool(incumbent)),
+            r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
             r.get("first_seen") or "", r.get("url") or "")
 
 
