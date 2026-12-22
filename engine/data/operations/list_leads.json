@@ -16115,6 +16115,15 @@
    "tech": false,
    "tech_word": "not_tech"
   },
+  "hw.ac.uk/study/fees-and-funding/scholarships-and-bursaries/the-dunfermline-scholarship": {
+   "db": "heriotwatt",
+   "incoming": false,
+   "read_at": "2026-12-22",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": true,
+   "tech_word": "engineering"
+  },
   "hw.ac.uk/study/fees-and-funding/scholarships-and-bursaries/the-island-scholarship-programme-orkney-campus-uk-international": {
    "db": "heriotwatt",
    "incoming": false,
@@ -32020,6 +32029,24 @@
    "tech": true,
    "tech_word": "ai"
   },
+  "rmit.edu.au/scholarships/research/rmit-phd-scholarship-in-vietnam-enhancing-programming-education-with-ai": {
+   "db": "rmit",
+   "incoming": false,
+   "read_at": "2026-12-22",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": true,
+   "tech_word": "programming"
+  },
+  "rmit.edu.au/scholarships/research/rmit-phd-scholarship-in-vietnam-software-security-with-ai": {
+   "db": "rmit",
+   "incoming": false,
+   "read_at": "2026-12-22",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": true,
+   "tech_word": "software"
+  },
   "rmit.edu.au/scholarships/research/rmit-phd-scholarship-in-vietnam0": {
    "db": "rmit",
    "incoming": false,
@@ -36330,12 +36357,12 @@
    "tech_word": "chemical engineering",
    "url": "https://scholarships.uq.edu.au/scholarship/peter-j-jones-scholarship-chemical-engineering"
   },
-  "scholarships.uq.edu.au/scholarship/phd-economics-top-scholarship-aboriginal-and-torres-strait-islander-student": {
+  "scholarships.uq.edu.au/scholarship/phd-economics-top-scholarship-aboriginal-and-torres-strait-islander-hdr-candidate": {
    "db": "uq",
    "incoming": false,
-   "read_at": "2026-12-19",
+   "read_at": "2026-12-22",
    "rule": "currently_enrolled",
-   "rules": 3,
+   "rules": 4,
    "tech": false,
    "tech_word": "not_tech"
   },
@@ -75711,6 +75738,90 @@
   }
  },
  "hub_pages": {
+  "a-star.edu.sg/scholarships/international-awards/astar-research-attachment-programme-arap": {
+   "audience": "internal",
+   "db": "astar-scholarships",
+   "name": "A*STAR Research Attachment Programme",
+   "programme": true,
+   "read_at": "2026-12-22",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:engineering",
+   "url": "https://www.a-star.edu.sg/scholarships/international-awards/astar-research-attachment-programme-arap"
+  },
+  "a-star.edu.sg/scholarships/international-awards/singapore-research-attachment-programme": {
+   "audience": "unknown",
+   "db": "astar-scholarships",
+   "name": "A*STAR: Singapore Research Attachment Programme",
+   "programme": true,
+   "read_at": "2026-12-22",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://www.a-star.edu.sg/scholarships/international-awards/singapore-research-attachment-programme"
+  },
+  "a-star.edu.sg/scholarships/scholarships/ags--scholarship": {
+   "audience": "unknown",
+   "db": "astar-scholarships",
+   "name": "A*STAR Graduate Scholarship",
+   "programme": true,
+   "read_at": "2026-12-22",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:physics",
+   "url": "https://www.a-star.edu.sg/scholarships/scholarships/ags--scholarship"
+  },
+  "a-star.edu.sg/scholarships/scholarships/astar-international-fellowship": {
+   "audience": "unknown",
+   "db": "astar-scholarships",
+   "name": "A*STAR International Fellowship",
+   "programme": true,
+   "read_at": "2026-12-22",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:computer",
+   "url": "https://www.a-star.edu.sg/scholarships/scholarships/astar-international-fellowship"
+  },
+  "a-star.edu.sg/scholarships/scholarships/national-science-scholarship-(phd)": {
+   "audience": "unknown",
+   "db": "astar-scholarships",
+   "name": "A*STAR: National Science Scholarship (PhD)",
+   "programme": true,
+   "read_at": "2026-12-22",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:computer",
+   "url": "https://www.a-star.edu.sg/scholarships/scholarships/national-science-scholarship-(phd)"
+  },
+  "a-star.edu.sg/scholarships/scholarships/national-science-scholarship-bs-phd": {
+   "audience": "unknown",
+   "db": "astar-scholarships",
+   "name": "A*STAR: National Science Scholarship (BS-PhD)",
+   "programme": true,
+   "read_at": "2026-12-22",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:math",
+   "url": "https://www.a-star.edu.sg/scholarships/scholarships/national-science-scholarship-bs-phd"
+  },
+  "a-star.edu.sg/scholarships/student-awards/astar-research-internship-award-(ARIA)": {
+   "audience": "unknown",
+   "db": "astar-scholarships",
+   "name": "A*STAR Research Internship Award",
+   "programme": true,
+   "read_at": "2026-12-22",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:computing",
+   "url": "https://www.a-star.edu.sg/scholarships/student-awards/astar-research-internship-award-(ARIA)"
+  },
   "acls.org/programs/acls-fellowship-program": {
    "audience": "internal",
    "db": "acls-programs",
@@ -88494,12 +88605,12 @@
     "durham": 41,
     "edinburgh": 438,
     "flinders": 292,
-    "heriotwatt": 26,
+    "heriotwatt": 27,
     "imperial": 251,
     "massey": 378,
     "napier": 44,
     "qmul": 74,
-    "rmit": 380,
+    "rmit": 382,
     "royalholloway": 41,
     "stirling": 64,
     "surrey": 95,
@@ -88516,12 +88627,12 @@
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6994,
-   "read_at": "2026-12-21"
+   "leads": 6997,
+   "read_at": "2026-12-22"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2026-12-21"
+   "read_at": "2026-12-22"
   },
   "daad": {
    "leads": 145,
@@ -88529,11 +88640,11 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2026-12-21"
+   "read_at": "2026-12-22"
   },
   "eu_cascade": {
-   "leads": 162,
-   "read_at": "2026-12-21"
+   "leads": 165,
+   "read_at": "2026-12-22"
   },
   "hubs": {
    "dbs": {
@@ -88545,6 +88656,7 @@
     "amgen-scholars-hosts": 26,
     "asa-grants-fellowships": 3,
     "asme-scholarships": 3,
+    "astar-scholarships": 7,
     "berkeley-skydeck": 4,
     "broad-students": 5,
     "caltech-sfp": 8,
@@ -88624,8 +88736,8 @@
     "wi-heab-programs": 9,
     "wv-cfwv-state-aid": 8
    },
-   "leads": 1110,
-   "read_at": "2026-12-21"
+   "leads": 1117,
+   "read_at": "2026-12-22"
   }
  }
 }
