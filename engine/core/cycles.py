@@ -736,13 +736,21 @@ def _end(row: dict, status: str, now: str, reason: str) -> None:
     lifecycle.transition(row, lifecycle.PREDICTION_EXPIRED, now, reason=reason)
 
 
-def statement_holds(pred: Optional[dict]) -> bool:
+def _curated_statement(row: dict, td: date) -> Optional[dict]:
+    """The row's hand-checked recurrence statement, while it still holds."""
+    stored = row.get("recurrence")
+    return stated_recurrence(row, td) if isinstance(stored, dict) and stored.get("checked_on") else None
+
+
+def statement_holds(pred: Optional[dict], curated: Optional[dict] = None) -> bool:
     """A prediction on an official statement still rests on one under the current rules: its
     quote gives the same month as a recurring opening statement (when it predicts an opening),
     the same month and year as a stated one-time opening (``opens_stated_year``), or the same
     month as a deadline statement (otherwise). Other bases always hold here. A stored
     prediction whose quote no longer passes (a programme start once read as an opening) is
-    withdrawn."""
+    withdrawn. ``curated``: the row's hand-checked statement while it holds
+    (``stated_recurrence``); its own sentence is read as it was when predicted
+    (``curated_opening``), so the prediction it gave is not withdrawn on the next run."""
     if not isinstance(pred, dict) or pred.get("basis") != BASIS_NAMES["pattern"] or undated(pred):
         return True  # an undated one is re-checked against the row (settle_prediction)
     ev = pred.get("opens_evidence") or pred.get("evidence") or {}
@@ -751,6 +759,10 @@ def statement_holds(pred: Optional[dict]) -> bool:
     if not quote or not when:
         return False
     when = date.fromisoformat(when)
+    if curated and curated.get("quote") == quote and _iso(pred.get("expected_opens")):
+        found = curated_opening(quote, ev.get("url"))
+        if found and found["month"] == when.month and found.get("year") in (None, when.year):
+            return True
     if _iso(pred.get("expected_opens")) and pred.get("opens_stated_year"):
         found = detect_stated_opening(quote, ev.get("url"))
         return bool(found) and (found["year"], found["month"]) == (when.year, when.month)
@@ -803,7 +815,7 @@ def settle_prediction(row: dict, today, now: Optional[str] = None) -> tuple:
         elif not exp or td > date.fromisoformat(exp):
             _end(row, "expired", now, "prediction_expired")
             return "expired", None
-        if not eligible(row) or not statement_holds(pred):
+        if not eligible(row) or not statement_holds(pred, _curated_statement(row, td)):
             _end(row, "withdrawn", now, "prediction_withdrawn")
             return "withdrawn", None
         predicted_history(row, td)

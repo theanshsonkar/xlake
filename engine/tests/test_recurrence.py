@@ -197,5 +197,24 @@ class OneDayLabelledAsTheClose(unittest.TestCase):
             self.assertFalse(any(w.get("deadline_cue") for w in detect_applicant_windows(quote, self.TODAY)), quote)
 
 
+class CuratedPredictionIsStable(unittest.TestCase):
+    def test_every_curated_statement_gives_the_same_state_on_the_next_run(self):
+        with open(programme_core.RECURRENCE_PATH) as handle:
+            statements = json.load(handle)
+        for programme_id, said in statements.items():
+            row = closed_row(programme_id=programme_id)
+            cycles.attach_recurrence(row, said)
+            first = cycles.settle_prediction(row, date(2026, 12, 22))[0]
+            cycles.attach_recurrence(row, said)
+            self.assertEqual(cycles.settle_prediction(row, date(2026, 12, 23))[0], "kept" if first == "predicted" else None, programme_id)
+
+    def test_it_ends_once_the_statement_is_too_old(self):
+        said = statement("They will reopen on January 1st, 2028.", checked_on="2026-12-22")
+        row = closed_row()
+        cycles.attach_recurrence(row, said)
+        self.assertEqual(cycles.settle_prediction(row, date(2026, 12, 22))[0], "predicted")
+        self.assertIn(cycles.settle_prediction(row, date(2028, 3, 1))[0], ("expired", "withdrawn"))
+
+
 if __name__ == "__main__":
     unittest.main()
