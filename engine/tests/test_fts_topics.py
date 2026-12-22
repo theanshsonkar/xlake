@@ -264,5 +264,20 @@ class JobsUnchangedTest(unittest.TestCase):
         self.assertEqual(c.q("xlake-jobs", "SELECT topics FROM opportunities"), [(None,)])
 
 
+class CuratedSubjects(unittest.TestCase):
+    def test_a_curated_subject_is_indexed_and_never_cut_off(self):
+        text = ex.topics_text({"programme_id": "fellowship-mats", "description": "Funded research. " * 60}, {})
+        self.assertTrue(text.startswith("AI safety"))
+        self.assertLessEqual(len(text), ex.TOPICS_MAX)
+        self.assertIsNone(ex.topics_text({"programme_id": "no-such"}, {}))
+
+    def test_every_id_is_a_seeded_programme(self):
+        import glob
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        seeds = "".join(open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(root, "categories", "*", "*.json")))
+        for programme_id in ex.curated_subjects():
+            self.assertIn('"%s"' % programme_id, seeds)
+
+
 if __name__ == "__main__":
     unittest.main()

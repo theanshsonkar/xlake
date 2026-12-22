@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import sqlite3
@@ -256,14 +257,25 @@ def scope_of(row: dict) -> Optional[str]:
     return value if value in audience.INSTITUTION_SCOPES else None
 
 
+SUBJECTS_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "subjects.json")
+
+
+@functools.lru_cache(maxsize=1)
+def curated_subjects() -> Dict[str, List[str]]:
+    """Subjects a programme's official page names where its description does not (config/subjects.json)."""
+    with open(SUBJECTS_PATH, encoding="utf-8") as handle:
+        return {k: v for k, v in json.load(handle).items() if isinstance(v, list)}
+
+
 def topics_text(row: dict, std: Dict[str, Any]) -> Optional[str]:
     """Words a search for a subject should find a programme by: its eligibility text (already
     served as ``eligibility.other``), the official page's short description and any stated
-    themes or tracks (hackathons). Only text the row already holds, scrubbed (no emails or
+    themes or tracks (hackathons), and curated subjects. Otherwise only text the row already holds, scrubbed (no emails or
     phones), parts deduplicated, at most TOPICS_MAX characters. Indexed in the FTS table,
     never shown, so it carries no long copy. None when the row has none."""
     elig = (std.get("eligibility") or {}).get("other")
-    parts = [elig, scrub(row.get("description"))]
+    subjects = ", ".join(curated_subjects().get(row.get("programme_id")) or [])  # first: never cut off
+    parts = [subjects, elig, scrub(row.get("description"))]
     for key in ("themes", "tracks"):
         vals = row.get(key)
         if isinstance(vals, list):

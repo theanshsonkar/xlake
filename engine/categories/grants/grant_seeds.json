@@ -3310,7 +3310,7 @@
  {
   "source_id": "grant-ecs-toyota-young-investigator",
   "programme_id": "grant-ecs-toyota-young-investigator",
-  "programme_name": "ECS Toyota Young Investigator Fellowship (green energy technology)",
+  "programme_name": "ECS Toyota Young Investigator Fellowship",
   "organizer": "The Electrochemical Society",
   "official_url": "https://www.electrochem.org/toyota-fellowship",
   "allowed_path_hints": [
@@ -3322,7 +3322,7 @@
  {
   "source_id": "grant-idrc-john-g-bene",
   "programme_id": "grant-idrc-john-g-bene",
-  "programme_name": "IDRC John G. Bene Fellowship (climate-resilient forestry research)",
+  "programme_name": "IDRC John G. Bene Fellowship",
   "organizer": "International Development Research Centre",
   "official_url": "https://idrc-crdi.ca/en/funding/idrc-invites-applications-john-g-bene-fellowship-2026",
   "allowed_path_hints": [
@@ -3335,7 +3335,7 @@
  {
   "source_id": "grant-apn-global-change-research",
   "programme_id": "grant-apn-global-change-research",
-  "programme_name": "APN Calls for Proposals (climate and global change research, CRRP and CAPaBLE)",
+  "programme_name": "APN Calls for Proposals",
   "organizer": "Asia-Pacific Network for Global Change Research",
   "official_url": "https://apn-gcr.org/opportunities/calls-for-proposals/",
   "allowed_path_hints": [
@@ -3370,19 +3370,6 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "US"
- },
- {
-  "source_id": "grant-nestle-foundation-nutrition",
-  "programme_id": "grant-nestle-foundation-nutrition",
-  "programme_name": "Nestl\u00e9 Foundation Nutrition Research Grants",
-  "organizer": "Nestl\u00e9 Foundation",
-  "official_url": "https://www.nestlefoundation.org/how-to-apply",
-  "allowed_path_hints": [
-   "how-to-apply"
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
  },
  {
   "source_id": "grant-uicc-yamagiwa-yoshida",
