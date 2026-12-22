@@ -297,6 +297,19 @@ class FamilyLevelTest(unittest.TestCase):
                 bad.append((title, got_f, got_l, family, level))
         self.assertEqual(bad, [])
 
+    def test_engineered_things_are_not_product_design_code_or_software_tests(self):
+        for title, family in (
+                ("Civil 3D Designer", "core_engineering"), ("Design Manager - Data Centres", "core_engineering"),
+                ("Construction Materials Testing (CMT) Intern", "core_engineering"),
+                ("Lead Testing & Commissioning Engineer", "core_engineering"),
+                ("Front End CPIE Process Integration (PI) MTS", "core_engineering"),
+                ("Food Safety & Quality Assurance Manager", "hospitality_retail"),
+                ("Product Designer", "design"), ("UX Design Manager", "design"),
+                ("Senior Frontend Engineer", "sde_frontend"), ("Front End Developer", "sde_frontend"),
+                ("QA Automation Engineer", "qa_testing"), ("Test Engineer", "qa_testing"),
+                ("DRAM CAD Design Environment Engineer", "embedded_hardware")):
+            self.assertEqual(roles.family_of(title), family, title)
+
     def test_vocab(self):
         for title, family, level in TITLES:
             self.assertIn(roles.family_of(title), roles.FAMILIES)
