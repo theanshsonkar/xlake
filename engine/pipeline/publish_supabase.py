@@ -175,12 +175,14 @@ NON_TECH = "non_tech"  # serving-rule reason (core.removal_guard: a rule removal
 
 
 def _non_tech_job(r: dict) -> bool:
-    """A job or internship whose role family is not tech (core.roles.served_family).
-    Owner decision 2026-12-13: job and internship listings are tech-only; the row stays
-    in the lake (hidden, not deleted). A row with no family named (``other``) is served."""
-    if record_type(r) not in JOB_TYPES:
+    """A posting whose role family is not served (core.roles.served_family): a non-tech
+    full-time job (owner decision 2026-12-13), or a non-tech "internship" that is no internship.
+    Internships of every field are served (owner decision 2026-12-22). The row stays in the
+    lake (hidden, not deleted)."""
+    rtype = record_type(r)
+    if rtype not in JOB_TYPES:
         return False
-    return not roles.served_family(roles.row_family(r))
+    return not roles.served_family(roles.row_family(r), rtype == "internship", r.get("title"))
 
 
 SINGLE_INSTITUTION = "single_institution"  # serving-rule reason (core.removal_guard: a rule removal, always applied)
@@ -227,7 +229,7 @@ def is_serving(r: dict) -> bool:
         return False
     if _senior_job(r):  # product scope: students and early-career people
         return False
-    if _non_tech_job(r):  # product scope: tech jobs and internships only
+    if _non_tech_job(r):  # product scope: tech jobs; internships in every field
         return False
     if single_institution(r):  # product scope: programmes open beyond one institution
         return False

@@ -85,6 +85,17 @@ else the seed's declared `region_hint`, else a guess (domain, country words in t
 pool (`fact_quotes.is_org_total`), and never above `fact_quotes.PER_PERSON_CAP_USD` (USD-equivalent) for a
 scholarship, fellowship, research or internship programme (`implausible_award`); the text itself stays.
 
+A posting's `posted_at` is the platform's publishing date only (`jobmeta.posted_date`: never an edit date such as
+Greenhouse's `updated_at` fallback, a future date, or one years before the row was first seen). The serving DB column
+`pay` (`export_d1.pay_of`, `jobmeta.served_pay`) is `{min, max, currency, period}` only as the employer's own posting
+states it; an unknown currency or period or an implausible range is dropped, never repaired.
+
+`company_tags` (`core/company_tags`) labels a posting `yc` (the company is listed active or public in Y Combinator's
+public directory) and `startup` (listed active). `pipeline/company_tags` reads the directory weekly (a step of
+`list-leads.yml`) into `data/operations/company_tags.json`, with the registry boards confirmed by a posting that names
+the company's website. A row matches by confirmed board, else company domain, else an exact long name that is also the
+website name. A failed or much smaller read changes nothing.
+
 Jobs and internships carry role facts from `core/roles.py` (pure, deterministic, multilingual titles): `family`
 (one of `roles.FAMILIES`, `other` when the title is unclear; the board's team is only a fallback, then weak title
 words such as AI, IT, data, network, a bare "Engineer"), `level`
@@ -98,8 +109,11 @@ sweep's US/India bucket rule (`filters.location_bucket`) as it reads the locatio
 a Workday "N Locations" posting reads its primary location from its own posting URL (`.../job/Bangalore-India/...`) (India words first, then country names and ISO codes, US
 board shapes such as "Plano, TX", "KS - Topeka", a ZIP, then regions and known cities; parts naming different
 countries give none). Other types leave `family`/`city` empty.
-Tech-first serving (owner decision 2026-12-13): a job or internship whose family is not in `roles.TECH_FAMILIES` is
-not served (`publish_supabase.is_serving`, reason `non_tech`); it stays in the lake. `other` is still served. Early-career
+Serving scope by family (`roles.served_family`): a full-time job whose family is not in `roles.TECH_FAMILIES` is
+not served (owner decision 2026-12-13; `publish_supabase.is_serving`, reason `non_tech`); it stays in the lake. `other`
+is still served. Internships are served in every family (owner decision 2026-12-22; readers rank tech first), except a
+title that is no internship (talent pool, general application, board seat, the staff job running or recruiting for a
+programme). Early-career
 scope: a job (never an internship) whose sweep verdict is senior, or whose served seniority (`roles.row_level`) is
 in `publish_supabase.SENIOR_LEVELS` (senior, lead_staff, manager, director_plus), is not served (reason `senior_job`,
 a rule removal). A job's `org` is the board's or registry's company name, never a board key or ATS host

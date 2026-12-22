@@ -53,7 +53,7 @@ FIELDS = ("total", "open", "upcoming", "unverified", "india", "us") + ADDED_FIEL
 # The stored statuses served: the five lifecycle states but closed, plus the pre-split
 # ``unverified`` (rows the sync has not rewritten yet; served as recheck_due).
 SERVED_STATUSES = ("open", "upcoming", "listed", "recheck_due", "unverified")
-ROLE_DBS = ("jobs", "internships")  # DBs whose rows carry a job family (API: ROLE_CATEGORIES)
+TECH_ONLY_DBS = ("jobs",)  # full-time jobs are tech-only; internships are served in every family
 SERVED_FAMILIES = tuple(sorted(roles.TECH_FAMILIES)) + ("other",)
 WRITE_COST = 1  # rows one UPSERT writes (WITHOUT ROWID: the row is the key)
 # Per-run and daily write budget of one stats ledger key (one key per DB, shared by every
@@ -78,7 +78,7 @@ def count_sql(db: str) -> str:
     """One aggregate over ``opportunities``; its one parameter is the UTC day (YYYY-MM-DD)."""
     where = ["status IN (%s)" % ", ".join(_lit(s) for s in SERVED_STATUSES),
              "(deadline IS NULL OR deadline >= ?)"]
-    if db in ROLE_DBS:
+    if db in TECH_ONLY_DBS:
         where.append("(family IS NULL OR family IN (%s))" % ", ".join(_lit(f) for f in SERVED_FAMILIES))
     return ("SELECT COUNT(*) AS total, "
             "COALESCE(SUM(status = 'open'), 0) AS open, "

@@ -504,7 +504,7 @@ def map_job(row: dict) -> Dict[str, Any]:
     return {
         "org": org, "logo": logo, "url": url, "apply_url": url,
         "opens": to_date(row.get("registration_start")),
-        "posted_at": to_date(_first(row.get("posted_at"), jobmeta.to_iso(row.get("posted_on")))),
+        "posted_at": jobmeta.posted_date(row),
         "level": _job_level(row, role["level"]),
         "skills": _list(row.get("skills")),
         "location": scrub(row.get("location"), 120),

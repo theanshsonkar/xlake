@@ -4,7 +4,7 @@ name: list-leads
 # CampusBourses directory, university award databases in data/operations/award_databases.json, official programme hubs, EU cascade-funding calls) -> each programme's own
 # official page -> generated programme seeds. Commits data/operations/list_leads.json and
 # generated_seeds/list_<category>.json for every category in pipeline.list_leads.STEMS; the category workflows
-# read the seeds.
+# read the seeds. Also refreshes data/operations/company_tags.json weekly (pipeline.company_tags).
 on:
   schedule:
     - cron: "47 0 * * *"     # daily, after cc-discovery starts (00:13) and before the category runs (03:11+); seeds only, no lake write
@@ -54,6 +54,12 @@ jobs:
           if grep -q "outcome=failed" "$RUNNER_TEMP/list.log"; then
             echo "::warning::a list read failed; its stored seeds were kept"
           fi
+      - name: Refresh company labels (weekly; a failed read keeps the stored file)
+        if: ${{ !cancelled() }}
+        run: |
+          ARGS="--if-older-days 7"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python3 -u -m pipeline.company_tags $ARGS || echo "::warning::company labels not refreshed"
       - name: Commit state and seeds
         if: ${{ inputs.dry_run != true }}
         run: |
