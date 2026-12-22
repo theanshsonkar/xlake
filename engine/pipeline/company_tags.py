@@ -56,6 +56,10 @@ def confirm_boards(registry: List[dict], companies: List[list], stored: Dict[str
                    read: Callable = list_board) -> Dict[str, list]:
     """``"platform|token": [slug, posting URL]`` for boards whose own postings name the company's website."""
     directory = tags.Directory(companies)
+    slugs = {c[0] for c in companies}
+    registered = {"{}|{}".format(e.get("platform"), e.get("token")) for e in registry}
+    # Confirmed elsewhere too (pipeline.yc_boards): kept while the board is registered and listed.
+    confirmed = {k: v for k, v in stored.items() if k in registered and v[0] in slugs}
     todo = []
     for entry in registry:
         if entry.get("company_domain") or entry.get("platform") == "unstop":
@@ -79,7 +83,10 @@ def confirm_boards(registry: List[dict], companies: List[list], stored: Dict[str
         return key, kept if kept and kept[0] == slug else None
 
     with ThreadPoolExecutor(WORKERS) as pool:
-        return {key: value for key, value in sorted(pool.map(check, todo)) if value}
+        for key, value in pool.map(check, todo):
+            if value:
+                confirmed[key] = value
+    return dict(sorted(confirmed.items()))
 
 
 def refresh(stored: dict, fetch: Fetch, today: date):

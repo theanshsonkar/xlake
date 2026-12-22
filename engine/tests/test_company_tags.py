@@ -71,6 +71,12 @@ class BoardsTest(unittest.TestCase):
         found = job.confirm_boards(registry, COMPANIES, {"lever|coinbase": ["coinbase", "u/old"]}, read)
         self.assertEqual(found, {"ashby|replit": ["replit", "u/replit"], "lever|coinbase": ["coinbase", "u/old"]})
 
+    def test_a_board_confirmed_elsewhere_is_kept_while_registered(self):
+        registry = [{"platform": "ashby", "token": "dg", "company": "DG", "company_domain": "deepgram.com"}]
+        stored = {"ashby|dg": ["deepgram", "u/board"], "ashby|gone": ["replit", "u/old"]}
+        self.assertEqual(job.confirm_boards(registry, COMPANIES, stored, None),
+                         {"ashby|dg": ["deepgram", "u/board"]})
+
 
 class RefreshTest(unittest.TestCase):
     def test_failed_or_small_read_changes_nothing(self):

@@ -145,5 +145,12 @@
   "company": "esselenvironmental",
   "count": 436,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "ashby",
+  "token": "Pear-VC",
+  "company": "Pear VC",
+  "count": 110,
+  "reason": "an investor's board (it states pear.vc) posting for many companies, admitted as one of them"
  }
 ]

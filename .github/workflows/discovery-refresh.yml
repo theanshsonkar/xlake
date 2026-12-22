@@ -28,7 +28,7 @@ on:
         required: false
         default: "400"
       company_limit:
-        description: "Company-list discovery: newly resolve at most N companies per region (blank = 120 for yc, 80 for the others)"
+        description: "Company-list discovery: newly resolve at most N companies per region or YC step (blank = 120 for yc, 80 for the others)"
         required: false
         default: ""
       check_offset:
@@ -123,35 +123,55 @@ jobs:
           key: company-resolutions-v1-${{ github.run_id }}
           restore-keys: company-resolutions-v1-
 
-      - name: Company lists -> official careers boards (YC worldwide, India, large employers)
+      - name: Company lists -> official careers boards (India, large employers)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
         timeout-minutes: 70
         # Admission still runs if this step fails or times out (it reads whatever
         # candidate files exist).
         continue-on-error: true
-        # YC directory + Wikipedia lists (data/operations/company_sources.json) -> each
+        # YC India + Wikipedia lists (data/operations/company_sources.json) -> each
         # company's own careers page (pipeline.resolve) -> candidate boards. Lists and
         # resolutions are cached (above), so only new companies are read.
-        # Three regions, tech first: yc (every YC company worldwide), india (YC India,
-        # unicorns, categories) and large_employers (the largest companies' Wikipedia
-        # tables: multinationals' India hiring boards).
+        # Two regions, tech first: india (YC India, unicorns, categories) and
+        # large_employers (the largest companies' Wikipedia tables: multinationals' India
+        # hiring boards). YC companies worldwide have their own step below.
         env:
           COMPANY_LIMIT: ${{ github.event.inputs.company_limit }}
         run: |
           mkdir -p out
           # At most N careers pages newly read per region per run (about 15 min per 120),
-          # inside the 60-minute step: yc 120 (default; the first run of a month also
-          # reads the YC lists, about 10 min), india and large_employers 80 each. A
+          # inside the 60-minute step: india and large_employers 80 each. A
           # manual company_limit applies to every region. Resolutions are cached, so
           # later runs go on where this one stopped.
-          for R in yc india large_employers; do
-            # Each region also has a time budget for careers pages (yc 15, others 13 min;
-            # about 12 s per company), so the three fit the step with the monthly list read.
-            case "$R" in yc) DEFAULT=120; SECS=900 ;; *) DEFAULT=80; SECS=780 ;; esac
-            LIMIT="--resolve-limit ${COMPANY_LIMIT:-$DEFAULT} --max-seconds $SECS"
+          for R in india large_employers; do
+            # Each region also has a time budget for careers pages (13 min;
+            # about 12 s per company), so both fit the step with the monthly list read.
+            LIMIT="--resolve-limit ${COMPANY_LIMIT:-80} --max-seconds 780"
             python3 -u -m pipeline.discover_companies --region "$R" $LIMIT --out "out/company-boards-$R.jsonl" \
               || { echo "::warning::company-list discovery failed for $R"; : > "out/company-boards-$R.jsonl"; }
           done
+
+      - name: Restore YC board checks (rolling)
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
+        uses: actions/cache@v4
+        with:
+          path: engine/data/raw/discovery-cache/yc_boards.json
+          key: yc-boards-v1-${{ github.run_id }}
+          restore-keys: yc-boards-v1-
+
+      # Active YC companies (data/operations/company_tags.json) -> their careers page and the
+      # platforms' public APIs; a board counts only on proof that it is theirs (core.board_proof).
+      - name: YC companies -> their own boards
+        if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
+        timeout-minutes: 20
+        continue-on-error: true
+        env:
+          COMPANY_LIMIT: ${{ github.event.inputs.company_limit }}
+        run: |
+          mkdir -p out
+          python3 -u -m pipeline.yc_boards --limit "${COMPANY_LIMIT:-120}" --max-seconds 900 \
+            --out out/company-boards-yc.jsonl \
+            || { echo "::warning::YC board discovery failed"; : > out/company-boards-yc.jsonl; }
 
       - name: Blocked Workday boards -> the employer's own careers site
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' && github.event.inputs.blocked_fronts_limit != '0' }}
