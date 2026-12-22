@@ -58,7 +58,7 @@ class CountTest(unittest.TestCase):
         add(con, 3, family=None)
         add(con, 4, family="sales")  # non-tech: withheld by the API
         self.assertEqual(ss.count(q(con), "jobs", T0)["total"], 3)
-        self.assertEqual(ss.count(q(con), "internships", T0)["total"], 3)
+        self.assertEqual(ss.count(q(con), "internships", T0)["total"], 4)  # every field (2026-12-22)
         self.assertEqual(ss.count(q(con), "open_source", T0)["total"], 4)  # no family rule outside role DBs
 
     def test_empty_table_is_zeros(self):

@@ -8,7 +8,7 @@ Unknown is a valid answer: a fact is only set when a rule names it, never guesse
 ``facts(row)`` is the one entry point the D1 projection uses (``pipeline.rowshape``).
 
 * ``family``: one of ``FAMILIES`` (``other`` when no rule matches). Only
-  ``TECH_FAMILIES`` (and ``other``) are served (``served_family``).
+  ``TECH_FAMILIES`` (and ``other``) are served; internships of every family are too (``served_family``).
 * ``country_of``: an ISO-2 country from the location text (rowshape uses it
   when the sweep's US/India bucket names none).
 * ``level``: one of ``LEVELS`` or ``None``. The early-career vocabulary is the
@@ -47,7 +47,8 @@ FAMILIES = (
     "healthcare", "education", "skilled_trades", "hospitality_retail",
     "other",
 )
-# Owner decision 2026-12-13: job and internship listings are tech-only. A row whose
+# Owner decisions 2026-12-13 and 2026-12-22: full-time jobs are tech-only; internships are
+# served in every family (``served_family``). A row whose
 # family is outside this set stays in the lake but is not served (D1, API, site);
 # ``other`` (no family named) is still served, so a missed tech title is never hidden.
 # Reversible: widen this set (or drop the gate in publish_supabase.is_serving).
@@ -184,7 +185,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     ("sales", _rx(
         r"sales(?!force)\w*|telesales|wholesaler\w*|kam|promotor\w*|promoter|account\s+(?:representative|specialist|manger)|venta|vendita|venditor\w*|"
         r"\w*pharmaceutical\s+rep\w*|medical\s+rep(?:resentative)?|on\s+premise\s+representative|πωλησ\w*|vendas|handelsvertreter\w*|project\s+developer|business\s+developer|account\s+executive|ae|sdr|bdr|business\s+development|biz\s*dev|bd\s+(?:executive|manager|associate)|"
-        r"presales|pre-?sales|solutions?\s+(?:engineer|consultant|architect|specialist)|sales\s+engineer|"
+        r"presales|pre-?sales|solutions?\s+(?:consultant|specialist)|sales\s+engineer|"
         r"inside\s+sales|lead\s+generation|key\s+account\w*|territory\s+manager|channel\s+partner\w*|"
         r"partnerships?\s+(?:manager|lead|associate|executive)|go[\s-]?to[\s-]?market|gtm|revenue\s+(?:associate|representative)|"
         r"loan\s+officer|mortgage\s+(?:loan\s+)?(?:originator|advisor|consultant)|insurance\s+agent|"
@@ -339,7 +340,7 @@ _FAMILY_RULES: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
     ("sde_general", _rx(
         r"software|sde|swe|sde\s*-?\s*(?:i{1,3}|[1-3])|programmer|programming|developer|coder|"
         r"member\s+of\s+(?:the\s+)?technical\s+staff|mts|founding\s+engineer|product\s+engineer|"
-        r"forward[\s-]+deployed\s+(?:\w+\s+)?engineer\w*|applications?\s+(?:engineer\w*|develop\w*)|compiler|sw\s+(?:engineer\w*|develop\w*)|anwendungsentwickl\w*|"
+        r"forward[\s-]+deployed\s+(?:\w+\s+)?engineer\w*|applications?\s+(?:engineer\w*|develop\w*)|solutions?\s+(?:engineer\w*|architect\w*)|compiler|sw\s+(?:engineer\w*|develop\w*)|anwendungsentwickl\w*|"
         r"entwickler\w*|softwareentwickl\w*|desarrollador\w*|developpeur\w*|sviluppatore|programador\w*|"
         r"ingeniero\s+de\s+software|ingenieur\s+logiciel|\w*logiciel\w*|engenheiro\s+de\s+software",
         r"ソフトウェア|エンジニア|プログラマ|开发|開発|程序员|软件")),
@@ -446,9 +447,26 @@ def row_family(row: dict) -> str:
     return family_of(row.get("title") or "", row.get("team") or row.get("department"))
 
 
-def served_family(family: Optional[str]) -> bool:
-    """A job or internship of this family is served: a tech family, or no family named."""
-    return family in TECH_FAMILIES or family in (None, UNKNOWN_FAMILY)
+# Titles with an intern word that are no internship: an application to nothing in particular (talent
+# pool, board seat) or the staff job of running or recruiting for an internship programme.
+_NOT_AN_INTERNSHIP = _rx(
+    r"talent\s+(?:network|pool|community)|communaute\s+de\s+talents|general\s+applications?(?:\s+form)?|"
+    r"expressions?\s+of\s+interest|job\s+not\s+listed|board\s+of\s+directors|board\s+(?:member|directorship|seat)|"
+    r"non-?executive\s+director|"
+    r"intern(?:ship)?s?\s+(?:programs?|programmes?)\s+(?:manager|coordinator|director|lead|specialist|recruiter|administrator)|"
+    r"intern(?:ship)?\s+(?:coordinator|recruiter)|"
+    r"(?:manager|director|head|lead|coordinator|supervisor)\s*(?:of|,|-)\s*(?:the\s+)?intern(?:ship)?s?(?:\s+(?:programs?|programmes?))?|"
+    r"(?:recruiter|recruiting\s+(?:manager|coordinator|specialist|lead))\b.*\(\s*intern(?:ship)?s?")
+
+
+def served_family(family: Optional[str], internship: bool = False, title: Optional[str] = None) -> bool:
+    """Whether a posting of this family is served. Full-time jobs: a tech family, or no family named.
+    Internships: every family (tech is ranked first by the readers), unless ``title`` is no internship."""
+    if family in TECH_FAMILIES:
+        return True
+    if internship:
+        return not _NOT_AN_INTERNSHIP.search(fold(title or ""))
+    return family in (None, UNKNOWN_FAMILY)
 
 
 def named_family(title: Optional[str]) -> Optional[str]:

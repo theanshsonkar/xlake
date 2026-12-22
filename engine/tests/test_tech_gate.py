@@ -39,9 +39,9 @@ class TechFamiliesTest(unittest.TestCase):
 class GateTest(unittest.TestCase):
     def test_non_tech_job_and_internship_not_served(self):
         self.assertFalse(ps.is_serving(job("Registered Nurse")))
-        self.assertFalse(ps.is_serving(job("Marketing Intern", is_internship=True)))
+        self.assertTrue(ps.is_serving(job("Marketing Intern", is_internship=True)))  # every field (2026-12-22)
         self.assertEqual(ps.unserved_reason(job("Registered Nurse")), "non_tech")
-        self.assertEqual(ps.unserved_reason(job("Cashier", is_internship=True)), "non_tech")
+        self.assertEqual(ps.unserved_reason(job("Internship Talent Community", is_internship=True)), "non_tech")
 
     def test_tech_and_unknown_family_served(self):
         self.assertTrue(ps.is_serving(job("Software Engineer")))

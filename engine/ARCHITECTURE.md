@@ -103,8 +103,11 @@ sweep's US/India bucket rule (`filters.location_bucket`) as it reads the locatio
 a Workday "N Locations" posting reads its primary location from its own posting URL (`.../job/Bangalore-India/...`) (India words first, then country names and ISO codes, US
 board shapes such as "Plano, TX", "KS - Topeka", a ZIP, then regions and known cities; parts naming different
 countries give none). Other types leave `family`/`city` empty.
-Tech-first serving (owner decision 2026-12-13): a job or internship whose family is not in `roles.TECH_FAMILIES` is
-not served (`publish_supabase.is_serving`, reason `non_tech`); it stays in the lake. `other` is still served. Early-career
+Serving scope by family (`roles.served_family`): a full-time job whose family is not in `roles.TECH_FAMILIES` is
+not served (owner decision 2026-12-13; `publish_supabase.is_serving`, reason `non_tech`); it stays in the lake. `other`
+is still served. Internships are served in every family (owner decision 2026-12-22; readers rank tech first), except a
+title that is no internship (talent pool, general application, board seat, the staff job running or recruiting for a
+programme). Early-career
 scope: a job (never an internship) whose sweep verdict is senior, or whose served seniority (`roles.row_level`) is
 in `publish_supabase.SENIOR_LEVELS` (senior, lead_staff, manager, director_plus), is not served (reason `senior_job`,
 a rule removal). A job's `org` is the board's or registry's company name, never a board key or ATS host
