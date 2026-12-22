@@ -1,4 +1,4 @@
-"""Facts read from a posting's own text: pay, workplace and required years."""
+"""Facts read from a posting's own text: pay, workplace, required years, and Oracle's detail read."""
 import unittest
 from unittest import mock
 
@@ -116,6 +116,39 @@ class RequiredYearsTest(unittest.TestCase):
 
     def test_the_title_still_decides_first(self):
         self.assertEqual(self.level("8+ years of experience.", title="Junior Data Engineer"), "entry")
+
+
+class OracleDetailTest(unittest.TestCase):
+    URL = "https://abc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42"
+    ITEM = {"ExternalDescriptionStr": "<p>Build things.</p>",
+            "ExternalQualificationsStr": "<p>3+ years of experience.</p>",
+            "requisitionFlexFields": [{"Prompt": "Base Pay/Salary", "Value": "Tampa,FL $77,900.00-$115,000.00"},
+                                      {"Prompt": "Division", "Value": "Payments"}]}
+
+    def posting(self):
+        return boards.Posting("oracle", "abc.fa.us2.oraclecloud.com|CX_1", "42", "Engineer", "Tampa, FL",
+                              self.URL, description="Short summary.")
+
+    def test_detail_reads_text_and_pay_fields(self):
+        p = self.posting()
+        self.assertTrue(boards.wants_detail(p))
+        with mock.patch.object(boards, "_request", return_value=(200, {"items": [self.ITEM]}, None)):
+            got = boards.posting_detail(p)
+        self.assertEqual((got["salary_min"], got["salary_max"], got["detail_read"]), (77900, 115000, True))
+        self.assertIn("3+ years", got["description"])
+        self.assertNotIn("Payments", got["description"])
+
+    def test_failed_read_states_nothing(self):
+        for answer in ((500, None, "http_500"), (200, {"items": []}, None)):
+            with mock.patch.object(boards, "_request", return_value=answer):
+                self.assertEqual(boards.posting_detail(self.posting()), {})
+
+    def test_a_stored_detail_replaces_the_listing_summary(self):
+        from pipeline import sweep
+        p = self.posting()
+        sweep.restore_detail(p, {"description": "Full text.", "detail_read": True})
+        self.assertEqual(p.description, "Full text.")
+        self.assertFalse(boards.wants_detail(p))
 
 
 if __name__ == "__main__":

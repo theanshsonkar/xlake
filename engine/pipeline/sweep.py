@@ -69,7 +69,7 @@ META_KEYS = (
     "company_display_name", "company_domain", "logo_url",
     "skills", "gender", "eligibility", "openings", "funding", "source_kind",
     "listed_on", "official_url", "description", "views", "participants",
-    "registration_start", "festival", "requisition", "page_read",
+    "registration_start", "festival", "requisition", "page_read", "detail_read",
 )
 # Workable boards come from discovery (unclassified): a posting needs real
 # content to be admitted. Thin postings go to the hidden store, not the feed.
@@ -81,7 +81,8 @@ THIN_POSTING_PLATFORMS = {"workable"}
 WD_DETAIL_PER_BOARD = int(os.environ.get("LAKE_WD_DETAIL_PER_BOARD", "40"))
 DETAIL_PER_BOARD = {"workday": WD_DETAIL_PER_BOARD,
                     "phenom": int(os.environ.get("LAKE_PHENOM_DETAIL_PER_BOARD", "40")),
-                    "successfactors": int(os.environ.get("LAKE_SF_DETAIL_PER_BOARD", "100"))}
+                    "successfactors": int(os.environ.get("LAKE_SF_DETAIL_PER_BOARD", "100")),
+                    "oracle": int(os.environ.get("LAKE_ORACLE_DETAIL_PER_BOARD", "25"))}
 
 
 def rotate_boards(entries: List[Dict], cap: int, day: int) -> List[Dict]:
@@ -431,7 +432,7 @@ def _described_rows() -> Dict[str, Dict]:
     if not os.path.exists(OUT_JOBS):
         return {}
     try:
-        return {_key(r): {k: r.get(k) for k in ("description", "title", "location", "page_read")}
+        return {_key(r): {k: r.get(k) for k in ("description", "title", "location", "page_read", "detail_read")}
                 for r in shards.read_rows(OUT_JOBS)
                 if not r.get("record_type") and r.get("description")
                 and r.get("platform") in DETAIL_PLATFORMS}
@@ -444,6 +445,8 @@ def restore_detail(p, stored: Optional[Dict]) -> None:
     detail read found, so later runs judge it on the same facts."""
     if not stored:
         return
+    if stored.get("detail_read"):  # the full text replaces the listing's short summary
+        p.description, p.meta["detail_read"] = stored.get("description"), True
     p.description = p.description or stored.get("description")
     if stored.get("page_read"):
         p.title = stored.get("title") or p.title

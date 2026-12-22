@@ -3045,11 +3045,13 @@ def phenom_detail(url: str) -> Dict:
 
 # Per-posting detail reads the sweep may spend a budget on (title-filter
 # survivors only): one platform -> one reader.
-DETAIL_PLATFORMS = frozenset({"workday", "phenom", "successfactors"})
+DETAIL_PLATFORMS = frozenset({"workday", "phenom", "successfactors", "oracle"})
 
 
 def wants_detail(p: "Posting") -> bool:
     """True when a detail read could add this posting's description."""
+    if p.platform == "oracle":  # the listing's short summary is no description
+        return bool(p.url) and not p.meta.get("detail_read")
     if p.description:
         return False
     if p.platform == "workday":
@@ -3069,6 +3071,8 @@ def posting_detail(p: "Posting") -> Dict:
         return phenom_detail(p.url)
     if p.platform == "successfactors":
         return successfactors_detail(p.url)
+    if p.platform == "oracle":
+        return oracle_detail(p.token, p.url)
     return {}
 
 
@@ -3623,6 +3627,36 @@ def _oracle_posting(token: str, host: str, site: str, req: dict) -> Optional[Pos
         locations=locations or None,
         meta=_finish_meta(md, title, desc, location),
     )
+
+
+# Candidate-site fields a tenant adds to a requisition that state facts the text may not.
+_ORACLE_FLEX_RE = re.compile(r"salary|\bpay\b|experience|compensation", re.I)
+
+
+def oracle_detail(token: str, url: str) -> Dict:
+    """One Oracle requisition's full text and the pay and experience fields its page shows,
+    as {'description', ...meta}. {} on any failure: the listing holds only a short summary."""
+    host, site = oracle_parts(token)
+    job_id = url.rstrip("/").rsplit("/", 1)[-1]
+    api = ("https://{}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true"
+           "&finder=ById;Id=%22{}%22,siteNumber={}").format(host, urllib.parse.quote(job_id), site)
+    status, data, err = _request(api)
+    items = data.get("items") if not err and isinstance(data, dict) else None
+    if not items or not isinstance(items[0], dict):
+        return {}
+    item = items[0]
+    parts = [item.get(k) for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr",
+                                   "ExternalQualificationsStr")]
+    for f in item.get("requisitionFlexFields") or []:
+        if isinstance(f, dict) and f.get("Value") and _ORACLE_FLEX_RE.search(str(f.get("Prompt") or "")):
+            parts.append("{}: {}.".format(f["Prompt"], f["Value"]))
+    text = jobmeta.clean_text(" ".join(str(x) for x in parts if x))
+    if not text:
+        return {}
+    out = _meta(description=_lake_text(text), detail_read=True)
+    for k, v in jobmeta.parse_salary_text(text).items():
+        out.setdefault(k, v)
+    return out
 
 
 def _oracle(token: str) -> BoardResult:
