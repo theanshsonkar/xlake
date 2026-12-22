@@ -135,24 +135,34 @@ def requisition_key(r: Dict) -> Optional[tuple]:
     return (_company_key(r), req) if req else None
 
 
+def _own_board(r: Dict) -> bool:
+    """Read from the employer's own board, not taken from a published list of postings (whose link is
+    official, but which states no pay, text or requirements). Works on a row and on a peer record."""
+    return not str(r.get("platform") or "").endswith("-list")
+
+
 def _rank(r: Dict, incumbent: bool) -> tuple:
     """Ranking facts of a row (a peer record stores them as ``rank``). A company board
     beats an aggregator listing; a live row beats a pending (listed / recheck_due) twin;
+    the employer's own board beats a list's copy of the posting (``_own_board``);
     then a blocked board's row the employer's careers site confirms (``core.front_replace``:
     it keeps its id), then the row already serving (``incumbent``: marked not-duplicate by the last run)
     keeps serving, so a recount never swaps served rows for equal twins; then the
     freshest; the URL last, so two shards ranking new twins always agree."""
     return (not aggregators.is_aggregator_url(r.get("url") or ""), lifecycle.is_live_state(r),
-            2 if r.get("confirmed_by_front") else int(bool(incumbent)),
+            _own_board(r), 2 if r.get("confirmed_by_front") else int(bool(incumbent)),
             r.get("last_seen") or "", r.get("posted_at") or r.get("posted_on") or "",
             r.get("first_seen") or "", r.get("url") or "")
 
 
 def _peer_rank(p: Dict) -> tuple:
-    """A peer's stored rank; an index written before incumbency (6 facts) is a served row."""
+    """A peer's stored rank; an index written before incumbency (6 facts) is a served row, and one
+    written before ``_own_board`` (7 facts) says it by its platform."""
     rank = list(p["rank"])
     if len(rank) == 6:
         rank.insert(2, True)
+    if len(rank) == 7:
+        rank.insert(2, _own_board(p))
     return tuple(rank)
 
 

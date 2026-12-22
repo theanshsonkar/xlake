@@ -248,17 +248,30 @@ class GlobalPostingIdTest(unittest.TestCase):
                           last_seen="2026-12-19T00:00:00+00:00")
         st = dedupe.mark_duplicates([board, listed])
         self.assertEqual(st["by_requisition"], 1)
-        self.assertEqual([board["is_duplicate"], listed["is_duplicate"]], [True, False])  # the fresher one serves
+        self.assertEqual([board["is_duplicate"], listed["is_duplicate"]], [False, True])  # the employer's own board serves
 
     def test_across_shards_by_twin_index(self):
         board = self.row("https://apply.workable.com/bask-health-1/j/71AEBBCADE/")
         listed = self.row("https://apply.workable.com/j/71AEBBCADE", platform="zshah101-list", token="list",
                           last_seen="2026-12-19T00:00:00+00:00")
-        idx = dedupe.twin_index([listed], "2026-12-19T00:00:00+00:00")
+        idx = dedupe.twin_index([board], "2026-12-19T00:00:00+00:00")
         self.assertEqual([r["key"] for r in idx["rows"]], [["p:workable", "71aebbcade"]])
-        st = dedupe.mark_duplicates([board], peers=idx["rows"])
-        self.assertTrue(board["is_duplicate"])
+        st = dedupe.mark_duplicates([listed], peers=idx["rows"])
+        self.assertTrue(listed["is_duplicate"])
         self.assertEqual(st["by_peer"], 1)
+
+    def test_the_employers_board_beats_a_lists_fresher_serving_copy(self):
+        url = "https://apply.workable.com/bask-health-1/j/71AEBBCADE/"
+        board = self.row(url, is_duplicate=False)
+        listed = self.row(url, platform="zshah101-list", token="us-tech-internships", is_duplicate=False,
+                          last_seen="2026-12-18T00:00:00+00:00")
+        peer = dedupe.twin_index([listed])["rows"][0]
+        older = dict(peer, rank=peer["rank"][:2] + peer["rank"][3:])  # an index written before this rule
+        for p in (peer, older):
+            dedupe.mark_duplicates([board], peers=[p])
+            self.assertFalse(board["is_duplicate"])
+        dedupe.mark_duplicates([listed], peers=dedupe.twin_index([board])["rows"])
+        self.assertTrue(listed["is_duplicate"])
 
     def test_two_requisitions_in_two_cities_stay_two_rows(self):
         a = self.row("https://caci.wd1.myworkdayjobs.com/external/job/Springfield-VA-US/Cyber-Security-Intern---Summer-2027_333046",
