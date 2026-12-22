@@ -17,6 +17,18 @@ from pipeline import sweep, sync_d1  # noqa: E402
 ON = job_scope.Rollout(frozenset({"mid", "senior", "lead_staff", "manager", "director_plus"}), 2)
 
 
+def off():
+    """The rollout switched off, whatever the committed setting is."""
+    return job_scope.using(job_scope.OFF)
+
+
+def setUpModule():
+    # Tests start from "off"; the committed setting is read only by ConfigTest (job_scope.load).
+    setting = off()
+    setting.__enter__()
+    unittest.addModuleCleanup(setting.__exit__, None, None, None)
+
+
 def job(title, **kw):
     r = {"url": "https://boards.test/j/%s" % title.replace(" ", "-"), "title": title, "lifecycle": "open",
          "company_name": "Acme"}
@@ -25,8 +37,13 @@ def job(title, **kw):
 
 
 class ConfigTest(unittest.TestCase):
-    def test_committed_setting_is_off(self):
-        self.assertEqual(job_scope.load(), job_scope.OFF)
+    def test_committed_setting(self):
+        # On since 2026-12-22: every level above entry, in the software, data, AI, security, hardware, product and
+        # design families, in daily batches.
+        on = job_scope.load()
+        self.assertEqual(on.levels, frozenset(job_scope.ALLOWED))
+        self.assertEqual(roles.TECH_FAMILIES - on.families, {"core_engineering", "research_science", "it_support"})
+        self.assertEqual(on.new_rows_per_day, 4000)
 
     def test_missing_file_is_off_and_bad_values_fail(self):
         self.assertEqual(job_scope.load("/nonexistent.json"), job_scope.OFF)

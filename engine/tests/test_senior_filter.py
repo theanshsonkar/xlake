@@ -4,7 +4,15 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core import job_scope  # noqa: E402
 from pipeline.publish_supabase import is_serving  # noqa: E402
+
+
+def setUpModule():
+    # The serving rule with the job-level rollout off (core.job_scope; test_job_scope has the other side).
+    setting = job_scope.using(job_scope.OFF)
+    setting.__enter__()
+    unittest.addModuleCleanup(setting.__exit__, None, None, None)
 
 
 def job(**kw):
