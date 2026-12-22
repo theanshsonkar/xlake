@@ -1,4 +1,5 @@
 import io
+from datetime import datetime, timezone
 import json
 import os
 import sys
@@ -185,15 +186,18 @@ class BatchTest(unittest.TestCase):
 
 
 class SyncTest(unittest.TestCase):
+    NOW = datetime(2026, 12, 22, 12, tzinfo=timezone.utc)  # the rows below are confirmed as of this day
+
     def test_a_dry_run_holds_rows_over_the_daily_batch_and_removes_nothing(self):
         rows = [job("Senior Software Engineer %s" % w, title_senior=True, platform="greenhouse", token="a",
                     last_seen="2026-12-22T00:00:00+00:00") for w in ("Payments", "Search", "Core")]
-        rows.append(job("Software Engineer, New Grad", platform="greenhouse", token="a"))
+        rows.append(job("Software Engineer, New Grad", platform="greenhouse", token="a",
+                        last_seen="2026-12-22T00:00:00+00:00"))
         with job_scope.using(job_scope.Rollout(frozenset({"senior"}), 1)):
-            st = sync_d1.sync("jobs-greenhouse", None, dry_run=True, rows=rows, log=lambda *a: None)
+            st = sync_d1.sync("jobs-greenhouse", None, dry_run=True, rows=rows, now=self.NOW, log=lambda *a: None)
             self.assertEqual((st.c["inserted"], st.c["deleted"], st.rollout_new, st.rollout_held), (2, 0, 1, 2))
             self.assertIn("rollout_new=1 rollout_held=2", st.line("jobs-greenhouse"))
-        st = sync_d1.sync("jobs-greenhouse", None, dry_run=True, rows=rows, log=lambda *a: None)
+        st = sync_d1.sync("jobs-greenhouse", None, dry_run=True, rows=rows, now=self.NOW, log=lambda *a: None)
         self.assertEqual(st.c["inserted"], 1)
         self.assertNotIn("rollout", st.line("jobs-greenhouse"))
 
