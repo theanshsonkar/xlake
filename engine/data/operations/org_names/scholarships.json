@@ -3489,6 +3489,73 @@
    "state": "named",
    "url": "https://www.eng.mcmaster.ca/"
   },
+  "engineering.fresnostate.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://omniresources.fresnostate.edu/images/favicon/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Lyles College of Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://engineering.fresnostate.edu/"
+  },
+  "engineering.mercer.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://engineering.mercer.edu/apple-touch-icon.png"
+   },
+   "name": "School of Engineering",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://engineering.mercer.edu/"
+  },
+  "engineerscanada.ca": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 192,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://engineerscanada.ca/themes/sassquatch/assets/icons/apple-touch-icon.png"
+   },
+   "name": "Engineers Canada",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://engineerscanada.ca/"
+  },
+  "engr.psu.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 306,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://assets.engr.psu.edu/coe/images/logo-psu-coe-header.png"
+   },
+   "name": "The Pennsylvania State University",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://engr.psu.edu/"
+  },
+  "ens-lyon.fr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://ens-lyon.fr/"
+  },
   "ens.psl.eu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3507,6 +3574,43 @@
    "state": "named",
    "url": "https://www.ens.psl.eu/"
   },
+  "epog.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.epog.eu/wp-content/uploads/sites/33/2019/07/cropped-logo-2-1-300x300.jpg"
+   },
+   "name": "EPOG",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.epog.eu"
+  },
+  "epsmaster.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://epsmaster.eu/wp-content/uploads/2020/01/cropped-Icon_logo-EPS_color_RGB_jpg-kopie-1-180x180.jpg"
+   },
+   "name": "European Politics and Society",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://epsmaster.eu/"
+  },
+  "erasmus-mundus.emimep.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.erasmus-mundus.emimep.eu/"
+  },
   "erasmus-plus.ec.europa.eu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3520,6 +3624,36 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://erasmus-plus.ec.europa.eu/"
+  },
+  "erasmusmundus-archmat.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 364,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.erasmusmundus-archmat.eu/_images/ARCHMAT.png"
+   },
+   "name": "ARCHMAT",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.erasmusmundus-archmat.eu/"
+  },
+  "erasmusplus.at": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://erasmusplus.oead.at/favicon-3.ico"
+   },
+   "name": "Nationale Agentur für Erasmus+",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://erasmusplus.oead.at/en/"
   },
   "esa.org": {
    "checked_at": "2026-12-18",
@@ -3536,6 +3670,20 @@
    "state": "named",
    "url": "https://esa.org/"
   },
+  "essca.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.essca.eu/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.essca.eu/"
+  },
   "ethz.ch": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3548,6 +3696,43 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://ethz.ch/de.html"
+  },
+  "eu-conexus.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.eu-conexus.eu/wp-content/uploads/2023/01/logo-en.svg"
+   },
+   "name": "EU-CONEXUS",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.eu-conexus.eu/en/"
+  },
+  "eu.daad.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://eu.daad.de/"
+  },
+  "euburs.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 227,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://euburs.eu/images/logo.png"
+   },
+   "name": "EU Burs",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://euburs.eu/"
   },
   "eurecom.fr": {
    "checked_at": "2026-12-18",
@@ -3564,6 +3749,88 @@
    "state": "named",
    "url": "https://www.eurecom.fr/en"
   },
+  "euridis.de": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://euridis.de/wp-content/uploads/EURIDIS-LOGO.svg"
+   },
+   "name": "Euridis",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://euridis.de/"
+  },
+  "euroculturemaster.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/64106e8b7a7a1a18e67e11a0/b5462ac5-8fea-4771-af6f-74a0046d1b41/favicon.ico?format=100w"
+   },
+   "name": "Erasmus Mundus Joint Master Euroculture",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.euroculturemaster.eu/"
+  },
+  "europeanforestry.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://www.europeanforestry.eu/"
+  },
+  "europhotonics.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 2363,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.europhotonics.org/wordpress/wp-content/uploads/2020/09/EuroPHOTONICS_sansErasmus_ECRAN_HD.png"
+   },
+   "name": "Europhotonics",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://europhotonics.org/"
+  },
+  "europubhealth.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.europubhealth.org/wp-content/uploads/2023/02/cropped-europubhealthCIRCLE-e1676470366526-180x180.png"
+   },
+   "name": "Europubhealth",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.europubhealth.org/"
+  },
+  "eusmat.net": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.eusmat.net/wp-content/themes/fbo-eusmat/assets/img/favicon/apple-touch-icon.png"
+   },
+   "name": "EUSMAT",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.eusmat.net/"
+  },
   "evstudienwerk.de": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3579,6 +3846,51 @@
    "state": "named",
    "url": "https://www.evstudienwerk.de/"
   },
+  "excel.ucf.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://excel.ucf.edu/wp-content/themes/UCF-WordPress-Theme/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "EXCEL",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://excel.ucf.edu/"
+  },
+  "exeter.ac.uk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.exeter.ac.uk/v8media/global/images/UOE-green.svg"
+   },
+   "name": "University of Exeter",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.exeter.ac.uk/"
+  },
+  "faccmi.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.faccmi.org/wp-content/uploads/2022/05/logo-faccMI.png"
+   },
+   "name": "FACC Michigan Chapter",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.faccmi.org/"
+  },
   "faitfellowship.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3591,6 +3903,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://www.faitfellowship.org/"
+  },
+  "fame-master.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.fame-master.eu/wp-content/uploads/2022/11/logo-300x100-01.svg"
+   },
+   "name": "FAME-AIS",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fame-master.eu/"
   },
   "faoschwarzfellowship.org": {
    "checked_at": "2026-12-19",
@@ -3605,6 +3932,20 @@
    "rules": 2,
    "state": "no_name",
    "url": "https://www.faoschwarzfellowship.org/"
+  },
+  "felixscholarship.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.felixscholarship.org/media/bpxmggcl/logo.png?width=180&height=180"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.felixscholarship.org/"
   },
   "fes.de": {
    "checked_at": "2026-12-19",
@@ -3643,6 +3984,21 @@
    "state": "fetch_failed",
    "url": "https://fftf.slb.com/"
   },
+  "filmmemory.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/64b41a2377901d548f3ecbd5/653d24c4deea6f44f70592ee_Webclip.png"
+   },
+   "name": "FilmMemory",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://filmmemory.eu/"
+  },
   "finaid.gatech.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3657,6 +4013,50 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://finaid.gatech.edu/"
+  },
+  "finaid.vt.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.assets.cms.vt.edu/images/whiteVTonTransparent.svg"
+   },
+   "name": "Virginia Tech",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://finaid.vt.edu/"
+  },
+  "financialaid.nd.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://static.nd.edu/images/webclips/default/webclip-512.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://financialaid.nd.edu/"
+  },
+  "financialaid.rice.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 128,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://financialaid.rice.edu/sites/g/files/bxs4201/files/favicon.ico"
+   },
+   "name": "Rice University",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://financialaid.rice.edu/"
   },
   "finneganfoundation.org": {
    "checked_at": "2026-12-18",
@@ -3673,6 +4073,69 @@
    "state": "named",
    "url": "https://www.finneganfoundation.org/"
   },
+  "fipdes.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 324,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://fipdes.eu/squelettes/img/logo_fipdes.png"
+   },
+   "name": "FIPDes",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fipdes.eu/"
+  },
+  "firstinspires.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://info.firstinspires.org/hubfs/web/design/first-web/Branding/Primaries/Logo%20Primary.svg"
+   },
+   "name": "FIRST",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.firstinspires.org/"
+  },
+  "fitchburgstate.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.fitchburgstate.edu/themes/custom/custom_theme/assets/favicon/apple-touch-icon.png"
+   },
+   "name": "Fitchburg State University",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.fitchburgstate.edu/"
+  },
+  "flame.edu.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 192,
+    "rejected": {
+     "https://www.flame.edu.in/images/flameuniversity-logo.jpg": "type"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.flame.edu.in/images/FLAME-Logo.png"
+   },
+   "name": "FLAME University",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.flame.edu.in/"
+  },
   "flinders.edu.au": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3688,6 +4151,43 @@
    "state": "named",
    "url": "https://www.flinders.edu.au/"
   },
+  "floodriskmaster.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/1dddb9_0ed7c4d72fde41f09f4e897c8b030840%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/1dddb9_0ed7c4d72fde41f09f4e897c8b030840%7Emv2.png"
+   },
+   "name": "Floodriskmaster",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.floodriskmaster.org/"
+  },
+  "floridastudentfinancialaidsg.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://floridastudentfinancialaidsg.org/"
+  },
+  "foldsofhonor.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://foldsofhonor.org/wp-content/uploads/2022/09/cropped-foldslogo-large-1-180x180.png"
+   },
+   "name": "Folds of Honor",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://foldsofhonor.org/"
+  },
   "fondation-hadamard.fr": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3701,6 +4201,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://fondation-hadamard.fr/en/"
+  },
+  "formations.univ-avignon.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://formations.univ-avignon.fr/wp-content/themes/syllabus/dist/favicons/apple-touch-icon.png"
+   },
+   "name": "CDF-Avignon-Universite",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://formations.univ-avignon.fr/"
   },
   "forms.nfmc-music.org": {
    "checked_at": "2026-12-20",
@@ -3717,6 +4232,20 @@
    "state": "no_name",
    "url": "https://forms.nfmc-music.org/forms/"
   },
+  "freiheit.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.freiheit.org/themes/custom/uv_theme/src/images/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.freiheit.org/"
+  },
   "frontera-portal.tacc.utexas.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3731,12 +4260,42 @@
    "state": "no_name",
    "url": "https://frontera-portal.tacc.utexas.edu/"
   },
+  "frq.gouv.qc.ca": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://frq.gouv.qc.ca/app/themes/webit/apple-touch-icon.png"
+   },
+   "name": "Fonds de recherche du Québec",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://frq.gouv.qc.ca/"
+  },
   "fsf.org": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
    "retry_after": "2026-12-19",
    "state": "fetch_failed",
    "url": "https://www.fsf.org/"
+  },
+  "fsisac.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.fsisac.com/hubfs/FS-ISAC_Logos/Logo.svg"
+   },
+   "name": "FS-ISAC",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.fsisac.com/"
   },
   "fulbright.ca": {
    "checked_at": "2026-12-18",
