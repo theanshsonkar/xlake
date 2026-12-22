@@ -497,6 +497,8 @@ def map_job(row: dict) -> Dict[str, Any]:
     title = scrub(row.get("title"), 200)
     org = real_org(row.get("company_display_name"), labels=_board_labels(row)) or real_org(
         row.get("company_name"), labels=_board_labels(row))
+    if org:
+        org = jobmeta.shown_name(org, row.get("token"))
     logo = clean_logo(_first(row.get("logo_url"), jobmeta.favicon_logo(row.get("company_domain"))))
     amount = _number(_first(row.get("salary_min"), row.get("salary_max")))
     country = roles.job_country(row)

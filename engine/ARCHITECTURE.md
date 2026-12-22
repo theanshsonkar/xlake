@@ -129,7 +129,10 @@ University" -> "Clemson University"): per posting in `workday_detail`, per board
 `og:title` when it names the tenant, `workday-site-title`). `--refresh-names` also reads Oracle Recruiting Cloud
 boards (the candidate site's `SiteName` from `recruitingCESites` on the pod host, `oracle-site-name`) and Eightfold
 boards (the careers page's `og:site_name` or "Careers at X" title, `eightfold-*`); a generic site name or one equal
-to the board key, site number or host is never taken. Its D1
+to the board key, site number or host is never taken. Ashby, Lever and Gem feeds carry no employer name, so
+`pipeline/board_names` reads what their public board states (`ashby-board-title`, `lever-board-title`, `gem-board-*`).
+A name that is still only the lower-case token is served cleaned (`jobmeta.shown_name`: hyphens to spaces, capitals,
+domain endings dropped). Its D1
 removal is a rule removal (`core/removal_guard`), so it is always applied and never trips the delete guard. Columns added to D1 later (`export_d1.ADDED_COLUMNS`) are added by `sync_d1.add_columns`
 on a live run and count in the row hash `h` only when set, so rows without them are not rewritten.
 

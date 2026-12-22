@@ -500,6 +500,27 @@ def is_board_key(name) -> bool:
     return "." in host and is_ats_host(host)
 
 
+# Endings a token carries from the employer's domain ("silnahealth.com", "eastenergyllc-com") or its ATS.
+_TOKEN_ENDING = re.compile(r"(?:\.(?:com|io|ai|co|net|org|app|dev|tech)|-com|-ats|-+)$", re.IGNORECASE)
+
+
+def token_name(token) -> str:
+    """A readable name from a board token, for when nothing states one: domain endings dropped, words split
+    on hyphens, underscores and dots, lower-case words capitalised. Spacing and capitals the token does not
+    carry are never guessed."""
+    text = str(token or "").strip()
+    words = re.sub(r"[-_.\s]+", " ", _TOKEN_ENDING.sub("", text) or text).split()
+    return " ".join(word.capitalize() if word.islower() else word for word in words)
+
+
+def shown_name(name: str, token) -> str:
+    """``name``, made readable when it is only the board's lower-case token standing where a name should be."""
+    token = str(token or "").strip()
+    if name and name.islower() and name.casefold() == token.casefold():
+        return token_name(name)
+    return name
+
+
 def real_company(name, host: str = "", labels=()) -> str:
     """The employer name, or '' when empty, a job board/aggregator, just an application-platform host, or a
     board key / ATS host (``is_board_key``). A board's own page title standing as the name ("Rubrik Job

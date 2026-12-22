@@ -29,6 +29,7 @@ if _ENGINE_ROOT not in sys.path:
 from adapters import boards as _boards  # noqa: E402
 from adapters.boards import list_board  # noqa: E402
 from core import jobmeta, roles  # noqa: E402
+from pipeline import board_names  # noqa: E402
 
 PLATFORM_POLICY = {
     "keka": "admit",
@@ -644,10 +645,7 @@ def _write_json(path, data):
         fh.write("\n")
 
 
-def clean_token(token: str) -> str:
-    """Produce a readable fallback name from an ATS token."""
-    words = re.sub(r"[-_.\s]+", " ", token).strip().split()
-    return " ".join(word.capitalize() if word.islower() else word for word in words)
+clean_token = jobmeta.token_name  # the fallback name an ATS token gives
 
 
 _TITLE_COMPANY_PATTERNS = (
@@ -875,14 +873,17 @@ def resolve_display_name(platform, token, request_fn=None):
         return _fetch_oracle_name(token, request_fn)
     if platform == "eightfold":
         return _fetch_eightfold_name(token, request_fn)
+    if platform in board_names.FETCHERS:
+        return board_names.FETCHERS[platform](token, request_fn)
     return None, "unresolved"
 
 
-NAME_PLATFORMS = ("greenhouse", "keka", "workable", "workday", "oracle", "eightfold")
+NAME_PLATFORMS = ("greenhouse", "keka", "workable", "workday", "oracle", "eightfold",
+                  *board_names.FETCHERS)
 AUTHORITATIVE_NAME_KINDS = frozenset({"greenhouse-api", "keka-title", "keka-og-title",
                                       "workable-widget", "workable-accounts", "workday-hiring-org",
                                       "workday-site-title", "oracle-site-name", "eightfold-site-name",
-                                      "eightfold-title"})
+                                      "eightfold-title", *board_names.NAME_KINDS})
 # A confirmed name is re-read monthly; a token-derived fallback weekly.
 NAME_RECHECK_DAYS = 30
 FALLBACK_RECHECK_DAYS = 7
