@@ -1256,8 +1256,8 @@
  },
  "fellowship-report-for-america": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://reportlocal.org/apply/"
  },
@@ -1590,8 +1590,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
  },
@@ -1822,8 +1822,8 @@
  },
  "fellowships-bench-www-schweitzerfellowship-org-34829a": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://schweitzerfellowship.org/files/asf-arizona-chapter-brochure.pdf"
  },
@@ -1859,10 +1859,10 @@
  },
  "fellowships-cc-access-illinois-edu-72d1c1b2": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-cc-heinz-cmu-edu-080a5b9d": {
   "outcome": "not_found",
@@ -2048,10 +2048,10 @@
  },
  "fellowships-hub-beta-nsf-gov-funding-opportunities-3573c5": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-beta-nsf-gov-funding-opportunities-517448": {
   "outcome": "not_found",
@@ -2780,8 +2780,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
   "method": 2,
   "url": "https://sloan.org/fellowships/apply-2"
  },
@@ -3657,10 +3657,10 @@
  },
  "fellowships-hub-www-jswfoundationfellowship-org-fellowship-application-form-5fc948": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-kanthari-org-admissions-14fc95": {
   "outcome": "not_found",
@@ -3749,10 +3749,10 @@
  },
  "fellowships-hub-www-mathunion-org-cdc-grants-be7021": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-metp-olemiss-edu-transfer-d2679a": {
   "outcome": "not_found",
@@ -3912,10 +3912,10 @@
  },
  "fellowships-hub-www-nvidia-com-en-us-industries-1c7142": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-nyc-gov-site-dcas-bbd795": {
   "outcome": "not_found",
@@ -4171,31 +4171,31 @@
  },
  "fellowships-hub-www-ssrc-org-e8075c": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-ssrc-org-how-we-work-fellowships-65b4b7": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-ssrc-org-programs-idrf-6d6608": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-ssrc-org-programs-idrf-a4dbeb": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-theaftd-org-for-researchers-funding-opportunities-4f68c5": {
   "outcome": "not_found",
@@ -4284,10 +4284,10 @@
  },
  "fellowships-hub-www-usgs-gov-programs-climate-adaptation-science-centers-0a8a16": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-22",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-www-wit-university-b19ba7": {
   "outcome": "not_found",
