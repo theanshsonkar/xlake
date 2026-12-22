@@ -27,6 +27,7 @@ _WORKDAY_RE = re.compile(
     r"https://[a-z0-9-]+\.wd\d+\.myworkday(?:jobs|site)\.com/[^\s\"'<>\\?#]*?/job/[^\s\"'<>\\?#]+", re.I)
 _TOTAL_RE = re.compile(r"data-total-job-results=\"(\d+)\"")
 _LOCATION_RE = re.compile(r"class=\"[^\"]*job-detail-location[^\"]*\"[^>]*>(.*?)</(?:dd|span|div)>", re.I | re.S)
+_DESC_RE = re.compile(r"class=\"ats-description\"[^>]*>(.*?)(?:</section>|<section\b)", re.I | re.S)
 _REQ_RE = re.compile(r"^(?=(?:\D*\d){3})[A-Za-z0-9][A-Za-z0-9_-]{2,29}$")
 
 
@@ -114,9 +115,13 @@ def parse_job_page(page: str) -> Optional[Dict]:
     if not location:
         m = _LOCATION_RE.search(page or "")
         location = jobmeta.clean_text(m.group(1)) if m else ""
+    if not location:  # "City~Region~Country"
+        location = ", ".join(x for x in metas.get("gtm_tbcn_location", "").split("~") if x)
     facts = {k: v for k, v in jobmeta.jsonld_meta(jp).items()
              if k not in ("company_display_name", "company_domain")}
-    description = jobmeta.clean_text(jp.get("description"), DESC_MAX)
+    block = _DESC_RE.search(page or "")
+    description = jobmeta.clean_text(
+        jp.get("description") or (block.group(1) if block else ""), DESC_MAX)
     if description:
         facts["description"] = description
         for k, v in jobmeta.parse_salary_text(description).items():

@@ -52,6 +52,13 @@ class ParseTest(unittest.TestCase):
             '<script type="application/ld+json">{}</script>'.format(json.dumps(ld)))
         self.assertEqual((job["requisition"], job["location"]), ("RQ230935", "Reston, VA"))
 
+    def test_location_and_description_from_the_site_softwares_own_markup(self):
+        page = ('<meta name="job-tbcn-job-title" content="Engineer">'
+                '<meta name="gtm_tbcn_location" content="Brisbane~~Australia">'
+                '<div class="ats-description"><p>Build things.</p></div></section>')
+        job = careersite.parse_job_page(page)
+        self.assertEqual((job["location"], job["description"]), ("Brisbane, Australia", "Build things."))
+
     def test_a_page_that_states_no_job(self):
         self.assertIsNone(careersite.parse_job_page("<title>Search jobs</title>"))
 

@@ -645,7 +645,7 @@ def jsonld_jobs(page_html: Optional[str]) -> List[dict]:
     postings: List[dict] = []
     for m in _LD_RE.finditer(page_html or ""):
         try:
-            _walk_ld(json.loads(_html.unescape(m.group(1).strip())), postings)
+            _walk_ld(json.loads(_html.unescape(m.group(1).strip()), strict=False), postings)
         except (ValueError, TypeError):
             continue
     return postings
