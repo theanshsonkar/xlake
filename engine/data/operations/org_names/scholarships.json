@@ -5814,6 +5814,21 @@
    "state": "named",
    "url": "https://issf-master.eu/"
   },
+  "itcnet.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://cdn.firespring.com/images/372c10ed-6c94-4490-9fb0-f09af0ea5699": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Intertribal Timber Council",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.itcnet.org/"
+  },
   "jackierobinson.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -5828,6 +5843,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://jackierobinson.org/"
+  },
+  "jacl.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5e8e0d3e848b7a506128dddf/1588005122982-ZG7JBND5F7FKVER4HYXJ/favicon.ico?format=100w"
+   },
+   "name": "JACL",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://jacl.org/"
   },
   "janestreet.com": {
    "checked_at": "2026-12-18",
@@ -5851,12 +5881,71 @@
    "state": "fetch_failed",
    "url": "https://jax.org/"
   },
+  "jcfmontreal.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://jcfmontreal.org/apple-touch-icon.png": "http_415",
+     "https://jcfmontreal.org/favicon.ico": "http_415"
+    },
+    "state": "failed"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://jcfmontreal.org/"
+  },
   "jcu.edu.au": {
    "fail_count": 3,
    "last_attempt": "2026-12-22",
    "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://jcu.edu.au/"
+  },
+  "jds-scholarship.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 72,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://jds-scholarship.org/image/logo_jice.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://jds-scholarship.org/"
+  },
+  "jeffersonscholars.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.jeffersonscholars.org/themes/jsf/wordmark.svg"
+   },
+   "name": "Jefferson Scholars Foundation",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.jeffersonscholars.org/"
+  },
+  "jemaro.ec-nantes.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 564,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://jemaro.ec-nantes.fr/uas/JEMARO/PICTO_SITE_PRINCIPAL/logo+jemaro.png"
+   },
+   "name": "Master JEMARO",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://jemaro.ec-nantes.fr/"
   },
   "jkcf.org": {
    "checked_at": "2026-12-18",
@@ -5872,6 +5961,37 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.jkcf.org/"
+  },
+  "jklu.edu.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 246,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://jklu.edu.in/siteassets/images/logo/jklu-logo@2x.png"
+   },
+   "name": "JKLU",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://jklu.edu.in/"
+  },
+  "jnmf.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://jnmf.in/apple-touch-icon.png": "http_404",
+     "https://jnmf.in/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Jawaharlal Nehru Memorial Fund",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://jnmf.in/"
   },
   "jntataendowment.org": {
    "checked_at": "2026-12-19",
@@ -5917,6 +6037,36 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://join.hkust.edu.hk/"
+  },
+  "jp.ambafrance.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://jp.diplomatie.gouv.fr/themes/custom/sdp/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "La France au Japon",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://jp.diplomatie.gouv.fr/fr"
+  },
+  "junior.robocup.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1189,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://junior.robocup.org/wp-content/uploads/2024/10/RCjr_high_L.jpg"
+   },
+   "name": "RoboCupJunior",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://junior.robocup.org/"
   },
   "kaad.de": {
    "checked_at": "2026-12-19",
@@ -5965,6 +6115,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.kas.de/de/"
+  },
+  "kaust.edu.sa": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.kaust.edu.sa/ResourcePackages/KAUSTMain/assets/dist/images/kaust-logo.svg"
+   },
+   "name": "KAUST",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.kaust.edu.sa/en/"
   },
   "kcl.ac.uk": {
    "checked_at": "2026-12-20",
@@ -6042,6 +6207,21 @@
    "state": "named",
    "url": "https://www.kotakeducationfoundation.org/"
   },
+  "ku.ac.ae": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ku.ac.ae/wp-content/uploads/2020/09/KU-logo-300x89.png"
+   },
+   "name": "Khalifa University",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ku.ac.ae/"
+  },
   "kuleuven.be": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -6087,6 +6267,37 @@
    "state": "named",
    "url": "https://www.lancaster.ac.uk/"
   },
+  "laregion.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.laregion.fr/plugins/occitanie/squelettes-occitanie/squelettes/apple-icon-180x180.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.laregion.fr/"
+  },
+  "larsentoubro.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://www.larsentoubro.com/apple-touch-icon.png": "http_404",
+     "https://www.larsentoubro.com/favicon.ico": "small_16",
+     "https://www.larsentoubro.com/favicon.ico?favicon.034c59d2.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "LARSEN & TOUBRO",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.larsentoubro.com/"
+  },
   "law.ox.ac.uk": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -6101,6 +6312,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.law.ox.ac.uk/"
+  },
+  "lawgid.ius.bg.ac.rs": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://lawgid.ius.bg.ac.rs/files/2026/01/cropped-Lawgid-ICO4d-180x180.png"
+   },
+   "name": "(LAWGID)",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lawgid.ius.bg.ac.rs/"
   },
   "lboro.ac.uk": {
    "checked_at": "2026-12-20",
@@ -6134,6 +6360,58 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.leeds.ac.uk/"
+  },
+  "legion.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.legion.org/assets/dist/images/favicons/apple-touch-icon.png"
+   },
+   "name": "The American Legion",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.legion.org/"
+  },
+  "lemelson.mit.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-23",
+   "state": "fetch_failed",
+   "url": "https://lemelson.mit.edu/"
+  },
+  "liberalarts.vt.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.assets.cms.vt.edu/images/whiteVTonTransparent.svg"
+   },
+   "name": "Virginia Tech",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://liberalarts.vt.edu/"
+  },
+  "licindia.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://licindia.in/documents/d/guest/lic_log_updated"
+   },
+   "name": "Life Insurance Corporation of India",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://licindia.in/"
   },
   "life.univ-cotedazur.fr": {
    "checked_at": "2026-12-20",
@@ -6178,6 +6456,39 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.liverpool.ac.uk/"
+  },
+  "lnesc.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.lnesc.org/apple-touch-icon.png"
+   },
+   "name": "LNESC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.lnesc.org/"
+  },
+  "loranscholar.ca": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "rejected": {
+     "https://loranscholar.ca/wp-content/uploads/2024/02/Website-Favicon.png": "small_40"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://loranscholar.ca/wp-content/uploads/2023/07/logo.svg"
+   },
+   "name": "Loran",
+   "retry_after": "2027-06-20",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://loranscholar.ca/"
   },
   "losfa.laregents.edu": {
    "checked_at": "2026-12-20",
@@ -6228,6 +6539,21 @@
    "state": "named",
    "url": "https://www.lpu.in/"
   },
+  "lse.ac.uk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.lse.ac.uk/_mClaLQ_301d8f31-c86b-472d-b7d3-4c31dd11dfcf/static/favicon/apple-touch-icon.png"
+   },
+   "name": "LSE",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.lse.ac.uk/"
+  },
   "lucescholars.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -6243,6 +6569,36 @@
    "state": "named",
    "url": "https://lucescholars.org/"
   },
+  "lulac.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://lulac.org/apple-touch-icon.png"
+   },
+   "name": "LULAC",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://lulac.org/"
+  },
+  "lunduniversity.lu.se": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.lunduniversity.lu.se/sites/www.lunduniversity.lu.se/files/Lund_university_L_CMYK.svg"
+   },
+   "name": "Lund University",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.lunduniversity.lu.se/"
+  },
   "madisontrust.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -6255,6 +6611,66 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://madisontrust.com/"
+  },
+  "mahadbt.maharashtra.gov.in": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 81,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://mahadbt.maharashtra.gov.in/Images/LogoGOM.png"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mahadbt.maharashtra.gov.in/"
+  },
+  "maiamaster.org": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://maiamaster.org/wp-content/uploads/Maia_vect_POS.webp": "type"
+    },
+    "state": "none"
+   },
+   "name": "MAIA Master",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://maiamaster.org/"
+  },
+  "maisi-project.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "rejected": {
+     "https://maisi-project.eu/apple-touch-icon.png": "http_415",
+     "https://maisi-project.eu/favicon.ico": "http_415",
+     "https://www.maisi-project.eu/wp-content/uploads/2023/12/maisi-logo-desktop.png": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://maisi-project.eu/"
+  },
+  "mamaself.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 3079,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.mamaself.eu/sites/www.mamaself.eu/files/logo%20%2B%20accroche_0.png"
+   },
+   "name": "MaMaSELF+",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.mamaself.eu/"
   },
   "manchester.ac.uk": {
    "checked_at": "2026-12-18",
@@ -6288,6 +6704,66 @@
    "state": "named",
    "url": "https://www.mandelarhodes.org/"
   },
+  "manipal.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 384,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.manipal.edu/_next/image?url=https%3A%2F%2Fmahe-ci-edu-prod-media-ep-eha8cxagb0awagaa.a01.azurefd.net%2Fapp%2Fuploads%2FManipal_Logo_300x_2_3_bba8c941a7.png&w=384&q=75"
+   },
+   "name": "Manipal Academy of Higher Education",
+   "retry_after": "2027-06-20",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.manipal.edu/"
+  },
+  "manutech-sleight.com": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://manutech-sleight.com/jsp/images/apple-touch-icon.png"
+   },
+   "name": "Manutech-SLEIGHT Graduate School",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://manutech-sleight.com/"
+  },
+  "marihe.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.marihe.eu/wp-content/uploads/2025/08/cropped-favicon-32x32-2-180x180.png"
+   },
+   "name": "MARIHE",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.marihe.eu/"
+  },
+  "marymount.edu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1480,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://marymount.edu/wp-content/uploads/2024/10/MU_Horizontal-logo_072_PMS.png"
+   },
+   "name": "Marymount University",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://marymount.edu/"
+  },
   "mass.edu": {
    "fail_count": 3,
    "last_attempt": "2026-12-21",
@@ -6301,6 +6777,117 @@
    "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://massey.ac.nz/"
+  },
+  "master-biopham.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 222,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.master-biopham.eu/fileadmin/user_upload/master-biopham/favicon/favicon-BIOPHAM.png"
+   },
+   "name": "Master BioPham Erasmus Mundus Université de Lille",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.master-biopham.eu/"
+  },
+  "master-cde.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 163,
+    "rejected": {
+     "https://master-cde.eu/wp-content/uploads/2018/12/favicon.jpg": "small_59"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://master-cde.eu/wp-content/uploads/2018/08/puo_logo.png"
+   },
+   "name": "Copernicus Master in Digital Earth",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://master-cde.eu/"
+  },
+  "master-cne.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 190,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://master-cne.eu/wp-content/uploads/2022/10/logo_master_CNE_banner2.png"
+   },
+   "name": "Master-cne",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://master-cne.eu/"
+  },
+  "master-digicrea.univ-st-etienne.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 1000,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://master-digicrea.univ-st-etienne.fr/skins/digicrea/resources//img/logo.png"
+   },
+   "name": "Master Digicrea",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://master-digicrea.univ-st-etienne.fr/en/index.html"
+  },
+  "master-dream.ec-nantes.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 5922,
+    "rejected": {
+     "https://master-dream.ec-nantes.fr/jsp/images/favicon.ico": "small_16",
+     "https://master-dream.ec-nantes.fr/jsp/images/favicon.png": "small_16"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://master-dream.ec-nantes.fr/uas/DREAM/LOGO/Logo+DREAM.png"
+   },
+   "name": "Master DREAM",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://master-dream.ec-nantes.fr/"
+  },
+  "master-economics-qem.univ-paris1.fr": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://master-economics-qem.eu/favicon.svg"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://master-economics-qem.eu/"
+  },
+  "master-ediss.eu": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.master-ediss.eu/wp-content/uploads/2020/11/Screenshot-2020-11-04-at-8.16.47-300x300.png"
+   },
+   "name": "EDISS",
+   "retry_after": "2027-06-20",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.master-ediss.eu/"
   },
   "mcgill.ca": {
    "checked_at": "2026-12-19",
@@ -7171,6 +7758,20 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://scholarships.gov.in/"
+  },
+  "scholarships.sk": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 120,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.scholarships.sk/_custom/img/logo_NS-EN.png?r=1"
+   },
+   "retry_after": "2027-02-20",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.scholarships.sk:443/"
   },
   "scholarships.unsw.edu.au": {
    "checked_at": "2026-12-20",
