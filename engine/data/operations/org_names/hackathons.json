@@ -94,9 +94,9 @@
    "url": "https://32bitsit.xyz/"
   },
   "acmatcmu.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://acmatcmu.com/"
   },
@@ -755,6 +755,21 @@
    "state": "no_name",
    "url": "https://diamondhacks.acmucsd.com/"
   },
+  "dragonhacks.xyz": {
+   "checked_at": "2026-12-22",
+   "logo": {
+    "checked_at": "2026-12-22",
+    "px": 150,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://mlhusercontent.com/logos/events/01a238f3-8e28-9e70-9320-24fd47807af6/dragonhacks-ee_943a8f6c4841_small.png"
+   },
+   "name": "DragonHacks",
+   "retry_after": "2027-06-20",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.dragonhacks.xyz/"
+  },
   "ds3ucsd.com": {
    "fail_count": 2,
    "last_attempt": "2026-12-21",
@@ -1039,9 +1054,9 @@
    "url": "https://ghw.mlh.com/"
   },
   "girlshoohack.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://girlshoohack.com/"
   },
@@ -1568,9 +1583,9 @@
    "url": "https://hackkstate.tech/"
   },
   "hackku.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://hackku.org/"
   },
@@ -1760,9 +1775,9 @@
    "url": "https://hackphs.tech/"
   },
   "hackprinceton.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://hackprinceton.com/"
   },
@@ -1933,9 +1948,9 @@
    "url": "https://hackthehill.com/"
   },
   "hackthenest.tech": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://hackthenest.tech/"
   },
@@ -2237,9 +2252,9 @@
    "url": "https://hophacks.com/"
   },
   "hoyahacks.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://hoyahacks.com/"
   },
@@ -2439,9 +2454,9 @@
    "url": "https://innovateherhacks.org/"
   },
   "innovocon.online": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://innovocon.online/"
   },
@@ -2476,9 +2491,9 @@
    "url": "https://irvinehacks.com/"
   },
   "isro.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://isro.gov.in/"
   },
@@ -3094,9 +3109,9 @@
    "url": "https://www.revolutionuc.com/"
   },
   "road2tech.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://road2tech.com/"
   },
@@ -3321,9 +3336,9 @@
    "url": "https://sinceai.ai/"
   },
   "spaceappschallenge.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://www.spaceappschallenge.org/"
   },
@@ -3659,9 +3674,9 @@
    "url": "https://www.tum-blockchain.com/"
   },
   "ubhacking.cse.buffalo.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-22",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://www.ubhacking.cse.buffalo.edu/"
   },
