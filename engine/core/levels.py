@@ -93,6 +93,7 @@ _PATTERNS = {
         re.compile(_PAIR.format("masters?"), _I),
         re.compile(r"\b(?:M\.\s?Tech|MTech|M\.\s?E\.|M\.\s?Sc\.?|MSc|MBA|M\.\s?S\.|MCA|M\.\s?Phil|MPhil|LLM|M\.\s?Pharm|M\.\s?Arch|M\.\s?Des|M\.\s?Ed)(?![\w.])"),
         re.compile(r"\bpost[- ]?graduate(?:s|\s+(?:students?|degrees?|programs?|programmes?|courses?|studies|level|diploma))?\b", _I),
+        re.compile(r"\bpostgrad\b", _I),
         re.compile(r"\bPG\b"),
     ],
     PHD: [
@@ -166,6 +167,10 @@ _APPLICANT = re.compile(
     r"currently|candidates?|nominat\w+|who can|who may|invit\w+|intended for|designed for|aimed at|targeted at|"
     r"available to|limited to|restricted to|reserved for|must be|should be|award(?:ed|s)? to|receives?|are paid|"
     r"entering|commencing|incoming|"
+    # "offers undergraduates the chance", "designed to provide undergraduate students with", "awards fellowships to undergraduate"
+    r"(?:provid(?:e|es|ing)|offer(?:s|ing)?|giv(?:e|es|ing)|award(?:s|ing)?|introduc(?:e|es|ing)|engag(?:e|es|ing))\s+(?:(?:fellowships?|scholarships?|"
+    r"awards?|grants?|funding|support|opportunities|training)\s+to\s+)?(?:[\w'\u2019-]+\s+){0,2}?(?:undergraduates?|high[- ]school(?:ers)?|"
+    r"(?:post-?)?graduate|doctoral|ph\.?d|college|bachelor['\u2019]?s|master['\u2019]?s)\b(?=(?:\s+(?:and|or)\s+[\w-]+)?\s+(?:students?|candidates?|the|with|an?|opportunit|hands)\b)|"
     # "a scholarship for undergraduate students", "a training program for current undergraduate and graduate students"
     r"(?:programs?|programmes?|scholarships?|fellowships?|internships?|awards?|grants?|bursar(?:y|ies)|studentships?|"
     r"opportunit(?:y|ies)|competitions?|hackathons?|camps?|courses?|schemes?)\s+(?:is\s+|are\s+)?(?:[\w-]+\s+){0,2}?for\s+"
@@ -315,10 +320,34 @@ def name_quote(text: Optional[str], name: Optional[str]) -> Optional[str]:
     return page[at:at + len(want)] if at >= 0 else None
 
 
+# A fact box: "Level of Study. Postgrad Coursework.", "Program/s:. Undergraduate law degree."
+_BOX = re.compile(r"(?:^|[.\n]\s*)(?P<label>(?:levels?\s+of\s+study|(?:study|degree|course|program(?:me)?|academic|award)\s+levels?|student\s+levels?|"
+                  r"program(?:me)?/s|program(?:me)?\(s\)|courses?\s+type))\s*[.:]+\s*(?P<value>[^.\n]{2,120}?)(?=\.|\n|$)", _I)
+# "Postgraduate research (HDR)": a research master's or a doctorate.
+_BOX_RESEARCH = re.compile(r"\bpost-?grad(?:uate)?\s+research\b|\bhigher\s+degrees?\s+by\s+research\b|\bHDR\b", _I)
+
+
+def boxed(text: Optional[str]) -> Tuple[List[str], Optional[str]]:
+    """The levels the page's one level-of-study box names; boxes that disagree (a list of awards) name none."""
+    found = {}
+    for box in _BOX.finditer(fact_quotes.normalise(text)):
+        value = box.group("value").strip()
+        levels = {lv for lv, _m in _mentions(value)} | ({PHD} if _BOX_RESEARCH.search(value) else set())
+        if levels and not _NEGATED.search(value):
+            found.setdefault(tuple(lv for lv in ORDER if lv in levels), "{}: {}".format(box.group("label"), value))
+    if len(found) != 1:
+        return [], None
+    levels, quote = next(iter(found.items()))
+    return list(levels), quote
+
+
 def page_levels(text: Optional[str], name: Optional[str] = None) -> Tuple[List[str], Optional[str]]:
-    """``statement(text)``; with none, the levels the programme's name states when the page writes
-    that name out (the name as written is the quote)."""
+    """The page's level-of-study box, else ``statement(text)``; with none, the levels the programme's name
+    states when the page writes that name out (the name as written is the quote)."""
+    box, box_quote = boxed(text)
     levels, quote = statement(text)
+    if box and not (_BOX_RESEARCH.search(box_quote) and levels and set(levels) < set(box)):
+        return box, box_quote  # "postgraduate research" is less exact than "open to PhD candidates"
     if levels:
         return levels, quote
     quote = name_quote(text, name)

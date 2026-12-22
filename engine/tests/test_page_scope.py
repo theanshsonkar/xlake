@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 
 from categories import programme_core
 from categories.scholarships.scholarships import SCHOLARSHIP_CONFIG
-from core import evidence_page, main_content
+from core import evidence_page, fact_quotes, levels, main_content
 from core.opportunity_text import _lexical_status, detect_applicant_windows, ended_quote
 
 TODAY = date(2026, 12, 22)
@@ -94,6 +94,29 @@ class AcceptedWording(unittest.TestCase):
                 ("We are now accepting applications for the 2027 cycle until January 14, 2027.", ("2027-01-14", "2027-01-14"))):
             got = detect_applicant_windows(text, TODAY)
             self.assertEqual([(w["start"].isoformat(), w["end"].isoformat()) for w in got], [want], text)
+
+
+class FactBoxes(unittest.TestCase):
+    def test_award_value(self):
+        for text, want in (("Award value. $30,400 (Renewable). Number of awards. 2", "Award value: $30,400 (Renewable)"),
+                           ("Value: $10,000 per year for duration of degree. Eligibility.", "Value: $10,000 per year for duration of degree"),
+                           ("Award value. Up to £6,500. Deadline.", "Award value: Up to £6,500"),
+                           ("Value. $5,000. Value. $9,000.", None),
+                           ("We create value of $5,000,000 for partners.", None)):
+            self.assertEqual(fact_quotes.labelled_award(text), want, text)
+
+    def test_level_of_study(self):
+        for text, want in (("Level of Study. Postgrad Coursework. Selection basis.", ["graduate"]),
+                           ("Program/s:. Undergraduate law degree. About.", ["undergraduate"]),
+                           ("Study level. Postgraduate research (HDR). Study area.", ["graduate", "phd"]),
+                           ("Level of study: Undergraduate. Level of study: PhD.", [])):
+            self.assertEqual(levels.boxed(text)[0], want, text)
+
+    def test_who_the_programme_serves(self):
+        for text in ("The programme is designed to provide undergraduate students with in-depth research experiences.",
+                     "The consortium awards fellowships to undergraduate students attending the University of Wyoming.",
+                     "The programme at the centre offers undergraduates the chance to explore clinical science."):
+            self.assertEqual(levels.statement(text)[0], ["undergraduate"], text)
 
 
 class Closed(unittest.TestCase):

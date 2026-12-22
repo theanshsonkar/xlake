@@ -856,10 +856,12 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
     if enriched.get("funding"):
         record["funding"] = enriched["funding"]
         quote = enriched.get("_funding_quote")
-        if quote and _evidence(quote, url):
+        if enriched.get("_funding_box"):
+            evidence["funding"] = {"quote": quote, "url": url}  # a labelled amount, already judged (core.fact_quotes)
+        elif quote and _evidence(quote, url):
             evidence["funding"] = _evidence(quote, url)
-    if enriched.get("levels") and enriched.get("_level_quote") and _evidence(enriched["_level_quote"], url):
-        evidence["level"] = _evidence(enriched["_level_quote"], url)
+    if enriched.get("levels") and enriched.get("_level_quote"):
+        evidence["level"] = {"quote": enriched["_level_quote"], "url": url}  # already judged (core.levels)
     if enriched.get("gender") and enriched.get("_gender_quote") and _evidence(enriched["_gender_quote"], url):
         evidence["gender"] = _evidence(enriched["_gender_quote"], url)
     if enriched.get("application_cost"):

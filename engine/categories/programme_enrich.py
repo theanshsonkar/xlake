@@ -1459,6 +1459,10 @@ def quoted_facts(out: Dict, text: str) -> None:
     if legacy and (fact_quotes.is_fragment(legacy) or fact_quotes.is_org_total(legacy)):
         for key in ("funding", "_funding_quote", "funding_amount_usd"):
             out.pop(key, None)
+    box = fact_quotes.labelled_award(text)  # the page's own "Award value" box says it best
+    value, usd, _ = extract_funding("Award " + box) if box else (None, None, None)
+    if value:
+        out.update({"funding": value, "_funding_quote": box, "_funding_box": True, "funding_amount_usd": usd})
     if not out.get("funding"):
         quote = fact_quotes.funding_quote(text)
         value, usd, _ = extract_funding(quote) if quote else (None, None, None)

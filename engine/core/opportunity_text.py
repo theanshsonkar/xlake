@@ -1632,7 +1632,7 @@ DATE_ROLE_CUES = {
         r"\b(?:applications?|registrations?|submissions?|nominations?|enrol?lments?)"
         r"(?:\s+(?:period|window|dates?)|\s*\.?\s*:)", re.I),
     "opening": re.compile(
-        r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))(?![\s-]+source\b)|\blaunch(?:es|ed)?\b|\baccepted\b[^.;:]{0,60}?\b(?:starting|beginning)\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
+        r"\bopen(?:s|ed|ing)?\b(?!\s+in\s+(?:a\s+)?new\s+(?:tab|window))(?![\s-]+source\b)|\blaunch(?:es|ed)?\b|\baccepted\b(?:(?!rolling)[^.;:]){0,60}?\b(?:starting|beginning)\b|\bstarts?\s+accepting\b|\baccepting\s+applications\s+from\b"
         r"|\bbegin(?:s|ning)?\b|\bstart(?:s)?\b|\bcommenc\w*"
         # "from <date>" opens a period; "Applicants from all regions: <date>" is not a label.
         r"|\bfrom(?=\s*:?\s*$)", re.I),

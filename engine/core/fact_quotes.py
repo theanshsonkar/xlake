@@ -360,6 +360,25 @@ def _funding_score(sentence: str) -> Tuple[int, int]:
     return (points, -len(sentence))
 
 
+# A fact box: a label cell naming what the award is worth, then the amount ("Award value. $30,400 (Renewable).",
+# "Value: $10,000 per year for duration of degree."). Only the label's own cell, only an amount first.
+_AWARD_LABEL = re.compile(
+    r"(?:^|[.\n:]\s*)(?P<label>(?:(?:total|annual|award|scholarship|fellowship|bursary|grant|stipend|prize|funding)\s+)?(?:value|amount)"
+    r"(?:\s+of\s+(?:the\s+)?(?:award|scholarship|fellowship|bursary|grant|prize))?|worth|annual\s+stipend|stipend)\s*[.:]+\s*"
+    r"(?P<value>(?:up\s+to\s+)?(?:" + _AMOUNT.pattern + r")[^\n]*?)(?=\.\s|\.?$|\n)", re.I | re.M)
+
+
+def labelled_award(text: Optional[str]) -> Optional[str]:
+    """"Label: amount" of the page's own award-value box, else None. Boxes that disagree (a list of awards,
+    each with its own) state no value of this programme."""
+    found = {}
+    for box in _AWARD_LABEL.finditer(normalise(text)):
+        value = box.group("value").strip()
+        if len(value) <= 160 and not _NOT_AWARD.search(value):
+            found.setdefault(re.sub(r"\D", "", _AMOUNT.search(value).group(0)), "{}: {}".format(box.group("label"), value))
+    return next(iter(found.values())) if len(found) == 1 else None
+
+
 def funding_quote(text: Optional[str]) -> Optional[str]:
     """The sentence of the page that best states one recipient's award, else None."""
     best, best_score = None, None
