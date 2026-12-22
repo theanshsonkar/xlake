@@ -41,16 +41,48 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-amazon-trainium-research-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-amber-grant-for-women": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://ambergrantsforwomen.com/tips-for-writing-a-winning-amber-grant-application/"
+ },
+ "grant-american-society-of-mammalogists-grants-in-aid": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.mammalsociety.org/applications"
+ },
  "grant-anrf": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-anthropic-ai-for-science-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-anthropic-researcher-access": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-apnic-isif-asia-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-aps-travel-grants": {
@@ -69,6 +101,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-10",
   "retry_after": "2026-12-24",
+  "method": 2
+ },
+ "grant-awesome-without-borders": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-aws-activate": {
@@ -132,6 +170,31 @@
   "method": 2,
   "fail_count": 3
  },
+ "grant-blender-development-fund-grants": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "fail_count": 1
+ },
+ "grant-botanical-society-of-america-student-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-brink-bitcoin-developer-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-british-society-for-immunology-travel-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-cardano-catalyst": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -144,10 +207,53 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-churchill-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-climate-change-ai-grant-calls": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-clir-mellon-fellowships-for-dissertation-research": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-code-for-science-and-society-event-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-conservation-food-and-health-foundation-grants": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://cfhfoundation.grantsmanagement08.com/?page_id=6"
+ },
+ "grant-creative-capital-award": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-csiro-kick": {
   "outcome": "not_found",
   "checked_on": "2026-12-08",
   "retry_after": "2026-12-22"
+ },
+ "grant-culture-moves-europe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
  },
  "grant-darpa-opps": {
   "outcome": "not_found",
@@ -203,6 +309,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-ea-infrastructure-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-echoing-green-fellowship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-eic": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -226,6 +344,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-embo-travel-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-ensgrants": {
@@ -258,6 +382,18 @@
   "retry_after": "2026-12-24",
   "method": 2
  },
+ "grant-european-solidarity-corps-solidarity-projects": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-fct-phd-studentships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-ford-foundation": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -277,10 +413,22 @@
   "method": 2,
   "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
  },
+ "grant-foss-united-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-foundation-for-contemporary-arts-grants-to-artists": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-freed-fellowship-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-future-life": {
@@ -301,11 +449,25 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-gitcoin-grants": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "fail_count": 1
+ },
  "grant-github-fund": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
   "method": 2
+ },
+ "grant-gnome-travel-sponsorship": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "fail_count": 1
  },
  "grant-google-cloud-research-credits": {
   "outcome": "not_found",
@@ -331,10 +493,67 @@
   "retry_after": "2026-12-25",
   "method": 2
  },
+ "grant-google-tpu-research-cloud": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-government-of-ireland-postgraduate-scholarship-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-grace-hopper-celebration-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-horizon-europe-women-techeu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-horowitz-foundation-social-policy-grants": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.horowitz-foundation.org/apply"
+ },
+ "grant-icann-fellowship-program": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.icann.org/en/fellowship/how-to-apply"
+ },
+ "grant-icssr-research-projects": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-ida-documentary-grants": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "fail_count": 1
+ },
  "grant-idfa-bertha-fund": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-ieee-computer-society-scholarships-and-awards": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-ieee-epics": {
@@ -344,10 +563,28 @@
   "method": 2,
   "url": "https://epics.ieee.org/frequently-asked-questions"
  },
+ "grant-iwmf-reporting-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-jacob-k-javits-and-dirksen-congressional-research-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-jsps-grants-in-aid-for-scientific-research-kakenhi": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-julia-seasons-of-contributions": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-kauffman": {
@@ -366,6 +603,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-kone-foundation-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-kscst-spp": {
@@ -408,6 +651,18 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-microbiology-society-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-mineralogical-society-bursaries": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-mitacs-accelerate-entrepreneur": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -418,6 +673,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-14",
   "retry_after": "2026-12-28",
+  "method": 2
+ },
+ "grant-modal-academic-credits": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-mozilla-builders": {
@@ -438,10 +699,22 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-nase-growth-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-natgeo-grants": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-national-geographic-society-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-neh-grants": {
@@ -504,6 +777,12 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-openai-cybersecurity-grant-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-openssf": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
@@ -514,6 +793,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-perl-foundation-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-pioneer": {
@@ -541,10 +826,41 @@
   "method": 2,
   "url": "https://www.prototypefund.de/en/application"
  },
+ "grant-puffin-foundation-grants": {
+  "outcome": "found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "url": "https://www.puffinfoundation.org/faqs"
+ },
+ "grant-rails-foundation-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-ripe-ncc-community-projects-fund": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-rockefeller": {
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "grant-rockefeller-archive-center-research-stipends": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "grant-royal-society-research-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-rust-foundation": {
@@ -608,6 +924,13 @@
   "retry_after": "2026-12-28",
   "method": 2
  },
+ "grant-ssrc-international-dissertation-research-fellowship": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-22",
+  "retry_after": "2026-12-23",
+  "method": 2,
+  "fail_count": 1
+ },
  "grant-starknet-grants": {
   "outcome": "found",
   "checked_on": "2026-12-16",
@@ -644,6 +967,12 @@
   "retry_after": "2026-12-23",
   "method": 2
  },
+ "grant-truman-library-research-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
+  "method": 2
+ },
  "grant-unicef-innovation": {
   "outcome": "not_found",
   "checked_on": "2026-12-12",
@@ -667,6 +996,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "grant-washington-center-for-equitable-growth-grants": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-22",
+  "retry_after": "2027-01-05",
   "method": 2
  },
  "grant-wellcome-springboard-awards": {
