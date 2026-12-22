@@ -1439,10 +1439,25 @@ def _window_end_after(quote: str, dates: List[Dict], at: int, want: date) -> boo
     return any(begins(d) == m.end() and d["start"] > want for d in dates)
 
 
+# A timetable row, "<day> [- 18:00 UTC] <label>": its whole label names the event, so an
+# "application period begins" further than a few words from the day still counts.
+_ROW_CLOCK = re.compile(r"^[\s,\u2013\u2014-]*\d{1,2}:\d{2}\s*(?:[ap]\.?m\.?\s*)?(?:UTC|GMT|[A-Z]{2,4}T)?\b")
+_ROW_OPENS = re.compile(r"\bapplications?\b(?:\s+(?:period|window|round|cycle))?\s+(?:opens?|begins?|starts?)\s*\.?$", re.I)
+
+
+def _timetable_row_opens(quote: str, dates: List[Dict], want: date) -> bool:
+    if len(dates) != 1 or dates[0]["start"] != want or quote[:dates[0]["span"][0]].strip():
+        return False
+    label = _ROW_CLOCK.sub("", quote[dates[0]["span"][1]:]).strip()
+    return len(label) <= 80 and bool(_ROW_OPENS.search(label)) and not _NOT_OPENING.search(label)
+
+
 def _opening_ok(quote: str, want: date, order: str = MONTH_FIRST) -> bool:
     if len(quote) > OPENING_QUOTE_MAX:
         return False
     dates = parse_dates(quote, want.year, order=order)
+    if _timetable_row_opens(quote, dates, want):
+        return True
     for p in dates:
         if p["start"] != want:
             continue

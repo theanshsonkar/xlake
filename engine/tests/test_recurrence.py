@@ -7,7 +7,7 @@ from categories import programme_core
 from categories.programme_enrich import is_discontinued
 from core import cycles, lifecycle
 from pipeline import rowshape
-from core.opportunity_text import curated_opening, detect_recurrence, ended_quote, stops_recurring
+from core.opportunity_text import curated_opening, detect_recurrence, ended_quote, official_opening_quote, stops_recurring
 
 TODAY = date(2026, 12, 22)
 NOW = "2026-12-22T00:00:00+00:00"
@@ -159,6 +159,18 @@ class ServedText(unittest.TestCase):
         served = rowshape.to_standard(row)
         self.assertEqual((served["status"], served["deadline"]), ("upcoming", None))
         self.assertIn(said, served["next_cycle"])
+
+
+class TimetableRowOpening(unittest.TestCase):
+    def test_the_whole_label_of_a_timetable_row_is_read(self):
+        for quote, opens in (
+            ("March 15 - 18:00 UTC GSoC contributor application period begins", True),
+            ("March 15 GSoC contributor application period begins", True),
+            ("March 15 - 18:00 UTC GSoC contributor application deadline", False),
+            ("March 15 - 18:00 UTC Mentoring organization application period ends", False),
+            ("March 15 - 18:00 UTC GSoC contributor coding officially begins", False),
+        ):
+            self.assertEqual(bool(official_opening_quote(quote, "2027-03-15")), opens, quote)
 
 
 if __name__ == "__main__":
