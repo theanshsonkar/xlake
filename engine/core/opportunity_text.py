@@ -756,6 +756,15 @@ def _year_period(window: Dict) -> bool:
     return bool(label) and not _OPENING_SUBJECT.search(before[label[-1].end():])
 
 
+_CLOSE_ACTION = re.compile(r"\b(?:clos(?:e|es|ed|ing)|submi\w+|appl(?:y|ications?\s+form)|received)\b[^.!?]{0,40}$", re.I)
+
+
+def _labels_a_close(cue: Optional[str], before: str) -> bool:
+    """A deadline label that says applications end. A bare "by" says it only beside an applicant
+    action ("submit your form by"), not "if paid by" (a fee) or "completed by" (an award notice)."""
+    return (cue or "").strip().casefold() != "by" or bool(_CLOSE_ACTION.search(before))
+
+
 def detect_applicant_windows(text: str, today: Optional[date] = None,
                              page_year: Optional[int] = None, order: str = MONTH_FIRST) -> List[Dict]:
     """Find dated applicant windows while rejecting organizer/mentor dates.
@@ -927,6 +936,11 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
             window = {"start": parsed["start"], "end": parsed["end"], "quote": quote, "date_quote": parsed["quote"], "exact": parsed["exact"], "token": positive[0], "basis": "application_window"}
             if opening_only:
                 window.update(opening_only=True, basis="application_opens")
+            elif role and role["role"] == "deadline" and parsed["start"] == parsed["end"] \
+                    and _labels_a_close(role["cue"], dated_text[:parsed["span"][0]]):
+                # "Applications are now open and will close on 25 January 2027": one day the
+                # page labels as the close is the deadline, never the day applications open.
+                window.update(deadline_cue=True, basis="applicant_deadline")
             opened = sentence_windows[-1] if sentence_windows and sentence_windows[-1].get("opening_only") else None
             if opened and not opening_only and parsed["start"] == parsed["end"] and parsed["start"] > opened["start"]:
                 # "The application period starts 2 November and ends on 24 January":
@@ -986,12 +1000,17 @@ _OPEN_NOW_PATTERNS = (
     re.compile(r"\b(?:now|currently)\s+(?:accepting|taking)\s+applications?\b", re.I),
     re.compile(r"\bcall\s+for\s+applications?\s+(?:is\s+)?(?:now\s+)?open\b", re.I),
     re.compile(r"\bapply\s+now\s+for\b", re.I),
+    re.compile(r"\bapplication\s+period\s*:\s*open\b(?!\s+(?:on|in|from|soon))", re.I),
 )
 
 _OPEN_NEGATION = re.compile(r"\b(?:not|no\s+longer|never|until|once|when|will|soon|closed|were|was)\b", re.I)
 
+_OPEN_UNTIL = re.compile(r"\bopen(?:\s+(?:until|till)\b|\s+and\s+will\s+(?:close|run|remain)\b)", re.I)
+
 def _open_now_sentence(sentence: str) -> bool:
-    return any(p.search(sentence) for p in _OPEN_NOW_PATTERNS) and not _OPEN_NEGATION.search(sentence)
+    # "Applications are open until 15 January" (or "and will close on") is open today; "not open until ..." still holds a "not".
+    return any(p.search(sentence) for p in _OPEN_NOW_PATTERNS) \
+        and not _OPEN_NEGATION.search(_OPEN_UNTIL.sub("open", sentence))
 
 def _open_now(text: str) -> bool:
     return any(_open_now_sentence(sentence) for _, _, sentence in _sentences(text))

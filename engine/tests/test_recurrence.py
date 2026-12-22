@@ -7,7 +7,7 @@ from categories import programme_core
 from categories.programme_enrich import is_discontinued
 from core import cycles, lifecycle
 from pipeline import rowshape
-from core.opportunity_text import curated_opening, detect_recurrence, ended_quote, official_opening_quote, stops_recurring
+from core.opportunity_text import classify_status, curated_opening, detect_applicant_windows, detect_recurrence, ended_quote, official_opening_quote, stops_recurring
 
 TODAY = date(2026, 12, 22)
 NOW = "2026-12-22T00:00:00+00:00"
@@ -171,6 +171,30 @@ class TimetableRowOpening(unittest.TestCase):
             ("March 15 - 18:00 UTC GSoC contributor coding officially begins", False),
         ):
             self.assertEqual(bool(official_opening_quote(quote, "2027-03-15")), opens, quote)
+
+
+class OneDayLabelledAsTheClose(unittest.TestCase):
+    TODAY = date(2026, 12, 22)
+
+    def test_the_close_is_the_deadline_not_the_opening(self):
+        for quote, close in (
+            ("Apply now. Applications are now open and will close on 25 January 2027 at 1400 UK time.", date(2027, 1, 25)),
+            ("Apply now. Applications close on Monday 11 January 2027 at 12 noon.", date(2027, 1, 11)),
+            ("Applications are open until January 15, 2027.", date(2027, 1, 15)),
+            ("Please complete an application form by Monday 3rd May 2027. Apply Now.", date(2027, 5, 3)),
+        ):
+            window = detect_applicant_windows(quote, self.TODAY)[0]
+            self.assertTrue(window.get("deadline_cue"), quote)
+            self.assertEqual(window["end"], close)
+            self.assertEqual(classify_status(quote, [window], self.TODAY, True, URL), "open" if "now open" in quote or "are open" in quote else "opening_soon")
+
+    def test_a_fee_day_an_award_notice_and_an_opening_are_not(self):
+        for quote in (
+            "Apply now!. Fees. The fee for the module is 999 (Early Bird Registration Fee) if paid by 1st April 2027.",
+            "Award notification for those who have completed by March 1st 2027. Apply now.",
+            "Apply now. Applications open 7 January 2027.",
+        ):
+            self.assertFalse(any(w.get("deadline_cue") for w in detect_applicant_windows(quote, self.TODAY)), quote)
 
 
 if __name__ == "__main__":

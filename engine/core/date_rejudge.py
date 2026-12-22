@@ -57,7 +57,7 @@ from datetime import date, datetime
 from typing import Dict, Iterable, List, Optional, Tuple
 
 from core import aggregators, lifecycle
-from core.opportunity_text import (MONTH_FIRST, ORDER_UNKNOWN, detect_applicant_windows, detect_stated_opening,
+from core.opportunity_text import (classify_status, MONTH_FIRST, ORDER_UNKNOWN, detect_applicant_windows, detect_stated_opening,
                                    numeric_date_order, unbacked_deadline)
 
 INFERRED_BASIS = "applicant_deadline_inferred_year"
@@ -431,6 +431,54 @@ def summary_line(category: str, stats: Dict) -> str:
         stats["unchanged"], stats["page_year"], stats["unparsed"], stats["later"])
     skipped = " ".join("{}={}".format(k, stats["skipped"][k]) for k in _SKIPS if stats["skipped"].get(k))
     return "\n".join([head + (" skipped: " + skipped if skipped else "")] + stats["examples"])
+
+
+# --- A close stored as the opening ----------------------------------------------
+# "Applications are now open and will close on 25 January 2027": a single day was read as the
+# day applications open, so the row was served with no deadline (often as upcoming).
+# ``rejudge_openings`` (finalize, no fetch) re-reads the row's own quote; the day its
+# deadline cue labels moves to ``deadline``. Only the stored day itself ever moves.
+
+
+def opening_is_close(row: Dict) -> Optional[Dict]:
+    """The deadline window the row's own quote gives for its stored opening day, else None."""
+    opening, read = _iso(row.get("opening_date")), read_date(row)
+    if (row.get("record_type") != "programme" or row.get("source_mechanism") != PARSED_MECHANISM or row.get("verification_basis")
+            or row.get("listing_id") or lifecycle.is_closed(row) or lifecycle.is_predicted(row)
+            or not opening or read is None or _iso(row.get("deadline"))):
+        return None
+    quote = _quote(row)
+    windows = detect_applicant_windows(quote, read, opening.year, date_order(row, quote)) if quote else []
+    closes = [w for w in windows if w.get("deadline_cue") and w["start"] == w["end"] == opening]
+    others = [w for w in windows if not w.get("deadline_cue") and w["start"] <= opening <= w["end"]]
+    return closes[0] if closes and not others else None
+
+
+def rejudge_openings(rows: Iterable[Dict], today: date, now: str) -> Dict:
+    """Move a close stored as the opening to the deadline. Returns {"moved": n, "examples": [...]}."""
+    out: Dict = {"moved": 0, "examples": []}
+    for row in rows:
+        window = opening_is_close(row)
+        if not window:
+            continue
+        read = read_date(row)
+        was = {k: row.get(k) for k in ("deadline", "opening_date", "programme_status")}
+        row["deadline"], row["opening_date"] = window["end"].isoformat(), None
+        row["deadline_basis"], row["opens_quote_dated"] = "applicant_deadline", False
+        (row.get("official_evidence") or {}).pop("opening_date", None)
+        if row.get("programme_status") == "opening_soon":
+            status = classify_status(_quote(row), [window], read, True, row.get("application_url"))
+            row["programme_status"] = status if status in ("open", "rolling") else "opening_soon"
+        row["date_rejudged"] = {"at": now, "read_on": read.isoformat(), "was": was, "why": "opening_is_close"}
+        out["moved"] += 1
+        if len(out["examples"]) < EXAMPLES:
+            out["examples"].append("  {} | opens {} -> closes {} | {}".format(
+                str(row.get("programme_name") or "")[:60], was["opening_date"], row["deadline"], _quote(row)[:120]))
+    return out
+
+
+def openings_summary_line(category: str, stats: Dict) -> str:
+    return "\n".join(["rejudge_openings category={} moved={}".format(category, stats["moved"])] + stats["examples"])
 
 
 # --- Stated next openings in stored status quotes -------------------------------

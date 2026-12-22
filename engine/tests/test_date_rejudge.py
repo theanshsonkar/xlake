@@ -209,5 +209,29 @@ class TestCueRules(unittest.TestCase):
         self.assertEqual(r["date_rejudged"]["why"], "year_period")
 
 
+class TestCloseStoredAsOpening(unittest.TestCase):
+    CLOSE = "Apply now. Applications are now open and will close on 25 January 2027 at 1400 UK time."
+
+    def one(self, quote, **extra):
+        r = row(quote, None, basis="application_window", opening="2027-01-25", cycles=[], **extra)
+        stats = date_rejudge.rejudge_openings([r], TODAY, NOW)
+        return stats["moved"], r
+
+    def test_moves_to_the_deadline_and_opens(self):
+        moved, r = self.one(self.CLOSE, lifecycle="upcoming")
+        self.assertEqual((moved, r["deadline"], r["opening_date"], r["programme_status"]), (1, "2027-01-25", None, "open"))
+        self.assertEqual(r["date_rejudged"]["was"]["opening_date"], "2027-01-25")
+        lifecycle.reconcile([r], TODAY, NOW)
+        self.assertEqual(r["lifecycle"], "open")
+        self.assertEqual(date_rejudge.rejudge_openings([r], TODAY, NOW)["moved"], 0)
+
+    def test_real_openings_and_out_of_scope_rows_stay(self):
+        for quote, extra in (("Applications open 25 January 2027. Apply now.", {}),
+                             ("Application period: 25 January 2027 to 28 February 2027.", {}),
+                             (self.CLOSE, {"lifecycle": "closed"}), (self.CLOSE, {"verification_basis": "manual"})):
+            moved, r = self.one(quote, **extra)
+            self.assertEqual((moved, r["opening_date"], r["deadline"]), (0, "2027-01-25", None), quote)
+
+
 if __name__ == "__main__":
     unittest.main()
