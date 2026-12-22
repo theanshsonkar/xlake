@@ -872,9 +872,10 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
         quote = enriched.get("_eligibility_quote") or enriched["eligibility"]
         if _evidence(quote, url):
             evidence["eligibility"] = _evidence(quote, url)
-    if enriched.get("_applicants_quote") and _evidence(enriched["_applicants_quote"], url):
-        # Who may apply by citizenship or residence, as the page states it (read by core.applicant_countries).
-        evidence["applicants"] = _evidence(enriched["_applicants_quote"], url)
+    if enriched.get("_applicants_quote"):
+        # Who may apply by citizenship or residence, as the page states it (read by core.applicant_countries, which
+        # already judged the sentence: a short rule, "Students must be U.S. citizens.", is still the rule).
+        evidence["applicants"] = {"quote": enriched["_applicants_quote"], "url": url}
     if enriched.get("_experience_quote"):
         # The page's experienced-only sentence (core.audience; ranked after programmes open to students).
         # Kept as the page writes it: a short list item ("Be full-time journalists, ...") is still the rule.

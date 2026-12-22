@@ -1,7 +1,9 @@
 """A programme's facts come from its own content and its own pages (offline)."""
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 
+from categories import programme_core
+from categories.scholarships.scholarships import SCHOLARSHIP_CONFIG
 from core import evidence_page, main_content
 from core.opportunity_text import _lexical_status, detect_applicant_windows, ended_quote
 
@@ -25,6 +27,16 @@ class MainContent(unittest.TestCase):
         unclosed = "<html><body><nav>menu" + BODY + "</body></html>"
         self.assertEqual(main_content.of(unclosed), unclosed)
         self.assertEqual(main_content.of("<nav>x</nav><p>short</p>"), "<nav>x</nav><p>short</p>")
+
+
+class ShortRules(unittest.TestCase):
+    def test_a_short_citizenship_rule_is_kept(self):
+        page = "<html><body>" + BODY + "<p>Applications are due 1 March 2027.</p><ul><li>Students must be U.S. citizens.</li></ul></body></html>"
+        seed = {"source_id": "a", "programme_id": "a", "programme_name": "Fellowship A", "organizer": "Org",
+                "official_url": "https://example.org/fellowship-a"}
+        record, _ = programme_core.parse_programme(seed, page, datetime(2026, 12, 22, tzinfo=timezone.utc), seed["official_url"],
+                                                   config=SCHOLARSHIP_CONFIG)
+        self.assertEqual(record["official_evidence"]["applicants"]["quote"], "Students must be U.S. citizens.")
 
 
 class OtherProgramme(unittest.TestCase):
