@@ -519,6 +519,10 @@ def map_job(row: dict) -> Dict[str, Any]:
     amount = _number(_first(row.get("salary_min"), row.get("salary_max")))
     country = roles.job_country(row)
     role = roles.facts(row, country, ps.record_type(row))
+    funding = _first(row.get("salary_text"), row.get("funding"))
+    currency = _currency(row.get("salary_currency")) if amount is not None else None
+    if funding and jobmeta.bare_dollar(row, country):
+        funding, currency = str(funding).replace("USD ", "$"), None
     return {
         "org": org, "logo": logo, "url": url, "apply_url": url,
         "opens": to_date(row.get("registration_start")),
@@ -529,8 +533,8 @@ def map_job(row: dict) -> Dict[str, Any]:
         "country": country,
         "workplace": role["workplace"],
         "family": role["family"], "city": role["city"],
-        "funding": scrub(_first(row.get("salary_text"), row.get("funding")), 120),
-        "funding_amount": amount, "currency": _currency(row.get("salary_currency")) if amount is not None else None,
+        "funding": scrub(funding, 120),
+        "funding_amount": amount, "currency": currency,
         "proof": {"quote": title, "url": url},
     }
 

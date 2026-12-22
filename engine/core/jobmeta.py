@@ -314,7 +314,9 @@ def parse_salary_text(text: Optional[str]) -> Dict:
         interval = _interval_of(tail) or ("year" if lo >= 8000 else None)
         if interval == "year" and lo < 8000:
             continue
-        cur = _CURRENCY.get((m.group("c1") or "").lower())
+        # "$138,000 - $208,000 CAD": the code written after the range names the dollar.
+        code = re.match(r"\s*(CAD|AUD|SGD)\b", tail)
+        cur = code.group(1) if code and m.group("c1") == "$" else _CURRENCY.get((m.group("c1") or "").lower())
         fields = salary_fields(lo, hi, cur, interval)
         if fields:
             return fields
@@ -380,6 +382,21 @@ def _amount(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not value > 0:
         return None
     return int(value) if float(value).is_integer() else round(float(value), 2)
+
+
+# Where "$" alone is read as another dollar or a peso.
+_OTHER_DOLLAR_COUNTRIES = frozenset(("CA", "AU", "NZ", "SG", "HK", "MX", "AR", "CL", "CO", "TW"))
+_SAYS_USD = re.compile(r"US\$|\bUSD\b|U\.?S\.? dollars?", re.I)
+
+
+def bare_dollar(row: dict, country: Optional[str]) -> bool:
+    """The row's "USD" is only our reading of a bare "$" in the posting's text, for a job in a
+    country with a dollar or peso of its own: the currency is not stated."""
+    text = row.get("description") or ""
+    if (str(row.get("salary_currency") or "").upper() != "USD" or country not in _OTHER_DOLLAR_COUNTRIES
+            or _SAYS_USD.search(text)):
+        return False
+    return parse_salary_text(text).get("salary_min") == _amount(row.get("salary_min"))
 
 
 def served_pay(row: dict, country: Optional[str] = None) -> Optional[Dict]:
