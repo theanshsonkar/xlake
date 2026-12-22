@@ -72,7 +72,7 @@ class ReadTest(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.pages = {url(n): meta_page("R100{}".format(n)) for n in (1, 2, 3, 4)}
         self.listed = [1, 2, 3, 4]
-        self.total = None
+        self.total = 4
         self.asked = []
         for name, value in (("PAGE_INDEX_DIR", self.tmp.name), ("PAGE_BUDGET", 100)):
             p = mock.patch.object(reader, name, value)
@@ -126,6 +126,11 @@ class ReadTest(unittest.TestCase):
     def test_sitemap_shorter_than_the_sites_own_count_is_partial(self):
         self.total = 9
         self.assertEqual(self.read().coverage(), frozenset())
+
+    def test_a_site_that_states_no_count_never_closes_anything(self):
+        self.total = None
+        r = self.read()
+        self.assertEqual((r.count, r.error, r.truncated, r.coverage()), (4, None, True, frozenset()))
 
     def test_a_sharp_drop_or_nothing_listed_is_a_failure(self):
         self.read()

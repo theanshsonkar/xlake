@@ -7,7 +7,8 @@ The sitemap is the listing: a job it no longer lists is no longer published. A j
 is read once and again only when its ``lastmod`` changes; what was read is kept in a
 page index (``data/lake/page_index/``), so a run reads only new or changed pages, at
 most ``LAKE_SITE_PAGE_BUDGET`` of them, newest first. Until every listed job has been
-read the result is truncated (it closes nothing). Every request goes through
+read, and unless the site's own job count matches the sitemap, the result is truncated
+(it closes nothing). Every request goes through
 ``adapters.boards._request`` (robots.txt, honest user agent, 429 back-off), at least
 ``MIN_DELAY`` apart; a refusal or a bot challenge ends the read.
 """
@@ -148,8 +149,10 @@ def list_careersite(token: str):
         return r
     status, search, err = _get("https://{}/search-jobs".format(host))
     total = careersite.site_total(search) if not err else None
-    if total and len(listed) < total * LISTED_TOLERANCE:
-        r.truncated = True  # the sitemap does not list everything the site does
+    if not total or len(listed) < total * LISTED_TOLERANCE:
+        # The site's own count is the proof that its sitemap lists every open job. Without it, or
+        # below it, a listed job is confirmed and an absent one proves nothing.
+        r.truncated = True
 
     unread = [u for u in listed if u not in pages]
     changed = [u for u in listed if u in pages and pages[u].get("lastmod", "") != listed[u]]
