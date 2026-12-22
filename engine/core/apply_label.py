@@ -25,7 +25,7 @@ open", "accepting applications"). Plural "applications" alone is a topic ("Quant
 today", "Software & Applications", "Pedagogical Applications"), never an application link.
 
 ``foreign(label, href, official_url, name, org)``: the reason a link is not this programme's
-application (``not_apply_label`` / ``names_other`` / ``site_apply``), else None.
+application (``not_apply_label`` / ``names_other`` / ``other_purpose`` / ``site_apply``), else None.
 
 One rule for extraction (``categories.programme_enrich.find_application_link``, the fallback in
 ``categories.programme_core.parse_programme``) and for serving stored links
@@ -146,7 +146,10 @@ def site_apply(href: object, official_url: object, name: object) -> bool:
     if not (admissions or top_apply):
         return False
     words = [w for x in segments + sub_labels for w in name_match.tokens(stem(x).replace("-", " ").replace("_", " "))]
-    words = [w for w in words if w not in _LINK_WORDS and not _ADMISSIONS.search(w) and not w.isdigit()]
+    # The institution's own short name in the address ("uvic.ca/admissions/uvic-admissions") names no programme.
+    own = {part for part in domain.lower().split(".") if len(part) >= 3}
+    words = [w for w in words if w not in _LINK_WORDS and not _ADMISSIONS.search(w) and not w.isdigit()
+             and w not in own]
     name_words = name_match.tokens(name)
     inits = {name_match.initials(name)} - {""}
     return not any(related(w, name_words, inits) for w in words)
@@ -165,12 +168,30 @@ def is_apply_label(label: object) -> bool:
     return bool(_APPLY_VERB.search(text) or _APPLICATIONS_CALL.search(text))
 
 
+# "Apply to mentor", "Apply to be a reviewer": a call for the programme's helpers, not its applicants.
+_HELPER_LABEL = re.compile(r"\bapply(?:ing)?\s+(?:to\s+(?:be(?:come)?\s+)?|as\s+)(?:an?\s+|our\s+)?"
+                           r"(mentor|reviewer|judge|volunteer|sponsor|partner|host|supervisor)s?\b", re.I)
+_HELPER_PATH = re.compile(r"(mentor|reviewer|judge|volunteer|sponsor|partner|host)s?[-_](?:expression|application|form|signup|sign-up)", re.I)
+# Student housing has its own application form.
+_HOUSING_PATH = re.compile(r"(accommodation|housing|dormitor(?:y|ies)|residence-halls?)", re.I)
+
+
+def other_purpose(label: object, href: object, name: object) -> bool:
+    """The link applies for something else than the programme: to help run it, or for student housing. A
+    programme whose own name says so ("Mentor Fellowship", "Housing Policy Fellowship") keeps its link."""
+    path = urlparse(str(href or "")).path
+    found = _HELPER_LABEL.search(str(label or "")) or _HELPER_PATH.search(path) or _HOUSING_PATH.search(path)
+    return bool(found) and found.group(1).lower().rstrip("s") not in str(name or "").lower()
+
+
 def foreign(label: object, href: object, official_url: object, name: object, org: object = None):
     """Why ``href`` (with link text ``label``) is not this programme's application, else None."""
     if label and not is_apply_label(label):
         return "not_apply_label"
     if names_other(label, (name, org), href):
         return "names_other"
+    if other_purpose(label, href, name):
+        return "other_purpose"
     if site_apply(href, official_url, name):
         return "site_apply"
     return None

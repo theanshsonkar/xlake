@@ -376,7 +376,7 @@ def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date]
         order = text_date_order(text) or ORDER_UNKNOWN
     range_re = re.compile(
         rf"\b(?P<sm>{MONTH_PATTERN})\s+(?P<sd>\d{{1,2}}){_ORD}\s*(?:[–—-]|\bto\b)\s*"
-        rf"(?P<em>{MONTH_PATTERN})?\s*(?P<ed>\d{{1,2}}){_ORD}(?:,?\s*(?P<year>20\d{{2}}))?\b", re.I)
+        rf"(?P<em>{MONTH_PATTERN})?\s*(?P<ed>\d{{1,2}})(?!:\d{{2}}){_ORD}(?:,?\s*(?P<year>20\d{{2}}))?\b", re.I)  # "March 15 - 18:00 UTC" is a day and a time
     consumed: List[Tuple[int, int]] = []
 
     def add(match, value, exact, inferred=False):
@@ -642,11 +642,14 @@ def _cued_deadline(text: str, nearby_year: NearbyYear, today: Optional[date],
                  if d["role"] == "deadline" and d["range"] is None), None)
 
 
+_CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
+
+
 def _bare_date(sentence: str, order: str = MONTH_FIRST) -> bool:
-    """A short sentence that is only a date ("15th February 2026.")."""
+    """A short sentence that is only a date, with or without a time ("15th February 2026.", "March 30 - 18:00 UTC")."""
     dates = parse_dates(sentence, 2000, order=order)
     return (len(sentence) <= 40 and len(dates) == 1
-            and not re.sub(r"[\s.,:;()\-\u2013\u2014]|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*", "",
+            and not re.sub(r"\b\d{1,2}:\d{2}\b|\b(?:UTC|GMT|AoE|[ECMP][SD]?T|CES?T|IST)\b|[\s.,:;()\-\u2013\u2014]|\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\w*", "",
                            sentence.replace(dates[0]["quote"], "")))
 
 
@@ -788,9 +791,17 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
             nearby_year = _year_near(normalized, start, today) or page_year
             candidate = _deadline_candidate(candidate_sentence, nearby_year, today, order)
             consumed = 1
+            if not candidate:
+                # "March 30 - 18:00 UTC contributor application deadline": the sentence's own date, before its cue.
+                own = _cued_deadline(candidate_sentence, nearby_year, today, order)
+                if own and own["label_after"]:
+                    candidate = {"token": deadline_cues[0][2], "parsed": own}
             if not candidate and not organizer_positions and index + 1 < len(sentence_list):
                 # "Application deadline" / "January 15, 2027" rendered as two table cells.
                 following = sentence_list[index + 1][2]
+                if index and _CLOCK.search(following) and _CLOCK.search(sentence_list[index - 1][2]) \
+                        and _bare_date(following, order) and _bare_date(sentence_list[index - 1][2], order):
+                    continue  # a dated-and-timed line on both sides: which one the label names is not stated
                 if (len(following) <= 90 and len(candidate_sentence) <= 60
                         and not any(token in following.lower() for token in ORGANIZER_WINDOW_TOKENS)):
                     combined = candidate_sentence.rstrip(".") + ": " + following
@@ -1445,6 +1456,7 @@ DATE_ROLE_CUES = {
     "event": re.compile(
         # Longer phrases first: "screening begins" must not stop at "screening".
         r"\b(?:screening|review|interviews?|selection|evaluation)\s+(?:will\s+)?(?:starts?|begins?)\b"
+        r"|(?<!deadline )(?<!deadlines )\btak(?:es?|ing)\s+place(?:\s+(?:from|between|on))?\b"
         # A selected applicant's answer, not an application.
         r"|\bdeadline\s+to\s+(?:accept|decline)\b"
         r"|\b(?:program(?:me)?|fellowship|internship|cohort|course|camp|batch|term)s?\s+"
