@@ -83,6 +83,33 @@ DETAIL_PER_BOARD = {"workday": WD_DETAIL_PER_BOARD,
                     "phenom": int(os.environ.get("LAKE_PHENOM_DETAIL_PER_BOARD", "40")),
                     "successfactors": int(os.environ.get("LAKE_SF_DETAIL_PER_BOARD", "100")),
                     "oracle": int(os.environ.get("LAKE_ORACLE_DETAIL_PER_BOARD", "15"))}
+# Wall-clock minutes a whole run may spend on detail reads (they happen one at a time between
+# boards, so they add straight to the leg's time). 0 = no limit.
+DETAIL_BUDGET_MIN = float(os.environ.get("LAKE_DETAIL_BUDGET_MIN", "0"))
+
+
+class DetailAllowance:
+    """What a run may still spend on detail reads: so many postings per board and so many
+    seconds in all. A posting refused here keeps its listing fields and is read on a later run
+    (rows already read keep their text, so each run moves on to the next ones)."""
+
+    def __init__(self, per_board: Dict[str, int], seconds: float = 0, clock=time.monotonic):
+        self.per_board, self.seconds, self.clock = per_board, seconds, clock
+        self.used = 0.0
+        self.spent: Dict[Tuple[str, str], int] = collections.defaultdict(int)
+
+    def allows(self, board: Tuple[str, str]) -> bool:
+        if self.seconds and self.used >= self.seconds:
+            return False
+        return self.spent[board] < self.per_board.get(board[0], 0)
+
+    def read(self, board: Tuple[str, str], posting) -> Dict:
+        self.spent[board] += 1
+        began = self.clock()
+        try:
+            return posting_detail(posting)
+        finally:
+            self.used += self.clock() - began
 
 
 def rotate_boards(entries: List[Dict], cap: int, day: int) -> List[Dict]:
@@ -521,7 +548,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
     own_front_reads: List[Dict] = []
     described = _described_rows() if any(
         e["platform"] in DETAIL_PLATFORMS for e in entries) else {}
-    detail_spent: Dict[Tuple[str, str], int] = collections.defaultdict(int)
+    details = DetailAllowance(DETAIL_PER_BOARD, DETAIL_BUDGET_MIN * 60)
 
     def _fetch(entry: Dict):
         return list_board(entry["platform"], entry["token"])
@@ -610,9 +637,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
             # Detail reads stay for early-career candidates: a senior title never spends them,
             # except where only the page states the title (SuccessFactors sitemaps).
             if v.keep and wants_detail(p) and (not title_senior or p.platform == "successfactors"):
-                if detail_spent[board] < DETAIL_PER_BOARD.get(p.platform, 0):
-                    detail_spent[board] += 1
-                    det = posting_detail(p)
+                if details.allows(board):
+                    det = details.read(board, p)
                     p.description = det.pop("description", None) or p.description
                     title, location = det.pop("title", None), det.pop("location", None)
                     if title:

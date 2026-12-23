@@ -93,7 +93,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     # 'other' reads the employers' Phenom/Eightfold career sites completely (up to 150 search pages a country each)
-    timeout-minutes: ${{ (matrix.platform == 'workable' || matrix.platform == 'workday') && 60 || ((matrix.platform == 'other' || matrix.platform == 'careersite' || matrix.platform == 'greenhouse' || matrix.platform == 'ashby') && 45 || 30) }}
+    timeout-minutes: ${{ (matrix.platform == 'workable' || matrix.platform == 'workday' || matrix.platform == 'other') && 60 || ((matrix.platform == 'careersite' || matrix.platform == 'greenhouse' || matrix.platform == 'ashby') && 45 || 30) }}
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -181,6 +181,9 @@ jobs:
           # ~1 min < 60. The D1/Turso sync runs in the sync job (its own 30 min cap).
           LAKE_MAX_BOARDS: ${{ matrix.platform == 'workable' && '400' || '0' }}
           LAKE_SWEEP_BUDGET_MIN: ${{ (matrix.platform == 'workday' || matrix.platform == 'other') && '30' || '0' }}
+          # Detail pages (Oracle, SuccessFactors, Phenom) of the "other" leg: at most 12 minutes a run in all.
+          # Without it about 80 Oracle boards x 15 pages x 2 s took the leg over its timeout (2026-12-22).
+          LAKE_DETAIL_BUDGET_MIN: ${{ matrix.platform == 'other' && '12' || '0' }}
           # Phenom career sites (other leg) are read once per country, in this order; each
           # country is its own read scope (engine core/read_scope.py), so a country that
           # was not read completely never closes its jobs.
