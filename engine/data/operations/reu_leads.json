@@ -426,18 +426,15 @@
    "roots": []
   },
   "cuny.edu": {
-   "checked": "2026-12-20",
+   "checked": "2026-12-23",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
-    "bbb",
-    "iocs",
-    "itrocs"
+    "sbccpcb"
    ],
    "roots": [
     "https://openlab.bmcc.cuny.edu/groups/jaysonabreu/",
     "https://weissman.baruch.cuny.edu/weissman-academic-departments/the-department-of-psychology/nsf-reu-program/",
     "https://www.ccny.cuny.edu/b3-reu",
-    "https://www.cipass.cuny.edu/it-rocs/",
     "https://www.york.cuny.edu/mathematics-computer-science/resources/research-experiences-for-undergraduates-reus"
    ]
   },
@@ -5578,10 +5575,10 @@
    ],
    "institution": "Purdue University",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "purdue.edu",
@@ -5963,10 +5960,10 @@
    ],
    "institution": "Missouri Botanical Garden",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "mobot.org",
@@ -6339,10 +6336,10 @@
    ],
    "institution": "William Marsh Rice University",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "rice.edu",
@@ -6666,10 +6663,10 @@
    ],
    "institution": "American Museum Natural History",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "amnh.org",
@@ -6707,10 +6704,10 @@
    ],
    "institution": "Delaware State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "desu.edu",
@@ -7545,10 +7542,10 @@
    ],
    "institution": "Johns Hopkins University",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "jhu.edu",
@@ -10913,10 +10910,10 @@
    ],
    "institution": "Auburn University",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "auburn.edu",
@@ -14083,10 +14080,10 @@
    ],
    "institution": "Missouri Botanical Garden",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "mobot.org",
@@ -15899,10 +15896,10 @@
    ],
    "institution": "Johns Hopkins University",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "jhu.edu",
@@ -15950,10 +15947,10 @@
    ],
    "institution": "CUNY Borough of Manhattan Community College",
    "official": {
-    "checked_at": "2026-12-19",
-    "fail_count": 3,
+    "checked_at": "2026-12-23",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-23",
+    "retry_after": "2026-12-31",
     "v": 3
    },
    "org_host": "bmcc.cuny.edu",
