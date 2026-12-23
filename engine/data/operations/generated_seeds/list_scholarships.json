@@ -8497,22 +8497,6 @@
  },
  {
   "allowed_path_hints": [
-   "study/fees-and-funding/scholarships-search/a-phd-studentship-in-wireless-communications-and-signal-processing-20262027.php"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:imperial",
-  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/a-phd-studentship-in-wireless-communications-and-signal-processing-20262027.php",
-  "organizer": "Imperial College London",
-  "programme_id": "scholarships-list-award-imperial-a-phd-studentship-in-wireless-communicat-9f8d8c4c",
-  "programme_name": "A PhD Studentship in Wireless Communications and Signal Processing",
-  "region_hint": "UK",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-imperial-a-phd-studentship-in-wireless-communicat-9f8d8c4c",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "study/fees-and-funding/scholarships-search/advisory-board-scholarship-20272028.php"
   ],
   "check_cadence": "monthly",
@@ -8593,18 +8577,66 @@
  },
  {
   "allowed_path_hints": [
-   "study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-20272028.php"
+   "study/fees-and-funding/scholarships-search/aziz-foundation--imperial-engineering-scholarship-20272028.php"
   ],
   "check_cadence": "monthly",
   "discovered_from": "award_database:imperial",
-  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-20272028.php",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-engineering-scholarship-20272028.php",
   "organizer": "Imperial College London",
-  "programme_id": "scholarships-list-award-imperial-aziz-foundation-scholarship-e8880c6a",
-  "programme_name": "Aziz Foundation Scholarship",
+  "programme_id": "scholarships-list-award-imperial-aziz-foundation-imperial-engineering-sch-7bafd008",
+  "programme_name": "Aziz Foundation / Imperial Engineering Scholarship",
   "region_hint": "UK",
   "scope": "institution_entrants",
   "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-imperial-aziz-foundation-scholarship-e8880c6a",
+  "source_id": "scholarships-list-award-imperial-aziz-foundation-imperial-engineering-sch-7bafd008",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainability-environmental-policy--conservation-scholarship-20272028.php"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:imperial",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainability-environmental-policy--conservation-scholarship-20272028.php",
+  "organizer": "Imperial College London",
+  "programme_id": "scholarships-list-award-imperial-aziz-foundation-imperial-sustainability-0b7447f8",
+  "programme_name": "Aziz Foundation / Imperial Sustainability, Environmental Policy & Conservation Scholarship",
+  "region_hint": "UK",
+  "scope": "institution_entrants",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-imperial-aziz-foundation-imperial-sustainability-0b7447f8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainable-energy-futures-scholarship-20272028.php"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:imperial",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainable-energy-futures-scholarship-20272028.php",
+  "organizer": "Imperial College London",
+  "programme_id": "scholarships-list-award-imperial-aziz-foundation-imperial-sustainable-ene-d1c498ea",
+  "programme_name": "Aziz Foundation / Imperial Sustainable Energy Futures Scholarship",
+  "region_hint": "UK",
+  "scope": "institution_entrants",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-imperial-aziz-foundation-imperial-sustainable-ene-d1c498ea",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-msc-climate-change-management--finance-20272028.php"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:imperial",
+  "official_url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-msc-climate-change-management--finance-20272028.php",
+  "organizer": "Imperial College London",
+  "programme_id": "scholarships-list-award-imperial-aziz-foundation-scholarship-msc-climate-eb5e1f91",
+  "programme_name": "Aziz Foundation Scholarship: MSc Climate Change, Management & Finance",
+  "region_hint": "UK",
+  "scope": "institution_entrants",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-imperial-aziz-foundation-scholarship-msc-climate-eb5e1f91",
   "source_kind": "official"
  },
  {
@@ -30849,6 +30881,22 @@
  },
  {
   "allowed_path_hints": [
+   "scholarship/uq-firebirds-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:uq",
+  "official_url": "https://scholarships.uq.edu.au/scholarship/uq-firebirds-scholarship",
+  "organizer": "The University of Queensland",
+  "programme_id": "scholarships-list-award-uq-uq-firebirds-scholarship-55b5f7e8",
+  "programme_name": "UQ Firebirds Scholarship",
+  "region_hint": "Australia",
+  "scope": "institution_entrants",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-uq-uq-firebirds-scholarship-55b5f7e8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "scholarship/uq-gatton-past-students-association-scholarship"
   ],
   "check_cadence": "monthly",
@@ -35920,21 +35968,6 @@
   "region_hint": "Global",
   "seed_origin": "campusbourses",
   "source_id": "scholarships-list-cb-428",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "tietoa-opiskelijalle/opintojen-rahoitus-ulkomailla-9811"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "campusbourses:528",
-  "official_url": "https://www.studentum.fi/tietoa-opiskelijalle/opintojen-rahoitus-ulkomailla-9811",
-  "organizer": "studentum.fi",
-  "programme_id": "scholarships-list-cb-528",
-  "programme_name": "Scolarships granted by different foundations and funds for Finnish people",
-  "region_hint": "Global",
-  "seed_origin": "campusbourses",
-  "source_id": "scholarships-list-cb-528",
   "source_kind": "official"
  },
  {

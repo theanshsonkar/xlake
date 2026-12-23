@@ -16142,18 +16142,6 @@
    "tech": false,
    "tech_word": "not_tech"
   },
-  "imperial.ac.uk/study/fees-and-funding/scholarships-search/a-phd-studentship-in-wireless-communications-and-signal-processing-20262027.php": {
-   "db": "imperial",
-   "incoming": true,
-   "name": "A PhD Studentship in Wireless Communications and Signal Processing",
-   "read_at": "2026-12-19",
-   "rule": "prospective",
-   "rules": 3,
-   "snippet": "Prospective students",
-   "tech": true,
-   "tech_word": "electrical",
-   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/a-phd-studentship-in-wireless-communications-and-signal-processing-20262027.php"
-  },
   "imperial.ac.uk/study/fees-and-funding/scholarships-search/abk-scholarships-in-the-department-of-chemical-engineering-20262027.php": {
    "db": "imperial",
    "incoming": true,
@@ -16166,18 +16154,6 @@
    "tech_word": "chemical engineering",
    "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/abk-scholarships-in-the-department-of-chemical-engineering-20262027.php"
   },
-  "imperial.ac.uk/study/fees-and-funding/scholarships-search/ada-lovelace-phd-scholarship-in-computational-and-data-science-2026-20262027.php": {
-   "db": "imperial",
-   "incoming": true,
-   "name": "Ada Lovelace PhD Scholarship in Computational and Data Science (2026)",
-   "read_at": "2026-12-19",
-   "rule": "prospective",
-   "rules": 3,
-   "snippet": "Prospective students",
-   "tech": true,
-   "tech_word": "computational",
-   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/ada-lovelace-phd-scholarship-in-computational-and-data-science-2026-20262027.php"
-  },
   "imperial.ac.uk/study/fees-and-funding/scholarships-search/ada-lovelace-phd-scholarship-in-computational-and-data-science-2026-20272028.php": {
    "db": "imperial",
    "incoming": true,
@@ -16189,18 +16165,6 @@
    "tech": true,
    "tech_word": "computational",
    "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/ada-lovelace-phd-scholarship-in-computational-and-data-science-2026-20272028.php"
-  },
-  "imperial.ac.uk/study/fees-and-funding/scholarships-search/advisory-board-20262027.php": {
-   "db": "imperial",
-   "incoming": true,
-   "name": "Advisory Board",
-   "read_at": "2026-12-19",
-   "rule": "prospective",
-   "rules": 3,
-   "snippet": "Prospective students",
-   "tech": false,
-   "tech_word": "not_tech",
-   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/advisory-board-20262027.php"
   },
   "imperial.ac.uk/study/fees-and-funding/scholarships-search/advisory-board-scholarship-20272028.php": {
    "db": "imperial",
@@ -16286,6 +16250,18 @@
    "tech_word": "not_tech",
    "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/ash-music-scholarships-20272028.php"
   },
+  "imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-engineering-scholarship-20272028.php": {
+   "db": "imperial",
+   "incoming": true,
+   "name": "Aziz Foundation / Imperial Engineering Scholarship",
+   "read_at": "2026-12-23",
+   "rule": "prospective",
+   "rules": 4,
+   "snippet": "Prospective students",
+   "tech": true,
+   "tech_word": "engineering",
+   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-engineering-scholarship-20272028.php"
+  },
   "imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-living-planet-msc-20262027.php": {
    "db": "imperial",
    "incoming": true,
@@ -16298,17 +16274,41 @@
    "tech_word": "computational",
    "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-living-planet-msc-20262027.php"
   },
-  "imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-20272028.php": {
+  "imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainability-environmental-policy--conservation-scholarship-20272028.php": {
    "db": "imperial",
    "incoming": true,
-   "name": "Aziz Foundation Scholarship",
-   "read_at": "2026-12-19",
+   "name": "Aziz Foundation / Imperial Sustainability, Environmental Policy & Conservation Scholarship",
+   "read_at": "2026-12-23",
    "rule": "prospective",
-   "rules": 3,
+   "rules": 4,
    "snippet": "Prospective students",
    "tech": false,
    "tech_word": "not_tech",
-   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-20272028.php"
+   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainability-environmental-policy--conservation-scholarship-20272028.php"
+  },
+  "imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainable-energy-futures-scholarship-20272028.php": {
+   "db": "imperial",
+   "incoming": true,
+   "name": "Aziz Foundation / Imperial Sustainable Energy Futures Scholarship",
+   "read_at": "2026-12-23",
+   "rule": "prospective",
+   "rules": 4,
+   "snippet": "Prospective students",
+   "tech": true,
+   "tech_word": "mechanical",
+   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation--imperial-sustainable-energy-futures-scholarship-20272028.php"
+  },
+  "imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-msc-climate-change-management--finance-20272028.php": {
+   "db": "imperial",
+   "incoming": true,
+   "name": "Aziz Foundation Scholarship: MSc Climate Change, Management & Finance",
+   "read_at": "2026-12-23",
+   "rule": "prospective",
+   "rules": 4,
+   "snippet": "Prospective students",
+   "tech": false,
+   "tech_word": "not_tech",
+   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/aziz-foundation-scholarship-msc-climate-change-management--finance-20272028.php"
   },
   "imperial.ac.uk/study/fees-and-funding/scholarships-search/benchmarking-robotic-tactile-sensors-20272028.php": {
    "db": "imperial",
@@ -19036,6 +19036,18 @@
    "tech": true,
    "tech_word": "physics",
    "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/ugc-scholarship-20272028.php"
+  },
+  "imperial.ac.uk/study/fees-and-funding/scholarships-search/ultra-low-noise-sensor-instrumentation-asic-20272028.php": {
+   "db": "imperial",
+   "incoming": true,
+   "name": "Ultra-low-noise sensor instrumentation ASIC",
+   "read_at": "2026-12-23",
+   "rule": "prospective",
+   "rules": 4,
+   "snippet": "Prospective students",
+   "tech": true,
+   "tech_word": "electrical",
+   "url": "https://www.imperial.ac.uk/study/fees-and-funding/scholarships-search/ultra-low-noise-sensor-instrumentation-asic-20272028.php"
   },
   "imperial.ac.uk/study/fees-and-funding/scholarships-search/w-l-bill-byrnes-global-scholarship-20262027.php": {
    "db": "imperial",
@@ -33825,6 +33837,15 @@
    "tech_word": "engineering",
    "url": "https://scholarships.uq.edu.au/scholarship/alumina-industry-scholarship"
   },
+  "scholarships.uq.edu.au/scholarship/alumni-friends-dr-pamela-ryrie-reisner-science-scholarship": {
+   "db": "uq",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
   "scholarships.uq.edu.au/scholarship/alumni-friends-founders-scholarship": {
    "db": "uq",
    "incoming": true,
@@ -34662,6 +34683,15 @@
    "tech": false,
    "tech_word": "not_tech"
   },
+  "scholarships.uq.edu.au/scholarship/dr-helen-row-zonta-rural-health-scholarship-medicine": {
+   "db": "uq",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "later_year",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
   "scholarships.uq.edu.au/scholarship/dr-mike-sargent-scholarship": {
    "db": "uq",
    "incoming": false,
@@ -34680,10 +34710,28 @@
    "tech": false,
    "tech_word": "not_tech"
   },
+  "scholarships.uq.edu.au/scholarship/dr-pamela-reisner-environment-scholarship": {
+   "db": "uq",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
   "scholarships.uq.edu.au/scholarship/dr-pamela-reisner-scholarship-young-achiever": {
    "db": "uq",
    "incoming": false,
    "read_at": "2026-12-19",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
+  "scholarships.uq.edu.au/scholarship/dr-pamela-reisner-science-scholarship": {
+   "db": "uq",
+   "incoming": false,
+   "read_at": "2026-12-23",
    "rule": "no_incoming_signal",
    "rules": 4,
    "tech": false,
@@ -37217,6 +37265,18 @@
    "tech": false,
    "tech_word": "any_field",
    "url": "https://scholarships.uq.edu.au/scholarship/uq-faculty-international-scholarship"
+  },
+  "scholarships.uq.edu.au/scholarship/uq-firebirds-scholarship": {
+   "db": "uq",
+   "incoming": true,
+   "name": "UQ Firebirds Scholarship",
+   "read_at": "2026-12-23",
+   "rule": "commencing",
+   "rules": 4,
+   "snippet": "are a Commencing Student",
+   "tech": false,
+   "tech_word": "not_tech",
+   "url": "https://scholarships.uq.edu.au/scholarship/uq-firebirds-scholarship"
   },
   "scholarships.uq.edu.au/scholarship/uq-gatton-past-students-association-scholarship": {
    "db": "uq",
@@ -66636,6 +66696,42 @@
    "tech_word": "engineering",
    "url": "https://www.uow.edu.au/research/graduate-research/scholarships/items/csiro-top-up-scholarships.php"
   },
+  "uow.edu.au/research/graduate-research/scholarships/items/defining-how-aminoglycoside-antibiotics-enter-and-kill-gram-negative-bacteria-1.php": {
+   "db": "uow",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
+  "uow.edu.au/research/graduate-research/scholarships/items/defining-how-aminoglycoside-antibiotics-enter-and-kill-gram-negative-bacteria.php": {
+   "db": "uow",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
+  "uow.edu.au/research/graduate-research/scholarships/items/designing-an-optimal-pan-serovar-salmonella-vaccine-1.php": {
+   "db": "uow",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
+  "uow.edu.au/research/graduate-research/scholarships/items/designing-an-optimal-pan-serovar-salmonella-vaccine.php": {
+   "db": "uow",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
   "uow.edu.au/research/graduate-research/scholarships/items/fulbright-future-scholarships-1.php": {
    "db": "uow",
    "incoming": false,
@@ -66677,6 +66773,24 @@
    "tech": false,
    "tech_word": "any_field",
    "url": "https://www.uow.edu.au/research/graduate-research/scholarships/items/joint-postgraduate-scholarships-program---china-scholarship-council-csc.php"
+  },
+  "uow.edu.au/research/graduate-research/scholarships/items/lipasehost-lipid-interactions-in-chronic-salmonella-infection-1.php": {
+   "db": "uow",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
+  },
+  "uow.edu.au/research/graduate-research/scholarships/items/lipasehost-lipid-interactions-in-chronic-salmonella-infection.php": {
+   "db": "uow",
+   "incoming": false,
+   "read_at": "2026-12-23",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": false,
+   "tech_word": "not_tech"
   },
   "uow.edu.au/research/graduate-research/scholarships/items/phd-scholarship--the-economics-of-university-reputation-measurement-value-an.php": {
    "db": "uow",
@@ -88606,7 +88720,7 @@
     "edinburgh": 438,
     "flinders": 292,
     "heriotwatt": 27,
-    "imperial": 251,
+    "imperial": 252,
     "massey": 378,
     "napier": 44,
     "qmul": 74,
@@ -88621,18 +88735,18 @@
     "uea": 99,
     "unb": 764,
     "unsw": 88,
-    "uow": 49,
-    "uq": 418,
+    "uow": 55,
+    "uq": 423,
     "uts": 174,
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6997,
-   "read_at": "2026-12-22"
+   "leads": 7009,
+   "read_at": "2026-12-23"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2026-12-22"
+   "read_at": "2026-12-23"
   },
   "daad": {
    "leads": 145,
@@ -88640,11 +88754,11 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2026-12-22"
+   "read_at": "2026-12-23"
   },
   "eu_cascade": {
-   "leads": 165,
-   "read_at": "2026-12-22"
+   "leads": 166,
+   "read_at": "2026-12-23"
   },
   "hubs": {
    "dbs": {
@@ -88737,7 +88851,7 @@
     "wv-cfwv-state-aid": 8
    },
    "leads": 1117,
-   "read_at": "2026-12-22"
+   "read_at": "2026-12-23"
   }
  }
 }
