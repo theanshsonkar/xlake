@@ -63,9 +63,9 @@
    "url": "https://aaai.org/"
   },
   "aaas.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://www.aaas.org/"
   },
@@ -729,9 +729,9 @@
    "url": "https://www.amii.ca/"
   },
   "amphilsoc.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://amphilsoc.org/"
   },
@@ -750,10 +750,18 @@
    "url": "https://amscan.org/"
   },
   "anzisha.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 2271,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://anzisha.org/wp-content/uploads/2025/12/cropped-Anzisha-Logo-Teal-01-scaled-1.png"
+   },
+   "name": "Anzisha",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://anzisha.org/"
   },
   "apolloresearch.ai": {
@@ -2575,18 +2583,18 @@
    "url": "https://daad.de/"
   },
   "dalailamafellows.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
+   "checked_at": "2026-12-23",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-23",
     "rejected": {
      "https://grandgoldman.com/cdn/shop/files/GG_FAVICON_FEB2023_300d57aa-d93f-4643-ab69-aa593a0e01a1.png?crop=center&height=32&v=1677277554&width=32": "small_32"
     },
     "state": "none"
    },
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
-   "url": "https://pafikabngawi.org/"
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://grandgoldman.com"
   },
   "dallasadex.org": {
    "fail_count": 3,
@@ -2620,9 +2628,9 @@
    "url": "https://www.damonrunyon.org/"
   },
   "dartmouth.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://home.dartmouth.edu/"
   },
@@ -3634,9 +3642,9 @@
    "url": "https://www.genome.gov/"
   },
   "geoprisms.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.geoprisms.org/"
   },
@@ -3773,16 +3781,16 @@
    "url": "https://gmsp.org/"
   },
   "go.kr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://go.kr/"
   },
   "gob.es": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://gob.es/"
   },
@@ -4864,8 +4872,8 @@
    "url": "https://imprs-aps.mpg.de/"
   },
   "imprs-astro.mpg.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 171,
@@ -4873,7 +4881,7 @@
     "state": "crisp",
     "url": "https://www.imprs-astro.mpg.de/sites/default/files/imprs_logo.png"
    },
-   "retry_after": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://imprs-astro.mpg.de/"
   },
@@ -6381,9 +6389,9 @@
    "url": "https://mo.ibrahim.foundation/"
   },
   "moe.gov.tw": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://moe.gov.tw/"
   },
@@ -7274,9 +7282,9 @@
    "url": "https://www.optiver.com/"
   },
   "or.kr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://or.kr/"
   },
@@ -7488,9 +7496,9 @@
    "url": "https://www.pearson.com/en-us"
   },
   "perplexity.ai": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://www.perplexity.ai/"
   },
@@ -8053,10 +8061,18 @@
    "url": "https://grants.nih.gov/funding/funding-categories/research-training-and-career-development"
   },
   "responsiblenlp.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://responsiblenlp.org/wp-content/uploads/2026/10/cropped-DR-NLP-LogoPurple-scaled-1-180x180.png"
+   },
+   "name": "Designing Responsible NLP",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
    "url": "https://responsiblenlp.org/"
   },
   "reutersinstitute.politics.ox.ac.uk": {
@@ -8245,11 +8261,19 @@
    "url": "https://www.sandia.gov/"
   },
   "sanjhisikhiya.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
-   "url": "https://sanjhisikhiya.org/"
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.sanjhisikhiya.org/wp-content/uploads/2023/11/cropped-favicon-32x32-removebg-preview-180x180.png"
+   },
+   "name": "Sanjhi Sikhiya",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.sanjhisikhiya.org/"
   },
   "santafe.edu": {
    "checked_at": "2026-12-18",
@@ -8361,11 +8385,19 @@
    "url": "https://scoville.org/"
   },
   "scseagrant.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
-   "url": "https://scseagrant.org/"
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.scseagrant.org/wp-content/uploads/scsgc-logo.png"
+   },
+   "name": "S.C. Sea Grant Consortium",
+   "retry_after": "2027-06-21",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.scseagrant.org/"
   },
   "seagrant.uconn.edu": {
    "checked_at": "2026-12-22",
@@ -8382,9 +8414,9 @@
    "url": "https://seagrant.uconn.edu/"
   },
   "seagrant.umaine.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://seagrant.umaine.edu/"
   },
@@ -8425,8 +8457,8 @@
    "url": "https://servicenow.swoogo.com/"
   },
   "sfdhr.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 256,
@@ -8434,7 +8466,7 @@
     "state": "crisp",
     "url": "https://www.sf.gov/icon.ico"
    },
-   "retry_after": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://www.sf.gov/departments/human-resources"
   },
@@ -8581,9 +8613,9 @@
    "url": "https://snapresearchfs.splashthat.com/"
   },
   "socfell.fas.harvard.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://socfell.fas.harvard.edu/"
   },
@@ -8735,9 +8767,9 @@
    "url": "https://students.aip.org/sps"
   },
   "src.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://src.org/"
   },
@@ -9540,9 +9572,9 @@
    "url": "https://vanier.gc.ca/"
   },
   "vectorinstitute.ai": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://vectorinstitute.ai/"
   },
