@@ -5365,6 +5365,20 @@
    "state": "no_name",
    "url": "https://www.ifi-id.com/"
   },
+  "ifp-lisboa.com": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 945,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ifp-lisboa.com//content/uploads/2018/05/IF_Portugal_1ligne_RVB.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.ifp-lisboa.com/"
+  },
   "ifturquie.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -9128,6 +9142,13 @@
    "state": "named",
    "url": "https://pridefoundation.org/"
   },
+  "pronabec.gob.pe": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://www.pronabec.gob.pe/"
+  },
   "psl.eu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -9157,6 +9178,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.ptk.org/"
+  },
+  "put.poznan.pl": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://put.poznan.pl/sites/default/files/pp_logo.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://put.poznan.pl/"
   },
   "qmul.ac.uk": {
    "checked_at": "2026-12-19",
@@ -9188,6 +9223,56 @@
    "state": "no_name",
    "url": "https://www.quadfellowship.org/"
   },
+  "quanteem.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://quanteem.eu/"
+  },
+  "quaternaryprehistory.eu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://static.cdn-website.com/runtime/favicon_d1_res.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://quaternaryprehistory.eu/"
+  },
+  "qub.ac.uk": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.qub.ac.uk/media/qub-logo-google-search-results.jpg"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.qub.ac.uk:443/"
+  },
+  "queensu.ca": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.queensu.ca/resources/assets/icons/apple-touch-icon.png?v=15"
+   },
+   "name": "Queen’s University Canada",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.queensu.ca/"
+  },
   "questbridge.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -9203,6 +9288,21 @@
    "state": "named",
    "url": "https://www.questbridge.org/"
   },
+  "ramapo.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 224,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ramapo.edu/wp-content/uploads/2015/10/Ramapologo.png"
+   },
+   "name": "Ramapo College of New Jersey",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ramapo.edu/"
+  },
   "rangelprogram.org": {
    "fail_count": 3,
    "last_attempt": "2026-12-22",
@@ -9216,6 +9316,89 @@
    "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://rangelprogram.org/"
+  },
+  "rankinfoundation.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://rankinfoundation.org/wp-content/uploads/2022/03/Logo.svg"
+   },
+   "name": "Jeannette Rankin",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rankinfoundation.org/"
+  },
+  "rcu.gov.sa": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.rcu.gov.sa/assets/img/icon/royal-commission-for-alula-logo.svg"
+   },
+   "name": "RCU",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.rcu.gov.sa/"
+  },
+  "reaganfoundation.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www.reaganfoundation.org/favicon.ico?favicon.10hqewcwlxj7n.ico": "small_48",
+     "https://www.reaganfoundation.org/logo.svg?dpl=dpl_A9xYcYUvbEJekMb2b5gL59mu3hVp": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "The Ronald Reagan Presidential Foundation & Institute",
+   "retry_after": "2027-06-21",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.reaganfoundation.org/"
+  },
+  "reanima.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://reanima.eu/"
+  },
+  "red-global.eu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 2560,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.red-global.eu/wp-content/uploads/2024/03/Logo_Red-Global.eu-Positivo@2x-scaled.jpg"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://red-global.eu/"
+  },
+  "registrar.uwo.ca": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www.uwo.ca/web_standards/img/logo/apple-icon.png": "small_57",
+     "https://www.uwo.ca/web_standards/img/logo/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Office of the Registrar",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://registrar.uwo.ca/"
   },
   "registryservices.ed.ac.uk": {
    "checked_at": "2026-12-20",
@@ -9231,6 +9414,88 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://registryservices.ed.ac.uk/"
+  },
+  "reliancefoundation.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "http://www.reliancefoundation.org/themes/custom/reliancefoundation/images/logo2.svg"
+   },
+   "name": "Reliance Foundation",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.reliancefoundation.org/"
+  },
+  "relic-ma.eu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://static.parastorage.com/client/pfavico.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "RELIC",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.relic-ma.eu/"
+  },
+  "replaymasters.eu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 1100,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.replaymasters.eu/img/event-hall.jpg"
+   },
+   "name": "REPLAY Game Design Masters",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.replaymasters.eu/"
+  },
+  "resco-master.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://resco-master.eu/"
+  },
+  "resound-ma.eu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://resound-ma.eu/wp-content/uploads/2024/03/cropped-asym_waveform_purple-1-180x180.png"
+   },
+   "name": "ReSound",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://resound-ma.eu/"
+  },
+  "response-able-futures.eu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/66f6885723149d908cbc6a78/67094d5c4607eb12773bf9ba_resfut_small.png"
+   },
+   "name": "Response_Able Futures",
+   "retry_after": "2027-06-21",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.response-able-futures.eu/"
   },
   "rfkhumanrights.org": {
    "checked_at": "2026-12-18",
@@ -9269,6 +9534,108 @@
    "state": "named",
    "url": "https://www.rmit.edu.au/"
   },
+  "rmu.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www.rmu.edu/sites/default/files/favicon_0.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Robert Morris University",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.rmu.edu/"
+  },
+  "robertsonscholars.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 500,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://robertsonscholars.org/wp-content/uploads/2019/01/R-square-RGB.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://robertsonscholars.org/"
+  },
+  "robinson.gsu.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://robinson.gsu.edu/wp-content/themes/gsu-flex-3.01/images/flame.png": "small_25"
+    },
+    "state": "none"
+   },
+   "name": "Robinson College of Business",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://robinson.gsu.edu/"
+  },
+  "robocup.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 153,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://robocup.org/assets/frontend/robocup_logo_no_bg-824a0338f57b2804e73903286f5e9eda1dc1b51c1070a900f33b7ea1d9efa3e4.png"
+   },
+   "name": "RoboCup Federation",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://robocup.org/"
+  },
+  "rolls-royce.com": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "state": "failed"
+   },
+   "name": "Rolls-Royce",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.rolls-royce.com/"
+  },
+  "ronbrown.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://ronbrown.org/apple-touch-icon.png": "type",
+     "https://ronbrown.org/favicon.ico": "type",
+     "https://ronbrown.org/wp-content/uploads/2024/09/RBS-Favicon.png": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ronbrown.org/"
+  },
+  "roothbertfund.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5fa95a908df25a11c6a192ca/1615135637009-5M7XVXY13AW67PGYCGN2/favicon.ico?format=100w"
+   },
+   "name": "The Roothbert Fund",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.roothbertfund.org/"
+  },
   "rosalux.de": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -9284,6 +9651,21 @@
    "state": "named",
    "url": "https://www.rosalux.de/"
   },
+  "rose-hulman.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 144,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.rose-hulman.edu/apple-icon-144x144.png"
+   },
+   "name": "Rose-Hulman Institute of Technology",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://rose-hulman.edu/"
+  },
   "royalholloway.ac.uk": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -9298,6 +9680,35 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.royalholloway.ac.uk/"
+  },
+  "ru.nl": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ru.nl/apple-touch-icon.png"
+   },
+   "name": "Radboud Universiteit",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ru.nl/"
+  },
+  "rug.nl": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.rug.nl/_definition/shared/images/logo--nl.svg"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.rug.nl/"
   },
   "sacnas.org": {
    "checked_at": "2026-12-20",
@@ -9316,6 +9727,50 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://www.sacnas.org/"
+  },
+  "sacredheart.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.sacredheart.edu/media/shu-media/site-assets/images/apple-touch-icon.png"
+   },
+   "name": "Sacred Heart University",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.sacredheart.edu/"
+  },
+  "sae.edu.au": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sae.edu.au/wp-content/uploads/2025/10/cropped-cropped-SAE_favicon-180x180.png"
+   },
+   "name": "SAE University College",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://sae.edu.au/"
+  },
+  "safa.ontariotechu.ca": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 70,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://ontariotechu.ca/favicon.ico"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://safa.ontariotechu.ca/"
   },
   "salliemae.com": {
    "checked_at": "2026-12-19",
