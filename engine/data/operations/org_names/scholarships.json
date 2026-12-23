@@ -369,17 +369,18 @@
    "url": "https://afford.ua.edu/"
   },
   "africa.engineering.cmu.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
+   "checked_at": "2026-12-23",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-23",
     "px": 180,
     "source": "apple_touch",
     "state": "crisp",
     "url": "https://engineering.cmu.edu/_files/favicon/apple-touch-icon-180x180.png"
    },
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "name": "Carnegie Mellon University Africa",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
    "url": "https://africa.engineering.cmu.edu/"
   },
   "africaglobalinitiative.northeastern.edu": {
@@ -533,18 +534,19 @@
    "url": "https://ai.google/"
   },
   "aif.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
+   "checked_at": "2026-12-23",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-23",
     "rejected": {
      "https://aif.org/apple-touch-icon.png": "type",
-     "https://aif.org/favicon.ico": "type"
+     "https://aif.org/favicon.ico": "type",
+     "https://aif.org/wp-content/uploads/2018/02/aif-favicon-1-200x200.jpg": "type"
     },
     "state": "none"
    },
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://aif.org/"
   },
   "aims.edu.gh": {
@@ -1538,10 +1540,19 @@
    "url": "https://www.cam.ac.uk/"
   },
   "cambridgetrust.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://cambridgetrust.org/apple-touch-icon.png": "type",
+     "https://cambridgetrust.org/favicon.ico": "type",
+     "https://www.cambridgetrust.org/wp-content/uploads/2025/10/cropped-favicon-500x500.png": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://cambridgetrust.org/"
   },
   "campusfrance.org": {
@@ -1954,9 +1965,9 @@
    "url": "https://www.coasthazar.eu/"
   },
   "cobellscholar.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://cobellscholar.org/"
   },
@@ -2694,9 +2705,9 @@
    "url": "https://www.dellscholars.org/"
   },
   "densys.univ-lorraine.fr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://densys.univ-lorraine.fr/"
   },
@@ -3166,9 +3177,9 @@
    "url": "https://eles-studienwerk.de/"
   },
   "elitenetzwerk.bayern.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://elitenetzwerk.bayern.de/"
   },
@@ -3225,9 +3236,9 @@
    "url": "https://sufonama-em.eu/"
   },
   "emabg.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://emabg.eu/"
   },
@@ -3295,18 +3306,34 @@
    "url": "https://eminent-master.eu/"
   },
   "emjm-sbbe.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://emjm-sbbe.eu/wp-content/uploads/2022/05/cropped-EMJM-SBBE-logo_logo-pionowe-kopia-180x180.png"
+   },
+   "name": "EMJM-SBBE",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
    "url": "https://emjm-sbbe.eu/"
   },
   "emjmdstepsrock.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
-   "url": "https://emjmdstepsrock.eu/"
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www.emjmdstepsrock.eu/documents/1055765/e92cf423-6b4d-55a2-31b5-c0be9edf7179": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "University of Oviedo",
+   "retry_after": "2027-06-21",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.emjmdstepsrock.eu/"
   },
   "emlds.fcsh.unl.pt": {
    "checked_at": "2026-12-22",
@@ -3338,24 +3365,39 @@
    "url": "https://emle.org/"
   },
   "emlex.eu.usc.gal": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://emlex.eu.usc.gal/"
   },
   "emm-nano.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
-   "url": "https://emm-nano.org/"
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.emm-nano.org/wp-content/uploads/2017/07/cropped-Flaticon-01-1-180x180.png"
+   },
+   "name": "EMM Nano",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.emm-nano.org/"
   },
   "emm-nucphys.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://emm-nucphys.eu/themes/custom/nucphys/favicon.ico"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://emm-nucphys.eu/"
   },
   "emmbiome.eu": {
@@ -3565,9 +3607,9 @@
    "url": "https://engr.psu.edu/"
   },
   "ens-lyon.fr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://ens-lyon.fr/"
   },
@@ -3620,9 +3662,9 @@
    "url": "https://epsmaster.eu/"
   },
   "erasmus-mundus.emimep.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.erasmus-mundus.emimep.eu/"
   },
@@ -3728,9 +3770,9 @@
    "url": "https://www.eu-conexus.eu/en/"
   },
   "eu.daad.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://eu.daad.de/"
   },
@@ -3795,9 +3837,9 @@
    "url": "https://www.euroculturemaster.eu/"
   },
   "europeanforestry.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www.europeanforestry.eu/"
   },
@@ -4182,9 +4224,9 @@
    "url": "https://www.floodriskmaster.org/"
   },
   "floridastudentfinancialaidsg.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://floridastudentfinancialaidsg.org/"
   },
@@ -4477,9 +4519,9 @@
    "url": "https://www.geeksforgeeks.org/"
   },
   "gem-msc.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://gem-msc.eu/"
   },
@@ -4612,9 +4654,9 @@
    "url": "https://www.giving.kit.edu/"
   },
   "global-coop.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://global-coop.eu/"
   },
@@ -5197,9 +5239,9 @@
    "url": "https://ibs.re.kr/eng.do"
   },
   "icdf.org.tw": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://icdf.org.tw/"
   },
@@ -5391,10 +5433,18 @@
    "url": "https://www.imatec-mundus.eu/"
   },
   "imda.gov.sg": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 277,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.imda.gov.sg/assets/45d45448-2de8-424a-ae25-cf45b181e3d9"
+   },
+   "name": "IMDA",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://www.imda.gov.sg:443/"
   },
   "imete.eu": {
@@ -5503,11 +5553,19 @@
    "url": "https://www.in.gov/"
   },
   "indonesie.campusfrance.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
-   "url": "https://www.indonesie.campusfrance.org/"
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.indonesie.campusfrance.org/modules/custom/campus_common/img/logo-republique-francaise.svg"
+   },
+   "name": "Campus France",
+   "retry_after": "2027-06-21",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.indonesie.campusfrance.org/id"
   },
   "infectious-diseases-one-health.eu": {
    "checked_at": "2026-12-22",
@@ -6377,9 +6435,9 @@
    "url": "https://www.legion.org/"
   },
   "lemelson.mit.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://lemelson.mit.edu/"
   },
@@ -6921,17 +6979,41 @@
    "url": "https://master-emmah.eu/"
   },
   "master-epico.ec-nantes.fr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 2449,
+    "rejected": {
+     "https://master-epico.ec-nantes.fr/jsp/images/favicon.ico": "small_16",
+     "https://master-epico.ec-nantes.fr/jsp/images/favicon.png": "small_16"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://master-epico.ec-nantes.fr/uas/epico/LOGO/EPICOcouleurs.png"
+   },
+   "name": "Master E pico",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://master-epico.ec-nantes.fr/"
   },
   "master-eu-core.ec-nantes.fr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 3015,
+    "rejected": {
+     "https://master-eu-core.ec-nantes.fr/jsp/images/favicon.ico": "small_16",
+     "https://master-eu-core.ec-nantes.fr/jsp/images/favicon.png": "small_16"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://master-eu-core.ec-nantes.fr/uas/mastereucore/LOGO/LOGOeucore.jpg"
+   },
+   "name": "Master EU-CORE",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://master-eu-core.ec-nantes.fr/"
   },
   "master-goals.eu": {
@@ -6964,9 +7046,9 @@
    "url": "https://master-international-law-erasmusmundus.eu/"
   },
   "master-janus-security-defense.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-23",
+   "fail_count": 2,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://master-janus-security-defense.eu/"
   },
@@ -9046,9 +9128,9 @@
    "url": "https://www.specef.org/"
   },
   "splashthat.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://splashthat.com/"
   },
