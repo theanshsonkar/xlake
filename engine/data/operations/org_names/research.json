@@ -10878,6 +10878,44 @@
    "state": "named",
    "url": "https://www.unmc.edu/"
   },
+  "unsw.edu.au": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www.unsw.edu.au/etc.clientlibs/unsw-common/clientlibs/clientlib-unsw-web-resources/resources/apple-touch-icon-180x180.png": "small_57",
+     "https://www.unsw.edu.au/etc.clientlibs/unsw-common/clientlibs/clientlib-unsw-web-resources/resources/apple-touch-icon.png": "small_57"
+    },
+    "state": "none"
+   },
+   "name": "UNSW Sites",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.unsw.edu.au/"
+  },
+  "unwomen.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://unwomen.org/"
+  },
+  "urap.berkeley.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 225,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://research.berkeley.edu/wp-content/uploads/2020/03/cal-fav.jpg"
+   },
+   "name": "URAP Overview",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://research.berkeley.edu/urap/"
+  },
   "urmc.rochester.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -10892,6 +10930,33 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.urmc.rochester.edu/"
+  },
+  "urop.hkust.edu.hk": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "state": "failed"
+   },
+   "name": "The Hong Kong University of Science and Technology",
+   "retry_after": "2027-06-21",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://urop.hkust.edu.hk/"
+  },
+  "urop.mit.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/a/1967/files/2025/10/cropped-icon-180x180.png"
+   },
+   "name": "MIT UROP",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://urop.mit.edu/"
   },
   "usf.edu": {
    "checked_at": "2026-12-19",
@@ -10927,6 +10992,66 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.usm.edu/"
+  },
+  "usm.maine.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 390,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://usm.maine.edu/wp-content/uploads/2023/12/USM_VertLogo_LinvioFooter.png"
+   },
+   "name": "University of Southern Maine",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://usm.maine.edu/"
+  },
+  "utc.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.utc.edu/themes/custom/particle/apps/drupal-default/particle_theme/utc-horizontal-web.svg"
+   },
+   "name": "University of Tennessee at Chattanooga",
+   "retry_after": "2027-06-21",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.utc.edu/"
+  },
+  "utmb.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://utmb-cdn.azureedge.net/web/favicon/apple-touch-icon.png"
+   },
+   "name": "UTMB WWW (ROOT)",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.utmb.edu/"
+  },
+  "utoledo.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.utoledo.edu/images/UT_shield.svg"
+   },
+   "name": "University of Toledo",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.utoledo.edu/"
   },
   "utrgv.edu": {
    "checked_at": "2026-12-19",
@@ -11017,6 +11142,28 @@
    "state": "named",
    "url": "https://www.uwb.edu/"
   },
+  "uwyo.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://uwyo.edu/"
+  },
+  "vaigs.vai.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 901,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.vai.org/wp-content/uploads/2022/11/VAI-logo-2line-19_2C_.jpg"
+   },
+   "name": "Van Andel Institute",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.vai.org/graduate-school/"
+  },
   "vanderbilt.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -11047,6 +11194,50 @@
    "state": "named",
    "url": "https://vicc.org/"
   },
+  "vims.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.vims.edu/_homepage/_media/color-vims-logo.svg"
+   },
+   "name": "Virginia Institute of Marine Science",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.vims.edu/"
+  },
+  "vision.berkeley.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 388,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://vision.berkeley.edu/logo-ucberkeley.png"
+   },
+   "name": "UC Berkeley Vision",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://vision.berkeley.edu/"
+  },
+  "vsrp.kaust.edu.sa": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://admissions.kaust.edu.sa/images/default-source/interface/site-branding/KAUST_Logo.svg"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://admissions.kaust.edu.sa/study/internships"
+  },
   "vsrp.ncra.tifr.res.in": {
    "fail_count": 3,
    "last_attempt": "2026-12-21",
@@ -11054,12 +11245,35 @@
    "state": "fetch_failed",
    "url": "https://vsrp.ncra.tifr.res.in/"
   },
+  "vssc.gov.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://vssc.gov.in/"
+  },
   "warwick.ac.uk": {
    "fail_count": 1,
    "last_attempt": "2026-12-18",
    "retry_after": "2026-12-19",
    "state": "fetch_failed",
    "url": "https://warwick.ac.uk/"
+  },
+  "washington.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www.washington.edu/apple-touch-icon.png": "small_57",
+     "https://www.washington.edu/favicon.ico": "small_16"
+    },
+    "state": "failed"
+   },
+   "name": "University of Washington",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.washington.edu/"
   },
   "waspacegrant.org": {
    "checked_at": "2026-12-19",
@@ -11075,6 +11289,27 @@
    "source": "home_title",
    "state": "named",
    "url": "https://waspacegrant.org/"
+  },
+  "water.wisc.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 253,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://water.wisc.edu/wp-content/uploads/2019/08/center-color-water-logo-square.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://water.wisc.edu/"
+  },
+  "web.bits-pilani.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://web.bits-pilani.ac.in/"
   },
   "webguru.neu.edu": {
    "fail_count": 3,
@@ -11113,6 +11348,36 @@
    "state": "named",
    "url": "https://worldquantbrain.com:443/consultant"
   },
+  "weissman.baruch.cuny.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 144,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://weissman.baruch.cuny.edu/wp-content/themes/BCTC-Baruch--bc2-qa/img/icons/touch.png"
+   },
+   "name": "Weissman School of Arts and Sciences",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://weissman.baruch.cuny.edu/"
+  },
+  "whoi.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 225,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.whoi.edu/wp-content/uploads/2022/05/whoi-square-logo.png"
+   },
+   "name": "Woods Hole Oceanographic Institution",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.whoi.edu/"
+  },
   "widsworldwide.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -11127,6 +11392,74 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.widsworldwide.org/"
+  },
+  "wihg.res.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://wihg.res.in/"
+  },
+  "wiscience.wisc.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://wiscience.wisc.edu/wp-content/themes/uw-theme-gutenberg/assets/images/favicon.svg"
+   },
+   "name": "WISCIENCE",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://wiscience.wisc.edu/"
+  },
+  "wise-intern.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://wise-intern.org/wp-content/themes/wise/images/fav/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://wise-intern.org/"
+  },
+  "wisp.physics.wisc.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 144,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://wisp.physics.wisc.edu/index_files/logo-crest.gif"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://wisp.physics.wisc.edu/"
+  },
+  "wistar.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "rejected": {
+     "https://www.wistar.org/": "type"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.wistar.org/wp-content/uploads/2026/06/apple-touch-icon.png"
+   },
+   "name": "The Wistar Institute",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.wistar.org/"
   },
   "wpi.edu": {
    "checked_at": "2026-12-18",
@@ -11145,6 +11478,87 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.wpi.edu/"
+  },
+  "www-math.umd.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www-math.umd.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Department of Mathematics",
+   "retry_after": "2027-06-21",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www-math.umd.edu/"
+  },
+  "www7.nau.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://www7.nau.edu/"
+  },
+  "xula.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://www.xula.edu/_images/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.xula.edu/"
+  },
+  "york.cuny.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.york.cuny.edu/icon.svg"
+   },
+   "name": "York College / City University of New York",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.york.cuny.edu/"
+  },
+  "yorku.ca": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 2723,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.yorku.ca/wp-content/uploads/2025/08/YorkULogo_DIGITAL_Hor_RGB.png"
+   },
+   "name": "York University",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.yorku.ca/"
+  },
+  "z.umn.edu": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://med.umn.edu/sites/med.umn.edu/themes/umnmed/favicon.ico": "unreadable",
+     "https://z.umn.edu/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://z.umn.edu/"
   }
  },
  "version": 1
