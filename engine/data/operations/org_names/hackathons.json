@@ -129,6 +129,20 @@
    "state": "named",
    "url": "https://agentverse.uclai.co.uk/"
   },
+  "ahs.phoenixbot.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ahs.phoenixbot.org/websitelogo.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ahs.phoenixbot.org/"
+  },
   "ai-analytics.wharton.upenn.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1422,6 +1436,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://hack2027.in/"
+  },
+  "hack55.org": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 512,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://hack55.org/assets/hack55-badge.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://hack55.org/"
   },
   "hackandchill.vercel.app": {
    "checked_at": "2026-12-22",
