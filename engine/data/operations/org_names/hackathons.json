@@ -377,9 +377,9 @@
    "url": "https://brebeufhackathon.com/"
   },
   "buffalo.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://www.buffalo.edu/"
   },
@@ -674,9 +674,9 @@
    "url": "https://csesucsd.com/"
   },
   "ctf.secleaf.xyz": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://ctf.secleaf.xyz/"
   },
@@ -893,9 +893,9 @@
    "url": "https://www.dragonhacks.xyz/"
   },
   "ds3ucsd.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://ds3ucsd.com/"
   },
@@ -1215,9 +1215,9 @@
    "url": "https://gdg.nith.ac.in/"
   },
   "gdgttu.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://gdgttu.com/"
   },
@@ -2604,6 +2604,20 @@
    "state": "named",
    "url": "https://hanoi.checkpointhacks.org/"
   },
+  "hax.baby": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 1254,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hax.baby/logo-vibrant.png"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://hax.baby/"
+  },
   "he-arc.ch": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -3438,9 +3452,9 @@
    "url": "https://www.njitgirlhacks.com/"
   },
   "notyouraverage.xyz": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://notyouraverage.xyz/"
   },
@@ -3638,10 +3652,17 @@
    "url": "https://www.qwerhacks.com/"
   },
   "rajasthanpolicehackathon.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 200,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/6affead397af9_download__15_.jpg"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://rajasthanpolicehackathon.in/"
   },
   "rebelhacks.com": {
@@ -3788,6 +3809,21 @@
    "state": "no_name",
    "url": "https://sbhacks.com/"
   },
+  "scetathon.com": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.scetathon.com/apple-touch-icon.png?v=202702"
+   },
+   "name": "SCETATHON 2.0",
+   "retry_after": "2027-06-21",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.scetathon.com/"
+  },
   "sdslabs.co": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3895,9 +3931,9 @@
    "url": "https://sheridandatathon.com/"
   },
   "sih.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://sih.gov.in/"
   },
@@ -4149,9 +4185,9 @@
    "url": "https://tartanhacks.com/"
   },
   "tcscodevita.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://tcscodevita.com/"
   },
@@ -4200,9 +4236,9 @@
    "url": "https://technika.bitmesra.ac.in/"
   },
   "technozion.nitw.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://technozion.nitw.ac.in/"
   },
@@ -4409,6 +4445,21 @@
    "state": "named",
    "url": "https://www.unihack.net/"
   },
+  "univion.in": {
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 200,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://d8it4huxumps7.cloudfront.net/uploads/images/150x150/uploadedManual-6b06dd2e2ee6c_seeids.png"
+   },
+   "name": "UNIVION",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.univion.in/"
+  },
   "uofthacks.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4498,10 +4549,18 @@
    "url": "https://vytron26.droidecks.sbs/"
   },
   "wehackutd.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "px": 1350,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://www.wehackutd.com/icon.png?323bc863c9dfbf3c"
+   },
+   "name": "WEHack 2027",
+   "retry_after": "2027-06-21",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.wehackutd.com/"
   },
   "wellesleyhacks.org": {
@@ -4671,10 +4730,18 @@
    "url": "https://xr.esa.int/"
   },
   "ycphacks.io": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-23",
+   "logo": {
+    "checked_at": "2026-12-23",
+    "rejected": {
+     "https://ycphacks.io/apple-touch-icon.png": "type",
+     "https://ycphacks.io/favicon.ico": "type"
+    },
+    "state": "failed"
+   },
+   "retry_after": "2027-02-21",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://ycphacks.io/"
   },
   "yhack.org": {
