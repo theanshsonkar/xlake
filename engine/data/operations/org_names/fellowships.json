@@ -2785,6 +2785,13 @@
    "state": "no_name",
    "url": "https://digitalswarajfellowship.org/"
   },
+  "dot.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://www.dot.gov"
+  },
   "drkfoundation.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3365,6 +3372,13 @@
    "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://fftf.slb.com/"
+  },
+  "fhwa.dot.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-24",
+   "state": "fetch_failed",
+   "url": "https://fhwa.dot.gov/"
   },
   "fic.nih.gov": {
    "checked_at": "2026-12-20",
