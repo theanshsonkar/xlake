@@ -307,10 +307,10 @@
  },
  "internship-epa-student-opportunities": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-23",
+  "retry_after": "2026-12-31",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "internship-europol-internships": {
   "outcome": "not_found",
@@ -430,10 +430,16 @@
  },
  "internship-guam-sea-grant-internships": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-23",
+  "retry_after": "2026-12-31",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
+ },
+ "internship-ill-internships-and-work-placements": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-23",
+  "retry_after": "2027-01-06",
+  "method": 2
  },
  "internship-illinois-space-grant-nasa-internships": {
   "outcome": "not_found",
@@ -574,11 +580,10 @@
   "method": 2
  },
  "internship-jax-facilities-apprenticeship-program": {
-  "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
-  "method": 2,
-  "url": "https://www.jax.org/careers-and-training/programs/animal-care-apprenticeship/faq"
+  "outcome": "not_found",
+  "checked_on": "2026-12-23",
+  "retry_after": "2027-01-06",
+  "method": 2
  },
  "internship-jax-internship-program": {
   "outcome": "not_found",
@@ -684,11 +689,10 @@
   "method": 2
  },
  "internship-maryland-space-grant-internships": {
-  "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
-  "method": 2,
-  "url": "https://md.spacegrant.org/document-center/scholarship-application/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-23",
+  "retry_after": "2027-01-06",
+  "method": 2
  },
  "internship-maryland-space-grant-summer-exchange-internship-program": {
   "outcome": "not_found",
@@ -1033,6 +1037,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-simons-foundation-internship-opportunities": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-23",
+  "retry_after": "2027-01-06",
+  "method": 2
+ },
  "internship-simula-internships": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1077,10 +1087,10 @@
  },
  "internship-st-jude-internships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-23",
+  "retry_after": "2026-12-31",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "internship-stripe-internships": {
   "outcome": "not_found",
@@ -1265,8 +1275,8 @@
  },
  "internship_programmes-bench-www-whitehouse-gov-a16c75": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-23",
+  "retry_after": "2026-12-24",
   "method": 2,
   "url": "https://whitehouse.gov/internships/apply"
  },

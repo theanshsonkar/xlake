@@ -1805,9 +1805,9 @@
    "url": "https://rocketlabcorp.com/"
   },
   "sac.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://sac.gov.in/"
   },
@@ -2151,9 +2151,9 @@
    "url": "https://tower-research.com/"
   },
   "tri.global": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://www.tri.global/"
   },
@@ -2233,9 +2233,9 @@
    "url": "https://www.unm.edu/"
   },
   "ursc.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-23",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://ursc.gov.in/"
   },
