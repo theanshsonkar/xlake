@@ -1170,6 +1170,24 @@ def is_quality_evidence(quote: Optional[str]) -> bool:
         return False
     return any(anchor in lowered for anchor in anchors) or bool(re.search(r"[.!?]$", cleaned) and len(words) >= 8)
 
+# Who else a page recruits: "Judge applications are closed" says nothing to an applicant.
+_OTHER_ROLES = r"(?:judge|mentor|volunteer|sponsor|speaker|reviewer|exhibitor|vendor)s?"
+_OTHER_ROLE = re.compile(r"\b" + _OTHER_ROLES + r"\b[\s'\u2019-]{0,3}(?:applications?|registrations?|nominations?|sign[- ]?ups?)\b|"
+                         r"\b(?:applications?|registrations?)\s+(?:for|to\s+(?:be|become)\s+(?:a|an))\s+(?:our\s+)?" + _OTHER_ROLES + r"\b",
+                         re.I)
+
+
+def stated_closed(text: str) -> Optional[str]:
+    """The page's plain, undated sentence that applications are closed (to applicants, not to judges or
+    mentors). "Applications closed at noon on September 25" states a date, not that it has passed."""
+    for _, _, sentence in _sentences(text):
+        if _OTHER_ROLE.search(sentence) or parse_dates(sentence, 2000):
+            continue
+        if any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS[:4]):
+            return _clean_quote(sentence)
+    return None
+
+
 def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str]]:
     """Return a high-confidence sentence-scoped lexical status, if present."""
     ended = ended_quote(text)
@@ -1180,7 +1198,7 @@ def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str
             return "closed", _clean_quote(sentence)
         lowered = sentence.casefold()
         relevant = any(token in lowered for token in _LEXICAL_RELEVANCE_TOKENS)
-        if not relevant or not is_quality_evidence(sentence):
+        if not relevant or not is_quality_evidence(sentence) or _OTHER_ROLE.search(sentence):
             continue
         closed = any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS)
         if not closed:

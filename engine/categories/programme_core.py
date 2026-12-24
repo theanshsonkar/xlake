@@ -29,6 +29,8 @@ from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
 from core import applicant_countries, apply_label, listed_page, read_state, seed_health, similar_pairs
 from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
+from core.award_db import is_missing_page
+from core.opportunity_text import stated_closed
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     APPLICANT_ACTION_TOKENS,
     APPLICANT_DEADLINE_TOKENS,
@@ -1030,11 +1032,16 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     return record, observation
 
 
+_STATED_YEAR = re.compile(r"(?<!\d)20\d\d(?!\d)")
+
+
 def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final_url: Optional[str],
                     *, config: ProgrammeConfig) -> Tuple[Optional[Dict], Dict]:
     checked_at = checked_at or datetime.now(timezone.utc)
     checked = checked_at.isoformat(timespec="seconds")
     page, html = html, main_content.of(html)  # every fact is read from the page's own content (core.main_content)
+    if is_missing_page(page):  # "page not found" served with status 200: a failed read, which closes nothing
+        return None, _observation(seed, checked, "failed", "official page says it was not found")
     text, links = _text(html)
     if not text.strip():
         return None, _observation(seed, checked, "failed", "empty or unparsable official response")
@@ -1078,6 +1085,11 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
         lexical_status, lexical_quote = None, None  # another programme's or an event's opening
     if lexical_status:
         status = lexical_status
+    # "Deadline: March 17" on a page that says applications are closed: the year was ours, the closing is theirs.
+    if status in ("open", "opening_soon") and windows and not _STATED_YEAR.search(str(windows[0].get("quote") or "")):
+        closed_quote = stated_closed(text)
+        if closed_quote:
+            status, windows, lexical_quote = "closed", [], closed_quote
     # Explicit dated deadlines are still useful closed observations even where
     # a site uses an unusual grammatical form around "applications".
     if status == "non_actionable":
