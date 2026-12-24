@@ -80,5 +80,22 @@ class EditionTwinTest(unittest.TestCase):
         self.assertNotIn("duplicate_of", undated)
 
 
+class SamePageTest(unittest.TestCase):
+    def pair(self, second="INNERVE 11"):
+        a = event("a", "Innerve 11.0", "https://www.innerve.tech/", source="devfolio", registration_deadline="2026-12-30")
+        b = event("b", second, "https://unstop.com/x", source="unstop",
+                  official_link={"outcome": "confirmed", "url": "https://innerve.tech"})
+        return a, b
+
+    def test_one_event_listed_twice_with_one_official_page_is_one_row(self):
+        a, b = self.pair()
+        self.assertEqual(hide([b, a]), 1)
+        self.assertEqual((b["duplicate_of"], a.get("hidden_reason")), ("a", None))
+
+    def test_two_events_on_one_site_stay_two(self):
+        a, b = self.pair("Innerve Junior")
+        self.assertEqual(hide([a, b]), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
