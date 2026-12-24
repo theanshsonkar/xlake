@@ -344,10 +344,10 @@
  },
  "internship-g-research-engineering-internships-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-01",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "internship-g-research-machine-learning-college-programme": {
   "outcome": "not_found",
@@ -363,10 +363,10 @@
  },
  "internship-g-research-summer-research-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-01",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "internship-general-motors-early-careers-internship-program": {
   "outcome": "not_found",
@@ -1261,11 +1261,10 @@
   "method": 2
  },
  "internship_programmes-bench-www-unesco-org-f46be9": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-22",
-  "method": 2,
-  "fail_count": 3
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
  },
  "internship_programmes-bench-www-unicef-org-6ba459": {
   "outcome": "not_found",
@@ -1275,8 +1274,8 @@
  },
  "internship_programmes-bench-www-whitehouse-gov-a16c75": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
   "method": 2,
   "url": "https://whitehouse.gov/internships/apply"
  },
