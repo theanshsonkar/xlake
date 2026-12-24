@@ -519,8 +519,8 @@
  },
  "fellowship-gandhi": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "fellowship-georg-forster-research-fellowship": {
@@ -820,8 +820,8 @@
  },
  "fellowship-indicorps": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "fellowship-indo-u-s-fellowship-for-women-in-stemm": {
@@ -868,8 +868,8 @@
  },
  "fellowship-john-s-knight-journalism-fellowships": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
   "method": 2,
   "url": "https://jsk.stanford.edu/become-a-fellow/faq"
  },
@@ -1068,11 +1068,10 @@
   "method": 2
  },
  "fellowship-naveen-jindal-young-global-research-fellowship": {
-  "outcome": "blocked",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-23",
-  "method": 2,
-  "fail_count": 3
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
  },
  "fellowship-netherlands-institute-for-advanced-study-fellowships": {
   "outcome": "not_found",
@@ -1680,11 +1679,10 @@
   "method": 2
  },
  "fellowship-uicc-technical": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-accountable-responsible-and-transparent-ai": {
   "outcome": "not_found",
@@ -2984,8 +2982,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
   "method": 2,
   "url": "https://sloan.org/fellowships/apply-2"
  },
@@ -4942,6 +4940,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "fellowships-list-hub-onr-education-onr-national-defense-science-and-enginee-5c53b89d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "fellowships-list-hub-research-ireland-funding-research-ireland-employment-based-postgr-a52f6a8c": {

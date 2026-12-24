@@ -70,9 +70,9 @@
    "url": "https://www.aaas.org/"
   },
   "aacu.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://aacu.org/"
   },
@@ -465,9 +465,9 @@
    "url": "https://ai4bi-cdt.ed.ac.uk/"
   },
   "aiaa.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://aiaa.org/"
   },
@@ -1599,9 +1599,9 @@
    "url": "https://candidats.io/"
   },
   "canonfoundation.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://www.canonfoundation.org/"
   },
@@ -2786,9 +2786,9 @@
    "url": "https://digitalswarajfellowship.org/"
   },
   "dot.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://www.dot.gov"
   },
@@ -3374,9 +3374,9 @@
    "url": "https://fftf.slb.com/"
   },
   "fhwa.dot.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://fhwa.dot.gov/"
   },
@@ -4120,10 +4120,18 @@
    "url": "https://hawaii.edu/"
   },
   "hdfoundation.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "rejected": {
+     "https://hdfoundation.org/wp-content/uploads/2024/05/hdf_favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Huntington’s Disease Foundation",
+   "retry_after": "2027-06-22",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://hdfoundation.org/"
   },
   "heab.state.wi.us": {
@@ -4657,9 +4665,9 @@
    "url": "https://iiitd.ac.in/"
   },
   "iimb.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://iimb.ac.in/"
   },
@@ -4900,9 +4908,9 @@
    "url": "https://imprs-astro.mpg.de/"
   },
   "imprs-cms.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://imprs-cms.mpg.de/"
   },
@@ -4944,16 +4952,16 @@
    "url": "https://imprs-ls.opencampus.net/"
   },
   "imprs-phds.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://imprs-phds.mpg.de/"
   },
   "imprs-pks.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://imprs-pks.mpg.de/"
   },
@@ -5078,9 +5086,9 @@
    "url": "https://www.inde.campusfrance.org/"
   },
   "indiafellow.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://indiafellow.org/"
   },
@@ -6336,9 +6344,9 @@
    "url": "https://minsocam.org/"
   },
   "mis.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://mis.mpg.de/"
   },
@@ -6410,9 +6418,9 @@
    "url": "https://moe.gov.tw/"
   },
   "molgen.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://molgen.mpg.de/"
   },
@@ -6462,16 +6470,16 @@
    "url": "https://www.mpg.de/de"
   },
   "mpi-hd.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://mpi-hd.mpg.de/"
   },
   "mpi-magdeburg.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://mpi-magdeburg.mpg.de/"
   },
@@ -7160,9 +7168,9 @@
    "url": "https://www.nytco.com/"
   },
   "oge.mit.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://oge.mit.edu/"
   },
@@ -7209,6 +7217,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://online-inspire.gov.in/"
+  },
+  "onr.navy.mil": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://onr.navy.mil/"
   },
   "openai.com": {
    "checked_at": "2026-12-19",
@@ -7561,9 +7576,9 @@
    "url": "https://phd.pages.ist.ac.at/"
   },
   "piaweb.princeton.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://www.piaweb.princeton.edu/"
   },
@@ -9536,9 +9551,9 @@
    "url": "https://us.fulbrightonline.org/"
   },
   "usgs.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://usgs.gov/"
   },
