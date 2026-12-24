@@ -2644,6 +2644,21 @@
    "state": "named",
    "url": "https://www.db.com:443/"
   },
+  "dcescholarship.kerala.gov.in": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "rejected": {
+     "https://dcescholarship.kerala.gov.in/assets/user/images/keralagovtlogo.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Department of Collegiate Education, Kerala",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dcescholarship.kerala.gov.in/"
+  },
   "dcmaps.eu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2772,8 +2787,8 @@
    "url": "https://www.deutschlandstipendium.de/deutschlandstipendium/de/home/home_node.html"
   },
   "diplomatie.gouv.fr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
    "logo": {
     "checked_at": "2026-12-19",
     "rejected": {
@@ -2781,7 +2796,7 @@
     },
     "state": "none"
    },
-   "retry_after": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "http://www.diplomatie.gouv.fr/fr"
   },
@@ -3005,9 +3020,9 @@
    "url": "https://www.ectplus.eu/"
   },
   "ed.ac.uk": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://ed.ac.uk/"
   },
