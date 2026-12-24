@@ -15,6 +15,14 @@ class States(unittest.TestCase):
                       "Anmeldeschluss 31.3.2027", "Registration ends: 2027-03-31T18:30:00+00:00", "Apply by March 31"):
             self.assertEqual(dp.judge(DAY, quote), dp.PROVEN, quote)
 
+    def test_a_period_is_no_deadline_though_another_sentence_speaks_of_applications(self):
+        for quote in ("Spring Term: March 1st - March 31st. Mentee applications open on the platform in January.",
+                      "The internship ends March 31. Apply online."):
+            self.assertEqual(dp.judge(DAY, quote), dp.OTHER_SUBJECT, quote)
+        for quote in ("Spring Term: March 1st - March 31st. Applications close March 31.",
+                      "Spring term. Apply by March 31.", "Application period: March 1 - March 31."):
+            self.assertEqual(dp.judge(DAY, quote), dp.PROVEN, quote)
+
     def test_quote_without_the_date_or_with_another_year(self):
         for quote in ("Apply now", "Report Submission Deadline: 31 March 2026Results Declaration."):
             self.assertEqual(dp.judge(DAY, quote), dp.UNSHOWN, quote)

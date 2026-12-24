@@ -90,6 +90,20 @@ _BUTTON = re.compile(r"\bapply\s+(?:now|today|here|online)\b", re.I)
 _WINDOW_WORD = re.compile(r"\b(?:applications?|accept\w*|opens?|period|window|timeline)\b", re.I)
 
 
+# "Spring Term: March 1st - May 31st": a labelled period, whatever other sentences of the quote speak of.
+_PERIOD_LABEL = re.compile(r"\b(?:term|semester|session|cohort|programme?|project|internship|mentorship)\s*:\s*" + _MONTH, re.I)
+
+
+def _own_sentences(quote: str, day: date, url: Optional[str]) -> list:
+    """The sentences of ``quote`` that write ``day`` themselves."""
+    return [s for s in re.split(r"(?<=[.!?;])\s+", quote) if writes(s, day, url)]
+
+
+def _names_a_period(sentence: str) -> bool:
+    """The sentence gives a term or programme period and says nothing about closing."""
+    return bool(_SUBJECT.search(sentence) or _PERIOD_LABEL.search(sentence)) and not _CLOSE_CUE.search(sentence)
+
+
 def excerpt(day, quote: str, url: Optional[str], limit: int) -> str:
     """``quote`` cut to ``limit`` characters, keeping the sentence that writes ``day`` when one does."""
     if len(quote) <= limit:
@@ -115,7 +129,8 @@ def judge(day: date, quote: str, url: Optional[str] = None,
     closes = _CLOSE_CUE.search(quote)
     if event and event[0] <= day <= event[1] and not closes:
         return EVENT_DATE
-    if _SUBJECT.search(quote) and not closes:
+    own = _own_sentences(quote, day, url) or [quote]
+    if all(_names_a_period(sentence) for sentence in own):  # another sentence's "applications" is no closing of this date
         return OTHER_SUBJECT
     said = _BUTTON.sub(" ", quote)
     if not event and _DAY_RANGE.search(said) and not (_CLOSE_CUE.search(said) or _WINDOW_WORD.search(said)):
