@@ -83,6 +83,27 @@ _SUBJECT = re.compile(
     r"releas|sent|made|on|by)", re.I)
 
 
+# "May 30 - July 24" beside an apply button is when the programme runs, unless a word says it closes.
+_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
+_DAY_RANGE = re.compile(r"\b" + _MONTH + r"\s+\d{1,2}(?:st|nd|rd|th)?\s*(?:-|\u2013|\u2014|\bto\b)\s*(?:" + _MONTH + r"\s*)?\d{1,2}", re.I)
+_BUTTON = re.compile(r"\bapply\s+(?:now|today|here|online)\b", re.I)
+_WINDOW_WORD = re.compile(r"\b(?:applications?|accept\w*|opens?|period|window|timeline)\b", re.I)
+
+
+def excerpt(day, quote: str, url: Optional[str], limit: int) -> str:
+    """``quote`` cut to ``limit`` characters, keeping the sentence that writes ``day`` when one does."""
+    if len(quote) <= limit:
+        return quote
+    for sentence in re.split(r"(?<=[.!?])\s+", quote):
+        if not writes(sentence, day, url):
+            continue
+        for start in range(0, max(1, len(sentence) - limit + 100), 100):  # a sentence with no stop: a window of it
+            window = sentence[start:start + limit].strip()
+            if writes(window, day, url):
+                return window
+    return quote[:limit].rstrip()
+
+
 def judge(day: date, quote: str, url: Optional[str] = None,
           event: Optional[Tuple[date, date]] = None) -> str:
     """The state of one ``quote`` for the served date ``day``; ``event``: the event's own first and last day."""
@@ -95,6 +116,9 @@ def judge(day: date, quote: str, url: Optional[str] = None,
     if event and event[0] <= day <= event[1] and not closes:
         return EVENT_DATE
     if _SUBJECT.search(quote) and not closes:
+        return OTHER_SUBJECT
+    said = _BUTTON.sub(" ", quote)
+    if not event and _DAY_RANGE.search(said) and not (_CLOSE_CUE.search(said) or _WINDOW_WORD.search(said)):
         return OTHER_SUBJECT
     why = unbacked_deadline(quote, day, order=numeric_date_order(url, quote))
     if why and not why.startswith("label:open"):  # "open from 15 January to 28 February" does close then
