@@ -13,8 +13,8 @@
  },
  "startup-a16z-speedrun": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "startup-accel-atoms": {
@@ -73,8 +73,8 @@
  },
  "startup-aws-activate": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "startup-aws-startups-programs": {
@@ -170,11 +170,10 @@
   "method": 2
  },
  "startup-flat6labs": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-24",
-  "method": 2,
-  "fail_count": 4
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
  },
  "startup-founder-institute": {
   "outcome": "found",
@@ -383,10 +382,10 @@
  },
  "startup-nvidia-inception": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "startup-odf-founder-fellowship": {
   "outcome": "not_found",
@@ -516,10 +515,10 @@
  },
  "startup-techstars": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "startup-thiel-fellowship": {
   "outcome": "not_found",
@@ -584,14 +583,14 @@
  },
  "startup-yc-batch": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "startup-yc-startup-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "startup-z-fellows": {
@@ -632,10 +631,10 @@
  },
  "startup_founder-bench-www-microsoft-com-bcbb25": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "startup_founder-find-ati-utexas-edu-79deb8": {
   "outcome": "not_found",
@@ -768,8 +767,8 @@
  },
  "startup_founder-hub-fi-co-s-seattle-4a1dfa": {
   "outcome": "found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-18",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
   "method": 2,
   "url": "https://fi.co/program"
  },
@@ -871,10 +870,10 @@
  },
  "startup_founder-hub-www-microsoftaccelerator-com-locations-berlin-d955c6": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "startup_founder-hub-www-newventuresbc-com-ef463f": {
   "outcome": "not_found",
