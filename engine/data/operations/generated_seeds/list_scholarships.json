@@ -97,66 +97,18 @@
  },
  {
   "allowed_path_hints": [
-   "study/scholarships/dom/adelaide-university-aboriginal-and-torres-strait-islander-aspire-scholarship"
+   "study/scholarships/adelaide-university-access-scholarship"
   ],
   "check_cadence": "monthly",
   "discovered_from": "award_database:adelaide",
-  "official_url": "https://adelaide.edu.au/study/scholarships/dom/adelaide-university-aboriginal-and-torres-strait-islander-aspire-scholarship/",
+  "official_url": "https://adelaide.edu.au/study/scholarships/adelaide-university-access-scholarship/",
   "organizer": "Adelaide University",
-  "programme_id": "scholarships-list-award-adelaide-adelaide-university-aboriginal-and-torre-84481856",
-  "programme_name": "Adelaide University Aboriginal and Torres Strait Islander Aspire Scholarship",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-adelaide-adelaide-university-aboriginal-and-torre-84481856",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "study/scholarships/dom/adelaide-university-aboriginal-student-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:adelaide",
-  "official_url": "https://adelaide.edu.au/study/scholarships/dom/adelaide-university-aboriginal-student-scholarship/",
-  "organizer": "Adelaide University",
-  "programme_id": "scholarships-list-award-adelaide-adelaide-university-aboriginal-and-torre-f8b3642f",
-  "programme_name": "Adelaide University Aboriginal and Torres Strait Islander Scholarship",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-adelaide-adelaide-university-aboriginal-and-torre-f8b3642f",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "study/scholarships/dom/adelaide-university-access-postgraduate-coursework-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:adelaide",
-  "official_url": "https://adelaide.edu.au/study/scholarships/dom/adelaide-university-access-postgraduate-coursework-scholarship/",
-  "organizer": "Adelaide University",
-  "programme_id": "scholarships-list-award-adelaide-adelaide-university-access-postgraduate-bba0cd39",
+  "programme_id": "scholarships-list-award-adelaide-adelaide-university-access-postgraduate-93f62367",
   "programme_name": "Adelaide University Access Postgraduate Coursework Scholarship",
   "region_hint": "Australia",
   "scope": "institution_entrants",
   "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-adelaide-adelaide-university-access-postgraduate-bba0cd39",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "study/scholarships/dom/adelaide-university-access-undergraduate-online-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:adelaide",
-  "official_url": "https://adelaide.edu.au/study/scholarships/dom/adelaide-university-access-undergraduate-online-scholarship/",
-  "organizer": "Adelaide University",
-  "programme_id": "scholarships-list-award-adelaide-adelaide-university-access-undergraduate-b5cd3d06",
-  "programme_name": "Adelaide University Access Undergraduate Online Scholarship",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-adelaide-adelaide-university-access-undergraduate-b5cd3d06",
+  "source_id": "scholarships-list-award-adelaide-adelaide-university-access-postgraduate-93f62367",
   "source_kind": "official"
  },
  {
@@ -173,22 +125,6 @@
   "scope": "institution_entrants",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-adelaide-adelaide-university-alumni-scholarship-a06b73e9",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "study/scholarships/dom/adelaide-university-attainment-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:adelaide",
-  "official_url": "https://adelaide.edu.au/study/scholarships/dom/adelaide-university-attainment-scholarship/",
-  "organizer": "Adelaide University",
-  "programme_id": "scholarships-list-award-adelaide-adelaide-university-attainment-scholarsh-a36c524e",
-  "programme_name": "Adelaide University Attainment Scholarship",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-adelaide-adelaide-university-attainment-scholarsh-a36c524e",
   "source_kind": "official"
  },
  {
@@ -337,22 +273,6 @@
  },
  {
   "allowed_path_hints": [
-   "study/scholarships/dom/adelaide-university-online-grant"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:adelaide",
-  "official_url": "https://adelaide.edu.au/study/scholarships/dom/adelaide-university-online-grant/",
-  "organizer": "Adelaide University",
-  "programme_id": "scholarships-list-award-adelaide-adelaide-university-online-grant-82a5c243",
-  "programme_name": "Adelaide University Online Grant",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-adelaide-adelaide-university-online-grant-82a5c243",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "study/scholarships/dom/adelaide-university-pathways-college-first-nations-success-grant"
   ],
   "check_cadence": "monthly",
@@ -365,22 +285,6 @@
   "scope": "institution_entrants",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-adelaide-adelaide-university-pathways-college-fir-16f3b8e9",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "study/scholarships/dom/adelaide-university-postgraduate-coursework-grant"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:adelaide",
-  "official_url": "https://adelaide.edu.au/study/scholarships/dom/adelaide-university-postgraduate-coursework-grant/",
-  "organizer": "Adelaide University",
-  "programme_id": "scholarships-list-award-adelaide-adelaide-university-postgraduate-coursew-e2db39c3",
-  "programme_name": "Adelaide University Postgraduate Coursework Grant",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-adelaide-adelaide-university-postgraduate-coursew-e2db39c3",
   "source_kind": "official"
  },
  {
@@ -25213,6 +25117,22 @@
   "scope": "institution_entrants",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-uea-music-scholarship-25703ea6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "study/fees-and-funding/scholarships/nbs-masters-msc-better-business-scholarship-programme"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "award_database:uea",
+  "official_url": "https://www.uea.ac.uk/study/fees-and-funding/scholarships/nbs-masters-msc-better-business-scholarship-programme",
+  "organizer": "University of East Anglia",
+  "programme_id": "scholarships-list-award-uea-nbs-masters-msc-better-business-scholars-d30b8257",
+  "programme_name": "NBS Masters' (MSc) Better Business Scholarship Programme",
+  "region_hint": "UK",
+  "scope": "institution_entrants",
+  "seed_origin": "award_database",
+  "source_id": "scholarships-list-award-uea-nbs-masters-msc-better-business-scholars-d30b8257",
   "source_kind": "official"
  },
  {

@@ -6001,6 +6001,21 @@
  },
  {
   "allowed_path_hints": [
+   "education-outreach/undergraduate-graduate/ndseg-graduate-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:onr-education",
+  "official_url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/ndseg-graduate-fellowship",
+  "organizer": "Office of Naval Research (ONR)",
+  "programme_id": "fellowships-list-hub-onr-education-onr-national-defense-science-and-enginee-5c53b89d",
+  "programme_name": "ONR: National Defense Science and Engineering Graduate Fellowship Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "fellowships-list-hub-onr-education-onr-national-defense-science-and-enginee-5c53b89d",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "funding/dorothy-cofund-programme"
   ],
   "check_cadence": "monthly",

@@ -106,6 +106,21 @@
  },
  {
   "allowed_path_hints": [
+   "education-outreach/undergraduate-graduate/nreip-naval-internship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:onr-education",
+  "official_url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+  "organizer": "Office of Naval Research (ONR)",
+  "programme_id": "internship_programmes-list-hub-onr-education-onr-naval-research-enterprise-internship-86f40e08",
+  "programme_name": "ONR: Naval Research Enterprise Internship Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "internship_programmes-list-hub-onr-education-onr-naval-research-enterprise-internship-86f40e08",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "national-security-internship"
   ],
   "check_cadence": "monthly",

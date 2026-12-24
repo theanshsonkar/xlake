@@ -571,6 +571,36 @@
  },
  {
   "allowed_path_hints": [
+   "education-outreach/k-12-programs/seap"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:onr-education",
+  "official_url": "https://www.onr.navy.mil/education-outreach/k-12-programs/seap",
+  "organizer": "Office of Naval Research (ONR)",
+  "programme_id": "research-list-hub-onr-education-onr-science-and-engineering-apprentice-p-18134e9a",
+  "programme_name": "ONR: Science and Engineering Apprentice Program",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-onr-education-onr-science-and-engineering-apprentice-p-18134e9a",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education-outreach/undergraduate-graduate/smart"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:onr-education",
+  "official_url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/smart",
+  "organizer": "Office of Naval Research (ONR)",
+  "programme_id": "research-list-hub-onr-education-onr-science-mathematics-and-research-for-e0e139b0",
+  "programme_name": "ONR: Science, Mathematics and Research for Transformation",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "research-list-hub-onr-education-onr-science-mathematics-and-research-for-e0e139b0",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "education-training/pre-college/high-school-programs/virtual-stemm-academy.html"
   ],
   "check_cadence": "monthly",
