@@ -1,26 +1,26 @@
 {
  "24-pull-requests": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "apache-mentoring": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "c4gt": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "cncf-mentoring": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "djangonaut-space": {
@@ -31,8 +31,8 @@
  },
  "dwoc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "ethereum-protocol-fellowship": {
@@ -49,26 +49,26 @@
  },
  "fossasia-codeheat": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "fossunited-hack": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "google-season-of-docs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "gssoc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "hacktoberfest": {
@@ -91,14 +91,14 @@
  },
  "julia-summer-of-code": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "kubernetes-release-shadow": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "kwoc": {
@@ -109,8 +109,8 @@
  },
  "lfx-mentorship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "lfx-mentorship-programme": {
@@ -121,8 +121,8 @@
  },
  "njack-woc": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "numfocus-google-summer-of-code": {
@@ -145,15 +145,15 @@
  },
  "open_source-bench-www-mediawiki-org-29a734": {
   "outcome": "blocked",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "open_source-hub-app-codeforgovtech-in-46f8bd": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "open_source-hub-docs-linuxfoundation-org-lfx-mentorship-fd94c6": {
@@ -243,8 +243,14 @@
  },
  "open_source-hub-www-openmainframeproject-org-all-projects-mentorship-program-0d9497": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
+ },
+ "open_source-hub-www-sktime-net-en-latest-522dc3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "open_source-hub-yashisrani-github-io-list-of-opensource-programs-6ca97d": {
@@ -274,8 +280,8 @@
  },
  "ospp": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "processing-foundation-fellowship": {
@@ -286,28 +292,34 @@
  },
  "rails-girls-summer-of-code": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
+ },
+ "sktime-mentorship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "summer-of-bitcoin": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "summer-of-nix": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "wikimedia-outreach-programs": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-28",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "xorg-evoc": {
   "outcome": "not_found",
