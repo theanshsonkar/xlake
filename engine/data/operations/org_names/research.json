@@ -64,9 +64,9 @@
    "url": "https://www.aamc.org:443/"
   },
   "aamu.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://aamu.edu/"
   },
@@ -1273,11 +1273,18 @@
    "url": "https://bsc.ua.edu/"
   },
   "bsip.res.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
-   "state": "fetch_failed",
-   "url": "https://bsip.res.in/"
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 100,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bsip.res.in/assets-new/assets/images/favicon/bsip-favicon.png"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://bsip.res.in/en"
   },
   "bsos.umd.edu": {
    "checked_at": "2026-12-22",
@@ -1745,9 +1752,9 @@
    "url": "https://centerforneurotech.uw.edu/"
   },
   "cfaes.osu.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://cfaes.osu.edu/"
   },
@@ -1767,9 +1774,9 @@
    "url": "https://cftri.res.in/"
   },
   "cgcri.res.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://cgcri.res.in/"
   },
@@ -2428,9 +2435,9 @@
    "url": "https://csd.cmu.edu/"
   },
   "cse.buffalo.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://engineering.buffalo.edu/computer-science-engineering.html"
   },
@@ -2587,9 +2594,9 @@
    "url": "https://www.csun.edu/"
   },
   "cts.iitkgp.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://cts.iitkgp.ac.in/"
   },
@@ -4386,9 +4393,9 @@
    "url": "https://harvardforest.fas.harvard.edu/"
   },
   "haystack.mit.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://haystack.mit.edu/"
   },
@@ -4467,9 +4474,9 @@
    "url": "https://health.uconn.edu/"
   },
   "healthcare.uiowa.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://healthcare.uiowa.edu/"
   },
@@ -4858,9 +4865,9 @@
    "url": "https://ifk.ac.at/"
   },
   "igcar.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://igcar.gov.in/"
   },
@@ -5022,9 +5029,9 @@
    "url": "https://iist.ac.in/"
   },
   "iit.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://iit.edu/"
   },
@@ -5171,9 +5178,9 @@
    "url": "https://www.iitkgp.ac.in/"
   },
   "iitm.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://iitm.ac.in/"
   },
@@ -5708,9 +5715,9 @@
    "url": "https://isical.ac.in/"
   },
   "isichennai.res.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://isichennai.res.in/"
   },
@@ -5938,9 +5945,9 @@
    "url": "https://kai-x.kaist.ac.kr/"
   },
   "keio.ac.jp": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://keio.ac.jp/"
   },
@@ -5960,9 +5967,9 @@
    "url": "https://www.kennedykrieger.org/"
   },
   "kent.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://kent.edu/"
   },
@@ -6504,9 +6511,9 @@
    "url": "https://math.cornell.edu/"
   },
   "math.emory.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://www.math.emory.edu/"
   },
@@ -6541,9 +6548,9 @@
    "url": "https://math.indiana.edu/"
   },
   "math.kent.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://math.kent.edu/"
   },
@@ -9197,9 +9204,9 @@
    "url": "https://rri.res.in/"
   },
   "s.u-tokyo.ac.jp": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-24",
+   "fail_count": 3,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://s.u-tokyo.ac.jp/"
   },
@@ -10895,9 +10902,9 @@
    "url": "https://www.unsw.edu.au/"
   },
   "unwomen.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://unwomen.org/"
   },
@@ -11143,9 +11150,9 @@
    "url": "https://www.uwb.edu/"
   },
   "uwyo.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://uwyo.edu/"
   },
@@ -11246,9 +11253,9 @@
    "url": "https://vsrp.ncra.tifr.res.in/"
   },
   "vssc.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://vssc.gov.in/"
   },
@@ -11305,9 +11312,9 @@
    "url": "https://water.wisc.edu/"
   },
   "web.bits-pilani.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://web.bits-pilani.ac.in/"
   },
@@ -11394,9 +11401,9 @@
    "url": "https://www.widsworldwide.org/"
   },
   "wihg.res.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://wihg.res.in/"
   },
@@ -11495,9 +11502,9 @@
    "url": "https://www-math.umd.edu/"
   },
   "www7.nau.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-24",
+   "fail_count": 2,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://www7.nau.edu/"
   },

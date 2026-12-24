@@ -549,11 +549,10 @@
   "method": 2
  },
  "research-daad-rise-germany": {
-  "outcome": "found",
-  "checked_on": "2026-12-08",
-  "retry_after": "2026-12-09",
-  "method": 2,
-  "url": "https://www.daad.de/rise/en/rise-germany/find-an-internship/application-portal/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
  },
  "research-daad-rise-professional": {
   "outcome": "not_found",
@@ -2999,10 +2998,10 @@
  },
  "research-international-computer-vision-summer-school-icvss": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-20",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-01",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-international-hpc-summer-school": {
   "outcome": "not_found",
@@ -3354,6 +3353,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "research-list-hub-onr-education-onr-science-mathematics-and-research-for-e0e139b0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "research-list-hub-stjude-training-st-jude-virtual-stemm-academy-bd90ae5b": {
@@ -4146,8 +4151,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
