@@ -10587,6 +10587,21 @@
    "state": "named",
    "url": "https://www.southampton.ac.uk/"
   },
+  "space-med.eu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 170,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://space-med.eu/media/yootheme/cache/b2/Logo_SpaceMed_Color_Full_copie-b273cc53.png"
+   },
+   "name": "SPACEMED",
+   "retry_after": "2027-06-22",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://space-med.eu/"
+  },
   "spe.org": {
    "fail_count": 3,
    "last_attempt": "2026-12-21",
@@ -10609,12 +10624,72 @@
    "state": "named",
    "url": "https://www.specef.org/"
   },
+  "spectrum.univ-cotedazur.fr": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 2219,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://spectrum.univ-cotedazur.fr/uas/eur-uca-08/LOGO/logo_porte_EUR_sciences_fondamentales_ingenierie_vectoriel_quadri.png"
+   },
+   "name": "SPECTRUM",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://spectrum.univ-cotedazur.fr/"
+  },
+  "spffa.org": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://i0.wp.com/www.spffa.org/wp-content/uploads/2019/07/cropped-SPFFA-Primary_Blue.png?fit=180%2C180&"
+   },
+   "name": "SPFFA",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.spffa.org/"
+  },
   "splashthat.com": {
    "fail_count": 3,
    "last_attempt": "2026-12-23",
    "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://splashthat.com/"
+  },
+  "spot-psychology.eu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://spot-psychology.eu/_assets/d3011ecd9689bcb73bfb5456b33f0ca0/Images/spot-logo_cf-eu.svg"
+   },
+   "name": "SPOT",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://spot-psychology.eu/"
+  },
+  "srmist.edu.in": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.srmist.edu.in/wp-content/uploads/2022/01/srm-logo.svg"
+   },
+   "name": "SRMIST",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.srmist.edu.in:443/"
   },
   "sscs.ieee.org": {
    "checked_at": "2026-12-19",
@@ -10631,6 +10706,20 @@
    "state": "named",
    "url": "https://sscs.ieee.org/"
   },
+  "ssi-master.eu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 512,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ssi-master.eu/wp-content/plugins/ssi2-site/assets/img/eu-cofunding.png"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ssi-master.eu/"
+  },
   "ssp.jst.go.jp": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -10645,6 +10734,72 @@
    "state": "no_name",
    "url": "https://ssp.jst.go.jp/"
   },
+  "stampsscholars.org": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 1034,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.stampsscholars.org/wp-content/uploads/2018/06/Stamps-Column.png"
+   },
+   "name": "Stamps Foundation",
+   "retry_after": "2027-06-22",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.stampsscholars.org/"
+  },
+  "staysafeonline.org": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 4500,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/Y7S1duBu160MJH3S0ouUHBc5fs.png"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.staysafeonline.org/"
+  },
+  "stchads.ac.uk": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 132,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.stchads.ac.uk/wp-content/uploads/2022/12/Picture1.jpg"
+   },
+   "name": "St Chad's College Durham",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.stchads.ac.uk/"
+  },
+  "stdcheck.com": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.stdcheck.com/wp-content/uploads/2015/04/stdchecklogo.png"
+   },
+   "name": "STDCheck",
+   "retry_after": "2027-06-22",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://www.stdcheck.com/"
+  },
+  "stipendienstiftung-rlp.de": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://stipendienstiftung-rlp.de/"
+  },
   "stipendium.at": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -10658,6 +10813,20 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.stipendium.at/"
+  },
+  "stipendiumhungaricum.hu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 180,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://apply.stipendiumhungaricum.hu/public/icons/apple-touch-icon-precomposed.png"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://stipendiumhungaricum.hu/"
   },
   "stir.ac.uk": {
    "checked_at": "2026-12-19",
@@ -10680,6 +10849,53 @@
    "retry_after": "2026-12-26",
    "state": "fetch_failed",
    "url": "https://strath.ac.uk/"
+  },
+  "student.kedge.edu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 1000,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://kedge.edu/bundles/kedgecore/images/kbs-logo.png"
+   },
+   "name": "Kedge Business School, management School",
+   "retry_after": "2027-06-22",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://student.kedge.edu/"
+  },
+  "studentaid.unc.edu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 92,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://studentaid.unc.edu/wp-content/uploads/sites/1072/2020/08/cropped-old-well-favicon.jpg"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://studentaid.unc.edu/"
+  },
+  "students.isct.ac.jp": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "rejected": {
+     "https://www.isct.ac.jp/en/assets/img/logo.svg": "type"
+    },
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://students.isct.ac.jp/icon.svg"
+   },
+   "name": "Institute of Science Tokyo",
+   "retry_after": "2027-06-22",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://students.isct.ac.jp/en"
   },
   "students.ubc.ca": {
    "checked_at": "2026-12-18",
@@ -10733,6 +10949,21 @@
    "state": "named",
    "url": "https://study.anu.edu.au/"
   },
+  "studyabroad.acquiadev.temple.edu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://studyabroad.acquiadev.temple.edu/modules/custom/tu_layout/images/brand/t-cherry.svg"
+   },
+   "name": "Temple University",
+   "retry_after": "2027-06-22",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://studyabroad.acquiadev.temple.edu/"
+  },
   "studyadelaide.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -10748,6 +10979,110 @@
    "state": "named",
    "url": "https://studyadelaide.com/"
   },
+  "studyin.cz": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://studyin.gov.cz/assets/favicon/favicon.svg"
+   },
+   "name": "Study in Czechia",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://studyin.gov.cz/"
+  },
+  "studyin.lt": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://studyin.lt/wp-content/themes/studyinlt/static/images/favicon/apple-touch-icon.png"
+   },
+   "name": "Study in Lithuania",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://studyin.lt/"
+  },
+  "studyinfinland.fi": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.studyinfinland.fi/themes/custom/studyinfinland/logo.svg"
+   },
+   "name": "Study in Finland",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.studyinfinland.fi/"
+  },
+  "studyinflanders.be": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.studyinflanders.be/img/svg/logo.svg"
+   },
+   "name": "Study in Flanders",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.studyinflanders.be/"
+  },
+  "studyinholland.nl": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 180,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.studyinnl.org/themes/custom/nuffic_sih_theme/assets/image/favicons/appicon.png"
+   },
+   "name": "Study in NL",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.studyinnl.org/"
+  },
+  "studyinindia.gov.in": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 300,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://studyinindia.gov.in/assets/image/logo_SII_new_2023_darkGlobe1.png"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://studyinindia.gov.in/"
+  },
+  "studyinitaly.esteri.it": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 640,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://studyinitaly.esteri.it/img/Farnesina-logo.png"
+   },
+   "name": "Study In Italy",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://studyinitaly.esteri.it/"
+  },
   "studyinjapan.go.jp": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -10761,6 +11096,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.studyinjapan.go.jp/ja/"
+  },
+  "studyinkorea.go.kr": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "rejected": {
+     "https://www.studyinkorea.go.kr/images/common/toplogo.gif": "http_404"
+    },
+    "state": "failed"
+   },
+   "name": "Study in Korea",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://studyinkorea.go.kr/ko/main.do;jsessionid=U54lcndwdn5s6kjDjXbJvH4aYYT7Z-jyFhyYzsye.studyinkorea10"
   },
   "studyinnl.org": {
    "checked_at": "2026-12-18",
@@ -10852,6 +11202,28 @@
    "state": "named",
    "url": "https://www.surrey.ac.uk/"
   },
+  "sustagri-em.eu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://sustagri-em.eu/"
+  },
+  "sustainabledrugdiscovery.eu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sustainabledrugdiscovery.eu/wp-content/uploads/2021/12/cropped-imsdd-icon-v2-180x180.png"
+   },
+   "name": "Sustainable Drug Discovery",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sustainabledrugdiscovery.eu/"
+  },
   "sutd.edu.sg": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -10889,6 +11261,152 @@
    "state": "named",
    "url": "https://www.sydney.edu.au/"
   },
+  "tatacapital.com": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "rejected": {
+     "https://www.tatacapital.com/apps/tata-capital-website/clientlibs/main/resources/assets/images/tata-capital-logo.svg": "http_404",
+     "https://www.tatacapital.com/content/dam/tata-capital/images/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Tata Capital",
+   "retry_after": "2027-06-22",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.tatacapital.com/"
+  },
+  "tatasteel.com": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 126,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.tatasteel.com/images/tata-steel-logo.png"
+   },
+   "name": "Tata steel",
+   "retry_after": "2027-06-22",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.tatasteel.com/"
+  },
+  "tatatrusts.org": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "rejected": {
+     "https://tatatrusts.org/images/apple-touch-icon.png": "http_404"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://tatatrusts.org/images/main/tata_trust_logo.svg"
+   },
+   "name": "Tata Trusts",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://tatatrusts.org/"
+  },
+  "technion.ac.il": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://technion.ac.il/"
+  },
+  "tfff.org": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.tfff.org/wp-content/uploads/ford-family-foundation-logo.svg"
+   },
+   "name": "The Ford Family Foundation",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.tfff.org/"
+  },
+  "tfmasa.com": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://tfmasa.com/wp-content/uploads/2025/06/cropped-logo-fusee-seule-onglet_00000-180x180.png"
+   },
+   "name": "TFMASA",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://tfmasa.com/"
+  },
+  "thapar.edu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 176,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://thapar.edu/images/logo.png"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://thapar.edu/"
+  },
+  "theatre-spaces.eu": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/61f26e_c67e7a09e6d042cc97ac5f3ce8938543%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/61f26e_c67e7a09e6d042cc97ac5f3ce8938543%7Emv2.png"
+   },
+   "name": "Theatre Spaces",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.theatre-spaces.eu/"
+  },
+  "thebhwgroup.com": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "rejected": {
+     "https://thebhwgroup.com/apple-touch-icon.png": "http_404",
+     "https://thebhwgroup.com/favicon.ico": "http_404",
+     "https://thebhwgroup.com/images/apple-touch-icon.png": "small_60"
+    },
+    "state": "none"
+   },
+   "name": "The BHW Group",
+   "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://thebhwgroup.com/"
+  },
+  "thegatesscholarship.org": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 400,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://prod-tgs-cms.s3-us-west-2.amazonaws.com/public/directus/tgs/originals/88b91f32-3f0c-41f7-add3-5878657bac79.png"
+   },
+   "retry_after": "2027-02-22",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://thegatesscholarship.org/"
+  },
   "thesunflowerinitiative.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -10921,6 +11439,59 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://thielfellowship.org/"
+  },
+  "thiswaytocpa.com": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "rejected": {
+     "https://www.thiswaytocpa.com/elements/img/Linkedin-logo.png": "small_36",
+     "https://www.thiswaytocpa.com/elements/img/favicon.png": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "ThisWayToCPA",
+   "retry_after": "2027-06-22",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.thiswaytocpa.com:443/"
+  },
+  "tica-thaigov.mfa.go.th": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 776,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://image.mfa.go.th/mfa/0/GH2PYnujXi/TICA_logo_03.jpg"
+   },
+   "name": "Thailand International Cooperation Agency (TICA)",
+   "retry_after": "2027-06-22",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://tica-thaigov.mfa.go.th/"
+  },
+  "tmcf.org": {
+   "checked_at": "2026-12-24",
+   "logo": {
+    "checked_at": "2026-12-24",
+    "px": 1000,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://tmcf.org/wp-content/uploads/logo-thurgood-marshall.png"
+   },
+   "name": "Thurgood Marshall College Fund",
+   "retry_after": "2027-06-22",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://tmcf.org/"
+  },
+  "tn.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-24",
+   "retry_after": "2026-12-25",
+   "state": "fetch_failed",
+   "url": "https://tn.gov/"
   },
   "toptal.com": {
    "checked_at": "2026-12-18",

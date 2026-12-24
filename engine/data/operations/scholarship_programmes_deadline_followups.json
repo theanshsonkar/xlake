@@ -255,8 +255,8 @@
  },
  "scholarship-asia-jds": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
   "method": 2,
   "url": "https://jds-scholarship.org/country/laos/index.html"
  },
@@ -2412,11 +2412,10 @@
   "method": 2
  },
  "scholarship-gks-studyinkorea": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
  },
  "scholarship-global-changemaker-scholarship": {
   "outcome": "not_found",
@@ -4617,10 +4616,11 @@
   "method": 2
  },
  "scholarship-stipendium-hungaricum": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
-  "method": 2
+  "outcome": "found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
+  "method": 2,
+  "url": "https://apply.stipendiumhungaricum.hu"
  },
  "scholarship-study-in-germany-scholarships": {
   "outcome": "not_found",
@@ -5756,8 +5756,8 @@
  },
  "scholarships-bench-www-daad-de-e8f24e": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "scholarships-bench-www-daad-in-d74bec": {
@@ -6045,8 +6045,8 @@
  },
  "scholarships-find-aalto-fi-7eeab9": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "scholarships-hub-apply-che-sc-gov-5a04c6": {
@@ -6309,8 +6309,8 @@
  },
  "scholarships-hub-thielfellowship-org-41d873": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "scholarships-hub-upliftedcf-org-scholarships-ddf9bb": {
@@ -6441,6 +6441,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-22",
   "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "scholarships-hub-www-daad-de-rise-en-4c9b69": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "scholarships-hub-www-daad-org-7a09c4": {
@@ -6796,8 +6802,8 @@
  },
  "scholarships-hub-www-sbfi-admin-ch-en-swiss-government-excellence-scholarship-bee670": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
@@ -6846,8 +6852,8 @@
  },
  "scholarships-hub-www-toptal-com-scholarships-166557": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "scholarships-hub-www-udacity-com-scholarships-474763": {
@@ -9289,10 +9295,10 @@
  },
  "scholarships-list-award-swinburne-care-leaver-bursary-3e680cfa": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-swinburne-freemasons-foundation-victoria-scholarsh-f98d450e": {
   "outcome": "not_found",
@@ -9302,17 +9308,17 @@
  },
  "scholarships-list-award-swinburne-indigenous-athlete-scholarship-cb154696": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-swinburne-indigenous-commonwealth-scholarships-ice-a2d81d60": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-swinburne-indigenous-relocation-scholarship-higher-11ec6886": {
   "outcome": "not_found",
@@ -9322,17 +9328,17 @@
  },
  "scholarships-list-award-swinburne-indigenous-relocation-scholarship-vet-20-17bb7ffd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-swinburne-indigenous-rise-scholarship-915241cf": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-26",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-swinburne-indigenous-transition-scholarship-vet-9c2e7a16": {
   "outcome": "not_found",
@@ -9919,10 +9925,10 @@
  },
  "scholarships-list-award-sydney-farrand-science-scholarship-2d533585": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-28",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-sydney-fass-aboriginal-and-torres-strait-island-00f32691": {
   "outcome": "not_found",
@@ -10367,10 +10373,10 @@
  },
  "scholarships-list-award-sydney-nsw-rna-research-and-training-network-sc-e52a83d6": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-28",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-sydney-patricia-long-scholarship-618e1f16": {
   "outcome": "not_found",
