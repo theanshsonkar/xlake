@@ -230,6 +230,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-bsip-short-term-training-programme": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-24",
+  "retry_after": "2026-12-25",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-btaa-srop": {
   "outcome": "not_found",
   "checked_on": "2026-12-12",
@@ -1165,6 +1172,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-hub-ie-unc-edu-idea-undergraduate-185ade": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "research-hub-imprs-ls-opencampus-net-en-maxsip-application-info-e15b41": {
