@@ -17,13 +17,13 @@ from __future__ import annotations
 
 import re
 from datetime import date, datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
 from core.opportunity_text import numeric_date_order, quote_has_date
-from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, fact_quotes, filters, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, work_auth
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, work_auth
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -71,12 +71,20 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
 _CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
 
 
+# Row types whose deadline is served only with a quote that proves it (jobs state theirs as a field).
+PROVEN_TYPES = frozenset(("programme", "hackathon", "contribution"))
+
+
 # --------------------------------------------------------------------------- #
 # Generic helpers
 # --------------------------------------------------------------------------- #
+# A written date, which a long run of digits may hold ("02.02.2027 17:00"): never a phone number.
+_HOLDS_DATE = re.compile(r"(?<!\d)(?:\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]20\d\d)(?!\d)")
+
+
 def _phone_sub(m: "re.Match") -> str:
     digits = sum(c.isdigit() for c in m.group(0))
-    return "" if digits >= 9 and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", m.group(0)) else m.group(0)
+    return "" if digits >= 9 and not _HOLDS_DATE.search(m.group(0)) else m.group(0)
 
 
 def scrub(value: Any, limit: int = TEXT_MAX) -> Optional[str]:
@@ -401,6 +409,70 @@ def _evidence_proof(row: dict, url: Optional[str], apply_url: Optional[str] = No
     return {"quote": None, "url": url}
 
 
+def _event_span(row: dict):
+    """A hackathon's own first and last day (None for anything that is not an event)."""
+    if ps.record_type(row) != "hackathon":
+        return None
+    start, end = to_date(row.get("start_date")), to_date(row.get("end_date"))
+    if not (start or end):
+        return None
+    return date.fromisoformat(start or end), date.fromisoformat(end or start)
+
+
+# A submission period no longer than this is the event itself (a sprint), not a window to apply in.
+SPRINT_DAYS = 4
+
+
+def _field_quotes(row: dict, url: Optional[str]) -> List[dict]:
+    """Quotes built from the source's own labelled date fields: registration end, or a submission
+    window longer than a sprint."""
+    ev = row.get("official_evidence")
+    if not isinstance(ev, dict):
+        return []
+    out = []
+    for key, label in (("reg_ends_at", "Registration ends"), ("end_regn_dt", "Registration ends"),
+                       ("submission_period_dates", "Submission period")):
+        value = ev.get(key)
+        if not (isinstance(value, str) and value.strip()):
+            continue
+        span = _event_span(row)
+        if key == "submission_period_dates" and span and (span[1] - span[0]).days <= SPRINT_DAYS:
+            continue
+        out.append({"quote": "{}: {}".format(label, value.strip()), "url": url, "kind": "source_fields"})
+    return out
+
+
+def _deadline_items(row: dict, url: Optional[str], apply_url: Optional[str]) -> List[dict]:
+    """Every quote that may prove the deadline, the deadline's own evidence first."""
+    ev = row.get("official_evidence")
+    if not isinstance(ev, dict):
+        return []
+    keys = ["deadline", "application_window", "status", "programme_status"]
+    ordered = [(k, ev[k]) for k in keys if k in ev] + [(k, v) for k, v in ev.items() if k not in keys]
+    served = {u for u in (url, apply_url) if u}
+    items = [{"quote": scrub(item["quote"]), "url": item.get("url") or url} for key, item in ordered
+             if isinstance(item, dict) and scrub(item.get("quote"))
+             and not (apply_url and key in _APPLY_EVIDENCE and item.get("url") not in served)]
+    link = row.get("official_link") if isinstance(row.get("official_link"), dict) else {}
+    found = link.get("deadline") if link.get("outcome") == "confirmed" else None
+    if isinstance(found, dict) and scrub(found.get("quote")):  # the date the confirmed official page states
+        items.append({"quote": scrub(found["quote"]), "url": link.get("url")})
+    return items + _field_quotes(row, url)
+
+
+def prove_deadline(row: dict, deadline: Optional[str], url: Optional[str],
+                   apply_url: Optional[str]) -> Tuple[Optional[str], Optional[dict], str]:
+    """``(deadline, proof, state)``: the date with the quote that proves it, else no date
+    (``core.deadline_proof``)."""
+    if not deadline:
+        return None, None, ""
+    item, state = deadline_proof.choose(date.fromisoformat(deadline), _deadline_items(row, url, apply_url),
+                                        _event_span(row))
+    if not item:
+        return None, None, state
+    return deadline, {k: v for k, v in item.items()}, state
+
+
 def _source_fields_proof(row: dict, url: Optional[str]) -> Optional[Dict[str, Any]]:
     """Hackathon proof built from verbatim source date fields (not page text)."""
     ev = row.get("official_evidence")
@@ -722,6 +794,9 @@ def to_standard(row: dict) -> Dict[str, Any]:
     out["title"] = title
     out["status"] = lifecycle.state(row, date.today())
     out["deadline"] = to_date(_first(row.get("deadline"), row.get("registration_deadline")))
+    if t in PROVEN_TYPES and not lifecycle.is_predicted(row):
+        out["deadline"], proof, _ = prove_deadline(row, out["deadline"], out["url"], out["apply_url"])
+        out["proof"] = proof or out["proof"]
     if t == "programme" and out["opens"] and out["opens"] < date.today().isoformat() and out["status"] != "open":
         # A passed opening on a row that is not open is the last cycle's, history: never served
         # as an opening (the next one is ``expected_opens``, from core.cycles, when known).

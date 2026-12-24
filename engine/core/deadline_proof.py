@@ -1,0 +1,117 @@
+"""A served deadline is proven by its own quote (pure).
+
+``judge`` says what one quote does for one date, ``choose`` picks the first quote that proves it. States:
+
+  PROVEN         the quote writes the date and nothing shows it is another kind of date
+  UNSHOWN        the quote does not write the date (or writes it with another year)
+  EVENT_DATE     the date is one of the event's own days and the quote states no close
+  OTHER_SUBJECT  a date about something else: a term or programme period, results, an opening
+  QUESTION       the quote asks instead of stating
+
+Only PROVEN serves a date. Nothing is guessed and the stored row is not changed: the event keeps its own dates.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Iterable, Optional, Tuple
+
+from core.opportunity_text import numeric_date_order, quote_has_date, unbacked_deadline
+
+PROVEN, UNSHOWN, EVENT_DATE, OTHER_SUBJECT, QUESTION = (
+    "proven", "unshown", "event_date", "other_subject", "question")
+
+# Month words of the languages official pages are read in, by month number (first letters are enough).
+_MONTH_WORDS = (
+    ("january", "jan", "januar", "januari", "janvier", "enero", "janeiro", "gennaio"),
+    ("february", "feb", "februar", "februari", "février", "fevrier", "febrero", "fevereiro", "febbraio"),
+    ("march", "mar", "märz", "maerz", "maart", "mars", "marzo", "março"),
+    ("april", "apr", "avril", "abril", "aprile"),
+    ("may", "mai", "mei", "mayo", "maio", "maggio"),
+    ("june", "jun", "juni", "juin", "junio", "junho", "giugno"),
+    ("july", "jul", "juli", "juillet", "julio", "julho", "luglio"),
+    ("august", "aug", "augustus", "août", "aout", "agosto"),
+    ("september", "sep", "sept", "septembre", "septiembre", "setembro", "settembre"),
+    ("october", "oct", "oktober", "octobre", "octubre", "outubro", "ottobre"),
+    ("november", "nov", "novembre", "noviembre", "novembro"),
+    ("december", "dec", "dezember", "décembre", "decembre", "diciembre", "dezembro", "dicembre"),
+)
+_ORDINAL = r"(?:st|nd|rd|th|er|\.|º)?"
+# The year right after a written day and month (it may run into the next word: "31 January 2026Results").
+_YEAR_AFTER = re.compile(r"(?:\s*,|\s+de|\s+of)?\s*(20\d\d)(?!\d)", re.I)
+_ISO = re.compile(r"(?<!\d)(20\d\d)-(\d\d)-(\d\d)(?!\d)")
+_DOTTED = re.compile(r"(?<![\d.])(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)(?!\d)")
+
+
+def _spoken(quote: str, day: date) -> Optional[bool]:
+    """The day written with a month word ("31 maart 2027", "March 08"): True in the date's year or in none,
+    False only in another year, None when the quote has no such mention."""
+    words = "|".join(sorted(map(re.escape, _MONTH_WORDS[day.month - 1]), key=len, reverse=True))
+    number = r"(?<![\d.:])0?{}{}(?!\d)".format(day.day, _ORDINAL)
+    month = r"(?<![^\W\d_])(?:{})(?![^\W\d_])\.?".format(words)
+    said = None
+    for pattern in (number + r"(?:\s+de|\s+of)?\s*" + month, month + r"\s*(?:the\s+)?" + number):
+        for match in re.finditer(pattern, quote, re.I):
+            year = _YEAR_AFTER.match(quote, match.end())
+            if not year or int(year.group(1)) == day.year:
+                return True
+            said = False
+    return said
+
+
+def writes(quote: str, day: date, url: Optional[str] = None) -> bool:
+    """Whether the quote itself writes ``day``; a date written with another year is not this day."""
+    iso = day.isoformat()
+    if any(found.group(0) == iso for found in _ISO.finditer(quote)):
+        return True
+    if any((int(d), int(m), int(y)) == (day.day, day.month, day.year) for d, m, y in _DOTTED.findall(quote)):
+        return True
+    spoken = _spoken(quote, day)
+    return quote_has_date(quote, iso, numeric_date_order(url, quote)) if spoken is None else spoken
+
+
+# Words that say the date closes something a person sends in.
+_CLOSE_CUE = re.compile(
+    r"appl[iy]|deadline|submi|clos|\bdue\b|regist|regn|nominat|\buntil\b|\btill\b|\bby\b|entr(?:y|ies)|receiv|"
+    r"last date|cut[- ]?off|sign[- ]?up|proposal|expression of|anmeld|bewerb|bewerb|frist|aanmeld|inschrijv|"
+    r"inscri|candidat|postul|solicit", re.I)
+# A period or a later step of the programme, not the day applications close.
+_SUBJECT = re.compile(
+    r"\b(?:term|mentorship|internship|programme?|project|cohort|fellowship|residency)\s+(?:ends?|end date|period|"
+    r"runs|starts?|begins?|dates?)\b|\bend of (?:the )?(?:term|program(?:me)?|internship|mentorship)\b|"
+    r"\b(?:results?|decisions?|notifications?|interviews?|awardees?|winners?)\b[^.;]{0,40}\b(?:announc|notif|"
+    r"releas|sent|made|on|by)", re.I)
+
+
+def judge(day: date, quote: str, url: Optional[str] = None,
+          event: Optional[Tuple[date, date]] = None) -> str:
+    """The state of one ``quote`` for the served date ``day``; ``event``: the event's own first and last day."""
+    quote = quote.strip()
+    if not writes(quote, day, url):
+        return UNSHOWN
+    if quote.endswith("?"):
+        return QUESTION
+    closes = _CLOSE_CUE.search(quote)
+    if event and event[0] <= day <= event[1] and not closes:
+        return EVENT_DATE
+    if _SUBJECT.search(quote) and not closes:
+        return OTHER_SUBJECT
+    why = unbacked_deadline(quote, day, order=numeric_date_order(url, quote))
+    if why and not why.startswith("label:open"):  # "open from 15 January to 28 February" does close then
+        return OTHER_SUBJECT
+    return PROVEN
+
+
+def choose(day: date, items: Iterable[dict], event: Optional[Tuple[date, date]] = None) -> Tuple[Optional[dict], str]:
+    """``(item, PROVEN)`` for the first of ``items`` ({"quote", "url"}) that proves ``day``, else
+    ``(None, state)`` with the most telling state among them."""
+    seen = []
+    for item in items:
+        state = judge(day, item["quote"], item.get("url"), event)
+        if state == PROVEN:
+            return item, state
+        seen.append(state)
+    for state in (EVENT_DATE, OTHER_SUBJECT, QUESTION):
+        if state in seen:
+            return None, state
+    return None, UNSHOWN
