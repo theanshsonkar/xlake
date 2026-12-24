@@ -31,6 +31,14 @@ class States(unittest.TestCase):
         for quote in ("The mentorship term ends March 31, 2027.", "Results announced on March 31, 2027."):
             self.assertEqual(dp.judge(DAY, quote), dp.OTHER_SUBJECT, quote)
 
+    def test_programme_dates_beside_an_apply_button(self):
+        self.assertEqual(dp.judge(DAY, "Apply Now. January 20 - March 31. Join us underground."), dp.OTHER_SUBJECT)
+        self.assertEqual(dp.judge(DAY, "Application timeline: January 20 - March 31, 2027"), dp.PROVEN)
+
+    def test_long_quote_keeps_the_sentence_with_the_date(self):
+        quote = "How to apply. " * 40 + "Application deadline 31 March 2027. More text."
+        self.assertEqual(dp.excerpt(DAY, quote, None, 300), "Application deadline 31 March 2027.")
+
     def test_window_that_opens_and_closes(self):
         self.assertEqual(dp.judge(DAY, "Applications will be open from 15 January to 31 March 2027."), dp.PROVEN)
 

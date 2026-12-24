@@ -442,7 +442,13 @@ def _field_quotes(row: dict, url: Optional[str]) -> List[dict]:
     return out
 
 
-def _deadline_items(row: dict, url: Optional[str], apply_url: Optional[str]) -> List[dict]:
+def _deadline_quote(value: Any, day: date, url: Optional[str]) -> Optional[str]:
+    """A stored quote ready to serve: scrubbed, and when it is too long, the part that writes the date."""
+    full = scrub(value, limit=4000)
+    return deadline_proof.excerpt(day, full, url, TEXT_MAX) if full else None
+
+
+def _deadline_items(row: dict, day: date, url: Optional[str], apply_url: Optional[str]) -> List[dict]:
     """Every quote that may prove the deadline, the deadline's own evidence first."""
     ev = row.get("official_evidence")
     if not isinstance(ev, dict):
@@ -450,13 +456,13 @@ def _deadline_items(row: dict, url: Optional[str], apply_url: Optional[str]) -> 
     keys = ["deadline", "application_window", "status", "programme_status"]
     ordered = [(k, ev[k]) for k in keys if k in ev] + [(k, v) for k, v in ev.items() if k not in keys]
     served = {u for u in (url, apply_url) if u}
-    items = [{"quote": scrub(item["quote"]), "url": item.get("url") or url} for key, item in ordered
-             if isinstance(item, dict) and scrub(item.get("quote"))
+    items = [{"quote": _deadline_quote(item["quote"], day, item.get("url") or url), "url": item.get("url") or url}
+             for key, item in ordered if isinstance(item, dict) and scrub(item.get("quote"))
              and not (apply_url and key in _APPLY_EVIDENCE and item.get("url") not in served)]
     link = row.get("official_link") if isinstance(row.get("official_link"), dict) else {}
     found = link.get("deadline") if link.get("outcome") == "confirmed" else None
     if isinstance(found, dict) and scrub(found.get("quote")):  # the date the confirmed official page states
-        items.append({"quote": scrub(found["quote"]), "url": link.get("url")})
+        items.append({"quote": _deadline_quote(found["quote"], day, link.get("url")), "url": link.get("url")})
     return items + _field_quotes(row, url)
 
 
@@ -466,8 +472,8 @@ def prove_deadline(row: dict, deadline: Optional[str], url: Optional[str],
     (``core.deadline_proof``)."""
     if not deadline:
         return None, None, ""
-    item, state = deadline_proof.choose(date.fromisoformat(deadline), _deadline_items(row, url, apply_url),
-                                        _event_span(row))
+    day = date.fromisoformat(deadline)
+    item, state = deadline_proof.choose(day, _deadline_items(row, day, url, apply_url), _event_span(row))
     if not item:
         return None, None, state
     return deadline, {k: v for k, v in item.items()}, state
