@@ -1213,6 +1213,46 @@ def same_event_editions(dated, undated):
     return True
 
 
+def _official_page(row):
+    """The official page a row is served with (its confirmed official link, else its official URL) as
+    host/path; '' on an aggregator or a hosted platform."""
+    link = row.get("official_link") if isinstance(row.get("official_link"), dict) else {}
+    url = (link.get("url") if link.get("outcome") == "confirmed" else None) or row.get("official_url") or ""
+    host = aggregators.host_of(url)
+    if not host or aggregators.is_aggregator_host(host) or aggregators.is_platform_host(host):
+        return ""
+    return host.lower().replace("www.", "", 1) + urlsplit(url).path.rstrip("/")
+
+
+def _source_rank(row):
+    """Which of two listings of one event serves: verified official facts, then an organiser-facing source,
+    then a listing platform; then the one with a deadline."""
+    facts = 2 if row.get("source_mechanism") == "manual-verification" else 0 if row.get("source") == "unstop" else 1
+    return (facts, bool(row.get("registration_deadline") or row.get("deadline")), str(row.get("hackathon_id")))
+
+
+def _hide_same_page(rows, now):
+    """Hide a second live listing of one event: the same official page and the same name ("Innerve 11.0",
+    "INNERVE 11"), never two titles naming different years. Returns the number hidden."""
+    blocks = {}
+    for row in rows:
+        title = re.sub(r"(\d)\.0\b", r"\1", str(row.get("title") or ""))
+        key = (_official_page(row), "".join(_event_name(dict(row, title=title))))  # "ConUHacksXI", "ConUHacks XI"
+        if all(key):
+            blocks.setdefault(key, []).append(row)
+    hidden = 0
+    for members in blocks.values():
+        winner, *others = sorted(members, key=_source_rank, reverse=True)
+        for row in others:
+            years = [set(_TITLE_YEAR.findall(str(r.get("title")))) for r in (winner, row)]
+            if row.get("hidden_reason") or all(years) and years[0] != years[1]:
+                continue
+            lifecycle.transition(row, lifecycle.HIDDEN, now, reason="duplicate_same_category")
+            row["duplicate_of"] = winner.get("hackathon_id")
+            hidden += 1
+    return hidden
+
+
 def hide_edition_twins(rows, now):
     """Hide a live hackathon listed without its year when the same event is live with it (``same_event_editions``):
     the dated row is the current edition and keeps serving; the other is hidden as its duplicate
@@ -1228,6 +1268,7 @@ def hide_edition_twins(rows, now):
                 and not active(by_id.get(row["duplicate_of"]) or {"lifecycle": lifecycle.CLOSED})):
             row["hidden_reason"] = None
             row.pop("duplicate_of", None)
+    hidden = _hide_same_page([r for r in by_id.values() if active(r)], now)
     live = [r for r in by_id.values() if active(r)]
     blocks = {}
     for row in live:
@@ -1237,7 +1278,6 @@ def hide_edition_twins(rows, now):
         for key in (("site", _event_site(row)), ("organiser", programme_core.organiser_key(row))):
             if key[1]:
                 blocks.setdefault(key + (name,), []).append(row)
-    hidden = 0
     for members in blocks.values():
         dated = sorted((r for r in members if _dated(r)), key=lambda r: (
             max(_TITLE_YEAR.findall(str(r.get("title")))), bool(r.get("deadline")), str(r.get("hackathon_id"))),
