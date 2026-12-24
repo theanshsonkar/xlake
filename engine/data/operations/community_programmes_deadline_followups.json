@@ -13,8 +13,8 @@
  },
  "community-aws-cloud-clubs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "community-aws-community-builders": {
@@ -25,8 +25,8 @@
  },
  "community-bench-developers-google-com-49fe2a": {
   "outcome": "not_found",
-  "checked_on": "2026-12-10",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
   "method": 2
  },
  "community-bench-developers-google-com-cb2f6f": {
@@ -90,11 +90,10 @@
   "method": 2
  },
  "community-cc-mccombs-utexas-edu-97f4f62f": {
-  "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
-  "method": 2,
-  "url": "https://www.mccombs.utexas.edu/graduate/specialized-masters/ms-business-technology-and-artificial-intelligence/admissions/"
+  "outcome": "not_found",
+  "checked_on": "2026-12-24",
+  "retry_after": "2027-01-07",
+  "method": 2
  },
  "community-cc-soe-vcu-edu-1764e88d": {
   "outcome": "not_found",
