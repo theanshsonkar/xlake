@@ -298,6 +298,22 @@ def _with_audience(rec: Dict, row: Dict) -> Dict:
     return rec
 
 
+def _with_proven_deadline(out: Dict, key: str = "") -> Dict:
+    """A programme's deadline no quote writes is not served (the fixtures' past date), and a hackathon's date
+    text is quoted as the source's own labelled field (kind source_fields)."""
+    if out.get("type") in ("job", "internship"):
+        return out
+    quoted = (out.get("proof_quote") if key else (out.get("proof") or {}).get("quote")) or ""
+    if out.get("deadline") == PAST and "2099" in quoted:
+        out["deadline"] = None
+    labelled = "Submission period: Jul 16 - Mar 1"
+    if key and out.get("proof_quote") == "Jul 16 - Mar 1":
+        out.update(proof_quote=labelled, proof_kind="source_fields")
+    elif not key and (out.get("proof") or {}).get("quote") == "Jul 16 - Mar 1":
+        out["proof"].update(quote=labelled, kind="source_fields")
+    return out
+
+
 def upgrade_golden(golden: Dict) -> Dict:
     """The stored golden with the additive eligibility keys of row shape v2, site-icon logos,
     the role facts of jobs and internships, the D1 ``topics`` column (none of these
@@ -316,7 +332,7 @@ def upgrade_golden(golden: Dict) -> Dict:
         std["eligibility"] = _with_applicants(std["eligibility"])
         _with_site_icon(std)
         std = _with_audience(_split_unverified(_with_role_facts(std), by_case[case]), by_case[case])
-        out["to_standard"] = json.dumps(std, sort_keys=False, default=str)
+        out["to_standard"] = json.dumps(_with_proven_deadline(std), sort_keys=False, default=str)
     routed = json.loads(g["d1_route"])
     for name, records in routed.items():
         for i, rec in enumerate(records):
@@ -327,6 +343,7 @@ def upgrade_golden(golden: Dict) -> Dict:
                                                                company_tags=None),
                                                           by_id[rec["id"]]),
                                         by_id[rec["id"]])
+            _with_proven_deadline(records[i], "d1")
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     report = json.loads(g["d1_report"])
     for name, records in routed.items():

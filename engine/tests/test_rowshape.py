@@ -203,7 +203,7 @@ class RowShapeTest(unittest.TestCase):
         self.assertEqual(s["deadline"], "2027-01-15")
         self.assertEqual(s["workplace"], "remote")
         self.assertEqual((s["funding_amount"], s["currency"]), (5000, "USD"))
-        self.assertEqual(s["proof"]["quote"], "Jul 16 - Jan 15")
+        self.assertEqual(s["proof"]["quote"], "Submission period: Jul 16 - Jan 15")
 
     def test_contribution(self):
         s = to_standard({
@@ -236,7 +236,8 @@ class RowShapeTest(unittest.TestCase):
         self.assertEqual(rowshape.scrub("Deadline 2026-11-12"), "Deadline 2026-11-12")
 
     def test_dates_normalised(self):
-        s = to_standard(prog(deadline="2027-03-12T23:59:00Z", opening_date="2027-01-01", opens_quote_dated=True, last_deadline="March 2026"))
+        s = to_standard(prog(deadline="2027-03-12T23:59:00Z", opening_date="2027-01-01", opens_quote_dated=True, last_deadline="March 2026",
+                             official_evidence={"deadline": {"quote": "Apply by March 12, 2027", "url": "https://test.org/s"}}))
         self.assertEqual((s["deadline"], s["opens"], s["last_deadline"]), ("2027-03-12", "2027-01-01", None))
         self.assertIsNone(to_standard(prog(deadline="rolling"))["deadline"])
 
