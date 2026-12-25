@@ -36,7 +36,7 @@ APPLICANT_DEADLINE_TOKENS = (
     "applications close on", "application closes on", "applications closes on",
     "application close at", "applications close at", "application closes at",
     "applications closes at", "application closed at", "applications closed at",
-    "submission deadline", "deadline to apply", "apply by",
+    "submission deadline", "deadline to apply", "apply by", "apply here by", "apply online by", "apply now by",
     "applications close", "application close", "applications closed", "application closed",
     "closes on", "close on", "closing date", "last date", "last day to apply",
     "last day for applications", "due date", "due by", "due on", "submit by",
@@ -126,14 +126,33 @@ _ROLLING_STATEMENT = re.compile(
     re.I)
 
 
+# "All other students can apply throughout the year": one group's opening, not the programme's.
+_NOTIFIED_ROLLING = re.compile(r"\bnotified\s+on\s+a\s+rolling\s+basis\b", re.I)
+_ONE_GROUPS_OPENING = re.compile(r"(?:^|(?<=[.!?]\s))(?:all\s+)?other\s+(?:students|applicants)\s+(?:can|may)\s+apply\b[^.!?]*[.!?]?", re.I)
+
+
 def states_rolling(text: str) -> bool:
     """The page states applications are always open (``ROLLING_TOKENS`` or ``_ROLLING_STATEMENT``)."""
-    lowered = (text or "").lower()
-    return any(token in lowered for token in ROLLING_TOKENS) or bool(_ROLLING_STATEMENT.search(text or ""))
+    text = _NOTIFIED_ROLLING.sub(" ", _ONE_GROUPS_OPENING.sub(" ", text or ""))
+    return any(token in text.lower() for token in ROLLING_TOKENS) or bool(_ROLLING_STATEMENT.search(text))
+
+
+# "Apply anytime now until October 31st": always open only up to the day it names.
+_ROLLING_UNTIL = re.compile(r"\b(?:any\s?time|rolling\s+basis)(?:\s+now)?\s+(?:until|till|through)\s+", re.I)
+
+
+def rolling_over(text: str, today: date) -> bool:
+    """The rolling statement names its own last day and that day has passed."""
+    for match in _ROLLING_UNTIL.finditer(text or ""):
+        days = parse_dates(text[match.end():match.end() + 30], None, today)
+        if days and days[0]["span"][0] == 0 and days[0]["end"] < today:
+            return True
+    return False
 
 
 def rolling_quote(text: str) -> Optional[str]:
     """The sentence that states applications are always open, else None."""
+    text = _NOTIFIED_ROLLING.sub(" ", _ONE_GROUPS_OPENING.sub(" ", text or ""))
     quote = _quote_with(text, ROLLING_TOKENS)
     if quote:
         return quote
@@ -541,6 +560,18 @@ _APPROX_BEFORE = re.compile(r"\b(?:(?:closest|nearest)\s+to|around|approximately
 _WHOLE_WORD_TOKEN_ENDS = ("through", "thru")
 
 
+# A deadline for a step that is not applying: a selector sending in the people it chose ("for all states to
+# submit their delegate selections"), or a document applicants get elsewhere ("to obtain a visa").
+_NOT_APPLYING = re.compile(
+    r"\bdeadline\b[^.;]{0,40}?\bfor\s+(?!(?:[\w-]+\s+){0,3}(?:students?|applicants?|candidates?|you)\b)(?:[\w-]+\s+){1,4}?"
+    r"to\s+(?:submit|send|forward|report|certify)\s+(?:[\w-]+\s+){0,3}?(?:selections?|nominees|winners|finalists|delegates)\b"
+    r"|\bdeadline\b[^.;]{0,40}?\bto\s+(?:obtain|secure|get|acquire)\s+(?:[\w-]+\s+){0,3}?(?:visa|passport|(?:test\s+)?scores?|admission)\b", re.I)
+# "Complete both steps by 11:59 p.m. on March 31": a clock time to act by names the deadline.
+_BY_TIME_ON = r"\bby\s+\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m\.?)?(?:\s+[A-Z]{2,4})?\s+on\b"
+_ACT_BY_TIME = re.compile(r"\b(?:complete|submit|send|return|apply|upload)\b[^.;!?]{0,60}?(?P<cue>" + _BY_TIME_ON + ")"
+                          r"(?!\s+(?:\d{1,2}\s+[A-Za-z]+|[A-Za-z]+\s+\d{1,2})\s+or\b)", re.I)  # "30 September or 30 April": neither alone
+
+
 def _deadline_cue_matches(sentence: str) -> List[Tuple[int, int, str]]:
     lowered = sentence.casefold()
     matches = []
@@ -553,7 +584,10 @@ def _deadline_cue_matches(sentence: str) -> List[Tuple[int, int, str]]:
             if not (whole_word and end < len(lowered) and lowered[end].isalnum()):
                 matches.append((start, end, token))
             start = lowered.find(value, start + 1)
-    return sorted(set(matches), key=lambda item: (item[0], -(item[1] - item[0])))
+    matches.extend((m.start("cue"), m.end("cue"), "by time on") for m in _ACT_BY_TIME.finditer(sentence))
+    others = [m.span() for m in _NOT_APPLYING.finditer(sentence)]
+    return sorted({m for m in matches if not any(a <= m[0] < b for a, b in others)},
+                  key=lambda item: (item[0], -(item[1] - item[0])))
 
 def _closed_not_ahead(parsed: Dict, token: str, nearby_year: NearbyYear, today: Optional[date],
                       order: str = MONTH_FIRST) -> Dict:
@@ -647,7 +681,7 @@ def _year_near(text: str, position: int, today: Optional[date] = None):
     return int(chosen.group(1))
 
 def _sentences(text: str) -> Iterable[Tuple[int, int, str]]:
-    for match in re.finditer(r"(?:[^.!?\n]|(?<=\d)\.(?=\d))+(?:[.!?]|$)", text, re.M):
+    for match in re.finditer(r"(?:[^.!?\n]|(?<=\d)\.(?=\d)|(?<=\b[ap])\.(?=m\.)|(?<=\b[ap]\.m)\.(?=[ \t]+[a-z]))+(?:[.!?]|$)", text, re.M):
         yield match.start(), match.end(), match.group(0).strip()
 
 _ABBREV_DOT = re.compile(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\.(?=\s*\d)")
@@ -870,6 +904,11 @@ def _stated_year_wins(windows: List[Dict]) -> List[Dict]:
             or w["end"].year in stated.get((w["end"].month, w["end"].day), {w["end"].year})]
 
 
+# "Deadlines: For students under 24 ...", "Deadline: For students enrolling in a Ph.D. ...": each group has
+# its own day, so none of them is the programme's.
+_GROUP_DEADLINE = re.compile(r"\bdeadlines?\s*:[\s.]*for\s+(?:students|applicants)\b", re.I)
+
+
 def detect_applicant_windows(text: str, today: Optional[date] = None,
                              page_year: Optional[int] = None, order: str = MONTH_FIRST) -> List[Dict]:
     """Find dated applicant windows while rejecting organizer/mentor dates.
@@ -884,6 +923,8 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     programme start) never becomes a deadline. A single date labelled only as an
     opening becomes an ``opening_only`` window (an opening date, never a close),
     listed after every window that has a close."""
+    if len(_GROUP_DEADLINE.findall(text or "")) > 1:
+        return []
     if ended_quote(text):
         return []
     candidates: List[Dict] = []
@@ -1056,6 +1097,15 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
                 # "Applications are now open and will close on 25 January 2027": one day the
                 # page labels as the close is the deadline, never the day applications open.
                 window.update(deadline_cue=True, basis="applicant_deadline")
+            if role and role["range"] == "end" and sentence_windows and parsed["start"] == parsed["end"] \
+                    and sentence_windows[-1]["start"] == sentence_windows[-1]["end"] < parsed["start"] \
+                    and sentence_windows[-1]["date_quote"] in dated_text:
+                # "December 1, 2026 - February 1, 2027": two full dates joined into one window.
+                first = sentence_windows[-1]
+                first.pop("opening_only", None)
+                first.update(end=parsed["end"], basis="application_window", exact=first["exact"] or parsed["exact"],
+                             date_quote=first["date_quote"] + " / " + parsed["quote"])
+                continue
             opened = sentence_windows[-1] if sentence_windows and sentence_windows[-1].get("opening_only") else None
             if opened and not opening_only and parsed["start"] == parsed["end"] and parsed["start"] > opened["start"]:
                 # "The application period starts 2 November and ends on 24 January":
@@ -1117,6 +1167,53 @@ def _next_of_year(text: str, day: date, today: date) -> Optional[tuple]:
         if any((d.month, d.day) == (day.month, day.day) for d in ahead) and min(ahead) < day:
             return min(ahead), _clean_quote(sentence)
     return None
+
+
+_CYCLE = re.compile(
+    rf"\bopens?\s+(?:on\s+)?(?P<open>(?:{MONTH_PATTERN})\s+\d{{1,2}}){_ORD}(?!\s*,?\s*20\d\d)\s*(?:,|and|;)\s*"
+    rf"(?:(?:and|it)\s+)?closes?\s+(?:on\s+)?(?P<close>(?:{MONTH_PATTERN})\s+\d{{1,2}}){_ORD}(?!\s*,?\s*20\d\d)", re.I)
+
+
+def current_cycle(text: str, today: date) -> Optional[Dict]:
+    """The window of a page that states two or more yearly cycles without a year ("opens May 15 and closes on
+    July 15 ... opens November 30 and closes on January 31"): the one open today, else the next to open."""
+    found = {}
+    for _, _, sentence in _sentences(_ABBREV_DOT.sub(r"\1", text)):
+        for match in _CYCLE.finditer(sentence):
+            ends = [parse_dates(match.group(k), 2000) for k in ("open", "close")]
+            if all(ends):
+                first, last = (e[0]["start"] for e in ends)
+                found[(first.month, first.day), (last.month, last.day)] = sentence
+    if len(found) < 2:
+        return None
+    windows = []
+    for (first, last), sentence in found.items():
+        for year in (today.year - 1, today.year, today.year + 1):
+            try:
+                start, end = date(year, *first), date(year + (last < first), *last)
+            except ValueError:
+                continue
+            if end >= today:
+                quote = _clean_quote(sentence)
+                windows.append({"start": start, "end": end, "quote": quote, "date_quote": quote, "exact": True,
+                                "token": "closes on", "deadline_cue": True, "opening_paired": True,
+                                "basis": "applicant_deadline_inferred_year"})
+                break
+    return min(windows, key=lambda w: (w["start"] > today, w["start"]), default=None)
+
+
+# "Deadline: May 3." / "2026 Application Deadlines: March 27th ...": a line that opens with its deadline label.
+_DEADLINE_LINE = re.compile(r"^(?:20\d\d\s+)?(?:application\s+)?deadlines?\s*:", re.I)
+DIFFERENT_DEADLINE_LINES = 3
+
+
+def deadlines_of_different_items(windows: List[Dict]) -> bool:
+    """The page repeats a deadline label over ``DIFFERENT_DEADLINE_LINES`` or more different days without a
+    year: a list of awards or terms, none of whose days is the page's one deadline."""
+    days = {(w["end"].month, w["end"].day) for w in windows
+            if w.get("deadline_cue") and _DEADLINE_LINE.match(str(w.get("quote") or ""))
+            and not re.search(r"\b20\d\d\b", str(w.get("date_quote") or ""))}
+    return len(days) >= DIFFERENT_DEADLINE_LINES
 
 
 def _coming(day: date, today: date) -> Optional[date]:
@@ -1222,6 +1319,10 @@ _OPEN_NOW_PATTERNS = (
 
 _OPEN_NEGATION = re.compile(r"\b(?:not|no\s+longer|never|until|once|when|will|soon|closed|were|was)\b", re.I)
 
+_OPENS_FROM_DAY = re.compile(
+    rf"\b(?<!now )(?<!currently )open(?:s|ing)?\s+(?:(?:yearly|annually|each\s+year|every\s+year)\s+)?(?:beginning|starting)\s+"
+    rf"(?:on\s+)?(?=(?:{MONTH_PATTERN})\s+\d)", re.I)
+
 _OPEN_UNTIL = re.compile(r"\bopen(?:\s+(?:until|till)\b|\s+and\s+will\s+(?:close|run|remain)\b)", re.I)
 
 def _open_now_sentence(sentence: str) -> bool:
@@ -1237,7 +1338,10 @@ def classify_status(text: str, windows: List[Dict], today: date, formal_programm
     if ended_quote(text):
         return "closed"  # before the rolling rule: an old "accepted on a rolling basis" may still stand on the page
     if formal_programme and application_url and states_rolling(text):
-        return "rolling"
+        if not rolling_over(text, today):
+            return "rolling"
+        if not any(w.get("deadline_cue") and w["end"] >= today for w in windows):
+            return "closed"
     for window in windows:
         opening, closing = window["start"], window["end"]
         if window.get("opening_only"):
@@ -1325,6 +1429,10 @@ def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str
                 closed = bool(_CLOSED_CONTEXT_PATTERN.search(nearby))
         if closed:
             return "closed", _clean_quote(sentence)
+        from_day = _OPENS_FROM_DAY.search(sentence)
+        days = parse_dates(sentence[from_day.end():from_day.end() + 30], None, today) if from_day else []
+        if days and days[0]["start"] > today:
+            return "opening_soon", _clean_quote(sentence)  # "open yearly beginning February 1": not yet
         if _open_now_sentence(sentence):
             return "open", _clean_quote(sentence)
         if not any(pattern.search(sentence) for pattern in _OPENING_PATTERNS):
@@ -1814,8 +1922,9 @@ DATE_ROLE_CUES = {
         r"|(?<!deadline )(?<!deadlines )\btak(?:es?|ing)\s+place(?:\s+(?:from|between|on))?\b"
         # A selected applicant's answer, not an application.
         r"|\bdeadline\s+to\s+(?:accept|decline)\b"
-        r"|\b(?:program(?:me)?|fellowship|internship|cohort|course|camp|batch|term)s?\s+"
+        r"|\b(?:program(?:me)?|fellowship|internship|cohort|course|camp|batch|term|residency)s?\s+"
         r"(?:will\s+)?(?:starts?|begins?|dates?|period|runs?)\b"
+        r"|\b(?:program(?:me)?|residency|camp|course)\s+(?:will\s+(?:be|run|be\s+held)|runs|is\s+held)\s+from\b"
         r"|\bevents?\b|\bceremon(?:y|ies)\b|\bresults?\b|\binterviews?\b|\bannounce\w*|\bnotif\w*|\bdecisions?\b"
         r"|\borientation\b|\bconferences?\b|\bworkshops?\b|\bwebinars?\b|\bscreening\b|\bexam(?:s|ination)?\b"
         r"|\btests?\b|\bselection\b|\bshortlist\w*|\bacceptance\b|\barrival\b|\bkick-?off\b|\bdemo\s+day\b"

@@ -274,6 +274,47 @@ class ReaderTests(unittest.TestCase):
                 self.assertEqual(json.load(handle)["sources"]["hubs"]["dbs"]["example-later"], 2)
 
 
+class OneSchoolTests(unittest.TestCase):
+    """A donor-fund hub (``one_school_out``) leaves out an award only for one named high school or university."""
+
+    def test_a_requirement_naming_one_school_is_one_school(self):
+        for text, school in (
+                ("Applicant must be graduating from Canastota High School.", "Canastota High School"),
+                ("Any graduating senior or graduate of Kaycee High School", "Kaycee High School"),
+                ("Must be a Sheridan High School graduate", "Sheridan High School"),
+                ("Institution\nAny undergraduate major at the University of Wyoming", "University of Wyoming"),
+                ("Graduating high school seniors from Simsbury High school", "Simsbury High school"),
+                ("Type of Student Current High School Senior, Current Community College Student\n"
+                 "Pursuing a Criminal Justice degree at Manchester Community College (MCC)",
+                 "Manchester Community College")):
+            self.assertEqual(ph.one_school(text), school, text)
+
+    def test_more_schools_a_preference_or_a_biography_is_not(self):
+        for text in (
+                "Applicants must be graduating from Henninger or Nottingham High School or Solvay High School.",
+                "Preference for graduating seniors from Cathedral High School, but all may apply.",
+                "Graduates of a Wyoming High School who are residents.",
+                "Students attending Winchester High School or other public high schools in the county.",
+                "Ann was a 1929 graduate of Sheridan High School.",
+                "After graduating from Johnson High School in 1926, she taught.",
+                "Current Community College students in any county",
+                "Current high school seniors from Moodus High School\n2028, 2031: Griswold High School"):
+            self.assertEqual(ph.one_school(text), "", text)
+
+    def test_only_a_marked_hub_leaves_it_out(self):
+        html = _page("Kemmerer Award", "<p>Apply now. Any graduating senior of Kemmerer High School</p>")
+        entry = dict(id="fund", organiser="A Foundation", category="scholarships", region="US",
+                     listing={"urls": ["https://example.org/s"]}, link="(?P<url>x)")
+        for marked, expected in ((True, (None, "one_school")), (False, ("scholarships", "ok"))):
+            hub = dict(entry, one_school_out=marked)
+            lead = {"db": "fund", "url": "https://example.org/s/a", "verdict": ph.judge(html, hub, "")}
+            self.assertEqual(ph.route_for({"fund": hub})(lead), expected)
+
+    def test_a_menu_heading_is_no_name(self):
+        html = "<h1>Site Navigation</h1><h1>Nursing Scholarships</h1>"
+        self.assertEqual(ph.programme_name(html, {"organiser": "A Foundation"}, ""), "Nursing Scholarships")
+
+
 class AllCategoryTests(unittest.TestCase):
     """Hubs of every programme category, routing by name, the audience rule and seed-id stability."""
     STUDENTS = {

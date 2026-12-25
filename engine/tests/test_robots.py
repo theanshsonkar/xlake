@@ -243,6 +243,12 @@ class TestCrawlDelay(unittest.TestCase):
         self.assertEqual(r.delay, 1.0)
         self.assertTrue(r.allows("/v0/postings/palantir"))
 
+    def test_a_delay_before_any_group_is_for_everyone(self):
+        # www.avmf.org, live 2026-12-25.
+        self.assertEqual(rules("Crawl-delay: 10\nUser-agent: *\nDisallow:\n").delay, 10.0)
+        self.assertEqual(rules("Crawl-delay: 10\nUser-agent: *\nCrawl-delay: 2\n").delay, 2.0)
+        self.assertIsNone(rules("Disallow: /x\nUser-agent: *\nDisallow:\n").delay)
+
     def test_junk_crawl_delay_is_ignored_not_fatal(self):
         r = rules("User-agent: *\nCrawl-delay: soon\n")
         self.assertIsNone(r.delay)

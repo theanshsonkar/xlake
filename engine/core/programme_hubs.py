@@ -22,6 +22,7 @@ pages that
       records ``core.tech_field.tech_evidence`` (the serving order's rule) as a ranking hint,
   (c) on a university host, are not for the university's own students (``university_programmes.audience`` /
       ``audience_vetoes``, as in the Common Crawl discovery), and
+  (c2) on a hub of donor funds (``one_school_out``), are not only for one named school (``one_school``), and
   (d) pass the collectors' title gate (``programme_core.programme_title_ok``: no advice page, job board, past-year
       or malformed name); a name without a programme noun is left out only where the category's name must say
       its kind (``NAME_MUST_SAY_KIND``: open source and community, owner decision 2026-12-17), since elsewhere
@@ -75,6 +76,8 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
     every programme URL must match), ``url_skip`` (regex of URLs that are not programmes: reports, directories,
     past programmes), ``university`` (``false`` for a hub on an academic-looking host whose organiser is not a university, such as a
     research agency on ``.edu.sg``: the audience rule for a university's own students is then not applied),
+    ``one_school_out`` (``true`` for a hub of donor funds: an award only for one named high school or university
+    is left out, ``one_school``),
     ``region_from_name`` (``false`` when a programme's name names its destination, not its applicants: Fulbright's
     awards for US students in Germany keep the hub's region),
     ``name`` (preference order of ``h1`` / ``title`` / ``link``), ``brand`` (the organiser's
@@ -104,6 +107,8 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
             raise ValueError("hub {}: listing.index needs a (?P<url>...) group".format(entry["id"]))
         if not isinstance(entry.get("university", True), bool):
             raise ValueError("hub {}: university must be true or false".format(entry["id"]))
+        if not isinstance(entry.get("one_school_out", False), bool):
+            raise ValueError("hub {}: one_school_out must be true or false".format(entry["id"]))
         if not isinstance(entry.get("region_from_name", True), bool):
             raise ValueError("hub {}: region_from_name must be true or false".format(entry["id"]))
         for key in ("url_must", "url_skip"):
@@ -182,6 +187,52 @@ def programme_verdict(name: str, text: str) -> Tuple[bool, str]:
     return True, "apply"
 
 
+# A donor fund of one school (owner policy): the page's own requirement sentences name exactly one high school or
+# university. Applied only to hubs marked ``one_school_out``.
+_SCHOOL = re.compile(
+    r"\bUniversity\s+of\s+[A-Z][a-z]+|(?:(?<![\w-])[A-Z][\w.'’-]*[ \t]+){1,5}(?:High[ \t]+[Ss]chool|Academy|University|Community[ \t]+College)\b"
+    r"(?![ \t]+(?:Scholarship|Fund|Award))")
+_REQUIRES = re.compile(
+    r"\bmust\b|(?<!after )\b(?:graduating|current(?:\s+or\s+former)?)\s+(?:[\w-]+\s+){0,3}?(?:seniors?|students?|from)\b|"
+    r"\bpursuing\s+(?:[\w-]+\s+){0,5}?degree\s+at\b|\bgraduates\s+(?:of|from)\b|\bbe\s+a\s+(?:graduating\s+senior|graduate)\b|\b(?:high\s+school|future)\s+graduates\b|"
+    r"\b(?:awarded|available|open)\s+to\b|\b(?:High\s+School|Academy)\s+(?:students|seniors|graduates)\b|"
+    r"\b(?:plan(?:ning)?\s+to\s+attend|who\s+will\s+(?:study|attend)|students?\s+attending|enrolled\s+at)\b|"
+    r"^\s*20\d\d[\d ,]*:|"  # a rotation by year: "2028, 2031: Griswold High School"
+    r"\b(?:majors?|undergraduates?|students?)\b[^.]{0,90}?\bat\s+the\s+University\b|\bto\s+attend\s+the\s+University\b|"
+    r"\bthis\s+scholarship\b[^.]{0,60}?\bcontact\b", re.I)
+# The sentence opens the award to other schools or to one of several; a preference named before the school.
+_NOT_ONLY = re.compile(
+    r"\bone\s+of\s+(?:the\s+)?(?:following\s+)?(?:[\w-]+\s+){0,3}?(?:high\s+schools|schools|colleges|universities)\b|"
+    r"\b(?:or|and)\s+(?:other|any)\s+(?:[\w-]+\s+){0,3}?(?:schools|universities|colleges)\b|"
+    r"\b(?:all|any)\s+[\w\s]{0,30}?(?:high\s+schools|universities|colleges)\b", re.I)
+_PREFERS = re.compile(r"\bprefer|\bpriority\b", re.I)
+_SCHOOL_KIND = re.compile(
+    r"\b(?:the|university|of|high|school|community|college|academy|senior|junior|central|current|former|graduating|students?|type|any|a|an)\b|"
+    r"[^a-z ]", re.I)
+
+
+def one_school(text: str) -> str:
+    """The one school an award is only for, or "": every requirement sentence of the page that names a high school
+    or university, taken together, names exactly one."""
+    named: Dict[str, str] = {}
+    for sentence in re.split(r"\n|(?<=[a-z0-9)])\.\s", text or ""):
+        if not _REQUIRES.search(sentence) or _NOT_ONLY.search(sentence):
+            continue
+        for match in _SCHOOL.finditer(sentence):
+            before = sentence[:match.start()]
+            if re.search(r"\b(?:of|from|at)\s+an?\s+$", before, re.I):
+                continue  # "graduates of a Wyoming High School": any of them
+            if re.search(r"(?<!be a )(?<!senior or )\bgraduate\s+of\s+(?:the\s+)?$", before, re.I):
+                continue  # a donor's or namesake's own school
+            if _PREFERS.search(before):
+                continue
+            school = " ".join(match.group(0).split())
+            key = " ".join(_SCHOOL_KIND.sub(" ", school.replace("-", " ")).lower().split())
+            if key:
+                named.setdefault(key, school)
+    return next(iter(named.values())) if len(named) == 1 else ""
+
+
 # Region words in a programme's name or URL path; else the hub's own region.
 _REGIONS = (
     ("India", re.compile(r"\bindia\b", re.I)),
@@ -228,8 +279,11 @@ def judge(html: str, entry: Dict[str, Any], listing_name: str) -> Dict[str, Any]
     tech, why = tech_field.tech_evidence(name, entry["organiser"], text, entry["category"])
     programme, rule = programme_verdict(name, text)
     kind, _quote = up.audience(text, entry["organiser"])
-    return {"name": name, "tech": tech, "tech_why": why, "programme": programme, "rule": rule,
-            "audience": kind, "rules": RULES_VERSION}
+    verdict = {"name": name, "tech": tech, "tech_why": why, "programme": programme, "rule": rule,
+               "audience": kind, "rules": RULES_VERSION}
+    if entry.get("one_school_out") and one_school(text):
+        verdict["one_school"] = True
+    return verdict
 
 
 def stored_verdict(verdict: Dict[str, Any]) -> Dict[str, Any]:
@@ -265,6 +319,8 @@ def route_for(entries: Dict[str, Dict[str, Any]]):
         category = category_of(entry, name, lead["url"])
         if not name:
             return None, "no_name"
+        if verdict.get("one_school"):
+            return None, "one_school"
         who = audience.classify(name, None, None, category)
         if who.hidden:
             return None, "audience_" + who.kind

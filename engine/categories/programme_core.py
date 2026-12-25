@@ -32,6 +32,8 @@ from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_pag
 from core.award_db import is_missing_page
 from core.opportunity_text import stated_closed
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
+    current_cycle,
+    deadlines_of_different_items,
     APPLICANT_ACTION_TOKENS,
     APPLICANT_DEADLINE_TOKENS,
     MONTHS,
@@ -155,8 +157,8 @@ def load_generated_seeds(stem: str) -> tuple:
         return ()
     seeds = []
     rejected = review_rejected_urls(generated_dir)
-    for name in (stem, "finder_" + stem, "benchmark_" + stem, "reu_" + stem, "list_" + stem, "uni_" + stem,
-                 "cc_" + stem):
+    for name in (stem, "finder_" + stem, "benchmark_" + stem, "reu_" + stem, "list_" + stem, "found_" + stem,
+                 "uni_" + stem, "cc_" + stem):
         path = os.path.join(generated_dir, "{}.json".format(name))
         if not os.path.isfile(path):
             continue
@@ -174,9 +176,10 @@ def load_generated_seeds(stem: str) -> tuple:
             # cc_: pages found in the Common Crawl URL index and admitted by the shared gate (pipeline.cc_discovery);
             # the finder's durable name/URL filters apply to all of them on load.
             loaded = _finder_seeds_kept(stem, loaded, {s.get("official_url") for s in seeds})
-        elif name in ("benchmark_" + stem, "reu_" + stem, "list_" + stem):
+        elif name in ("benchmark_" + stem, "reu_" + stem, "list_" + stem, "found_" + stem):
             # benchmark: curated from the coverage benchmark; reu_: NSF REU leads confirmed on the site's own page
-            # (pipeline.reu_leads); list_: official structured lists (pipeline.list_leads). All are already filtered at the source; only de-duplicated.
+            # (pipeline.reu_leads); list_: official structured lists (pipeline.list_leads);
+            # found_: reviewed research hand-overs (pipeline.found_seeds). All are already filtered at the source; only de-duplicated.
             # Curated from the coverage benchmark (pipeline.benchmark_seeds); only de-duplicated.
             taken = {s.get("official_url") for s in seeds}
             loaded = [seed for seed in loaded if isinstance(seed, dict) and seed.get("official_url") not in taken]
@@ -844,6 +847,12 @@ def _base(seed: Dict, checked: str, evidence: Dict, config: ProgrammeConfig) -> 
     return {"record_type": "programme", "category": config.category, "opportunity_type": config.opportunity_type, "programme_id": seed["programme_id"], "programme_name": seed["programme_name"], "organizer": seed["organizer"], "official_url": seed["official_url"], "application_url": None, "programme_status": "non_actionable", "opening_date": None, "deadline": None, "location": "not_stated", "remote": None, "international_eligibility": "needs_confirmation", "funding": "not_stated", "eligibility": "needs_confirmation", "official_evidence": evidence, "last_checked_at": checked, "source_confirmation": "official_source", "source_mechanism": "official_html"}
 
 
+def _eligibility_evidence(facts: Dict, quote: str, url: str) -> Dict:
+    """The quote behind an eligibility. A list of conditions (``core.eligibility_list``) is kept as it is: its
+    "; "-joined parts are each the page's words, already judged."""
+    return {"quote": quote, "url": url} if facts.get("_eligibility_list") else _evidence(quote, url)
+
+
 def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
                       resolved_apply: Optional[str], apply_link, window: Optional[Dict]) -> None:
     """Copy extracted facts into a record, with quotes as evidence where we have them."""
@@ -877,8 +886,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
     if enriched.get("eligibility"):
         record["eligibility"] = enriched["eligibility"]
         quote = enriched.get("_eligibility_quote") or enriched["eligibility"]
-        if _evidence(quote, url):
-            evidence["eligibility"] = _evidence(quote, url)
+        if _eligibility_evidence(enriched, quote, url):
+            evidence["eligibility"] = _eligibility_evidence(enriched, quote, url)
     if enriched.get("_applicants_quote"):
         # Who may apply by citizenship or residence, as the page states it (read by core.applicant_countries, which
         # already judged the sentence: a short rule, "Students must be U.S. citizens.", is still the rule).
@@ -1069,6 +1078,12 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                and not page_sections.other_award_section(html, w["quote"], name, org)
                and not fact_owner.foreign(name, seed["official_url"], str(w["quote"]), seed["official_url"])
                and not fact_owner.after_applying(str(w["quote"]), w["end"], seed["official_url"], name)]
+    cycle = current_cycle(text, today)
+    if cycle:
+        windows.insert(0, cycle)
+    listed_items = not cycle and deadlines_of_different_items(windows)
+    if listed_items:
+        windows = [w for w in windows if not w.get("deadline_cue")]
     structured_deadline = structured.get("deadline")
     if structured_deadline:
         sd = date.fromisoformat(structured_deadline)
@@ -1087,7 +1102,7 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
         if future:
             windows.insert(0, min(future, key=lambda w: w["end"]))
     # A priority, early or since-extended date never stands for the final one the page gives beside it.
-    if windows and windows[0].get("deadline_cue"):
+    if windows and windows[0].get("deadline_cue") and not cycle:
         later = final_date(text, windows[0]["end"], seed["official_url"], today)
         if later:
             day, sentence = later
@@ -1108,13 +1123,17 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
             status, windows, lexical_quote = "closed", [], closed_quote
     # Explicit dated deadlines are still useful closed observations even where
     # a site uses an unusual grammatical form around "applications".
-    if status == "non_actionable":
+    if status == "non_actionable" and not listed_items:
         deadline_quote = _quote_with(text, APPLICANT_DEADLINE_TOKENS, deadline_cues=True)
         if deadline_quote:
             quote_position = text.casefold().find(deadline_quote.casefold())
             deadline = parse_dates(deadline_quote, _year_near(text, quote_position, today), today, order=order)
             if deadline and deadline[0]["end"] < today:
                 status, windows = "closed", [{"start": deadline[0]["start"], "end": deadline[0]["end"], "quote": deadline_quote, "date_quote": deadline[0]["quote"], "exact": True, "token": APPLICANT_DEADLINE_TOKENS[0], "basis": "applicant_deadline"}]
+    if (status == "closed" and windows and (today - windows[0]["end"]).days > enrich.STALE_DEADLINE_DAYS
+            and not _STATED_YEAR.search(str(windows[0].get("quote") or ""))):
+        # Years old, in a sentence that states no year: neither a closing nor a next cycle. Listed, no hint.
+        status, windows = "non_actionable", []
     if status == "closed":
         # A past deadline closes a row; an opening date never stands in for it.
         windows = [w for w in windows if not w.get("opening_only")]
@@ -1252,6 +1271,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
         return None, _observation(seed, checked, "non_actionable", "formal programme or resolvable application evidence is absent")
 
     window = windows[0] if windows else None
+    if status == "rolling" and window and window["end"] < today:
+        window = None  # a day that has passed is never put on a live row
     status_quote = (rolling_quote(text) if status == "rolling" else (window["quote"] if window else lexical_quote))
     evidence = {"programme_name": {}, "organizer": {}, "official_url": {}, "programme_status": _evidence(status_quote, seed["official_url"]), "application": _evidence(apply_link[0] if apply_link else None, resolved_apply or seed["official_url"]), "application_url": _evidence(apply_link[0] if apply_link else None, resolved_apply or seed["official_url"]), "opening_date": {}, "deadline": {}, "funding": {}, "location": {}, "remote": {}, "international_eligibility": {}, "eligibility": {}}
     record = _base(seed, checked, evidence, config)
@@ -3929,7 +3950,7 @@ def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
     evidence = record.setdefault("official_evidence", {})
     if record.get("eligibility") in _MISSING_FACT and facts.get("eligibility"):
         record["eligibility"] = facts["eligibility"]
-        quote = _evidence(facts.get("_eligibility_quote") or facts["eligibility"], hop_url)
+        quote = _eligibility_evidence(facts, facts.get("_eligibility_quote") or facts["eligibility"], hop_url)
         if quote:
             evidence["eligibility"] = quote
     if record.get("funding") in _MISSING_FACT and facts.get("funding"):

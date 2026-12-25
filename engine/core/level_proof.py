@@ -24,9 +24,9 @@ less or other than its level words when:
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, NamedTuple, Optional, Set
+from typing import Any, Dict, List, NamedTuple, Optional, Set, Tuple
 
-from core import audience, fact_quotes, levels, page_sections
+from core import audience, fact_quotes, levels, name_match, page_sections, page_subject
 
 TITLE, QUOTE, CONFIRMED, CONFLICT, UNPROVEN, NONE = "title", "quote", "confirmed", "conflict", "unproven", "none"
 
@@ -68,7 +68,7 @@ _PRE_AND_POST_DOC = re.compile(r"\bpre-?\s*(?:/|and|or|&)\s*post-?\s?doc", _I)
 _CLASS_FIELD = re.compile(r"\bclass(?:\s+(?:year|level|standing))?\s*:\s*(?:sophomore|junior|senior|freshman)\b", _I)
 # A sentence that sets a rule or addresses an applicant; needed where nothing was stored to begin with. A list item
 # may open with the rule ("Be an incoming freshman", "1) Full-time undergraduate majoring in ...").
-_RULE = re.compile(r"\b(?:must|should|require[sd]?|welcome|you\s+(?:have|are|hold|will)|(?:student|study|degree)\s+level|"
+_RULE = re.compile(r"^\W*(?:[\w-]+\s+){0,2}?high[- ]school\s+seniors\b|\b(?:must|should|require[sd]?|welcome|you\s+(?:have|are|hold|will)|(?:student|study|degree)\s+level|"
                    r"level\s+of\s+study|majoring\s+in)\b|^\W*(?:\d{1,2}[).]\s*)?be\s+an?\b|"
                    r"\b(?:offers?|awards?)\b[^.;]{0,60}?\b(?:placements?|internships?|fellowships?|scholarships?)\b[^.;]{0,40}?"
                    r"\bto\s+(?:[\w'’-]+\s+){0,3}?(?:undergraduate|graduate|master|ph\.?d|doctoral)", _I)
@@ -112,6 +112,30 @@ _ONLY_CLASS = re.compile(r"\b(?:must\s+be|only|open\s+only\s+to|restricted\s+to|
 _GRADUATES_OF = re.compile(
     r"\b(?:open\s+to|must\s+be|to\s+be|applicants?\s+(?:are|should\s+be)|candidates?\s+(?:are|should\s+be)|available\s+to)\s+"
     r"(?:(?:an?|all)\s+)?(?:(?:indian|university|college)\s+)?graduates?\b(?=\s+(?:of|from|with|in|who|holding)\b)", _I)
+# Applicants "A or B" where one half names no level: none is the programme's level.
+_OPEN_HALF = re.compile(
+    r"\bor\s+(?:(?:a|any)\s+)?(?:past|former|previous)\s+graduates?\b|\bor\s+just\s+pursuing\b|"
+    r"\bdegree[- ]seeking\b[^.;]{0,30}?\bor\s+individuals\b|"
+    r"(?:seniors?|students?|graduates?)\b[^.;]{0,40}?(?:,|\bor\b|\band\b)\s*(?:[\w-]+\s+){0,2}?adult\s+learners?\b", _I)
+# One group's paperwork or closing day: it names that group, not who may apply.
+_GROUP_STEP = re.compile(r"\btranscripts?\s+must\b|\bmust\s+apply\s+by\s+the\b[^.;]{0,30}?\bdeadline\b", _I)
+# A "Type of Student" field: every kind of applicant the programme takes, as a comma list.
+_STUDENT_TYPES = re.compile(r"\bType of Student\b\s*[.:]*\s*(?P<value>[^.\n]{3,200})")
+
+
+def student_types(page: str) -> Optional[Tuple[Set[str], str]]:
+    """``(levels, quote)`` of the page's "Type of Student" field, None without one. A kind that names no
+    level leaves the programme with none."""
+    found = _STUDENT_TYPES.search(page)
+    if not found:
+        return None
+    proven = [of_sentence(kind).all for kind in found.group("value").split(",")]
+    return (set().union(*proven) if all(proven) else set()), found.group(0)
+
+
+# "Graduates must be enrolled in 6 semester hours": students now, not people who finished a degree.
+_GRADUATES_ENROLLED = re.compile(r"^\W*graduates?\s+must\s+be\s+enrolled\s+in\s+(?:at\s+least\s+)?\d+\s+"
+                                 r"(?:(?:semester|credit|quarter)\s+)?(?:hours?|credits?)\b", _I)
 # A freshman who is new to the place is a college one, unless the sentence says high school.
 _NEW_FRESHMAN = re.compile(r"\b(?:incoming|new|entering)\s+freshm[ae]n\b", _I)
 _CLASS_LEVEL_STUDENT = re.compile(r"\b(?:junior|senior)[- ]level\s+(?:college\s+|university\s+)?students?\b", _I)
@@ -132,7 +156,9 @@ _SCHOOL_AGE = re.compile(r"\bmiddle[- ]school|\bteen(?:s|agers?)\b|\bgrades?\s+(
 
 
 def _split(text: object) -> List[str]:
-    return [s for s in re.split(r"(?<=[.!?])(?<![\s/(.][A-Za-z]\.)\s+(?=[\"'“(]?[A-Z])|\s*[|\n]\s*", str(text or "")) if s.strip()]
+    """Sentences; the items of a list joined by "; " (each starting with a capital) are sentences too."""
+    return [s for s in re.split(r"(?<=[.!?])(?<![\s/(.][A-Za-z]\.)\s+(?=[\"'“(]?[A-Z])|\s*;\s+(?=[\"'“(]?[A-Z0-9])|"
+                                r"\s*[|\n]\s*", str(text or "")) if s.strip()]
 
 
 class Proof(NamedTuple):
@@ -147,7 +173,8 @@ class Proof(NamedTuple):
 def of_sentence(sentence: object) -> Proof:
     """The served levels one sentence of a programme's own text proves."""
     text = written = fact_quotes.normalise(sentence)
-    if not text or _ADVERT.search(text) or _AWARD_LIST.search(text) or _SUBSET.search(text):
+    if (not text or _ADVERT.search(text) or _AWARD_LIST.search(text) or _SUBSET.search(text)
+            or _GROUP_STEP.search(text) or _OPEN_HALF.search(text) or fact_quotes.not_an_entry_rule(text)):
         return Proof(set(), set())
     text = _JOB_TITLE.sub(" ", text)
     text = _PAST_SCHOOL.sub(" ", _OFFICE.sub(" ", _TAUGHT.sub(" ", _ASPIRATION.sub(" ", text))))
@@ -186,6 +213,8 @@ def of_sentence(sentence: object) -> Proof:
         if _MASTER_LETTERS.search(text):
             derived.add("grad")
     if _GRADUATES_OF.search(text) and not _HIGH.search(text):
+        derived.add("grad")
+    if _GRADUATES_ENROLLED.search(text):
         derived.add("grad")
     if _PRE_AND_POST_DOC.search(text):
         derived.add("grad")
@@ -260,6 +289,9 @@ def judge(row: Dict[str, Any], title: object = None, claimed: Optional[List[str]
     if named and not partial:
         return Judgement(TITLE, _ordered(named), name_quote)
 
+    if any(_OPEN_HALF.search(str(t or "")) for t in (_evidence_quote(row, "level"),
+                                                     _evidence_quote(row, "eligibility"), row.get("eligibility"))):
+        return Judgement(UNPROVEN if claimed else NONE, [], None)
     stated = set(claimed or ())
     words: Set[str] = set()
     implied: Set[str] = set()
@@ -382,19 +414,85 @@ def _elsewhere(html: str, quote: str, name: object, org: object) -> bool:
         page_sections.other_award_section(html, quote, name, org) or page_sections.section_country(html, quote))
 
 
+# A named award, as a list of awards writes each one: "Art Jess Scholarship Fund".
+_AWARD_NAME = re.compile(r"\b(?:(?:[A-Z]\.|[A-Z][\w'’&-]*)\s+){2,7}(?:Scholarship|Fellowship|Bursary|Fund|Award)\b")
+_MANY_AWARDS = 8
+
+
+def lists_awards(text: object, name: object = None, org: object = None) -> bool:
+    """The page lists many awards whose applicant sentences name different levels, with no sentence naming
+    them all (a common rule), and this programme is not one of those awards: no level, and no one award's
+    rule, is the page's."""
+    page = fact_quotes.normalise(text)
+    if fact_quotes.one_application_for_many(page):
+        return True
+    named = [p for p in (of_sentence(s).all for _at, _rank, s in _candidates(page)) if p]
+    if not named or set().union(*named) in named:
+        return False
+    awards = {" ".join(m.group(0).split()).casefold() for m in _AWARD_NAME.finditer(page)}
+    if len(awards) < _MANY_AWARDS:
+        return False
+    title = " ".join(str(name or "").split()).casefold()
+    if any(a in title for a in awards):
+        return False
+    own = set(page_subject.name_words(name)) - set(name_match.tokens(org))
+    return not own or not any(own <= set(name_match.tokens(a)) for a in awards)
+
+
+# Two sentences of one rule are joined only when the passage that holds both is this short.
+_PASSAGE = 400
+
+
+def _passage(page: str, first: str, second: str) -> Optional[str]:
+    """The page's own words from ``first`` to the end of ``second``, else None."""
+    start = page.find(first.rstrip("."))
+    end = page.find(second.rstrip("."), start + 1) if start >= 0 else -1
+    if end < 0 or end + len(second) - start > _PASSAGE:
+        return None
+    return page[start:end + len(second.rstrip("."))] + "."
+
+
+def _widened(page: str, best: tuple, rank: int, position: int, found: list) -> tuple:
+    """Every level the page names for applicants is kept: a sentence naming all of the best one's levels
+    and more replaces it; else an eligibility sentence beside it (one sentence between at most), naming other levels, joins it."""
+    wider = [(len(p), r, -at, p, s) for at, r, p, s in found if p > best[0]]
+    if wider:
+        top = max(wider, key=lambda w: w[:3])
+        return top[3], top[4]
+    if rank:
+        for at, other_rank, proven, sentence in found:
+            if abs(at - position) <= 2 and other_rank and not proven <= best[0]:
+                quote = _passage(page, *((sentence, best[1]) if at < position else (best[1], sentence)))
+                if quote:
+                    return best[0] | proven, quote
+    return best
+
+
 def read_page(text: object, name: object = None, html: str = "", org: object = None):
     """``(levels, quote)`` for one official page, in the stored (``core.levels``) vocabulary: the page's one
     level-of-study box, else its best sentence about applicants, else the programme's name where the page writes
     it out. The same ``of_sentence`` proves a level here and at serving; with no proof, ``([], None)``."""
     page = fact_quotes.normalise(text)
-    best, best_key = None, None
+    types = student_types(page)
+    if types is not None:
+        return ([STORED[lv] for lv in _ordered(types[0])], types[1]) if types[0] else ([], None)
+    if any(_OPEN_HALF.search(s) for _at, _rank, s in _candidates(page)):
+        return [], None
+    best, best_key, found = None, None, []
     for position, rank, sentence in _candidates(page):
         proven = of_sentence(sentence).all
-        if not proven or (best_key and (rank, len(proven), -position) <= best_key) or _elsewhere(html, sentence, name, org):
+        if not proven or _elsewhere(html, sentence, name, org):
             continue
-        best, best_key = (proven, sentence), (rank, len(proven), -position)
+        found.append((position, rank, proven, sentence))
+        if not best_key or (rank, len(proven), -position) > best_key:
+            best, best_key = (proven, sentence), (rank, len(proven), -position)
+    listed = lists_awards(page, name, org)
+    if listed:
+        best = None
+    elif best:
+        best = _widened(page, best, best_key[0], -best_key[2], found)
     boxes, box_quote = levels.boxed(page)
-    if boxes and not _elsewhere(html, box_quote, name, org):
+    if boxes and not listed and not _elsewhere(html, box_quote, name, org):
         best = ({_SERVED[lv] for lv in boxes}, box_quote)
     written = levels.name_quote(page, name)
     named = of_title(written)
@@ -412,6 +510,24 @@ def read_page(text: object, name: object = None, html: str = "", org: object = N
     stored = [lv for lv in levels.named(best[1]) if _SERVED.get(lv) in best[0]]
     stored += [STORED[lv] for lv in _ordered(best[0] - {_SERVED.get(lv) for lv in stored})]
     return stored, best[1]
+
+
+def read_listed(items: List[str], name: object = None, org: object = None, page: object = None):
+    """``read_page`` over the page's own list of entry conditions (``core.eligibility_list``), each item its
+    own sentence under an eligibility heading: ``(levels, quote)``, ``([], None)`` when the list is in doubt
+    (one item opens it to people of no level), None when it names no level, or the page has its own "Type of
+    Student" box, and the page is to be read."""
+    if student_types(fact_quotes.normalise(page)) is not None:
+        return None
+    lines = ["{}.".format(item.rstrip(".")) for item in items]
+    if any(_OPEN_HALF.search(line) for line in lines):
+        return [], None
+    levels_found, quote = read_page("\n".join(["Eligibility."] + lines), name, "", org)
+    quote = (quote or "").rstrip(".")
+    # A quote must be one item's own words.
+    if not levels_found or not any(quote in item for item in items):
+        return None
+    return levels_found, quote
 
 
 # --------------------------------------------------------------------------- a stored row with no proof

@@ -759,7 +759,7 @@ def _programme_amount(row: dict, funding: Optional[str]):
     ev = row.get("official_evidence")
     stated = ev.get("funding") if isinstance(ev, dict) else None
     quote = stated.get("quote") if isinstance(stated, dict) else None
-    if isinstance(quote, str) and fact_quotes.is_org_total(quote):
+    if isinstance(quote, str) and (fact_quotes.not_an_award(quote) or fact_quotes.states_minimum(quote)):
         return None, None
     if fact_quotes.implausible_award(amount, currency, _type_of(row)):
         return None, None

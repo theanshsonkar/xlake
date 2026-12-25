@@ -160,7 +160,7 @@ def parse_listing(html: str, entry: Dict[str, Any], page_url: str) -> List[Dict[
 _GENERIC_NAME = re.compile(
     r"^(?:search\b.*|.*\baward search\b.*|awards?|scholarships?(?: and (?:awards|bursaries))?|bursar(?:y|ies)|"
     r"view details|read more|details|award details|scholarship details|find a scholarship|home|page not found|"
-    r"undergraduate awards?|graduate awards?|404.*)$", re.I)
+    r"undergraduate awards?|graduate awards?|site (?:navigation|search)|404.*)$", re.I)
 
 
 def is_usable_name(name: str, institution: str = "") -> bool:
