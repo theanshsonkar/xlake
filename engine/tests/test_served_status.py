@@ -90,7 +90,7 @@ class NotTheApplyingDate(unittest.TestCase):
     def test_referees_and_offers(self):
         for text, day in (("March 1, 2027: Deadline for letters of recommendation submitted through the portal.", date(2027, 3, 1)),
                           ("The deadline for accepting or declining our offer is April 15.", date(2027, 4, 15))):
-            self.assertEqual(deadline_proof.judge(day, text), deadline_proof.OTHER_SUBJECT, text)
+            self.assertEqual(deadline_proof.judge(day, text), deadline_proof.NOT_OWN, text)
 
     def test_application_date_beside_letters_stays(self):
         text = "The application deadline is January 5, 2027, with letters of recommendation due by January 12, 2027."

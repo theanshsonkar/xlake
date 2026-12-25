@@ -19,7 +19,7 @@ from datetime import date
 from typing import Iterable, Optional, Tuple
 
 from core import fact_owner, stated_close
-from core.opportunity_text import numeric_date_order, parse_dates, quote_has_date, unbacked_deadline
+from core.opportunity_text import numeric_date_order, quote_has_date, unbacked_deadline
 
 PROVEN, UNSHOWN, EVENT_DATE, OTHER_SUBJECT, QUESTION, PAST_CLOSE, NOT_OWN = (
     "proven", "unshown", "event_date", "other_subject", "question", "past_close", "not_own")
@@ -97,22 +97,6 @@ _WINDOW_WORD = re.compile(r"\b(?:applications?|accept\w*|opens?|period|window|ti
 _PERIOD_LABEL = re.compile(r"\b(?:term|semester|session|cohort|programme?|project|internship|mentorship)\s*:\s*" + _MONTH, re.I)
 
 
-# The day referees or accepted applicants act by, not the day applications close.
-_AFTER_APPLYING = (r"(?:deadline|due\s+date)\s+(?:for|of)\s+(?:the\s+)?(?:(?:two|three|\d)\s+)?"
-                   r"(?:letters?\s+of\s+(?:recommendation|reference)|reference\s+letters?|recommendation\s+letters?|"
-                   r"references|accepting|declining)")
-_AFTER_BEFORE = re.compile(_AFTER_APPLYING + r"\b[^.;:]{0,50}$", re.I)
-_AFTER_BEHIND = re.compile(r"^[^.;]{0,20}?:\s*" + _AFTER_APPLYING, re.I)
-
-
-def _after_applying(quote: str, day: date, url: Optional[str]) -> bool:
-    """Every mention of ``day`` is labelled as the deadline for referees or for answering an offer."""
-    found = [d for d in parse_dates(quote, day.year, order=numeric_date_order(url, quote))
-             if (d["start"].month, d["start"].day) == (day.month, day.day)]
-    return bool(found) and all(_AFTER_BEFORE.search(quote[:d["span"][0]]) or _AFTER_BEHIND.search(quote[d["span"][1]:])
-                               for d in found)
-
-
 def _own_sentences(quote: str, day: date, url: Optional[str]) -> list:
     """The sentences of ``quote`` that write ``day`` themselves."""
     return [s for s in re.split(r"(?<=[.!?;])\s+", quote) if writes(s, day, url)]
@@ -157,8 +141,8 @@ def judge(day: date, quote: str, url: Optional[str] = None,
     own = _own_sentences(quote, day, url) or [quote]
     if all(_names_a_period(sentence) for sentence in own):  # another sentence's "applications" is no closing of this date
         return OTHER_SUBJECT
-    if _after_applying(quote, day, url):
-        return OTHER_SUBJECT
+    if fact_owner.after_applying(quote, day, url):
+        return NOT_OWN
     said = _BUTTON.sub(" ", quote)
     if not event and _DAY_RANGE.search(said) and not (_CLOSE_CUE.search(said) or _WINDOW_WORD.search(said)):
         return OTHER_SUBJECT

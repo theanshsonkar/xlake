@@ -12,14 +12,19 @@ row holds: the programme's name and own page, the quote, and the page the quote 
   letters        the date is the one for reference letters, not for the application
   offer_reply    the date is for answering an offer
   mentor_call    a student programme's page dating a call for proposals (from the people who host students)
+
+``after_applying`` judges one day of a quote that lists several: the day is labelled as the referees' or an
+offer's deadline.
 """
 from __future__ import annotations
 
 import re
+from datetime import date
 from typing import Optional
 from urllib.parse import urlsplit
 
 from core import roles
+from core.opportunity_text import numeric_date_order, parse_dates
 
 OTHER_TRACK, JOB_LISTING, ADMISSIONS = "other_track", "job_listing", "admissions"
 LETTERS, OFFER_REPLY, MENTOR_CALL = "letters", "offer_reply", "mentor_call"
@@ -79,3 +84,19 @@ def foreign(title: Optional[str], page: Optional[str], quote: str, url: Optional
     if _STUDENT_NAME.search(title) and _PROPOSAL_CALL.search(quote):
         return MENTOR_CALL
     return None
+
+
+# The day referees or accepted applicants act by, not the day applications close.
+_AFTER_APPLYING = (r"(?:deadline|due\s+date)\s+(?:for|of)\s+(?:the\s+)?(?:(?:two|three|\d)\s+)?"
+                   r"(?:letters?\s+of\s+(?:recommendation|reference)|reference\s+letters?|recommendation\s+letters?|"
+                   r"references|accepting|declining)")
+_AFTER_BEFORE = re.compile(_AFTER_APPLYING + r"\b[^.;:]{0,50}$", re.I)
+_AFTER_BEHIND = re.compile(r"^[^.;]{0,20}?:\s*" + _AFTER_APPLYING, re.I)
+
+
+def after_applying(quote: str, day: date, url: Optional[str]) -> bool:
+    """Every mention of ``day`` is labelled as the deadline for referees or for answering an offer."""
+    found = [d for d in parse_dates(quote, day.year, order=numeric_date_order(url, quote))
+             if (d["start"].month, d["start"].day) == (day.month, day.day)]
+    return bool(found) and all(_AFTER_BEFORE.search(quote[:d["span"][0]]) or _AFTER_BEHIND.search(quote[d["span"][1]:])
+                               for d in found)
