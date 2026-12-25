@@ -491,6 +491,49 @@
    "state": "no_name",
    "url": "https://careers.snap.com/"
   },
+  "cbmr.res.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 2266,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cbmr.res.in/cbmr-logo_latest.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://cbmr.res.in/"
+  },
+  "cci.gov.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 72,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cci.gov.in/assets/images/cci.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://cci.gov.in/"
+  },
+  "ceeri.res.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 2350,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.ceeri.res.in/wp-content/uploads/2025/10/csir_ceeri_logo_03092025-1024x64-1.jpg"
+   },
+   "name": "CSIR-CEERI, Pilani",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ceeri.res.in/"
+  },
   "cia.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1039,6 +1082,21 @@
    "state": "named",
    "url": "https://www.ibm.com/us-en"
   },
+  "icj-cij.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://icj-cij.org/themes/custom/icj/images/favicon.ico": "http_404",
+     "https://www.icj-cij.org/themes/custom/icj/images/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://icj-cij.org/"
+  },
   "icrier.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1222,6 +1280,35 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://isgc.aerospace.illinois.edu/"
+  },
+  "isid.org.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 1869,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://isid.org.in/wp-content/uploads/2022/04/logo-2022-edit-APR-2022-01-1.jpg"
+   },
+   "name": "ISID",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://isid.org.in/"
+  },
+  "itlos.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 2548,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.itlos.org/fileadmin/assets/images/itlos_logo_en_fr.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.itlos.org/en/"
   },
   "janestreet.com": {
    "checked_at": "2026-12-18",
@@ -1509,6 +1596,21 @@
    "state": "named",
    "url": "https://ndspacegrant.und.edu/"
   },
+  "necouncil.gov.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://necouncil.gov.in/themes/custom/uneenec/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "North Eastern Council (NEC)",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://necouncil.gov.in/"
+  },
   "netl.doe.gov": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1526,6 +1628,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://netl.doe.gov/"
+  },
+  "ngri.res.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 155,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ngri.res.in/dist/img/home/ngri-logo2024.png"
+   },
+   "name": "CSIR-NGRI",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ngri.res.in/"
   },
   "nicsi.nic.in": {
    "checked_at": "2026-12-21",
@@ -1558,6 +1675,36 @@
    "state": "named",
    "url": "https://www.nih.gov/"
   },
+  "nin.res.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://nin.res.in/images/favicon.ico": "http_404",
+     "https://www.nin.res.in/images/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://nin.res.in/"
+  },
+  "niscpr.res.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://niscpr.res.in/assets/img/CSIR–NISPR-headquarter-logo.webp": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "CSIR-NIScPR",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://niscpr.res.in/"
+  },
   "nist.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1572,6 +1719,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.nist.gov/"
+  },
+  "nitgoa.ac.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 811,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://nitgoa.ac.in/static/logo_color_5.png"
+   },
+   "name": "NIT Goa",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nitgoa.ac.in/"
   },
   "nmspacegrant.nmsu.edu": {
    "checked_at": "2026-12-18",
