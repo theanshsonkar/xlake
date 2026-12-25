@@ -1496,8 +1496,8 @@
  },
  "scholarship-emjm-emabg": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.emabg.eu/application/"
  },
@@ -1591,8 +1591,8 @@
  },
  "scholarship-emjm-eph-plus": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.europubhealth.org/application-procedure/"
  },
@@ -1929,8 +1929,8 @@
  },
  "scholarship-emjm-resco": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://resco-master.eu/admission/deadlines/"
  },
@@ -2073,10 +2073,10 @@
  },
  "scholarship-engineering-visionary-scholarship-initiative-grainger-engineering": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarship-enhanced-tuition-awards-new-york": {
   "outcome": "not_found",
@@ -6081,8 +6081,8 @@
  },
  "scholarships-hub-clscholarship-org-applicants-b9c737": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarships-hub-consumer-ftc-gov-articles-how-avoid-scholarship-and-financia-bdaaaa": {
@@ -6154,8 +6154,8 @@
  },
  "scholarships-hub-inquiry-vba-va-gov-weamspub-buildsearchcountrycriteria-do-606307": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarships-hub-knight-hennessy-stanford-edu-758d02": {
@@ -6215,8 +6215,8 @@
  },
  "scholarships-hub-pattillmanfoundation-org-apply-eligibility-and-compensation-9d3ba1": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://pattillmanfoundation.org/apply/"
  },
@@ -13386,6 +13386,13 @@
   "method": 2,
   "fail_count": 3
  },
+ "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-f11b8246": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarships-list-award-unsw-agsm-alumni-community-leader-scholarship-2164805b": {
   "outcome": "fetch_failed",
   "checked_on": "2026-12-23",
@@ -13483,6 +13490,13 @@
   "retry_after": "2026-12-27",
   "method": 2,
   "fail_count": 3
+ },
+ "scholarships-list-award-unsw-scientia-scholarship-term-1-2027-6fa1cfad": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
+  "method": 2,
+  "fail_count": 1
  },
  "scholarships-list-award-unsw-sir-rupert-myers-scholarship-e1d7fb31": {
   "outcome": "not_found",

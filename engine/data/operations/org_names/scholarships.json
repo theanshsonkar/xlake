@@ -207,9 +207,9 @@
    "url": "https://acis.pamplin.vt.edu/"
   },
   "acm.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-25",
+   "fail_count": 2,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://acm.org/"
   },
@@ -2167,9 +2167,9 @@
    "url": "https://www.cranfield.ac.uk/"
   },
   "crous-montpellier.fr": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://crous-montpellier.fr/"
   },
@@ -3199,9 +3199,9 @@
    "url": "https://eles-studienwerk.de/"
   },
   "elitenetzwerk.bayern.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://elitenetzwerk.bayern.de/"
   },
@@ -3258,11 +3258,19 @@
    "url": "https://sufonama-em.eu/"
   },
   "emabg.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
-   "state": "fetch_failed",
-   "url": "https://emabg.eu/"
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 340,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.emabg.eu/wp-content/uploads/2019/07/logo_emabg_alpha_2.png"
+   },
+   "name": "European Master in Animal Biodiversity and Genomics",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.emabg.eu/"
   },
   "emai-master.eu": {
    "checked_at": "2026-12-22",
@@ -3387,11 +3395,19 @@
    "url": "https://emle.org/"
   },
   "emlex.eu.usc.gal": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
-   "state": "fetch_failed",
-   "url": "https://emlex.eu.usc.gal/"
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 481,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "http://emlex.eu.usc.gal/web/sites/default/files/emlex-logo_schrift_130vert_0.png"
+   },
+   "name": "EMlex",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "http://emlex.eu.usc.gal/web/"
   },
   "emm-nano.org": {
    "checked_at": "2026-12-23",
@@ -3629,11 +3645,11 @@
    "url": "https://engr.psu.edu/"
   },
   "ens-lyon.fr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
-   "url": "https://ens-lyon.fr/"
+   "url": "https://www.ens-lyon.fr/"
   },
   "ens.psl.eu": {
    "checked_at": "2026-12-20",
@@ -3684,9 +3700,9 @@
    "url": "https://epsmaster.eu/"
   },
   "erasmus-mundus.emimep.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://www.erasmus-mundus.emimep.eu/"
   },
@@ -3792,11 +3808,19 @@
    "url": "https://www.eu-conexus.eu/en/"
   },
   "eu.daad.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
-   "state": "fetch_failed",
-   "url": "https://eu.daad.de/"
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.daad-interim.de/wp-content/themes/daad/assets/images/favicon.svg"
+   },
+   "name": "DAAD",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.daad-interim.de/de/"
   },
   "euburs.eu": {
    "checked_at": "2026-12-22",
@@ -3859,9 +3883,9 @@
    "url": "https://www.euroculturemaster.eu/"
   },
   "europeanforestry.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://www.europeanforestry.eu/"
   },
@@ -4246,9 +4270,9 @@
    "url": "https://www.floodriskmaster.org/"
   },
   "floridastudentfinancialaidsg.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://floridastudentfinancialaidsg.org/"
   },
@@ -4541,9 +4565,9 @@
    "url": "https://www.geeksforgeeks.org/"
   },
   "gem-msc.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://gem-msc.eu/"
   },
@@ -4676,9 +4700,9 @@
    "url": "https://www.giving.kit.edu/"
   },
   "global-coop.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://global-coop.eu/"
   },
@@ -5261,9 +5285,9 @@
    "url": "https://ibs.re.kr/eng.do"
   },
   "icdf.org.tw": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://icdf.org.tw/"
   },
@@ -5872,9 +5896,9 @@
    "url": "https://www.isae-supaero.fr/"
   },
   "isdb.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://isdb.org/"
   },
@@ -5969,9 +5993,9 @@
    "url": "https://www.janestreet.com:443/"
   },
   "jax.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://jax.org/"
   },
@@ -6471,10 +6495,18 @@
    "url": "https://www.legion.org/"
   },
   "lemelson.mit.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://lemelson.mit.edu/themes/basis/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Lemelson",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
    "url": "https://lemelson.mit.edu/"
   },
   "liberalarts.vt.edu": {
@@ -6859,9 +6891,9 @@
    "url": "https://marymount.edu/"
   },
   "mass.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://mass.edu/"
   },
@@ -7082,9 +7114,9 @@
    "url": "https://master-international-law-erasmusmundus.eu/"
   },
   "master-janus-security-defense.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://master-janus-security-defense.eu/"
   },
@@ -7121,9 +7153,9 @@
    "url": "https://www.master-mass.eu/"
   },
   "master-meta4-0.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://master-meta4-0.eu/"
   },
@@ -7662,9 +7694,9 @@
    "url": "https://mnstate.edu/"
   },
   "moe.gov.sg": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.moe.gov.sg:443/"
   },
@@ -7683,9 +7715,9 @@
    "url": "https://www.mbs-education.com/international/en/"
   },
   "moreheadcain.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://moreheadcain.org/"
   },
@@ -8203,9 +8235,9 @@
    "url": "https://www.ncl.ac.uk/"
   },
   "neurasmus.u-bordeaux.fr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://neurasmus.u-bordeaux.fr/"
   },
@@ -8562,9 +8594,9 @@
    "url": "https://nywici.org/"
   },
   "nzscholarships.govt.nz": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://nzscholarships.govt.nz/"
   },
@@ -10603,9 +10635,9 @@
    "url": "https://space-med.eu/"
   },
   "spe.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://spe.org/"
   },
@@ -10675,6 +10707,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://spot-psychology.eu/"
+  },
+  "src.org": {
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
+   "state": "fetch_failed",
+   "url": "https://src.org/"
   },
   "srmist.edu.in": {
    "checked_at": "2026-12-24",
@@ -10794,9 +10833,9 @@
    "url": "https://www.stdcheck.com/"
   },
   "stipendienstiftung-rlp.de": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-25",
+   "fail_count": 2,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://stipendienstiftung-rlp.de/"
   },
@@ -11203,9 +11242,9 @@
    "url": "https://www.surrey.ac.uk/"
   },
   "sustagri-em.eu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-25",
+   "fail_count": 2,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://sustagri-em.eu/"
   },
@@ -11311,9 +11350,9 @@
    "url": "https://tatatrusts.org/"
   },
   "technion.ac.il": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-25",
+   "fail_count": 2,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://technion.ac.il/"
   },
@@ -11487,11 +11526,25 @@
    "url": "https://tmcf.org/"
   },
   "tn.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-25",
+   "fail_count": 2,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://tn.gov/"
+  },
+  "tntech.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.tntech.edu/_resources/2023-theme/images/tenn-tech-logo.svg"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.tntech.edu/"
   },
   "toptal.com": {
    "checked_at": "2026-12-18",
@@ -11508,6 +11561,36 @@
    "state": "named",
    "url": "https://www.toptal.com/"
   },
+  "towson.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.towson.edu/_resources/images/favicons/apple-touch-icon-152x152.png"
+   },
+   "name": "Towson University",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.towson.edu/"
+  },
+  "tpti.eu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://tpti.eu/images/favicon.ico": "small_32",
+     "https://www.tpti.eu/images/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://tpti.eu/en/"
+  },
   "training.nih.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -11522,6 +11605,66 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.training.nih.gov/"
+  },
+  "transnationalgermanstudies.eu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://transnationalgermanstudies.eu/wp-content/uploads/2020/04/20200401_TNGS_logo_v3.svg"
+   },
+   "name": "Transnational German Studies",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://transnationalgermanstudies.eu/"
+  },
+  "tribal.nic.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://tribal.nic.in/favicon.svg"
+   },
+   "name": "Ministry of Tribal Affairs",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://tribal.nic.in/"
+  },
+  "tropimundo.eu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 2222,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://tropimundo.eu/userfiles/images/TROPIMUNDO_logo_name_EC.jpg"
+   },
+   "name": "Tropimundo Erasmus Mundus",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://tropimundo.eu/"
+  },
+  "tue.nl": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.tue.nl/favicon-64.ico"
+   },
+   "name": "TU/e",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://www.tue.nl/en/"
   },
   "tugraz.at": {
    "checked_at": "2026-12-20",
@@ -11677,6 +11820,21 @@
    "state": "named",
    "url": "https://www.ucl.ac.uk/"
   },
+  "ucly.fr": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 394,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ucly.fr/wp-content/uploads/2019/11/logo_ucly_blanc_cmjn.png"
+   },
+   "name": "UCLy",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ucly.fr/"
+  },
   "udacity.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -11707,6 +11865,20 @@
    "state": "named",
    "url": "https://www.uea.ac.uk:443/"
   },
+  "ufm.dk": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://fudm.dk/media/5ljdlabz/favicon.png?rmode=pad&width=180&height=180&format=png&bgcolor=transparent&v=1dc4cd0c8eebd30"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://fudm.dk/"
+  },
   "ugc.gov.in": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -11724,6 +11896,35 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.ugc.gov.in/"
+  },
+  "ugent.be": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ugent.be/++theme++ugent/static/icons/apple-icon-180x180.png"
+   },
+   "name": "Universiteit Gent",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ugent.be/"
+  },
+  "ukesf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ukesf.org/favicon/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.ukesf.org/"
   },
   "umassd.edu": {
    "checked_at": "2026-12-19",
