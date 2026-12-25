@@ -29,7 +29,8 @@ def prog(**kw):
          "last_checked_at": "2026-11-12T10:00:00+00:00", "levels": ["undergraduate"],
          "funding": "$100,000 stipend", "funding_amount": 100000, "funding_currency": "USD",
          "duration": "12 months", "location": "Berlin, Germany",
-         "official_evidence": {"status": {"quote": "Applications open", "url": "https://test.org/s"}}}
+         "official_evidence": {"status": {"quote": "Applications open", "url": "https://test.org/s"},
+                               "level": {"quote": "Open to undergraduate students.", "url": "https://test.org/f"}}}
     r.update(kw)
     return lake(r)
 
@@ -122,7 +123,8 @@ class RowShapeTest(unittest.TestCase):
         self.assertEqual(to_standard(prog(lifecycle="closed"))["status"], "open")
 
     def test_programme_multiple_levels_kept(self):
-        s = to_standard(prog(levels=["undergraduate", "graduate", "phd"]))
+        s = to_standard(prog(levels=["undergraduate", "graduate", "phd"],
+                             eligibility="Open to undergraduate, master's and PhD students."))
         self.assertEqual(s["level"], ["undergrad", "grad"])
 
     def test_audience_and_experience_columns(self):
@@ -141,7 +143,8 @@ class RowShapeTest(unittest.TestCase):
     def test_doctorate_statement_keeps_postdoc_level_and_is_ranked_last(self):
         # owner rule 2026-12-20: "must hold a PhD" ranks after student programmes; level=postdoc searches keep it
         quote = "Applicants must hold a PhD in a relevant field."
-        s = to_standard(prog(programme_name="Marine Science Fellowship", eligibility=quote, levels=["phd"]))
+        s = to_standard(prog(programme_name="Marine Science Fellowship", eligibility=quote, levels=["phd"],
+                             official_evidence={}))
         self.assertEqual((s["audience"], s["level"], s["experience_required"]), ("postdoc", ["postdoc"], quote))
         self.assertTrue(audience_rules.ranked_last(s["audience"], s["experience_required"]))
         t = to_standard(prog(programme_name="Postdoctoral Research Fellowship", levels=["postdoctoral"],
@@ -173,7 +176,8 @@ class RowShapeTest(unittest.TestCase):
                              levels=["undergraduate", "postdoc"]))
         self.assertEqual((u["audience"], u["level"]), ("postdoc", ["postdoc"]))
         # a programme for students and postdocs keeps its student levels
-        v = to_standard(prog(programme_name="Q-FARM Postdoc and Student Fellowships", levels=["undergraduate", "postdoc"]))
+        v = to_standard(prog(programme_name="Q-FARM Postdoc and Student Fellowships", levels=["undergraduate", "postdoc"],
+                             eligibility="Open to undergraduate students and postdocs."))
         self.assertEqual(v["audience"], "student")
         self.assertIn("undergrad", v["level"])
         # job levels are untouched

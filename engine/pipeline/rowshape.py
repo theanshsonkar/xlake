@@ -24,7 +24,7 @@ from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
 from core.opportunity_text import numeric_date_order, quote_has_date
 from core.opportunity_text import final_date
-from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, stated_close, work_auth
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, level_proof, lifecycle, logos, org_logo, org_names, roles, serving_quality, stated_close, work_auth
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -344,28 +344,6 @@ def _level_of(values: Any) -> List[str]:
     return [lv for lv in _LEVEL_ORDER if lv in found]
 
 
-# A title that names a PhD-level award: a doctorate being studied for, never a postdoc ("PhD Award", "Junior
-# Research Fellowship"). A title that also says postdoc, post-doctoral or post-PhD is not one.
-_PHD_TITLE = re.compile(r"\b(?:ph\.?\s?d\b|doctoral\b|junior research fellow)", re.I)
-_POSTDOC_TITLE = re.compile(r"\bpost[- ]?(?:docs?\b|doctoral|ph\.?\s?d)", re.I)
-
-
-def _audience_level(level: List[str], kind: Optional[str], title: Optional[str] = None) -> List[str]:
-    """``level`` made to agree with the programme's audience kind (``core.audience``): a school programme
-    carries ``high_school``; a postdoc programme carries ``postdoc`` instead of ``grad`` or ``undergrad`` (a degree
-    word in its text, "a bachelor's and a PhD", names the applicants' past degrees, not their level). A title naming
-    a PhD-level award (``_PHD_TITLE``) is ``grad``, whatever else the page's text mentions."""
-    found = set(level)
-    if _PHD_TITLE.search(title or "") and not _POSTDOC_TITLE.search(title or ""):
-        return [lv for lv in _LEVEL_ORDER if lv in (found - {"postdoc"}) | {"grad"}]
-    if kind == audience_rules.SCHOOL:
-        found.add("high_school")
-    elif kind == audience_rules.POSTDOC:
-        found -= {"grad", "undergrad"}
-        found.add("postdoc")
-    return [lv for lv in _LEVEL_ORDER if lv in found]
-
-
 def audience_fields(row: dict, record_type: Optional[str], title: Optional[str] = None) -> Dict[str, Optional[str]]:
     """``audience`` (the ``core.audience`` kind) and ``experience_required`` (the quoted official experienced-only
     sentence, ``core.audience.experience_statement``, at most TEXT_MAX characters) of a programme or hackathon
@@ -376,6 +354,19 @@ def audience_fields(row: dict, record_type: Optional[str], title: Optional[str] 
     verdict = audience_rules.classify_row(row, title)
     return {"audience": verdict.kind,
             "experience_required": scrub(verdict.experience, TEXT_MAX) if verdict.experience else None}
+
+
+def prove_level(row: dict, record_type: str, title: Optional[str], stored: List[str]) -> Dict[str, Any]:
+    """``level``, ``audience`` and ``experience_required`` of a programme or hackathon row. The level is the one
+    the row's own words prove (``core.level_proof``), and the audience is classified from that level, never from
+    the stored one."""
+    experience = audience_rules.experience_quote(row)
+    # What the row claims: its stored levels, and a school or postdoc audience (itself a claim about level).
+    claimed = set(stored) | level_proof.implied_by(audience_fields(row, record_type, title)["audience"])
+    level = level_proof.judge(row, title, sorted(claimed), experience).levels
+    fields = audience_fields({**row, "levels": [level_proof.STORED[lv] for lv in level]}, record_type, title)
+    fields["audience"] = level_proof.audience_kind(fields["audience"], level)
+    return {"level": level, **fields}
 
 
 _APPLY_EVIDENCE = ("application", "application_url")
@@ -609,7 +600,7 @@ def _applicants(row: dict, record_type: Optional[str]) -> Dict[str, Any]:
 
 def _eligibility(row: dict, level: List[str], record_type: Optional[str] = None) -> Dict[str, Any]:
     other = [scrub(row.get("eligibility"))]
-    if row.get("gender"):
+    if row.get("gender") and level_proof.women_proven(row):
         other.append("Gender: {}".format(scrub(row["gender"], 40)))
     if row.get("citizenship"):
         other.append("Citizenship: {}".format(scrub(row["citizenship"], 60)))
@@ -879,9 +870,8 @@ def to_standard(row: dict) -> Dict[str, Any]:
         # A passed opening on a row that is not open is the last cycle's, history: never served
         # as an opening (the next one is ``expected_opens``, from core.cycles, when known).
         out["opens"] = None
-    out.update(audience_fields(row, t, title))
-    if out["audience"]:
-        out["level"] = _audience_level(out["level"], out["audience"], title)
+    if t in ("programme", "hackathon"):
+        out.update(prove_level(row, t, title, out["level"]))
     out["eligibility"] = _eligibility(row, out["level"], t)
     # The one served status: the stored state read against what the row's dates and words say today.
     today = date.fromisoformat(_today_utc())
