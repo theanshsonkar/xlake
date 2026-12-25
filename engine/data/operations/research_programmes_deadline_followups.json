@@ -232,10 +232,10 @@
  },
  "research-bsip-short-term-training-programme": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-27",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-btaa-srop": {
   "outcome": "not_found",
@@ -245,8 +245,8 @@
  },
  "research-bu-urop": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.bu.edu/urop/get-involved/deadlines/"
  },
@@ -292,8 +292,8 @@
  },
  "research-caltech-surf-sfp": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information"
  },
@@ -831,8 +831,8 @@
  },
  "research-hkust-engineering-summer-camp": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://seng.hkust.edu.hk/academics/research-postgraduate/summer-camp/application-guidelines"
  },
@@ -930,8 +930,8 @@
  },
  "research-hub-biosciences-stanford-edu-prospective-diversity-25ba50": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/the-ssrp-amgen-scholars-program-application/"
  },
@@ -1248,8 +1248,8 @@
  },
  "research-hub-mcb-berkeley-edu-undergrad-summer-947151": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://mcb.berkeley.edu/undergrad/research/research/timeline"
  },
@@ -2132,8 +2132,8 @@
  },
  "research-hub-www-iiitd-ac-in-placement-internships-434899": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "research-hub-www-iisc-ac-in-d37441": {
@@ -2334,10 +2334,10 @@
  },
  "research-hub-www-montana-edu-mbi-reu-f6a741": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-29",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "research-hub-www-mskcc-org-hcp-education-training-medical-students-6cb7b2": {
   "outcome": "found",
@@ -2773,10 +2773,10 @@
  },
  "research-iiser-thiruvananthapuram-summer-visiting-students-programme": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-iist-internship-and-student-visits": {
   "outcome": "fetch_failed",
@@ -3426,10 +3426,10 @@
  },
  "research-michigan-robotics-sure": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-microsoft-research-academic-programs": {
   "outcome": "not_found",
@@ -3904,8 +3904,8 @@
  },
  "research-reu-2348950-psych-wisc-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-19",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://psych.wisc.edu/climate-diversity/nsf-reu-site-psychology-research-experience-program/application-selection/"
  },
@@ -4361,8 +4361,8 @@
  },
  "research-riken-center-for-brain-science-summer-program": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://cbs.riken.jp/en/summer/apply.html"
  },
@@ -4448,8 +4448,8 @@
  },
  "research-simons-summer-research-program": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.stonybrook.edu/simons/apply/index.html"
  },
@@ -4517,8 +4517,8 @@
  },
  "research-stanford-ssrp": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/the-ssrp-amgen-scholars-program-application/"
  },
