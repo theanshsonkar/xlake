@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
 from core.opportunity_text import numeric_date_order, quote_has_date
-from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, work_auth
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, stated_close, work_auth
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -473,10 +473,23 @@ def prove_deadline(row: dict, deadline: Optional[str], url: Optional[str],
     if not deadline:
         return None, None, ""
     day = date.fromisoformat(deadline)
-    item, state = deadline_proof.choose(day, _deadline_items(row, day, url, apply_url), _event_span(row))
+    item, state = deadline_proof.choose(day, _deadline_items(row, day, url, apply_url), _event_span(row),
+                                        date.today())
     if not item:
         return None, None, state
     return deadline, {k: v for k, v in item.items()}, state
+
+
+_STATUS_EVIDENCE = ("programme_status", "status", "deadline", "application", "application_window")
+
+
+def _shows_closed(row: dict, url: Optional[str], proof_quote: Optional[str]) -> bool:
+    """The row's own status quotes say its call has closed (``core.stated_close``)."""
+    ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
+    quotes = [ev[k].get("quote") for k in _STATUS_EVIDENCE if isinstance(ev.get(k), dict)]
+    opened = _dated_opens(row)
+    return stated_close.shows_closed(quotes + [proof_quote], url, date.fromisoformat(_today_utc()),
+                                     date.fromisoformat(opened) if opened else None)
 
 
 def _source_fields_proof(row: dict, url: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -819,9 +832,14 @@ def to_standard(row: dict) -> Dict[str, Any]:
     if out["audience"]:
         out["level"] = _audience_level(out["level"], out["audience"], title)
     out["eligibility"] = _eligibility(row, out["level"], t)
+    # Never called open against the row's own words: with no proven date left, a stated close means not confirmed.
+    closed = (t in ("programme", "hackathon") and out["status"] == lifecycle.OPEN and not out["deadline"]
+              and _shows_closed(row, out["url"], out["proof"].get("quote")))
+    if closed:
+        out["status"] = lifecycle.RECHECK_DUE
     out["last_checked"] = _first(row.get("last_checked_at"), row.get("last_seen"), row.get("checked_at"))
     # The last successful read that found the row (core.lifecycle.last_confirmed) and, on a
     # recheck_due row only, why a recheck is due (lifecycle.RECHECK_REASONS).
     out["last_confirmed"] = lifecycle.last_confirmed(row)
-    out["recheck_reason"] = lifecycle.recheck_reason(row)
+    out["recheck_reason"] = lifecycle.DETAILS_UNCONFIRMED if closed else lifecycle.recheck_reason(row)
     return {k: out[k] for k in FIELDS}

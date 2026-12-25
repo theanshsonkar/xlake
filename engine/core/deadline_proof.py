@@ -7,6 +7,7 @@
   EVENT_DATE     the date is one of the event's own days and the quote states no close
   OTHER_SUBJECT  a date about something else: a term or programme period, results, an opening
   QUESTION       the quote asks instead of stating
+  PAST_CLOSE     the quote says applications have closed and writes no year for this day, which is still ahead
 
 Only PROVEN serves a date. Nothing is guessed and the stored row is not changed: the event keeps its own dates.
 """
@@ -16,10 +17,11 @@ import re
 from datetime import date
 from typing import Iterable, Optional, Tuple
 
+from core import stated_close
 from core.opportunity_text import numeric_date_order, quote_has_date, unbacked_deadline
 
-PROVEN, UNSHOWN, EVENT_DATE, OTHER_SUBJECT, QUESTION = (
-    "proven", "unshown", "event_date", "other_subject", "question")
+PROVEN, UNSHOWN, EVENT_DATE, OTHER_SUBJECT, QUESTION, PAST_CLOSE = (
+    "proven", "unshown", "event_date", "other_subject", "question", "past_close")
 
 # Month words of the languages official pages are read in, by month number (first letters are enough).
 _MONTH_WORDS = (
@@ -119,13 +121,16 @@ def excerpt(day, quote: str, url: Optional[str], limit: int) -> str:
 
 
 def judge(day: date, quote: str, url: Optional[str] = None,
-          event: Optional[Tuple[date, date]] = None) -> str:
-    """The state of one ``quote`` for the served date ``day``; ``event``: the event's own first and last day."""
+          event: Optional[Tuple[date, date]] = None, today: Optional[date] = None) -> str:
+    """The state of one ``quote`` for the served date ``day``; ``event``: the event's own first and last day;
+    ``today``: the day the date is served."""
     quote = quote.strip()
     if not writes(quote, day, url):
         return UNSHOWN
     if quote.endswith("?"):
         return QUESTION
+    if today and day >= today and stated_close.closed_before(day, _own_sentences(quote, day, url) or [quote], quote):
+        return PAST_CLOSE
     closes = _CLOSE_CUE.search(quote)
     if event and event[0] <= day <= event[1] and not closes:
         return EVENT_DATE
@@ -141,16 +146,17 @@ def judge(day: date, quote: str, url: Optional[str] = None,
     return PROVEN
 
 
-def choose(day: date, items: Iterable[dict], event: Optional[Tuple[date, date]] = None) -> Tuple[Optional[dict], str]:
+def choose(day: date, items: Iterable[dict], event: Optional[Tuple[date, date]] = None,
+           today: Optional[date] = None) -> Tuple[Optional[dict], str]:
     """``(item, PROVEN)`` for the first of ``items`` ({"quote", "url"}) that proves ``day``, else
     ``(None, state)`` with the most telling state among them."""
     seen = []
     for item in items:
-        state = judge(day, item["quote"], item.get("url"), event)
+        state = judge(day, item["quote"], item.get("url"), event, today)
         if state == PROVEN:
             return item, state
         seen.append(state)
-    for state in (EVENT_DATE, OTHER_SUBJECT, QUESTION):
+    for state in (PAST_CLOSE, EVENT_DATE, OTHER_SUBJECT, QUESTION):
         if state in seen:
             return None, state
     return None, UNSHOWN
