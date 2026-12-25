@@ -64,32 +64,51 @@ def quote_says_closed(quote: str) -> bool:
 _WILL_OPEN = re.compile(
     r"\b(?:applications?|call|portal|application\s+(?:process|period|window|phase))\b[^.;:]{0,90}?"
     r"\bwill\s+(?:(?:re-?)?open|(?:begin|start)\s+(?:being\s+)?accept\w+)\b", re.I)
+# "Registration opening soon", "applications open soon".
+_OPENS_SOON = re.compile(r"\b(?:applications?|registrations?)\s+(?:(?:is|are|will\s+be)\s+)?open(?:ing|s)?\s+(?:very\s+)?soon\b", re.I)
+# A period with its year, by the month it begins in: "in early 2027", "in Spring 2027", "in March 2027".
+_PERIOD_STARTS = {"early": 1, "mid": 6, "late": 9, "spring": 3, "summer": 6, "autumn": 9, "fall": 9, "winter": 12}
+_PERIOD = re.compile(r"\b(early|mid|late|spring|summer|autumn|fall|winter|" + text_rules.MONTH_PATTERN
+                     + r")\.?(?:\s+of)?[\s-]+(20\d\d)\b", re.I)
+
+
+def _period_ahead(words: str, today: date) -> bool:
+    """A period these words name, with its year, has not begun."""
+    for name, year in _PERIOD.findall(words):
+        month = _PERIOD_STARTS.get(name.lower()) or text_rules._month_number(name)
+        if date(int(year), month, 1) > today:
+            return True
+    return False
+
+
 _DATE_WORDS = re.compile(r"\b(?:soon|shortly|later|spring|summer|autumn|fall|winter|early|mid|late|" + text_rules.MONTH_PATTERN
                          + r")\b|\b20\d\d\b|\d{1,2}[./]\d{1,2}", re.I)
 
 
 def not_yet_open(quotes: Iterable[str], url: Optional[str], today: date) -> Optional[tuple]:
-    """``(day,)`` when the quotes say applications will open: the day they name when it is ahead, else
-    ``None`` (no day: "soon", "in winter", a month). ``None`` alone: no such statement, a named day that has
-    come, a round or other part of the call, or a quote that says applications are open now."""
+    """``(day, later)`` when the quotes say applications will open: the day they name when it is ahead, else
+    ``None`` (no day: "soon", "in winter", a month); ``later``: they name a period of a year that has not begun
+    ("Spring 2027"). ``None`` alone: no such statement, a named day that has come, a round or other part of the
+    call, or a quote that says applications are open now."""
     quotes = [q for q in quotes if q]
     if any(text_rules._open_now(q) or text_rules.states_rolling(q) for q in quotes):
         return None
-    undated = False
+    undated = later = False
     for quote in quotes:
         order = text_rules.numeric_date_order(url, quote)
         for sentence in _sentences(re.sub(r"(?<=\d)\s*[ap]\.\s?m\.", "", quote)):
-            said = _WILL_OPEN.search(sentence)
+            said = _WILL_OPEN.search(sentence) or _OPENS_SOON.search(sentence)
             if not said or _PART.search(sentence) or text_rules._OTHER_ROLE.search(sentence):
                 continue
             tail = sentence[said.end():said.end() + 80]
             days = [d for d in text_rules.parse_dates(tail, None, today, order=order) if d["exact"]]
             if days:
                 if days[0]["start"] > today:
-                    return (days[0]["start"],)
+                    return (days[0]["start"], False)
                 return None  # the day it named has come
-            undated = undated or bool(_DATE_WORDS.search(tail))
-    return (None,) if undated else None
+            undated = undated or bool(_DATE_WORDS.search(tail)) or bool(_OPENS_SOON.search(sentence))
+            later = later or _period_ahead(tail, today)
+    return (None, later) if undated else None
 
 
 _RANGE_LABEL = re.compile(

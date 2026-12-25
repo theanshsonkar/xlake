@@ -615,15 +615,21 @@ _YEAR_SPAN = re.compile(r"\b(20\d{2})\s*[-\u2013\u2014/]\s*(20\d{2}|\d{2})\b(?!\
 FAR_YEAR_AHEAD = 1
 
 
+# "Last modified March 9, 2026", "(c) 2026": when the page was touched, not the year of a date beside it.
+_PAGE_STAMP = re.compile(r"(?:\blast\s+(?:modified|updated|reviewed)\b|\b(?:modified|updated)\s+on\b|\u00a9|\bcopyright\b)[^.;|]{0,30}$", re.I)
+
+
 def _year_near(text: str, position: int, today: Optional[date] = None):
     """The year a page states near ``position`` (the nearest before it, else the nearest
     after it): an int, or (first, last) when that year is part of a two-year span
     ("2026-2027"), which does not pin one year (see ``_span_occurrence``). None when no
     year is near. With ``today`` (the read date), a year more than ``FAR_YEAR_AHEAD``
-    after the read's year is not a candidate."""
+    after the read's year is not a candidate, nor is the year of a recent page stamp (an old
+    stamp still dates the page)."""
     window = text[max(0, position - 320):position + 320]
     years = [m for m in re.finditer(r"\b(20\d{2})\b", window)
-             if today is None or int(m.group(1)) <= today.year + FAR_YEAR_AHEAD]
+             if today is None or int(m.group(1)) <= today.year + FAR_YEAR_AHEAD
+             and not (int(m.group(1)) >= today.year - 1 and _PAGE_STAMP.search(window[max(0, m.start() - 45):m.start()]))]
     if not years:
         return None
     before = [match for match in years if match.start() <= min(320, position)]
