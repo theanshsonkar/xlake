@@ -234,5 +234,33 @@ class Reread(unittest.TestCase):
             self.assertEqual(recheck.level_rereads(self.rows(2, **extra), now), set(), extra)
 
 
+
+class ListItemForms(unittest.TestCase):
+    def read(self, text):
+        return LP.read_page(text)[0]
+
+    def levels_of(self, sentence):
+        return LP.of_sentence(sentence).all
+
+    def test_new_freshman(self):
+        self.assertEqual(self.levels_of("Be an incoming freshman."), {"undergrad"})
+        self.assertNotIn("undergrad", self.levels_of("Open to incoming high school freshmen."))
+
+    def test_class_level_student(self):
+        self.assertEqual(self.levels_of("Candidates must be a junior or senior level student."), {"undergrad"})
+        self.assertEqual(self.levels_of("Must be a sophomore, junior, or senior full-time, including but not limited to business."),
+                         {"undergrad"})
+
+    def test_in_a_graduate_program(self):
+        self.assertIn("grad", self.levels_of("Applicants must be students in a counseling graduate program."))
+        self.assertNotIn("grad", self.levels_of("Students are mentored in the lab."))
+
+    def test_indian_degrees_beside_students(self):
+        self.assertEqual(self.levels_of("Who can apply: Final year students of B.E., M.Tech and MCA."), {"undergrad", "grad"})
+        self.assertEqual(self.levels_of("The course is taught by a B.E. holder."), set())
+
+    def test_item_that_opens_with_the_rule(self):
+        self.assertTrue(self.read("Eligibility criteria are listed. Be an incoming freshman. Apply."))
+
 if __name__ == "__main__":
     unittest.main()
