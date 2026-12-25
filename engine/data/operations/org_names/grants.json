@@ -389,6 +389,21 @@
    "state": "no_name",
    "url": "https://asntech.github.io/"
   },
+  "avmf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.avmf.org/wp-content/uploads/2023/02/AVMF-Logo-Footer.svg"
+   },
+   "name": "AVMF",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.avmf.org/"
+  },
   "awesomefoundation.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1369,6 +1384,21 @@
    "state": "no_name",
    "url": "https://fellowship.mlh.com/"
   },
+  "ffa.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 442,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ffa.org/wp-content/uploads/2023/05/FFA-Emblem.jpg"
+   },
+   "name": "National FFA Organization",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ffa.org/"
+  },
   "fij.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2041,6 +2071,18 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.immunology.org/"
+  },
+  "informs.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "state": "failed"
+   },
+   "name": "INFORMS",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.informs.org/"
   },
   "interledger.org": {
    "checked_at": "2026-12-18",
@@ -2883,6 +2925,21 @@
    "rules": 2,
    "state": "no_name",
    "url": "https://grants.nih.gov/funding/funding-categories/research-training-and-career-development"
+  },
+  "rifoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://rifoundation.org/favicon/favicon.svg"
+   },
+   "name": "RI Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rifoundation.org/"
   },
   "ripe.net": {
    "checked_at": "2026-12-22",
