@@ -36,12 +36,16 @@ class StrongPolicyTest(unittest.TestCase):
         self.assertEqual(row["levels"], ["graduate"])
         self.assertIs(strong_facts.apply(row), row)
 
-    def test_level_from_the_title_or_a_labelled_field(self):
-        self.assertEqual(read("", name="Example Undergraduate Scholarship")["levels"], ["undergraduate"])
-        row = read("<p>Educational Status: Graduate student.</p>")
-        self.assertEqual(row["levels"], ["graduate"])
-        self.assertEqual(rowshape.to_standard(row)["level"], ["grad"])
-        self.assertNotIn("levels", read("<p>Our educational status reports mention graduate students.</p>"))
+    def test_no_level_is_stated(self):
+        for name, body in (("Example Undergraduate Scholarship", ""),
+                           ("Example Scholarship", "<p>Educational Status: Graduate student.</p>")):
+            row = read(body, name=name)
+            self.assertNotIn("levels", row)
+            self.assertFalse(rowshape.to_standard(row)["level"])
+
+    def test_an_amount_keeps_its_period(self):
+        row = read("<p>A stipend for up to three months of €190 per week is paid.</p>")
+        self.assertIn(row["funding"], ("not_stated", "€190 stipend per week"))
 
     def test_amount_from_a_box_or_the_only_amount(self):
         box = read("<p>Award Amount: $2,000.</p><p>Past winners received a $900 award.</p>")
@@ -63,12 +67,23 @@ class StrongPolicyTest(unittest.TestCase):
                "official_evidence": {"eligibility": {"quote": "Be 18.", "basis": "list"}}}
         self.assertEqual(strong_facts.apply(row)["eligibility"], "Be 18.")
 
-    def test_the_pages_list_of_conditions_states_eligibility_and_level(self):
+    def test_the_pages_list_of_conditions_states_eligibility(self):
         row = read("<h3>Eligibility</h3><ul><li>Be a resident of Ohio</li>"
                    "<li>Be enrolled as an undergraduate student</li></ul>" + LOOSE)
         self.assertEqual(row["eligibility"], "Be a resident of Ohio; Be enrolled as an undergraduate student")
-        self.assertEqual(row["levels"], ["undergraduate"])
-        self.assertEqual(rowshape.to_standard(row)["level"], ["undergrad"])
+
+    def test_prizes_by_place_are_not_one_amount(self):
+        row = read("<p>First place receives $25,000, second gets $22,500.</p>"
+                   "<p>Each state winner receives a $2,000 scholarship.</p>")
+        self.assertEqual(row["funding"], "not_stated")
+
+    def test_a_linked_page_and_a_teams_sum_state_nothing(self):
+        row = {"fact_policy": "strong", "official_url": "https://example.org/a", "eligibility": "Be 18.",
+               "official_evidence": {"eligibility": {"quote": "Be 18.", "basis": "list", "url": "https://example.org/b"}}}
+        self.assertEqual(strong_facts.apply(row)["eligibility"], "needs_confirmation")
+        team = read("<p>The first place receives a $30,000 scholarship.</p>"
+                    "<p>$30,000 in tuition scholarships divided amongst team members.</p>")
+        self.assertEqual(team["funding"], "not_stated")
 
     def test_an_unknown_policy_is_an_error(self):
         with self.assertRaises(ValueError):

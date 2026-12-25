@@ -22,7 +22,7 @@ pages that
       records ``core.tech_field.tech_evidence`` (the serving order's rule) as a ranking hint,
   (c) on a university host, are not for the university's own students (``university_programmes.audience`` /
       ``audience_vetoes``, as in the Common Crawl discovery), and
-  (c2) on a hub of donor funds (``one_school_out``), are not only for one named school (``one_school``), and
+  (c2) on a hub of donor funds (``one_school_out``), are not only for one to three named schools (``only_schools``), and
   (d) pass the collectors' title gate (``programme_core.programme_title_ok``: no advice page, job board, past-year
       or malformed name); a name without a programme noun is left out only where the category's name must say
       its kind (``NAME_MUST_SAY_KIND``: open source and community, owner decision 2026-12-17), since elsewhere
@@ -38,6 +38,7 @@ kept, never the page's text.
 from __future__ import annotations
 
 import hashlib
+import html as html_module
 import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlsplit
@@ -45,7 +46,7 @@ from urllib.parse import urlsplit
 from core import award_db as ad
 from core import cc_discovery as cc
 from core import list_leads as ll
-from core import audience, tech_field
+from core import audience, main_content, strong_facts, tech_field
 from core import university_programmes as up
 
 SEED_ORIGIN = "programme_hub"
@@ -76,8 +77,9 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
     every programme URL must match), ``url_skip`` (regex of URLs that are not programmes: reports, directories,
     past programmes), ``university`` (``false`` for a hub on an academic-looking host whose organiser is not a university, such as a
     research agency on ``.edu.sg``: the audience rule for a university's own students is then not applied),
-    ``one_school_out`` (``true`` for a hub of donor funds: an award only for one named high school or university
-    is left out, ``one_school``),
+    ``one_school_out`` (``true`` for a hub of donor funds: an award only for one to three named schools is left
+    out, ``one_school``; a name without a programme noun takes the one the page writes it with, ``named_with_noun``),
+    ``fact_policy`` (``strong``: its awards show only strongly stated facts, ``core.strong_facts``),
     ``region_from_name`` (``false`` when a programme's name names its destination, not its applicants: Fulbright's
     awards for US students in Germany keep the hub's region),
     ``name`` (preference order of ``h1`` / ``title`` / ``link``), ``brand`` (the organiser's
@@ -107,6 +109,7 @@ def validate_registry(data: Any) -> List[Dict[str, Any]]:
             raise ValueError("hub {}: listing.index needs a (?P<url>...) group".format(entry["id"]))
         if not isinstance(entry.get("university", True), bool):
             raise ValueError("hub {}: university must be true or false".format(entry["id"]))
+        strong_facts.policy_of(entry)  # an unknown fact_policy is an error
         if not isinstance(entry.get("one_school_out", False), bool):
             raise ValueError("hub {}: one_school_out must be true or false".format(entry["id"]))
         if not isinstance(entry.get("region_from_name", True), bool):
@@ -154,6 +157,23 @@ def _family_title(html: str, brand: str) -> str:
     return ""
 
 
+_PROGRAMME_NOUN = re.compile(r"\b(?:scholar(?:ship)?s?|funds?|awards?|fellowships?|grants?|prizes?|endowments?|program(?:me)?s?)\b", re.I)
+
+
+def named_with_noun(name: str, html: str) -> str:
+    """A name with no programme noun (often a person's: "Art Piz") as the page writes it with one ("Art Piz Memorial
+    Scholarship"); unchanged when the page never does."""
+    if not name or _PROGRAMME_NOUN.search(name):
+        return name
+    text = html_module.unescape(re.sub(r"<[^>]+>", " ", html or ""))
+    match = re.search(r"(?<!\w)" + r"\s+".join(map(re.escape, name.split())) +
+                      r"(?:\s+(?:Memorial|Family|Legacy))?\s+(?:Scholarship(?:\s+Fund)?|Fund|Award)(?!\w)", text, re.I)
+    if not match:
+        return name
+    words = match.group(0).split()[len(name.split()):]
+    return " ".join([name] + [w[:1].upper() + w[1:] for w in words])
+
+
 def programme_name(html: str, entry: Dict[str, Any], listing_name: str) -> str:
     """The programme's name from its page (``core.award_db.award_name``), with the organiser's ``brand`` put
     before it when the page's own name does not carry it ("CodeSupply" on NLnet's site -> "NLnet: CodeSupply").
@@ -161,6 +181,8 @@ def programme_name(html: str, entry: Dict[str, Any], listing_name: str) -> str:
     brand = (entry.get("brand") or "").strip()
     name = _family_title(html, brand) if (entry.get("name") or ["h1"])[0] == "title" else ""
     name = name or ad.award_name(html, _page_entry(entry), listing_name)
+    if entry.get("one_school_out"):
+        name = named_with_noun(name, html)
     if name and brand and brand.casefold() not in name.casefold():
         name = "{}: {}".format(brand, name)
     return name[:ll.MAX_NAME]
@@ -187,50 +209,61 @@ def programme_verdict(name: str, text: str) -> Tuple[bool, str]:
     return True, "apply"
 
 
-# A donor fund of one school (owner policy): the page's own requirement sentences name exactly one high school or
-# university. Applied only to hubs marked ``one_school_out``.
+# A donor fund of one, two or three schools (owner policy): the page's own requirement sentences name only those.
+# Applied only to hubs marked ``one_school_out``.
+MAX_ONLY_SCHOOLS = 3
 _SCHOOL = re.compile(
-    r"\bUniversity\s+of\s+[A-Z][a-z]+|(?:(?<![\w-])[A-Z][\w.'’-]*[ \t]+){1,5}(?:High[ \t]+[Ss]chool|Academy|University|Community[ \t]+College)\b"
-    r"(?![ \t]+(?:Scholarship|Fund|Award))")
+    r"\bUniversity\s+of\s+[A-Z][a-z]+|(?:(?<![\w-])[A-Z][\w.'’-]*[ \t]+){1,5}(?:High[ \t]+[Ss]chool|Law[ \t]+School|School[ \t]+of[ \t]+Law|Academy|University|College)\b(?!/)"
+    r"(?![ \t]+(?:Scholarship|Fund|Award))"
+    r"|(?:(?<![\w-])[A-Z][\w.'’-]*[ \t]+){1,3}School[ \t]+of[ \t]+(?!Law\b)[A-Z][a-z]+\b"
+    r"|(?:(?<![\w-])[A-Z][\w.'’-]*[ \t]+){1,5}High(?=[ \t]*\(20\d\d\))")  # in a rotation: "Enka High (2028)"
 _REQUIRES = re.compile(
-    r"\bmust\b|(?<!after )\b(?:graduating|current(?:\s+or\s+former)?)\s+(?:[\w-]+\s+){0,3}?(?:seniors?|students?|from)\b|"
-    r"\bpursuing\s+(?:[\w-]+\s+){0,5}?degree\s+at\b|\bgraduates\s+(?:of|from)\b|\bbe\s+a\s+(?:graduating\s+senior|graduate)\b|\b(?:high\s+school|future)\s+graduates\b|"
+    r"\bmust\b|\bapplicants?\s+attend\b|\bexpecting\s+to\b|\bstudents?\s+at\b|(?<!after )\b(?:graduating|current(?:\s+or\s+former)?)\s+(?:[\w-]+\s+){0,3}?(?:seniors?|students?|from)\b|"
+    r"\bpursuing\s+(?:[\w-]+\s+){0,5}?degree\s+at\b|\bgraduates\s+(?:of|from)\b|\bany\s+graduate\s+of\b|\bbe\s+a\s+(?:graduating\s+senior|graduate)\b|\b(?:high\s+school|future)\s+graduates\b|"
     r"\b(?:awarded|available|open)\s+to\b|\b(?:High\s+School|Academy)\s+(?:students|seniors|graduates)\b|"
     r"\b(?:plan(?:ning)?\s+to\s+attend|who\s+will\s+(?:study|attend)|students?\s+attending|enrolled\s+at)\b|"
     r"^\s*20\d\d[\d ,]*:|"  # a rotation by year: "2028, 2031: Griswold High School"
     r"\b(?:majors?|undergraduates?|students?)\b[^.]{0,90}?\bat\s+the\s+University\b|\bto\s+attend\s+the\s+University\b|"
     r"\bthis\s+scholarship\b[^.]{0,60}?\bcontact\b", re.I)
-# The sentence opens the award to other schools or to one of several; a preference named before the school.
+# The sentence opens the award to other schools; a preference named before the school.
 _NOT_ONLY = re.compile(
-    r"\bone\s+of\s+(?:the\s+)?(?:following\s+)?(?:[\w-]+\s+){0,3}?(?:high\s+schools|schools|colleges|universities)\b|"
     r"\b(?:or|and)\s+(?:other|any)\s+(?:[\w-]+\s+){0,3}?(?:schools|universities|colleges)\b|"
     r"\b(?:all|any)\s+[\w\s]{0,30}?(?:high\s+schools|universities|colleges)\b", re.I)
-_PREFERS = re.compile(r"\bprefer|\bpriority\b", re.I)
+# Said before the school: it is only preferred, or one choice of many.
+_PREFERS = re.compile(
+    r"\bprefer|\bpriority\b|\bconsideration\b|\bone\s+of\s+the\s+\d+\b|\bfrom\s+an?\s+(?:[\w-]+\s+){1,3}?institution\b", re.I)
+# "In 1939 he enrolled at ...": a life story, not a requirement.
+_BIOGRAPHY = re.compile(r"(?=.*\b19\d\d\b)(?=.*\b(?:he|she)\b)", re.I | re.S)
 _SCHOOL_KIND = re.compile(
-    r"\b(?:the|university|of|high|school|community|college|academy|senior|junior|central|current|former|graduating|students?|type|any|a|an)\b|"
+    r"\b(?:the|university|of|high|school|academy|senior|junior|central|current|former|graduating|students?|type|any|a|an|"
+    r"college|community|technical|accredited|four|two|year|undergraduate|graduate|this|law)\b|"
     r"[^a-z ]", re.I)
 
 
-def one_school(text: str) -> str:
-    """The one school an award is only for, or "": every requirement sentence of the page that names a high school
-    or university, taken together, names exactly one."""
+def only_schools(text: str) -> List[str]:
+    """The schools an award is only for: every requirement sentence of the page that names a high school, college or
+    university, taken together, names one to ``MAX_ONLY_SCHOOLS``. Empty for none, or for a longer list."""
     named: Dict[str, str] = {}
-    for sentence in re.split(r"\n|(?<=[a-z0-9)])\.\s", text or ""):
-        if not _REQUIRES.search(sentence) or _NOT_ONLY.search(sentence):
+    for sentence in re.split(r"\n|(?<=[a-z0-9)])(?<!\bSt)(?<!\bMt)\.\s", text or ""):
+        if not _REQUIRES.search(sentence) or _NOT_ONLY.search(sentence) or _BIOGRAPHY.match(sentence):
             continue
         for match in _SCHOOL.finditer(sentence):
             before = sentence[:match.start()]
             if re.search(r"\b(?:of|from|at)\s+an?\s+$", before, re.I):
                 continue  # "graduates of a Wyoming High School": any of them
-            if re.search(r"(?<!be a )(?<!senior or )\bgraduate\s+of\s+(?:the\s+)?$", before, re.I):
+            if re.search(r"(?<!be a )(?<!any )(?<!senior or )\bgraduate\s+of\s+(?:the\s+)?$", before, re.I):
                 continue  # a donor's or namesake's own school
             if _PREFERS.search(before):
                 continue
+            if match.group(0).endswith("College") and re.match(r"\s+or\s+University\b", sentence[match.end():]):
+                continue  # "a Kansas College or University": any of them
+            if re.search(r"\bgraduating\s+from\s+$", before, re.I) and re.search(r"\b(?:she|he)\b", before, re.I):
+                continue  # "... she grew up there before graduating from Berea College"
             school = " ".join(match.group(0).split())
             key = " ".join(_SCHOOL_KIND.sub(" ", school.replace("-", " ")).lower().split())
             if key:
                 named.setdefault(key, school)
-    return next(iter(named.values())) if len(named) == 1 else ""
+    return list(named.values()) if len(named) <= MAX_ONLY_SCHOOLS else []
 
 
 # Region words in a programme's name or URL path; else the hub's own region.
@@ -281,7 +314,8 @@ def judge(html: str, entry: Dict[str, Any], listing_name: str) -> Dict[str, Any]
     kind, _quote = up.audience(text, entry["organiser"])
     verdict = {"name": name, "tech": tech, "tech_why": why, "programme": programme, "rule": rule,
                "audience": kind, "rules": RULES_VERSION}
-    if entry.get("one_school_out") and one_school(text):
+    # Read without the site's news cards: a story about a student of one school is no requirement.
+    if entry.get("one_school_out") and only_schools(ad.award_text(main_content.of(html), page_entry, name)):
         verdict["one_school"] = True
     return verdict
 
@@ -345,6 +379,7 @@ def hub_seed(entry: Dict[str, Any], url: str, name: str, category: Optional[str]
         "region_hint": region_of(name, url, entry["region"]) if entry.get("region_from_name", True) else entry["region"],
         "seed_origin": SEED_ORIGIN, "source_kind": "official",
         "discovered_from": "programme_hub:{}".format(entry["id"]),
+        **({strong_facts.FIELD: entry[strong_facts.FIELD]} if entry.get(strong_facts.FIELD) else {}),
     }
 
 

@@ -51,6 +51,7 @@ APPLICANT_DEADLINE_TOKENS = (
     "registration ends", "registrations end", "registration close", "last date to register",
     "register by", "registrations until", "registration until", "apply before", "applications end",
     "applications will close", "applications will be accepted until",
+    "window will close", "window closes", "portal will close", "portal closes",
     # "Applications: Due February 3." (a label, then the due date)
     "applications: due", "application: due",
     # "Submit before 13:00 CET on 8 January 2027"
@@ -215,7 +216,7 @@ def ended_quote(text: str) -> Optional[str]:
 
 
 # The programme's own status line, whole: "This scholarship is closed.", "The call is closed."
-_STATUS_CLOSED = re.compile(r"^(?:this|the)\s+(?:scholarship|fellowship|award|grant|call|competition|program(?:me)?|bursary|prize|round)\s+"
+_STATUS_CLOSED = re.compile(r"^(?:this|the)\s+(?:(?:[A-Z][\w'\u2019-]*|of|for|the|and|&)\s+){0,8}(?:scholarship|fellowship|award|grant|call|competition|program(?:me)?|bursary|prize|round)\s+"
                             r"is\s+(?:now\s+|currently\s+)?closed\s*[.!]?$", re.I)
 
 _GENERIC_CLOSED_PATTERN = re.compile(r"\bnow\s+closed\b", re.I)
@@ -948,12 +949,55 @@ _OPENS_IN_MONTH = re.compile(r"\b(?:call|applications?)\s+will\s+(?:be\s+)?opens
 _BETWEEN_CYCLES = re.compile(r"\b(?:process|program(?:me)?|scholarship)\s+is\s+(?:currently\s+)?(?:in|under)\s+review\W+"
                              r"(?:please\s+)?check\s+back\b", re.I)
 
+# "Applications open in early April and close June 1": every year, no day for the opening.
+_OPENS_MONTH_CLOSES = re.compile(
+    r"\bapplications?\s+opens?\s+in\s+(?:(?:early|mid|late)[\s-]+)?(?P<month>[A-Z][a-z]+)\s+and\s+closes?\s+"
+    r"(?:on\s+|in\s+)?(?P<close>[A-Z][a-z]+\.?\s+\d{1,2})\b", re.I)
+
+
+# "Apply Starting January 15" (a button), "completed online beginning mid-January".
+_STARTING = re.compile(
+    rf"\bapply\s+(?:online\s+)?(?:starting|beginning)\s+(?:on\s+)?(?P<day>(?:{MONTH_PATTERN})\.?\s+\d{{1,2}})\b(?!,?\s*20\d\d)|"
+    rf"\b(?:applications?|apply|submitted|completed)\b[^.;]{{0,40}}?\bbeginning\s+(?:in\s+)?(?:early|mid|late)[\s-]+(?P<month>{MONTH_PATTERN})\b",
+    re.I)
+_STARTS_WITHIN = 180  # days: later than this, the start named is the one of the cycle now open
+
+
+def _starts_later(sentence: str, today: date) -> bool:
+    """A yearly start with no year, less than half a year ahead."""
+    found = _STARTING.search(sentence)
+    if not found:
+        return False
+    if found.group("day"):
+        days = parse_dates(found.group("day"), None, today)
+        start = days[0]["start"].replace(year=today.year) if days else None
+    else:
+        start = date(today.year, _month_number(found.group("month")), 10)  # early, mid or late: about then
+    if start is None:
+        return False
+    if start < today:
+        start = start.replace(year=today.year + 1)
+    return 0 < (start - today).days <= _STARTS_WITHIN
+
+
+def _opens_month_ahead(sentence: str, today: date) -> bool:
+    """A yearly window whose opening month, the one before its next closing day, has not come yet."""
+    found = _OPENS_MONTH_CLOSES.search(sentence)
+    if not found or found.group("month").lower() not in _MONTH_NUM:
+        return False
+    closes = parse_dates(found.group("close"), None, today)
+    if not closes or closes[0]["start"] < today:
+        return False
+    month, close = _MONTH_NUM[found.group("month").lower()], closes[0]["start"]
+    return date(close.year - (month > close.month), month, 1) > today
+
 
 def not_yet_open_statement(text: str, today: date) -> Optional[str]:
     """The sentence that says applications are not open yet (they open in a later month, or the programme is
     under review until it says more), else None."""
     for _, _, sentence in _sentences(text or ""):
-        if _BETWEEN_CYCLES.search(sentence):
+        if _BETWEEN_CYCLES.search(sentence) or _opens_month_ahead(sentence, today) \
+                or _starts_later(sentence, today):
             return _clean_quote(sentence)
         for found in _OPENS_IN_MONTH.finditer(sentence):
             named = parse_dates("1 {} {}".format(found.group("month"), found.group("year")), today.year)
@@ -1192,8 +1236,9 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
 _EARLY_DATE = re.compile(r"\bpriority\b|\bearly[\s-]+(?:bird|admission|decision|deadline|application)\b|\bfull\s+consideration\b", re.I)
 _LAST_DATE = re.compile(
     r"\b(?:final(?:\s+application)?(?:\s+deadline)?|regular(?:\s+(?:application\s+)?deadline)?|"
-    r"(?:stay|remain)s?\s+open\s+(?:until|till)|extended\s+(?:to|until|till))\b"
+    r"(?:stay|remain)s?\s+open\s+(?:until|till)|extended\s+(?:to|until|till)|deadline\s+extended(?=\s*:))\b"
     r"\s*(?:is\b|on\b|:|-|\u2013|\u2014)?\s*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?", re.I)
+_EXTENDED_LABEL = re.compile(r"\bdeadline\s+extended\s*:", re.I)
 _EXTENDED = re.compile(r"\bextended\b", re.I)
 _NOT_THE_APPLICANTS = re.compile(
     r"\b(?:letters?|references?|recommendations?|referees?|transcripts?|decisions?|results?|reports?|offers?|enrol\w*|"
@@ -1297,6 +1342,8 @@ def final_date(text: str, day: date, url: Optional[str] = None, today: Optional[
     for mention in mentions:
         lo = max(0, mention["span"][0] - _REPLACE_REACH)
         near = text[lo:mention["span"][1] + _REPLACE_REACH]
+        if _EXTENDED_LABEL.search(text) and not _EXTENDED_LABEL.search(near):
+            near, lo = text, 0  # a banner about the page's one deadline, far from the timetable it replaces
         if _LABEL_FOLLOWS.match(text[mention["span"][1]:mention["span"][1] + 60]):
             continue  # this date is itself the final one
         early = bool(_EARLY_DATE.search(text[max(0, mention["span"][0] - _ATTACHED):mention["span"][1] + _ATTACHED]))
@@ -1368,6 +1415,7 @@ _OPEN_NOW_PATTERNS = (
     re.compile(r"\bapplications?\s+(?:are\s+|is\s+)?(?:now\s+|currently\s+)?open\b(?!\s+(?:on|in|from|soon|for\s+(?:the\s+)?(?:next|upcoming)))", re.I),
     re.compile(r"\b(?:now|currently)\s+(?:accepting|taking)\s+applications?\b", re.I),
     re.compile(r"\bcall\s+for\s+applications?\s+(?:is\s+)?(?:now\s+)?open\b", re.I),
+    re.compile(r"\bapplications?\s+for\s+(?:the\s+)?[^.;:,]{1,60}?\s+(?:is|are)\s+now\s+open\b", re.I),
     re.compile(r"\bapply\s+now\s+for\b", re.I),
     re.compile(r"\bapplication\s+(?:portal|window)\s+is\s+(?:now\s+|currently\s+)?open\b(?!\s+(?:on|in|from|soon))", re.I),
     re.compile(r"\bapplication\s+period\s*:\s*open\b(?!\s+(?:on|in|from|soon))", re.I),
@@ -1391,6 +1439,8 @@ def _open_now(text: str) -> bool:
 
 def classify_status(text: str, windows: List[Dict], today: date, formal_programme: bool, application_url: Optional[str]) -> str:
     status = _status_of(text, windows, today, formal_programme, application_url)
+    if status == "non_actionable" and any(_starts_later(s, today) for _, _, s in _sentences(text or "")):
+        return "opening_soon"
     return "opening_soon" if status == "open" and not_yet_open_statement(text, today) else status
 
 

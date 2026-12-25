@@ -35,6 +35,14 @@ class MarkupTests(unittest.TestCase):
         self.assertEqual(text, "Employees or children of employees of Seabury Retirement Community; "
                                "Residents of the 29-town Greater Hartford region")
 
+    def test_each_sentence_of_an_item_and_no_invitation(self):
+        text = _read("<h3>Eligibility</h3>" + _ul(
+            "Active society member in good standing. Not a member? Join today!", "U.S.-based",
+            "Must have secured a summer internship before applying. Grantees will be required to sign an agreement.",
+            "The review committee may consider financial need in its evaluations"))
+        self.assertEqual(text, "Active society member in good standing; U.S.-based; "
+                               "Must have secured a summer internship before applying")
+
     def test_a_label_and_line_break_then_prose(self):
         text = _read("<p><strong>Requirements<br /> </strong>Applicant is someone who embodies a sense of humor "
                      "and strength of character through their writing. Two scholarships are awarded: one award is "

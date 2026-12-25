@@ -177,10 +177,10 @@ _PROCESS = re.compile(
     r"click|portal|will\s+be\s+(?:notified|announced|awarded|paid|selected|evaluated|disbursed|"
     r"required|judged|given\s+preference)|recipients?\s+(?:will|must|may|are\s+required)|upon\s+selection|"
     r"(?:number|amount)\s+of|limit\s+of|entry\s+may|entries|word\s+count|words|plagiari\w+|"
-    r"links?\s+below|can\s+be\s+found|listed\s+below|additional\s+(?:criteria|information)|see\s+(?:the|our)|"
+    r"links?\s+below|information\s+below|can\s+be\s+found|listed\s+below|additional\s+(?:criteria|information)|see\s+(?:the|our)|"
     r"applications?\s+(?:is|are|will|period|open|close)\w*)\b|^\W*to\s+apply\b|^\s*\$|@", re.I)
 _PREFERENCE = re.compile(r"^\W*(?:(?:strong\s+)?(?:preference|priority|ideally|special\s+consideration)\b|"
-                         r"while\s+not\s+required\b)|\bis\s+not\s+required\b[^.]*\bpreference\b", re.I)
+                         r"while\s+not\s+required\b)|\b(?:may|will)\s+(?:also\s+)?consider\b|\bis\s+not\s+required\b[^.]*\bpreference\b", re.I)
 # Who is shut out for having won it before or for working for the funder: true, but it decides for almost nobody.
 _MINOR = re.compile(r"\b(?:previous|past|former)\s+(?:[\w-]+\s+)?(?:recipients?|winners?)\b|"
                     r"\b(?:staff|board|trustees|directors|committee)\b[^.]*\b(?:not\s+eligible|ineligible)\b|"
@@ -207,7 +207,7 @@ _STRONG = re.compile(
     r"members?(?:hip)?|citizen\w*|residen(?:t|ts|cy)|resid(?:e|es|ing)|living\s+in|domicile\w*|county|"
     r"women|woman|female|male|girls|boys|hispanic|latin[oax]\w*|black|african[- ]american|indigenous|"
     r"native\s+american|asian|veterans?|military|international|first[- ]generation|disabilit\w+|lgbt\w*|"
-    r"refugees?|daca|eligible\s+to\s+work|authori[sz]ed\s+to\s+work|work\s+authori[sz]ation)\b|\bfollowing\s+(?:[\w-]+\s+){0,2}(?:schools|colleges|universities)\b", re.I)
+    r"refugees?|daca|u\.?s\.?[- ]based|eligible\s+to\s+work|authori[sz]ed\s+to\s+work|work\s+authori[sz]ation)\b|\bfollowing\s+(?:[\w-]+\s+){0,2}(?:schools|colleges|universities)\b", re.I)
 _NAMED_SCHOOL = re.compile(
     r"\b(?:[A-Z][\w.'’-]*\s+){1,5}(?:High\s+School|High\s+school|Academy|University|College)\b|"
     r"\bUniversity\s+of\s+[A-Z]")
@@ -239,7 +239,8 @@ def _rank(item: str) -> int:
 def _is_condition(item: str) -> bool:
     # A date or a paper named in passing ("(seniors graduating before the deadline are ineligible)") is no step.
     bare = _PARENTHESIS.sub(" ", item)
-    return (1 < len(item.split()) <= _MAX_ITEM_WORDS and not item.endswith(("?", ":"))
+    return (len(item.split()) <= _MAX_ITEM_WORDS and (len(item.split()) > 1 or _rank(item) == 0)
+            and not item.endswith(("?", ":", "!"))
             and not (_DOCUMENT.search(bare) or _PROCESS.search(bare) or _PREFERENCE.search(item)
                      or (_QUALITY.search(item) and not _MEASURABLE.search(item)) or fact_quotes._not_a_rule(item)
                      or fact_quotes.not_an_entry_rule(item)))
@@ -288,7 +289,8 @@ def _section(blocks: List[_Block], start: int) -> Optional[List[str]]:
             return None
         # Sentences before the list that set a condition of their own stand with the items.
         units = [s for text in intro for s in _sentences(text) if _CONDITION.search(s)]
-        units += [b.text for b in listed]
+        # One item may hold a condition and then its fine print: each sentence stands on its own.
+        units += [s for b in listed for s in _sentences(b.text)]
     else:
         units = [s for b in body for s in _sentences(b.text)
                  if _CONDITION.search(s) or _rank(s) == 0]

@@ -3,32 +3,37 @@
 ``full`` (the default) keeps every fact read. ``strong`` is for single pages of unknown layout: a loose sentence
 states nothing there, so only strongly stated facts are kept. Name, organiser, link, dates and status stay.
 
-* level: the programme's own title names it, or a labelled field or the page's own list of conditions does;
+* level: never. A title ("Graduate Student Scholarship" that also takes seniors) or one line of a list names one
+  group of several too often; the conditions kept under eligibility say it in the page's own words;
 * amount: a labelled box, or the only money amount the page's award sentences state;
 * eligibility: the page's own list of conditions or a labelled field;
+* amount and eligibility come from the programme's own page, not from a page it links to;
 * other facts about who may apply are read from loose sentences, so none is kept.
 
-Each kept fact says where it came from in its evidence, ``official_evidence[fact]["basis"]``: ``title``, ``field``
-or ``list`` (level), ``box`` or ``only`` (funding), ``list`` or ``field`` (eligibility, set by its reader). A fact
-without one of these is dropped, so the rule holds wherever a stored row is read again.
+Each kept fact says where it came from in its evidence, ``official_evidence[fact]["basis"]``: ``box`` or ``only``
+(funding), ``list`` or ``field`` (eligibility, set by its reader). A fact without one of these is dropped, so the
+rule holds wherever a stored row is read again.
 """
 from __future__ import annotations
 
 import re
 from typing import Any, Dict, Optional
 
-from core import fact_quotes, level_proof
+from core import fact_quotes
 
 FULL, STRONG = "full", "strong"
 LIST = "list"  # the page's own list of entry conditions (core.eligibility_list)
 POLICIES = (FULL, STRONG)
 FIELD = "fact_policy"
 
-BASES = {"level": ("title", "field", LIST), "funding": ("box", "only"), "eligibility": (LIST, "field")}
+BASES = {"level": (), "funding": ("box", "only"), "eligibility": (LIST, "field")}
 _LOOSE_EVIDENCE = ("applicants", "gender", "international_eligibility")
 _LOOSE_FIELDS = ("gender", "age_limit", "underrepresented", "intl_eligible", "covers", "requirements")
 _FUNDING_FIELDS = ("funding_amount", "funding_amount_usd", "funding_amount_max", "funding_currency", "funding_period")
-_AWARD_WORD = re.compile(r"\b(?:awards?|scholarships?|fellowships?|stipends?|grants?|prizes?|bursar(?:y|ies))\b", re.I)
+_AWARD_WORD = re.compile(r"\b(?:awards?|scholarships?|fellowships?|stipends?|grants?|prizes?|bursar(?:y|ies)|"
+                         r"(?:first|second|third|1st|2nd|3rd)[\s-]+place|winners?|recipients?|finalists?)\b", re.I)
+# "€190,- per week": an amount shown without its period says too little.
+_PER_PERIOD = re.compile(r"\b(?:per|a|each)\s+(?:day|week|month)\b|\b(?:daily|weekly|monthly)\b", re.I)
 
 
 def policy_of(source: Dict[str, Any]) -> str:
@@ -53,20 +58,16 @@ def _only_amount(page: str, funding: str) -> Optional[str]:
             stated.update(found)
             sentences.append(sentence.strip())
     shown = {re.sub(r"\D", "", m.group(0)) for m in fact_quotes._AMOUNT.finditer(funding)}
-    if len(stated) != 1 or shown != stated or fact_quotes.not_an_award(sentences[0]):
+    if len(stated) != 1 or shown != stated or any(fact_quotes.not_an_award(s) for s in sentences):
+        return None
+    if any(_PER_PERIOD.search(s) for s in sentences) and not _PER_PERIOD.search(funding):
         return None
     return sentences[0]
 
 
 def _tag(record: Dict, evidence: Dict, page: str) -> None:
-    """Say which level and amount the page states strongly, from the page's own text."""
-    name, url = record.get("programme_name"), record.get("official_url")
-    proven, quote, basis = level_proof.title_levels(name), name, "title"
-    if not proven:
-        (proven, quote), basis = level_proof.field_levels(page), "field"
-    if proven:
-        record["levels"] = proven
-        evidence["level"] = {"quote": quote, "url": url, "basis": basis}
+    """Say which amount the page states strongly, from the page's own text."""
+    url = record.get("official_url")
     funding = str(record.get("funding") or "")
     box = fact_quotes.labelled_award(page)
     quoted = str((evidence.get("funding") or {}).get("quote") or "")
@@ -78,6 +79,11 @@ def _tag(record: Dict, evidence: Dict, page: str) -> None:
             evidence["funding"] = {"quote": sentence, "url": url, "basis": "only"}
 
 
+def _strongly_stated(item: Dict[str, Any], bases: tuple, page_url: Optional[str]) -> bool:
+    own_page = not item.get("url") or not page_url or str(item["url"]).rstrip("/") == str(page_url).rstrip("/")
+    return item.get("basis") in bases and own_page
+
+
 def apply(record: Dict[str, Any], page: Optional[str] = None, policy: Optional[str] = None) -> Dict[str, Any]:
     """The record as its ``fact_policy`` shows it (``policy``: the seed's, where the record is first built, with
     the text of the ``page`` it was read from). A ``full`` record is returned as it is."""
@@ -87,7 +93,8 @@ def apply(record: Dict[str, Any], page: Optional[str] = None, policy: Optional[s
     evidence = dict(out.get("official_evidence") or {})
     if page is not None:
         _tag(out, evidence, page)
-    kept = {fact: (evidence.get(fact) or {}).get("basis") in bases for fact, bases in BASES.items()}
+    kept = {fact: _strongly_stated(evidence.get(fact) or {}, bases, out.get("official_url"))
+            for fact, bases in BASES.items()}
     if not kept["level"]:
         out.pop("levels", None)
     if not kept["funding"]:
