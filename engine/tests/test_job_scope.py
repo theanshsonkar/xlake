@@ -47,7 +47,8 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(on.new_rows_per_day, 40000)
 
     def test_missing_file_is_off_and_bad_values_fail(self):
-        self.assertEqual(job_scope.load("/nonexistent.json"), job_scope.OFF)
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(job_scope.load(os.path.join(folder, "missing.json")), job_scope.OFF)
         for bad in ({"levels": ["entry"]}, {"levels": "senior"}, {"new_rows_per_day": -1}, {"new_rows_per_day": "5"},
                     {"families": ["sales"]}, {"families": []}, {"families": "security"}):
             with self.assertRaises(job_scope.ConfigError, msg=bad):

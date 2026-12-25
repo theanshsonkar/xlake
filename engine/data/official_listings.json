@@ -184,5 +184,155 @@
    "(Welfare Based Scheme)"
   ],
   "date_order": "dmy"
+ },
+ {
+  "listing_id": "haryana-har-chhatravratti",
+  "category": "scholarship",
+  "official_url": "https://harchhatravratti.highereduhry.ac.in/",
+  "organiser": "Department of Higher Education, Haryana",
+  "region_hint": "India",
+  "check_cadence": "daily",
+  "id_prefix": "scholarship-haryana",
+  "min_rows": 10,
+  "max_drop": 0.5,
+  "note": "Har-Chhatravratti: one table per directorate. Live read 2026-12-25: 14 schemes, 14 with dates.",
+  "row": {
+   "tag": "tr",
+   "within": {
+    "tag": "table"
+   }
+  },
+  "group": {
+   "tag": "div",
+   "class": [
+    "card"
+   ],
+   "label": {
+    "tag": "div",
+    "class": [
+     "card-header"
+    ]
+   }
+  },
+  "organiser_suffix": ", Haryana",
+  "fields": {
+   "name": {
+    "tag": "td",
+    "nth": 2
+   },
+   "organiser": {
+    "from": "group_label"
+   },
+   "deadline": {
+    "label": [
+     "Open till",
+     "Closed on"
+    ],
+    "colon": "optional"
+   },
+   "guidelines": {
+    "first_link": true
+   }
+  },
+  "date_order": "dmy"
+ },
+ {
+  "listing_id": "vidyadhan-programmes",
+  "category": "scholarship",
+  "official_url": "https://www.vidyadhan.org/apply",
+  "organiser": "Sarojini Damodaran Foundation",
+  "organiser_quote": "Sarojini Damodaran Foundation",
+  "organiser_url": "https://www.vidyadhan.org/apply",
+  "region_hint": "India",
+  "check_cadence": "daily",
+  "id_prefix": "scholarship-vidyadhan",
+  "min_rows": 15,
+  "max_drop": 0.5,
+  "note": "Vidyadhan: one heading and block per state programme. Live read 2026-12-25: 25 programmes, 1 with a date, 24 stated closed.",
+  "row": {
+   "tag": "h3",
+   "through_next": true
+  },
+  "fields": {
+   "name": {
+    "tag": "h3"
+   },
+   "deadline": {
+    "label": [
+     "Application last date"
+    ],
+    "date_first": true
+   },
+   "closed": {
+    "text": [
+     "The Last date for applications for this program for the current year is over"
+    ]
+   }
+  },
+  "name_drop_suffixes": [
+   "Click here for details",
+   "- Program Closed",
+   "( अधिक जानकारी के लिए यहाँ क्लिक करें )"
+  ],
+  "name_drop_pattern": "\\s*(?:for\\s+|-\\s*)?20\\d\\d",
+  "name_prefix": "Vidyadhan Scholarship: "
+ },
+ {
+  "listing_id": "mahadbt-schemes",
+  "category": "scholarship",
+  "official_url": "https://mahadbt.maharashtra.gov.in/",
+  "organiser": "Government of Maharashtra",
+  "region_hint": "India",
+  "check_cadence": "daily",
+  "id_prefix": "scholarship-mahadbt",
+  "min_rows": 35,
+  "max_drop": 0.5,
+  "note": "MahaDBT scheme menu: one tab per department. No dates are read: scheme pages state none. Live read 2026-12-25: 55 schemes.",
+  "row": {
+   "tag": "li",
+   "within": {
+    "tag": "div",
+    "class": [
+     "list"
+    ]
+   }
+  },
+  "group": {
+   "tag": "div",
+   "class": [
+    "list"
+   ],
+   "tabs": {
+    "tag": "div",
+    "class": [
+     "parentVerticalTab"
+    ]
+   },
+   "labels": {
+    "tag": "ul",
+    "class": [
+     "resp-tabs-list"
+    ]
+   }
+  },
+  "organiser_suffix": ", Government of Maharashtra",
+  "label_names": {
+   "Mahatma Phule Krishi Vidyapeeth, Rahuri": "Maharashtra Council of Agriculture Education and Research (MCAER)"
+  },
+  "application_portal": {
+   "url": "https://mahadbt2.maharashtra.gov.in/",
+   "quote": "Fresh and renewal applications for the Academic Year 2026-27 will be accepted only through the MahaDBT 2.0 Portal."
+  },
+  "fields": {
+   "name": {
+    "tag": "a"
+   },
+   "organiser": {
+    "from": "group_label"
+   },
+   "scheme_link": {
+    "first_link": true
+   }
+  }
  }
 ]

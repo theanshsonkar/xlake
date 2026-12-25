@@ -8,7 +8,7 @@ transitions only via ``core/lifecycle``.
 
 Truth rules:
   - A row's facts come only from its own block: name, organiser, the dates its labels
-    state (never inferred) and the links it carries. Evidence quotes are verbatim row text
+    state (never inferred), a stated "applications are over" and the links it carries. Evidence quotes are verbatim row text
     (at most 300 characters) with the listing URL.
   - ``official_url`` is the scheme's own page when the row links one on the listing's host
     or an ``official_hosts`` host (never an aggregator), else the listing URL. The
@@ -160,6 +160,10 @@ def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, c
             evidence["funding"] = ev(amount)
     if row.get("guidelines_url"):
         record["guidelines_url"] = row["guidelines_url"]
+    if row.get("application_portal"):
+        stated = row["application_portal"]
+        record["application_url"] = stated["url"]
+        evidence["application_url"] = {"quote": stated["quote"], "url": stated["quote_url"]}
     if row.get("opens"):
         record["opening_date"] = row["opens"]
         record["opens_quote_dated"] = programme_id not in core.opening_date_holds()
@@ -176,6 +180,10 @@ def row_record(spec: Dict, row: Dict, programme_id: str, checked_at: datetime, c
         evidence["programme_status"] = evidence["deadline"] = ev(row["deadline_quote"])
         window = {"basis": "applicant_deadline"}
         state = lifecycle.OPEN
+    elif row.get("closed_quote"):
+        record["programme_status"] = "closed"
+        evidence["programme_status"] = ev(row["closed_quote"])
+        state = lifecycle.CLOSED
     else:
         # The row states no application deadline: listed (the listing read found it), never
         # live, until a read shows one.
@@ -290,6 +298,26 @@ def _observation(spec: Dict, checked: str, read: ListingRead) -> Dict:
             "reason": read.reason or read.outcome, "rows": read.rows}
 
 
+def stated_portal(spec: Dict, rows: List[Dict], fetch: Callable) -> Optional[Dict]:
+    """Where applications go when that is another site than the listing (``application_portal``: url, quote).
+
+    The first row's own page must still say so in the quoted words and name the address; a page that no longer
+    does, or cannot be read, gives no application link (never a guessed one)."""
+    portal = spec.get("application_portal")
+    page = next((u for u in (official_link(spec, r.get("scheme_url")) for r in rows) if u), None)
+    if not (portal and page):
+        return None
+    try:
+        html = fetch(page)
+    except Exception:  # noqa: BLE001 - an unread page states nothing
+        return None
+    html = html[0] if isinstance(html, tuple) else html
+    text = listing_reader.page_text(html or "")
+    if portal["quote"] not in text or urlsplit(portal["url"]).hostname not in text:
+        return None
+    return {"url": portal["url"], "quote": portal["quote"], "quote_url": page}
+
+
 def read_listings(specs: Iterable[Dict], config, fetch: Callable, checked_at: datetime,
                   lake_rows: List[Dict]) -> ListingRun:
     """Read each due listing once. Never raises: a failure is a failed read."""
@@ -316,6 +344,8 @@ def read_listings(specs: Iterable[Dict], config, fetch: Callable, checked_at: da
             if ok:
                 read.outcome = "ok"
                 read.ids = programme_ids(spec, rows)
+                portal = stated_portal(spec, rows, fetch)
+                rows = [dict(row, application_portal=portal) for row in rows] if portal else rows
                 for row, pid in zip(rows, read.ids):
                     record = row_record(spec, row, pid, checked_at, config)
                     key = lifecycle.infer(record, checked_at.date())

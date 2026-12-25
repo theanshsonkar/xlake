@@ -7,26 +7,44 @@ rows with declarative rules only, never per-site code:
 ``row``     which element is one scheme block: ``{"tag", "class": [...], "innermost", "within"}``.
             ``class`` lists class tokens the element must all carry; ``innermost`` keeps
             only blocks that contain no other matching block; ``within`` (a tag/class rule)
-            keeps only blocks inside such an element (one table of a page).
+            keeps only blocks inside such an element (one table of a page);
+            ``through_next`` is for a scheme that starts at a heading: the block is the
+            element and its following siblings, up to the next one that matches.
 ``group``   optional enclosing element whose label names the organiser of the rows in it
             (an accordion per ministry): ``{"tag", "class", "label": {"tag", "class"}}``.
+            For tabs, where the labels sit apart from the panels, ``{"tag", "class", "tabs":
+            {"tag", "class"}, "labels": {"tag", "class"}}``: inside each ``tabs`` element the
+            n-th child of ``labels`` names the n-th panel. Unequal counts, or a row with no
+            label, give no row.
 ``fields``  per field, one rule:
-            element rule  ``{"tag", "class"}``: text of the first matching element in the row;
+            element rule  ``{"tag", "class"}``: text of the first matching element in the row
+                          (``"nth": 2`` the second, for a table cell);
             label rule    ``{"label": ["Open till", ...]}``: the date right after
                           "<label> :" in the row text (no date is ever inferred);
+                          ``"colon": "optional"`` also reads "<label> <date>";
+                          ``"date_first": true`` reads "<date> : <label>" instead;
             date element  ``{"tag", "class", "label_before": "Deadline"}``: the first matching
                           element's text when it is exactly one full date; the quote is
                           "<label_before> <date>" when the row text says so, else the date;
             anchor rule   ``{"anchor_text": ["Specifications"], "skip_href_suffix": [...]}``:
                           href of the first link whose text is one of these (``{"first_link": true}``:
                           the row's first link);
-            group label   ``{"from": "group_label"}``.
+            group label   ``{"from": "group_label"}``;
+            closed rule   ``{"text": ["..."]}``: the row says in these words that applications
+                          are over (closed without a date; a current deadline wins).
             Fields: ``name`` (required), ``organiser``, ``deadline``, ``opens``,
-            ``scheme_link``, ``guidelines``, ``amount`` (element rule: the award amount as stated).
+            ``scheme_link``, ``guidelines``, ``amount`` (element rule: the award amount as stated),
+            ``closed``.
 ``pagination``          a list spread over pages: ``{"page_url": "/?page={n}", "count_regex": ...}``;
                         the first page is ``official_url``, the page count is the largest number the
                         regex finds on it (``page_urls``), capped by the spec's ``max_pages``.
 ``name_drop_suffixes``  literal suffixes removed from names ("(Merit Based Scheme)").
+``name_drop_pattern``   a regex removed from the end of names, after the suffixes (a cycle year).
+``name_prefix``         put before a name that does not say whose programme it is ("Goa 11th Program");
+                        a name that already starts with the prefix's first word is left as it is.
+``label_names``         {group label: the body the scheme's own page names}, where a menu files schemes under another.
+``application_portal``  where to apply when that is another site (``official_listings.stated_portal``).
+``organiser_suffix``    appended to a group label that names only the department.
 ``date_order``          "dmy" reads 01/06/2026 as 1 June (dashes are already day-first).
 
 ``judge_read`` is the one rule for a failed read: too few rows (``min_rows``, never 0)
@@ -36,6 +54,7 @@ from __future__ import annotations
 
 import re
 from html.parser import HTMLParser
+from itertools import islice
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urljoin, urlsplit
 
@@ -43,7 +62,7 @@ from core.opportunity_text import parse_dates
 
 QUOTE_MAX = 300
 DEFAULT_MAX_DROP = 0.5
-FIELD_NAMES = ("name", "organiser", "deadline", "opens", "scheme_link", "guidelines", "amount")
+FIELD_NAMES = ("name", "organiser", "deadline", "opens", "scheme_link", "guidelines", "amount", "closed")
 _SKIP_TEXT = frozenset(("script", "style", "noscript", "template", "head", "svg"))
 _VOID = frozenset(("area", "base", "br", "col", "embed", "hr", "img", "input", "link",
                    "meta", "param", "source", "track", "wbr"))
@@ -131,7 +150,22 @@ def _matches(node: Node, rule: Dict) -> bool:
 
 
 def _first(node: Node, rule: Dict) -> Optional[Node]:
-    return next((n for n in node.walk() if _matches(n, rule)), None)
+    """The first element matching ``rule`` (the ``nth`` one when the rule says so)."""
+    found = (n for n in node.walk() if _matches(n, rule))
+    return next(islice(found, int(rule.get("nth") or 1) - 1, None), None)
+
+
+def _through_next(node: Node, rule: Dict) -> Node:
+    """``node`` and its following siblings up to the next match, as one block."""
+    siblings = node.parent.children
+    start = next(i for i, child in enumerate(siblings) if child is node)
+    block = Node("#block", {}, node.parent)
+    block.children.append(node)
+    for child in siblings[start + 1:]:
+        if isinstance(child, Node) and _matches(child, rule):
+            break
+        block.children.append(child)
+    return block
 
 
 def _clean(text: str) -> str:
@@ -149,14 +183,21 @@ def _drop_suffixes(name: str, suffixes) -> str:
     return name
 
 
-def _label_date(text: str, labels, today=None, date_order: str = "") -> Tuple[Optional[str], Optional[str]]:
-    """(ISO date, verbatim quote) for the first "<label> : <date>" in ``text``."""
-    for label in labels or ():
+def _label_date(text: str, rule: Dict, today=None, date_order: str = "") -> Tuple[Optional[str], Optional[str]]:
+    """(ISO date, verbatim quote) for the first "<label> : <date>" in ``text`` (or
+    "<date> : <label>" for a ``date_first`` rule)."""
+    colon = r"\s*:?\s*" if rule.get("colon") == "optional" else r"\s*:\s*"
+    for label in rule.get("label") or ():
         words = [re.escape(w) for w in _clean(label).split()]
         if not words:
             continue
-        pattern = re.compile(r"\b" + r"\s+".join(words) + r"\s*:\s*", re.I)
-        for match in pattern.finditer(text):
+        pattern = r"\b" + r"\s+".join(words)
+        if rule.get("date_first"):
+            found = _date_before(text, pattern, today, date_order)
+            if found[0]:
+                return found
+            continue
+        for match in re.finditer(pattern + colon, text, re.I):
             tail = text[match.end():match.end() + 40]
             probe = tail.replace("/", "-") if date_order == "dmy" else tail
             dates = parse_dates(probe, today=today)
@@ -164,6 +205,17 @@ def _label_date(text: str, labels, today=None, date_order: str = "") -> Tuple[Op
                 continue
             end = match.end() + dates[0]["span"][1]
             return dates[0]["end"].isoformat(), _clean(text[match.start():end])
+    return None, None
+
+
+def _date_before(text: str, label: str, today=None, date_order: str = "") -> Tuple[Optional[str], Optional[str]]:
+    for match in re.finditer(r"\s*:\s*" + label, text, re.I):
+        offset = max(0, match.start() - 40)
+        head = text[offset:match.start()]
+        probe = head.replace("/", "-") if date_order == "dmy" else head
+        dates = parse_dates(probe, today=today)
+        if dates and dates[-1]["span"][1] == len(probe) and dates[-1].get("exact"):
+            return dates[-1]["end"].isoformat(), _clean(text[offset + dates[-1]["span"][0]:match.end()])
     return None, None
 
 
@@ -223,6 +275,31 @@ def _group_label(row: Node, group: Optional[Dict]) -> Optional[str]:
     return _clean(label.text()) if label is not None else None
 
 
+def _tab_labels(root: Node, group: Dict) -> Dict[int, str]:
+    """{id(panel): label} for tab groups: the n-th label names the n-th panel."""
+    found: Dict[int, str] = {}
+    for tabs in (n for n in root.walk() if _matches(n, group["tabs"])):
+        holder = _first(tabs, group["labels"])
+        labels = [c for c in holder.children if isinstance(c, Node)] if holder is not None else []
+        panels = [n for n in tabs.walk() if _matches(n, group)]
+        if len(labels) == len(panels):
+            found.update({id(p): _clean(label.text()) for p, label in zip(panels, labels)})
+    return found
+
+
+def _closed_quote(text: str, rule: Dict) -> Optional[str]:
+    for phrase in rule.get("text") or ():
+        match = re.search(r"\s+".join(re.escape(w) for w in _clean(phrase).split()), text, re.I)
+        if match:
+            return match.group(0)
+    return None
+
+
+def page_text(html: str) -> str:
+    """The visible text of a page, in one line."""
+    return _clean(parse_tree(html).text())
+
+
 def parse_listing(html: str, spec: Dict, today=None) -> List[Dict]:
     """Rows of one listing page by ``spec``'s rules. Each row: name, organiser,
     deadline (+ deadline_quote), opens (+ opens_quote), scheme_url, guidelines_url and
@@ -232,19 +309,38 @@ def parse_listing(html: str, spec: Dict, today=None) -> List[Dict]:
     blocks = [n for n in root.walk() if _matches(n, row_rule) and _inside(n, row_rule.get("within"))]
     if row_rule.get("innermost"):
         blocks = [b for b in blocks if not any(_matches(n, row_rule) for n in b.walk())]
+    if row_rule.get("through_next"):
+        blocks = [_through_next(b, row_rule) for b in blocks]
+    group = spec.get("group") or {}
+    tab_labels = _tab_labels(root, group) if group.get("tabs") else None
     base = spec.get("official_url") or ""
     rows = []
     for block in blocks:
         name_node = _first(block, fields.get("name") or {"tag": "h6"})
         raw_name = _clean(name_node.text()) if name_node is not None else ""
         name = _drop_suffixes(raw_name, spec.get("name_drop_suffixes"))
+        if spec.get("name_drop_pattern"):
+            name = re.sub("(?:{})$".format(spec["name_drop_pattern"]), "", name).rstrip(" -–:")
         if not name:
             continue
+        prefix = spec.get("name_prefix") or ""
+        if prefix and not name.lower().startswith(prefix.split()[0].lower()):
+            name = prefix + name
         text = block.text()
         row = {"name": name, "name_quote": raw_name, "text": text[:QUOTE_MAX]}
         org_rule = fields.get("organiser") or {}
         if org_rule.get("from") == "group_label":
-            row["organiser"] = _group_label(block, spec.get("group"))
+            if tab_labels is None:
+                label = _group_label(block, group)
+            else:
+                node = block
+                while node is not None and id(node) not in tab_labels:
+                    node = node.parent
+                label = tab_labels[id(node)] if node is not None else None
+                if not label:
+                    continue
+            label = (spec.get("label_names") or {}).get(label, label)
+            row["organiser"] = label + spec.get("organiser_suffix", "") if label else None
         elif org_rule.get("tag"):
             node = _first(block, org_rule)
             row["organiser"] = _clean(node.text()) if node is not None else None
@@ -253,11 +349,13 @@ def parse_listing(html: str, spec: Dict, today=None) -> List[Dict]:
             if rule.get("tag"):
                 value, quote = _element_date(block, text, rule, today, spec.get("date_order", ""))
             else:
-                value, quote = _label_date(text, rule.get("label"), today, spec.get("date_order", ""))
+                value, quote = _label_date(text, rule, today, spec.get("date_order", ""))
             row[field], row[field + "_quote"] = value, quote
         if fields.get("amount"):
             node = _first(block, fields["amount"])
             row["amount"] = _clean(node.text())[:80] if node is not None else None
+        if fields.get("closed"):
+            row["closed_quote"] = _closed_quote(text, fields["closed"])
         for field, key in (("scheme_link", "scheme_url"), ("guidelines", "guidelines_url")):
             rule = fields.get(field)
             row[key] = _anchor(block, rule, base) if rule else None
