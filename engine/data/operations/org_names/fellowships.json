@@ -8691,9 +8691,9 @@
    "url": "https://snapresearchfs.splashthat.com/"
   },
   "socfell.fas.harvard.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://socfell.fas.harvard.edu/"
   },
@@ -9650,9 +9650,9 @@
    "url": "https://vanier.gc.ca/"
   },
   "vectorinstitute.ai": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://vectorinstitute.ai/"
   },
