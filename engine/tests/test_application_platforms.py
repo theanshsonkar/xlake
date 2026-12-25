@@ -99,7 +99,7 @@ class PlatformHostTest(unittest.TestCase):
         self.assertIsNone(A.withheld_reason({"official_url": "/relative/page"}))  # not a platform link
         self.assertTrue(A.platform_only({"official_url": JMU[1]}))
         self.assertFalse(A.aggregator_only({"official_url": JMU[1]}))
-        self.assertEqual(A.RULE_WITHHELD_REASONS, ("aggregator_only", "platform_only"))
+        self.assertEqual(A.RULE_WITHHELD_REASONS, ("aggregator_only", "platform_only", "source_terms"))
         self.assertEqual(sync_d1.RULE_REASONS, A.RULE_WITHHELD_REASONS)
 
     def test_official_first(self):

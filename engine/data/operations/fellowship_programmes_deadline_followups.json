@@ -253,8 +253,8 @@
  },
  "fellowship-chevening": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "fellowship-chevening-fellowships": {
@@ -790,10 +790,10 @@
  },
  "fellowship-in-google-women-engineers-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowship-in-nlsiu-research-fellowships": {
   "outcome": "not_found",
@@ -1370,8 +1370,8 @@
  },
  "fellowship-reagan-fascell-democracy-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "http://www.ned.org/fellowships/reagan-fascell-democracy-fellows-program/applying-for-a-fellowship/"
  },
@@ -1588,25 +1588,25 @@
   "method": 2
  },
  "fellowship-ssrc-apdd-doctoral-research": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-25",
+  "outcome": "blocked",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-29",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-ssrc-apdd-individual-research": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-25",
+  "outcome": "blocked",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-29",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-ssrc-dissertation-fellowships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowship-stanford-graduate-fellowship": {
   "outcome": "found",
@@ -1617,8 +1617,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
@@ -1705,8 +1705,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://intelligent-earth.ox.ac.uk/how-apply"
  },
@@ -1774,10 +1774,10 @@
  },
  "fellowship-university-of-michigan-robotics-graduate-fellowships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowship-university-of-sydney-dr-john-yu-fellowship": {
   "outcome": "not_found",
@@ -1992,8 +1992,8 @@
  },
  "fellowships-bench-www-schweitzerfellowship-org-34829a": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://schweitzerfellowship.org/files/asf-arizona-chapter-brochure.pdf"
  },
@@ -2005,8 +2005,8 @@
  },
  "fellowships-bench-www-siebelscholars-com-e8788e": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "fellowships-bench-www-sylff-org-ebfb35": {
@@ -2072,8 +2072,8 @@
  },
  "fellowships-find-cc-nih-gov-fee3db": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "fellowships-find-chemistry-utah-edu-66fe22": {
