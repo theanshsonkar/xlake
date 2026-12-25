@@ -290,11 +290,22 @@ def _split_unverified(rec: Dict, row: Dict) -> Dict:
     return rec
 
 
-def _with_audience(rec: Dict, row: Dict) -> Dict:
+def _with_audience(rec: Dict, row: Dict, as_json: bool = False) -> Dict:
     """The audience columns (2026-12-19) of a stored record: set on programme and hackathon rows, null otherwise.
-    Appended last, as ``to_standard`` and ``export_d1.COLUMNS`` list them."""
+    Appended last, as ``to_standard`` and ``export_d1.COLUMNS`` list them. A programme or hackathon ``level`` is
+    the one its words prove (``core.level_proof``): these fixtures' stored levels have none."""
     from pipeline import rowshape
-    rec.update(rowshape.audience_fields(row, ps.record_type(row), rec.get("title")))
+    record_type = ps.record_type(row)
+    if record_type not in ("programme", "hackathon"):
+        rec.update(rowshape.audience_fields(row, record_type, rec.get("title")))
+        return rec
+    fields = rowshape.prove_level(row, record_type, rec.get("title"), rowshape._level_of(row.get("levels")))
+    level = fields.pop("level")
+    elig = json.loads(rec["eligibility"]) if as_json else rec["eligibility"]
+    elig["level"] = level
+    rec["level"] = export_d1._json(level) if as_json else level
+    rec["eligibility"] = export_d1._json(elig) if as_json else elig
+    rec.update(fields)
     return rec
 
 
@@ -342,7 +353,7 @@ def upgrade_golden(golden: Dict) -> Dict:
                                                                tech=_fixture_tech(rec), scope=None, pay=None,
                                                                company_tags=None),
                                                           by_id[rec["id"]]),
-                                        by_id[rec["id"]])
+                                        by_id[rec["id"]], as_json=True)
             _with_proven_deadline(records[i], "d1")
     g["d1_route"] = json.dumps(routed, sort_keys=True, default=str)
     report = json.loads(g["d1_report"])

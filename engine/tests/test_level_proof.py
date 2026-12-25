@@ -128,6 +128,13 @@ class Audience(unittest.TestCase):
         record["official_evidence"]["gender"]["quote"] = "Applicants must be women."
         self.assertTrue(LP.women_proven(record))
 
+    def test_the_served_row_carries_the_proven_level(self):
+        record = {"record_type": "programme", "category": "research", "programme_name": "Example Program",
+                  "programme_id": "x", "levels": ["high school"], "official_url": "https://example.org/p",
+                  "eligibility": "Applicants must be citizens."}
+        served = rowshape.to_standard(record)
+        self.assertEqual((served["level"], served["audience"]), ([], audience.UNKNOWN))
+
 
 class Reader(unittest.TestCase):
     """The reader keeps the sentence that proves the level (``read_page``)."""
