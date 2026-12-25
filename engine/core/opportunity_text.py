@@ -909,6 +909,59 @@ def _stated_year_wins(windows: List[Dict]) -> List[Dict]:
 _GROUP_DEADLINE = re.compile(r"\bdeadlines?\s*:[\s.]*for\s+(?:students|applicants)\b", re.I)
 
 
+# The application's window as the page labels it, in two parts or two times a year.
+_A_DAY = r"(?:[A-Z][a-z]{2,8}\.?\s+\d{1,2}(?:,?\s+20\d\d)?|\d{1,2}\s+[A-Z][a-z]{2,8}(?:\s+20\d\d)?)"
+_AT_TIME = r"(?:\d{1,2}:\d{2}\s*(?:[A-Z]{2,4})?,?\s*)?"
+# "Application Period: ... From: 13:00 JST, October 1, 2026. To: 13:00 JST, October 31, 2026"
+_FROM_TO_FIELDS = re.compile(r"\bapplication\s+period\s*:[^:]{0,150}?\bFrom\s*:\s*" + _AT_TIME + "(?P<a>" + _A_DAY
+                             + r")[.\s]*\bTo\s*:\s*" + _AT_TIME + "(?P<b>" + _A_DAY + ")", re.I)
+# "Application Windows: April 1 - June 30 and October 1 - December 31"
+_TWO_WINDOWS = re.compile(r"\bapplication\s+(?:windows|periods)\s*:\s*(?P<a>" + _A_DAY + r")\s*[-\u2013\u2014]\s*(?P<b>"
+                          + _A_DAY + r")\s+(?:and|&)\s+(?P<c>" + _A_DAY + r")\s*[-\u2013\u2014]\s*(?P<d>" + _A_DAY + ")", re.I)
+
+
+def _labelled_window(text: str, today: date) -> Optional[Dict]:
+    """The one window the page's own application field states: "From: A To: B", or of two windows a year the
+    one today is in, else the next; None without such a field."""
+    def day(value: str) -> Optional[date]:
+        found = parse_dates(value, today.year)
+        return found[0]["start"] if found else None
+
+    spans, found = [], _FROM_TO_FIELDS.search(text)
+    if found:
+        spans = [(day(found.group("a")), day(found.group("b")), found.group("b"))]
+    else:
+        found = _TWO_WINDOWS.search(text)
+        if found:
+            spans = [(day(found.group(a)), day(found.group(b)), found.group(b)) for a, b in (("a", "b"), ("c", "d"))]
+    spans = sorted((s for s in spans if s[0] and s[1] and s[0] <= s[1]), key=lambda s: s[1])
+    if not spans:
+        return None
+    start, end, written = next((s for s in spans if s[1] >= today), spans[-1])
+    return {"start": start, "end": end, "quote": _clean_quote(found.group(0)), "date_quote": written, "exact": True,
+            "token": "application period", "deadline_cue": True, "opening_paired": True, "basis": "applicant_deadline"}
+
+
+# "The call will be open in January 2027"; "The 2027 process is in review, check back in late January".
+_OPENS_IN_MONTH = re.compile(r"\b(?:call|applications?)\s+will\s+(?:be\s+)?opens?\s+in\s+(?P<month>[A-Z][a-z]+)\s+"
+                             r"(?P<year>20\d\d)\b", re.I)
+_BETWEEN_CYCLES = re.compile(r"\b(?:process|program(?:me)?|scholarship)\s+is\s+(?:currently\s+)?(?:in|under)\s+review\W+"
+                             r"(?:please\s+)?check\s+back\b", re.I)
+
+
+def not_yet_open_statement(text: str, today: date) -> Optional[str]:
+    """The sentence that says applications are not open yet (they open in a later month, or the programme is
+    under review until it says more), else None."""
+    for _, _, sentence in _sentences(text or ""):
+        if _BETWEEN_CYCLES.search(sentence):
+            return _clean_quote(sentence)
+        for found in _OPENS_IN_MONTH.finditer(sentence):
+            named = parse_dates("1 {} {}".format(found.group("month"), found.group("year")), today.year)
+            if named and named[0]["start"] > today:
+                return _clean_quote(sentence)
+    return None
+
+
 def detect_applicant_windows(text: str, today: Optional[date] = None,
                              page_year: Optional[int] = None, order: str = MONTH_FIRST) -> List[Dict]:
     """Find dated applicant windows while rejecting organizer/mentor dates.
@@ -927,6 +980,9 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
         return []
     if ended_quote(text):
         return []
+    labelled = _labelled_window(text or "", today or date.today())
+    if labelled:
+        return [labelled]
     candidates: List[Dict] = []
     normalized = _ABBREV_DOT.sub(r"\1", text.replace("\xa0", " "))
     if order == ORDER_UNKNOWN:
@@ -1334,6 +1390,11 @@ def _open_now(text: str) -> bool:
     return any(_open_now_sentence(sentence) for _, _, sentence in _sentences(text))
 
 def classify_status(text: str, windows: List[Dict], today: date, formal_programme: bool, application_url: Optional[str]) -> str:
+    status = _status_of(text, windows, today, formal_programme, application_url)
+    return "opening_soon" if status == "open" and not_yet_open_statement(text, today) else status
+
+
+def _status_of(text: str, windows: List[Dict], today: date, formal_programme: bool, application_url: Optional[str]) -> str:
     """Classify a page without making vague dates actionable."""
     if ended_quote(text):
         return "closed"  # before the rolling rule: an old "accepted on a rolling basis" may still stand on the page

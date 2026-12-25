@@ -302,11 +302,13 @@ _AWARD_NOUN = re.compile(r"\b(?:scholarship|fellowship|bursary|studentship|grant
 def _owned(blocks: List[_Block], start: int, name: object, org: object) -> Optional[bool]:
     """True: the nearest heading above that names an award is this programme's; False: another's; None:
     no heading above names an award."""
-    own = set(page_subject.name_words(name)) - set(name_match.tokens(org))
+    whole = set(page_subject.name_words(name))
+    # "SPE Foundation Scholarships" by the SPE Foundation: a name made of the organiser's words is told by all of them.
+    own = whole - set(name_match.tokens(org))
     for block in reversed(blocks[:start]):
         if block.level and _AWARD_NOUN.search(block.text) and not _opens(block):
             words = set(name_match.tokens(block.text))
-            if own and own & words:
+            if own & words or (whole and not own and whole <= words):
                 return True
             return False if page_subject.name_words(block.text) else None
     return None

@@ -1638,6 +1638,8 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
     levels, level_quote = from_list if from_list is not None else level_proof.read_page(text, name, html, org)
     if levels:
         out["levels"], out["_level_quote"] = levels, level_quote
+        if from_list is not None:
+            out["_level_list"] = True
     remote_match = _REMOTE_PROGRAMME.search(text)
     remote = bool(remote_match)
     # The region is never read from site chrome: a menu listing "SWE Around the World: Africa, Europe,

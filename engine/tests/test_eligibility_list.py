@@ -22,6 +22,10 @@ def _read(body, name="Sample Scholarship Fund"):
 
 
 class MarkupTests(unittest.TestCase):
+    def test_a_programme_named_after_its_organiser_owns_its_list(self):
+        self.assertEqual(_read("<h3>Eligibility</h3>" + _ul("Be a resident of Ohio", "Be enrolled full-time"),
+                               "Sample Foundation Scholarships"), "Be a resident of Ohio; Be enrolled full-time")
+
     def test_a_bold_label_over_a_list_keeps_the_deciding_item(self):
         text = _read('<div><strong>Number of Awards:</strong> 1-3</div><strong>Selection Criteria:</strong>'
                      '<ul class="selection-criteria">'
@@ -115,7 +119,7 @@ class CollectorTests(unittest.TestCase):
         self.assertIn(facts["_level_quote"], facts["eligibility"])
         record = {"official_evidence": {}, "eligibility": "needs_confirmation"}
         pc._merge_hop_facts(record, facts, url)
-        self.assertEqual(record["official_evidence"]["eligibility"], {"quote": facts["eligibility"], "url": url})
+        self.assertEqual(record["official_evidence"]["eligibility"], {"quote": facts["eligibility"], "url": url, "basis": "list"})
         for part in facts["eligibility"].split("; "):
             self.assertIn(part, text)
 

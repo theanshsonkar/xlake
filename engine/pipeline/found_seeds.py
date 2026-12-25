@@ -21,7 +21,7 @@ from collections import Counter
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 from urllib.parse import urlsplit
 
-from core import aggregators, list_leads, no_read
+from core import aggregators, list_leads, no_read, strong_facts
 
 SEED_ORIGIN = "research_found"
 STEMS = ("scholarships", "fellowships", "research", "grants", "internship_programmes", "startup_founder", "community",
@@ -47,6 +47,7 @@ def seed_of(entry: Dict[str, Any], category: str, taken: Set[Any]) -> Tuple[Opti
         "source_id": key, "programme_id": key, "programme_name": name, "organizer": organiser, "official_url": url,
         "allowed_path_hints": [parts.path.strip("/")], "check_cadence": "monthly",
         "region_hint": str(entry.get("region") or "Global"), "seed_origin": SEED_ORIGIN, "source_kind": "official",
+        strong_facts.FIELD: strong_facts.STRONG,  # a single page of unknown layout
     }, ""
 
 

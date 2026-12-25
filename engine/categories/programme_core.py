@@ -22,7 +22,7 @@ from urllib.parse import urljoin, urlparse
 
 from core import aggregators, audience, bot_challenge
 from core import deadline_followup as followup
-from core import cycles, date_source, evidence_page, fact_owner, fact_quotes, lifecycle, main_content, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
+from core import cycles, date_source, evidence_page, fact_owner, fact_quotes, lifecycle, main_content, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards, strong_facts
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -30,7 +30,7 @@ from core import applicant_countries, apply_label, listed_page, read_state, seed
 from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.award_db import is_missing_page
-from core.opportunity_text import stated_closed
+from core.opportunity_text import not_yet_open_statement, stated_closed
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     current_cycle,
     deadlines_of_different_items,
@@ -114,7 +114,7 @@ REQUIRED_SEED_FIELDS = (
 # Optional generated-seed fields that reach the collector (region_hint fills a row's region;
 # seed_origin records which generator wrote the seed, alternate_for the benchmark primary URL an alternate replaces,
 # scope who may apply in terms of institutions: ``core.audience.SCOPES``, absent = open).
-PASSTHROUGH_SEED_FIELDS = ("region_hint", "seed_origin", "alternate_for", "scope")
+PASSTHROUGH_SEED_FIELDS = ("region_hint", "seed_origin", "alternate_for", "scope", strong_facts.FIELD)
 
 
 def _finder_seeds_kept(stem: str, seeds: list, taken_urls: set) -> list:
@@ -211,6 +211,7 @@ def load_generated_seeds(stem: str) -> tuple:
             value["dead_strikes"] = int(seed["dead_strikes"])
         if seed.get("tech_ok") is True:
             value["tech_ok"] = True
+        strong_facts.policy_of(seed)  # an unknown fact_policy is an invalid seed
         for field in PASSTHROUGH_SEED_FIELDS:
             if isinstance(seed.get(field), str) and seed[field]:
                 value[field] = seed[field]
@@ -850,7 +851,9 @@ def _base(seed: Dict, checked: str, evidence: Dict, config: ProgrammeConfig) -> 
 def _eligibility_evidence(facts: Dict, quote: str, url: str) -> Dict:
     """The quote behind an eligibility. A list of conditions (``core.eligibility_list``) is kept as it is: its
     "; "-joined parts are each the page's words, already judged."""
-    return {"quote": quote, "url": url} if facts.get("_eligibility_list") else _evidence(quote, url)
+    if facts.get("_eligibility_list"):
+        return {"quote": quote, "url": url, "basis": strong_facts.LIST}
+    return _evidence(quote, url)
 
 
 def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
@@ -876,6 +879,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
             evidence["funding"] = _evidence(quote, url)
     if enriched.get("levels") and enriched.get("_level_quote"):
         evidence["level"] = {"quote": enriched["_level_quote"], "url": url}  # already judged (core.levels)
+        if enriched.get("_level_list"):
+            evidence["level"]["basis"] = strong_facts.LIST
     if enriched.get("gender") and enriched.get("_gender_quote") and _evidence(enriched["_gender_quote"], url):
         evidence["gender"] = _evidence(enriched["_gender_quote"], url)
     if enriched.get("application_cost"):
@@ -1037,6 +1042,8 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     """Run the same extraction and actionability pipeline for every seed; a record keeps the
     page's own statement that the programme comes round again (``core.cycles``)."""
     record, observation = _read_programme(seed, html, checked_at, final_url, config=config)
+    if record is not None and strong_facts.is_strong(seed):
+        record = strong_facts.apply(record, _text(main_content.of(html))[0], seed[strong_facts.FIELD])
     if record is not None and config.next_cycle:
         quote = detect_recurrence(_text(main_content.of(html))[0])
         if quote and opening_is_this_programmes(quote, seed):
@@ -1278,6 +1285,10 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
     record = _base(seed, checked, evidence, config)
     record["application_url"] = resolved_apply
     record["programme_status"] = status
+    not_open = not_yet_open_statement(text, today) if status == "opening_soon" else None
+    if not_open:
+        # The page's own "not yet": kept as the status quote, so the served status reads it again.
+        evidence["programme_status"] = {"quote": not_open, "url": seed["official_url"]}
     if window:
         record["opening_date"] = window["start"].isoformat()
         record["deadline"] = window["end"].isoformat() if window["end"] != window["start"] else None
@@ -3320,7 +3331,9 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
         parsed = parse_dates(quote or "", None)
         if parsed and not row.get("deadline"):
             row["deadline"] = parsed[-1]["end"].isoformat()
-    merged = jobs + list(programme_rows.values())
+    # A row kept from an earlier read takes its source's fact_policy too.
+    policies = {r.get("programme_id"): r.get(strong_facts.FIELD) for r in records}
+    merged = jobs + [strong_facts.apply(row, policy=policies.get(key)) for key, row in programme_rows.items()]
     _atomic_json(lake_path, merged)
     prior = _load_json(observations_path, [])
     _atomic_json(observations_path, prior + observed)
@@ -3704,6 +3717,8 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                         # read of the seed page writes it; the serving gate compares it to the name.
                         # None (no title or h1) replaces an older record on merge.
                         record[page_subject.FIELD] = page_subject.capture(html, final_url, seed.get("official_url"))
+                        # Again after the sub-pages' facts: a strong-policy row takes only strongly stated ones.
+                        record = strong_facts.apply(record, policy=seed.get(strong_facts.FIELD))
                     if record is None and observation.get("state") == "non_actionable" \
                             and listed_page.thin_page(_text(html or "")[0]):
                         # Too little text to judge, even after its links (a page that loads by

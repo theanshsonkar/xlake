@@ -133,6 +133,42 @@ def student_types(page: str) -> Optional[Tuple[Set[str], str]]:
     return (set().union(*proven) if all(proven) else set()), found.group(0)
 
 
+# A labelled field whose value is who studies: the label stands directly before it. "Eligibility:" only when
+# the value begins with the level.
+_LEVEL_FIELD = re.compile(
+    r"(?:^|[.\n]\s*)(?P<label>(?:educational\s+status|education\s+level|year\s+in\s+school|class\s+level)\s*:|"
+    r"eligibility\s*:(?=\s*(?:(?:current|currently|enrolled)\s+)*(?:under|post)?(?:graduate|doctoral|ph\.?d|postdoc|"
+    r"high[- ]school|master)))\s*(?P<value>[^.\n]{3,200})", re.I)
+
+
+def field_levels(page: str) -> Tuple[List[str], Optional[str]]:
+    """``(levels, quote)`` of the page's labelled level fields ("Type of Student", "Level of study:",
+    "Educational Status:"), in the stored vocabulary; fields that disagree name none."""
+    text = fact_quotes.normalise(page)
+    found = {}
+    types = student_types(text)
+    if types is not None:
+        found[tuple(STORED[lv] for lv in _ordered(types[0]))] = types[1]
+    boxed, box_quote = levels.boxed(text)
+    if boxed:
+        found[tuple(boxed)] = box_quote
+    for field in _LEVEL_FIELD.finditer(text):
+        proven = of_sentence(field.group("value")).all
+        found.setdefault(tuple(STORED[lv] for lv in _ordered(proven)), field.group(0).lstrip(". \n"))
+    if len(found) != 1:
+        return [], None
+    named_levels, quote = next(iter(found.items()))
+    return (list(named_levels), quote) if named_levels else ([], None)
+
+
+def title_levels(name: object) -> List[str]:
+    """The levels a programme's own title states for all its applicants, in the stored vocabulary."""
+    proven = of_title(name)
+    if not proven or proven == {"early_career"} or _AND_STUDENTS.search(str(name)):
+        return []
+    return [STORED[lv] for lv in _ordered(proven)]
+
+
 # "Graduates must be enrolled in 6 semester hours": students now, not people who finished a degree.
 _GRADUATES_ENROLLED = re.compile(r"^\W*graduates?\s+must\s+be\s+enrolled\s+in\s+(?:at\s+least\s+)?\d+\s+"
                                  r"(?:(?:semester|credit|quarter)\s+)?(?:hours?|credits?)\b", _I)
@@ -281,6 +317,19 @@ def judge(row: Dict[str, Any], title: object = None, claimed: Optional[List[str]
     """The served levels of one row. ``claimed``: the stored levels in the served vocabulary;
     ``experience``: the row's official experienced-only sentence (``core.audience``)."""
     names = [n for n in (title, row.get("programme_name")) if n]
+    if row.get("fact_policy") == "strong":
+        # core.strong_facts: the title, or the labelled field kept as the level's quote; never a loose sentence. A list's item is read as under its heading.
+        for name in names:
+            if title_levels(name):
+                return Judgement(TITLE, _ordered(of_title(name)), str(name))
+        field = (row.get("official_evidence") or {}).get("level") or {}
+        quoted, stated = str(field.get("quote") or ""), []
+        if field.get("basis") == "field":
+            stated = field_levels(quoted)[0]
+        elif field.get("basis") == "list" and quoted:
+            stated = (read_listed([quoted]) or ([], None))[0]
+        served = _ordered({_SERVED[lv] for lv in stated if lv in _SERVED})
+        return Judgement(QUOTE, served, field.get("quote")) if served else Judgement(NONE, [], None)
     named: Set[str] = set()
     for name in names:
         named |= of_title(name)
