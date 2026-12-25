@@ -14,6 +14,21 @@
    "state": "no_name",
    "url": "https://4euplus.eu/4EU-1.html"
   },
+  "4spe.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://4spe.org/apple-touch-icon.png": "http_404",
+     "https://4spe.org/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://4spe.org/"
+  },
   "a-star.edu.sg": {
    "fail_count": 2,
    "last_attempt": "2026-12-19",
@@ -35,6 +50,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://a2ascholarships.iccr.gov.in/"
+  },
+  "aacnnursing.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 315,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.aacnnursing.org/Portals/_default/skins/aacn-theme/img/AACN-Logo.jpg"
+   },
+   "name": "AACN",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.aacnnursing.org/"
   },
   "aaja.org": {
    "checked_at": "2026-12-19",
@@ -157,6 +187,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://aces.umd.edu/"
+  },
+  "acfe.com": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.acfe.com/apple-touch-icon.png"
+   },
+   "name": "Association of Certified Fraud Examiners",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.acfe.com/"
   },
   "achieveatlanta.org": {
    "checked_at": "2026-12-19",
@@ -511,6 +556,36 @@
    "state": "named",
    "url": "https://www.agrifoodmaster.eu/index.html"
   },
+  "ahlafoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 170,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.ahlafoundation.org/wp-content/uploads/2026/10/logo-main.png"
+   },
+   "name": "AHLA Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ahlafoundation.org/"
+  },
+  "ahrinet.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.ahrinet.org/themes/custom/ahri/favicon.ico"
+   },
+   "name": "AHRI",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ahrinet.org/"
+  },
   "ahu.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -846,6 +921,21 @@
    "state": "named",
    "url": "https://www.ans.org/"
   },
+  "aopa.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 112,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://aopa.org/-/media/Images/AOPA-Main/AOPA-Special-Use-Logo_Wings-Only.png?h=22&iar=0&w=112&hash=621EA0995F83A5CFCE32103196C46772"
+   },
+   "name": "Aircraft Owners and Pilots Association",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://aopa.org/"
+  },
   "apiascholars.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1120,6 +1210,20 @@
    "state": "no_name",
    "url": "https://australiaawardsindia.org/"
   },
+  "automotivescholarships.com": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 340,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://automotivescholarships.com/wp-content/uploads/2020/07/aasc_logo.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://automotivescholarships.com/"
+  },
   "avicenna-studienwerk.de": {
    "checked_at": "2026-12-21",
    "logo": {
@@ -1134,6 +1238,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://www.avicenna-studienwerk.de/"
+  },
+  "avmf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.avmf.org/wp-content/uploads/2023/02/AVMF-Logo-Footer.svg"
+   },
+   "name": "AVMF",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.avmf.org/"
   },
   "avs.org": {
    "checked_at": "2026-12-19",
@@ -1225,6 +1344,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.uni-regensburg.de/bayhost"
+  },
+  "beaweb.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://beaweb.org/wp/wp-content/uploads/2015/07/flake.jpg"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://beaweb.org/"
   },
   "beineckescholarship.org": {
    "checked_at": "2026-12-20",
@@ -1851,6 +1984,23 @@
    "state": "no_name",
    "url": "https://www.churchillscholarship.org/"
   },
+  "cicf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "rejected": {
+     "https://www.cicf.org/": "type"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cicf.org/wp-content/uploads/2025/07/cropped-CICF-Favicon-180x180.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.cicf.org/"
+  },
   "cics.umass.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1971,6 +2121,21 @@
    "state": "named",
    "url": "https://www.cmu.edu/"
   },
+  "cnycf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://cnycf.org/apple-touch-icon.png": "http_404",
+     "https://cnycf.org/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://cnycf.org/"
+  },
   "coasthazar.eu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2037,6 +2202,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.collegefortn.org/"
+  },
+  "communityfoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://communityfoundation.org/wp-content/uploads/2020/03/community-foundation-logo-2020.svg"
+   },
+   "name": "Community Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://communityfoundation.org/"
   },
   "comp.nus.edu.sg": {
    "checked_at": "2026-12-19",
@@ -2835,6 +3015,24 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.discover.com/"
+  },
+  "doe.sd.gov": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 144,
+    "rejected": {
+     "https://doe.sd.gov/ico/apple-touch-icon-57-precomposed.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://doe.sd.gov/ico/apple-touch-icon-144-precomposed.png"
+   },
+   "name": "SD Department of Education",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://doe.sd.gov/"
   },
   "dowstem.us": {
    "checked_at": "2026-12-19",
@@ -4564,6 +4762,20 @@
    "state": "named",
    "url": "https://www.gatescambridge.org/"
   },
+  "gcsaa.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 325,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://gcsaa.org/style/gcsaa/assets/logo.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://gcsaa.org/"
+  },
   "geeksforgeeks.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4913,6 +5125,21 @@
    "state": "named",
    "url": "https://grainger.illinois.edu/"
   },
+  "greaterhartfordgives.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 718,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://greaterhartfordgives.org/wp-content/uploads/2025/12/Slide23.png"
+   },
+   "name": "Greater Hartford Gives Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://greaterhartfordgives.org/"
+  },
   "greatmindsinstem.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -5035,6 +5262,24 @@
    "state": "named",
    "url": "https://harrisburg.psu.edu/"
   },
+  "hawaiicommunityfoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 625,
+    "rejected": {
+     "https://www.hawaiicommunityfoundation.org/view.image?id=7215": "small_36"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.hawaiicommunityfoundation.org/image/css-images/2025-HCF-Logo-RGB-square.jpg"
+   },
+   "name": "Hawaii Community Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hawaiicommunityfoundation.org/"
+  },
   "hea.ie": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -5095,6 +5340,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.hedenielsensfond.dk/"
+  },
+  "highered.ohio.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-26",
+   "state": "fetch_failed",
+   "url": "https://highered.ohio.gov/home/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_Q3MXA2dnQ0MPZzdDQ0C3cJM_M0NXSy9nA31C7IdFQFrUrLd/"
   },
   "highered.texas.gov": {
    "checked_at": "2026-12-22",
@@ -5641,6 +5893,21 @@
    "state": "no_name",
    "url": "https://www.in.gov/"
   },
+  "indiastudies.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 400,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.indiastudies.org/wp-content/uploads/2024/03/AIIS-logo-blue-transp-400.png"
+   },
+   "name": "American Institute of Indian Studies",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.indiastudies.org/"
+  },
   "indonesie.campusfrance.org": {
    "checked_at": "2026-12-23",
    "logo": {
@@ -5669,6 +5936,18 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.infectious-diseases-one-health.eu/"
+  },
+  "informs.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "state": "failed"
+   },
+   "name": "INFORMS",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.informs.org/"
   },
   "inlaksfoundation.org": {
    "checked_at": "2026-12-19",
@@ -5894,6 +6173,21 @@
    "state": "no_name",
    "url": "https://irmiapp.unistra.fr/"
   },
+  "isa.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.isa.org/o/neptune-ui-theme/images/favicon-isa/favicon.svg"
+   },
+   "name": "ISA",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.isa.org/"
+  },
   "isaca.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -6020,6 +6314,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.janestreet.com:443/"
+  },
+  "jasso.go.jp": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-26",
+   "state": "fetch_failed",
+   "url": "https://jasso.go.jp/"
   },
   "jax.org": {
    "fail_count": 4,
@@ -6354,6 +6655,21 @@
    "state": "named",
    "url": "https://www.kotakeducationfoundation.org/"
   },
+  "kshec.kerala.gov.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://kshec.kerala.gov.in/images/logo/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Kerala State Higher Education Council",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://kshec.kerala.gov.in/"
+  },
   "ku.ac.ae": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -6398,6 +6714,18 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://lafayette.villa-albertine.org/"
+  },
+  "lalitkala.gov.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "state": "failed"
+   },
+   "name": "Lalit Kala Akademi",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lalitkala.gov.in/"
   },
   "lancaster.ac.uk": {
    "checked_at": "2026-12-18",
@@ -6795,6 +7123,24 @@
    "source": "home_title",
    "state": "named",
    "url": "https://maiamaster.org/"
+  },
+  "mainecf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 200,
+    "rejected": {
+     "https://www.mainecf.org/wp-content/uploads/2023/09/favicon-32x32-1.png": "small_32"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.mainecf.org/wp-content/uploads/2025/10/MCF-logo-small.png"
+   },
+   "name": "Maine Community Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mainecf.org/"
   },
   "maisi-project.eu": {
    "checked_at": "2026-12-22",
@@ -7602,6 +7948,20 @@
    "state": "no_name",
    "url": "https://www.mfat.govt.nz:443/"
   },
+  "mfscholarship.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 270,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/6a1e0576b20f1521e9bb7565/7974f857-34a8-4231-9b33-98812b755cdc/favicon.ico"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.mfscholarship.org/"
+  },
   "mhec.maryland.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -7881,6 +8241,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.msoe.edu/"
+  },
+  "mtcf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://mtcf.org/favicon/apple-touch-icon.png"
+   },
+   "name": "Montana Community Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://mtcf.org/"
   },
   "mtcp.kln.gov.my": {
    "checked_at": "2026-12-22",
@@ -8418,6 +8793,21 @@
    "state": "named",
    "url": "https://www.northark.edu/"
   },
+  "nrffoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://nrffoundation.org/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "NRF Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://nrffoundation.org/"
+  },
   "nsbe.org": {
    "checked_at": "2026-12-23",
    "logo": {
@@ -8507,6 +8897,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://nsfs-stem.wvutech.edu/"
+  },
+  "nspe.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nspe.org/themes/custom/nspe_2k24/images/NSPE-logo-blue.svg"
+   },
+   "name": "National Society of Professional Engineers",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nspe.org/"
   },
   "nt.gov.au": {
    "fail_count": 1,
@@ -8719,6 +9124,21 @@
    "state": "named",
    "url": "https://ohe.mn.gov/"
   },
+  "okhighered.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 956,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://okhighered.org/wp-content/uploads/2023/06/OSRHE-2-color-vertical-low-res.png"
+   },
+   "name": "Oklahoma State Regents for Higher Education",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://okhighered.org/"
+  },
   "omfonden.dk": {
    "checked_at": "2026-12-23",
    "logo": {
@@ -8809,6 +9229,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.optica.org/"
+  },
+  "oregoncf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://oregoncf.org/_resources/themes/ocf/images/icons/apple-touch-icon.png"
+   },
+   "name": "Oregon Community Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://oregoncf.org/"
   },
   "osfa.illinois.edu": {
    "checked_at": "2026-12-23",
@@ -8995,6 +9430,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://pg.nsfoundation.co.in/"
+  },
+  "phccfoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.phccfoundation.org/wp-content/uploads/2019/08/cropped-PHCC_Favicon-180x180.png"
+   },
+   "name": "PHCC Educational Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.phccfoundation.org/foundation/"
   },
   "phialphatheta.org": {
    "checked_at": "2026-12-23",
@@ -9641,6 +10091,21 @@
    "state": "fetch_failed",
    "url": "https://rhodeshouse.ox.ac.uk/"
   },
+  "rifoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://rifoundation.org/favicon/favicon.svg"
+   },
+   "name": "RI Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://rifoundation.org/"
+  },
   "rmit.edu.au": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -9787,6 +10252,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://rose-hulman.edu/"
+  },
+  "rotary-yoneyama.or.jp": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-26",
+   "state": "fetch_failed",
+   "url": "https://rotary-yoneyama.or.jp/"
   },
   "royalholloway.ac.uk": {
    "checked_at": "2026-12-19",
@@ -10114,6 +10586,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://scholarships.studyinromania.gov.ro/"
+  },
+  "scholarships.theietevents.com": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 1080,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://scholarships.theietevents.com//images/banners/award_logo_1.png"
+   },
+   "name": "The Institution of Engineering and Technology",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://scholarships.theietevents.com/"
   },
   "scholarships.unsw.edu.au": {
    "checked_at": "2026-12-20",
@@ -10633,6 +11120,21 @@
    "state": "no_name",
    "url": "https://snu.ac.kr/"
   },
+  "sofn.com": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.sofn.com/wp-content/uploads/2018/10/apple-touch-icon-152x152.png"
+   },
+   "name": "Sons of Norway",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.sofn.com/"
+  },
   "southampton.ac.uk": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -11077,6 +11579,21 @@
    "state": "named",
    "url": "https://studyin.lt/"
   },
+  "studyinestonia.ee": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://studyinestonia.ee/themes/studyinestonia/images/favicons/apple-touch-icon.png"
+   },
+   "name": "Study in Estonia",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://studyinestonia.ee/"
+  },
   "studyinfinland.fi": {
    "checked_at": "2026-12-24",
    "logo": {
@@ -11307,6 +11824,21 @@
    "state": "named",
    "url": "https://www.sutd.edu.sg/"
   },
+  "swamidayanand.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/56a867d3df40f3b3891a5dd1/1533895791608-QMDPB5Z0AB0H7AZ8X62P/favicon.ico?format=100w"
+   },
+   "name": "Swami Dayanand Education Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.swamidayanand.org/"
+  },
   "swinburne.edu.au": {
    "fail_count": 3,
    "last_attempt": "2026-12-21",
@@ -11460,6 +11992,22 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://thebhwgroup.com/"
+  },
+  "thecirifoundation.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://thecirifoundation.org/apple-touch-icon.png": "unreadable",
+     "https://thecirifoundation.org/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "name": "The CIRI Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://thecirifoundation.org/"
   },
   "thegatesscholarship.org": {
    "checked_at": "2026-12-24",
@@ -12973,6 +13521,21 @@
    "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www2.daad.de/"
+  },
+  "wycf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://emb.sfo3.cdn.digitaloceanspaces.com/wyoming/images/wyoming/images/transforms/design/_600x600_fit_center-center_82_none/Default.png?mtime=1784034912"
+   },
+   "name": "Wyoming Community Foundation",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://wycf.org/"
   },
   "wyse.grainger.illinois.edu": {
    "checked_at": "2026-12-25",

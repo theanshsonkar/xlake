@@ -673,6 +673,13 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-clarendon": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarship-cls": {
   "outcome": "not_found",
   "checked_on": "2026-12-23",
@@ -6078,6 +6085,259 @@
   "outcome": "not_found",
   "checked_on": "2026-12-24",
   "retry_after": "2027-01-07",
+  "method": 2
+ },
+ "scholarships-found-automotivescholarships-com-1ba8100b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-automotivescholarships-com-26700795": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-automotivescholarships-com-970e447e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-automotivescholarships-com-99b0e113": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-automotivescholarships-com-9e4f409e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-cnycf-org-068e0749": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-cnycf-org-87936297": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-fundforeducationabroad-org-1c46899b": {
+  "outcome": "found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
+  "method": 2,
+  "url": "https://fundforeducationabroad.org/apply/"
+ },
+ "scholarships-found-kshec-kerala-gov-in-2128f8f1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-lalitkala-gov-in-f5ce09f4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-nawa-gov-pl-18f1e42c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-nawa-gov-pl-d6aa4ee2": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-okhighered-org-1845d968": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-cfnc-org-90780dd1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-cicf-org-731665f0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-cicf-org-9e813bbe": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-gafutures-org-2a348697": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-gafutures-org-4fc69106": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-gafutures-org-63539502": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-gafutures-org-b1d18c71": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-gafutures-org-e4f06fad": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-highered-texas-gov-77d68e95": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-in-gov-273295b0": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-in-gov-2dfdf3f9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-jasso-go-jp-0c8bc9a8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-legion-org-b58db12a": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-legion-org-e6d99fe8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-mainecf-org-e2aef8a6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-optica-org-43158797": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-www-vsac-org-a3cfb0cf": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-01bd14b9": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-085ebc35": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-13484ac1": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-1a06a469": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-3264c47c": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-653b93d6": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-94ac2871": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-a0c42489": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-aa4a3bf4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-b2257963": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-bb9eb673": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-found-wycf-org-ea8a3c6b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarships-hub-apply-che-sc-gov-5a04c6": {
