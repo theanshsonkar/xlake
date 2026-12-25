@@ -1107,6 +1107,7 @@ class TestGenericProgrammePipeline(unittest.TestCase):
         self.assertEqual(rows[0]["last_checked_at"], observation["checked_at"])
         expected = as_lake(dict(old))  # the stored row as migrated on load
         expected["last_checked_at"] = observation["checked_at"]
+        expected["level_read"] = 1  # a successful read: not asked again for its level
         self.assertEqual(rows[0], expected)
 
     def test_merge_does_not_refresh_existing_row_from_failed_http_observation(self):

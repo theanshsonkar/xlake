@@ -1108,7 +1108,7 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
         # A past deadline closes a row; an opening date never stands in for it.
         windows = [w for w in windows if not w.get("opening_only")]
     enriched = enrich.enrich_fields(html, text, seed["official_url"], final_url, links, structured,
-                                    name=seed.get("programme_name"))
+                                    name=seed.get("programme_name"), org=seed.get("organizer"))
     if status not in ("open", "rolling", "opening_soon"):
         evidence = {}
         if windows and status == "closed":
@@ -3188,6 +3188,8 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             # say nothing about the new one.
             old.pop("link_fail_count", None)
             old.pop("read_blocked", None)
+        if old and not record.get("levels"):
+            _take_level(record, old)  # a read that states no level keeps the stored sentence
         # An uncertain parse is not evidence that an existing live row ended.
         # Keep the prior row untouched; new uncertain seeds are retained but
         # explicitly non-live until a status is confirmed.
@@ -3201,8 +3203,9 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
                     lifecycle.transition(old, lifecycle.NEEDS_CONFIRMATION, now)
                 else:
                     # Never overturn a confirmed state; only fill facts we lacked.
+                    _take_level(old, record)
                     for key in enrich.ENRICH_KEYS:
-                        if record.get(key) not in (None, "", []) and old.get(key) in (None, "", [], "not_stated", "needs_confirmation"):
+                        if key != "levels" and record.get(key) not in (None, "", []) and old.get(key) in (None, "", [], "not_stated", "needs_confirmation"):
                             old[key] = record[key]
                 continue
             record = lifecycle.without_state(record)
@@ -3243,6 +3246,7 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
             row = programme_rows.get(observation.get("programme_id"))
             if row is not None:
                 _refresh_last_checked_at(row, observation.get("checked_at"))
+                row["level_read"] = recheck.LEVEL_READER
                 row.pop("read_blocked", None)
                 if row.get("link_fail_count"):
                     row["link_fail_count"] = 0
@@ -3518,21 +3522,21 @@ def _due_seeds(config: ProgrammeConfig, lake_path: str, now: datetime) -> Tuple[
         key = _normalise_programme_url(r.get("official_url"))
         if key:
             by_url.setdefault(key, r)
-    due, counts = [], Counter()
+    due, counts, rereads = [], Counter(), recheck.level_rereads(rows, now)
     for seed in seeds:
         row = by_id.get(seed.get("programme_id")) or by_url.get(_normalise_programme_url(seed.get("official_url")))
-        is_due, reason = recheck.programme_due(row, now)
+        is_due, reason = recheck.programme_due(row, now, rereads)
         if is_due:
             due.append(seed)
         counts[(reason, is_due)] += 1
     fetched = len(due)
-    print("recheck {}: fetched={} skipped={} (open_near={} open_far={} upcoming={} closed={} new={})".format(
+    print("recheck {}: fetched={} skipped={} (open_near={} open_far={} upcoming={} closed={} new={} level_unproven={})".format(
         config.category, fetched, len(seeds) - fetched,
         counts[("open_near", False)] + counts[("open_near", True)],
         counts[("open_far", False)] + counts[("open_far", True)],
         counts[("upcoming", False)] + counts[("upcoming", True)],
         counts[("closed", False)] + counts[("closed", True)],
-        counts[("new", True)]), flush=True)
+        counts[("new", True)], counts[(recheck.LEVEL_UNPROVEN, True)]), flush=True)
     from pipeline import audit_reread
     audit_plan = audit_reread.plan(rows, now.date())
 
@@ -3659,8 +3663,9 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
                         followups, pdf_fetch,
                     )
                     if record is not None and first_record is not None and record is not first_record:
+                        _take_level(record, first_record)
                         for key in enrich.ENRICH_KEYS:
-                            if first_record.get(key) not in (None, "", []) and record.get(key) in (None, "", [], "not_stated", "needs_confirmation"):
+                            if key != "levels" and first_record.get(key) not in (None, "", []) and record.get(key) in (None, "", [], "not_stated", "needs_confirmation"):
                                 record[key] = first_record[key]
                     if record is not None:
                         # What the official page itself is about (core.page_subject): only a good
@@ -3900,6 +3905,14 @@ def _record_needs_facts(record: Optional[Dict]) -> bool:
     )
 
 
+def _take_level(row: Dict, read: Dict) -> None:
+    """A level ``read`` states, with the sentence that states it, onto a ``row`` that keeps no such sentence."""
+    quoted = (read.get("official_evidence") or {}).get("level")
+    if quoted and read.get("levels") and not (row.get("official_evidence") or {}).get("level"):
+        row["levels"] = read["levels"]
+        row["official_evidence"] = dict(row.get("official_evidence") or {}, level=quoted)
+
+
 def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
     """Fill still-missing eligibility/funding/experienced-only quote/levels/application_url from a sub-page."""
     evidence = record.setdefault("official_evidence", {})
@@ -3918,10 +3931,8 @@ def _merge_hop_facts(record: Dict, facts: Dict, hop_url: str) -> Dict:
     if not evidence.get("experience") and facts.get("_experience_quote"):
         evidence["experience"] = {"quote": facts["_experience_quote"], "url": hop_url}
     if not record.get("levels") and facts.get("levels") and facts.get("_level_quote"):
-        quote = _evidence(facts["_level_quote"], hop_url)
-        if quote:
-            record["levels"] = facts["levels"]
-            evidence["level"] = quote
+        record["levels"] = facts["levels"]  # the sentence as the page writes it: a short list item is still the rule
+        evidence["level"] = {"quote": facts["_level_quote"], "url": hop_url}
     if not record.get("application_url") and facts.get("application_url"):
         record["application_url"] = facts["application_url"]
         label = _evidence(facts.get("_application_label"), facts["application_url"]) if facts.get("_application_label") else {}
@@ -4180,7 +4191,8 @@ def _follow_hops(seed: Dict, html: str, final_url: Optional[str], record: Option
             hop_html = main_content.of(hop_html)
             hop_text, hop_links = _text(hop_html)
             pending_facts.append((hop_url, enrich.enrich_fields(hop_html, hop_text, hop_url, hop_final_url, hop_links,
-                                                                       name=seed.get("programme_name"))))
+                                                                       name=seed.get("programme_name"),
+                                                                       org=seed.get("organizer"))))
         except Exception:
             continue
         if not dated and followup.names_programme(hop_html, hop_url, seed.get("programme_name", ""),

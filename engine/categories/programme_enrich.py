@@ -18,6 +18,7 @@ from urllib.parse import urljoin, urlparse
 from categories.stem import is_vacancy_text
 from core import aggregators, applicant_countries, apply_label, fact_quotes, logos, org_names, page_facts, page_sections
 from core import audience as audience_rules
+from core import level_proof
 from core import levels as levels_rule
 
 PLACEHOLDERS = {"", "not_stated", "needs_confirmation", "unknown", "n/a", "none", "null"}
@@ -1538,9 +1539,9 @@ ENRICH_KEYS = ("description", "funding", "eligibility", "location", "region", "l
 
 def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = None,
                   links: Optional[List[Tuple[str, str]]] = None,
-                  structured: Optional[Dict] = None, name: Optional[str] = None) -> Dict:
+                  structured: Optional[Dict] = None, name: Optional[str] = None, org: Optional[str] = None) -> Dict:
     """Return only the fields we could extract (never placeholders). ``name``: the programme's
-    name, a level source only where the page writes it out (``core.levels.page_levels``)."""
+    name, a level source only where the page writes it out (``core.level_proof.read_page``)."""
     base = final_url or url
     structured = structured or parse_structured(html, base)
     out: Dict = {}
@@ -1585,7 +1586,7 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["intl_eligible"] = intl
     # Levels only from a page sentence about the applicants (or the name as the page writes it),
     # kept with that sentence as the level's quote.
-    levels, level_quote = levels_rule.page_levels(text, name)
+    levels, level_quote = level_proof.read_page(text, name, html, org)
     if levels:
         out["levels"], out["_level_quote"] = levels, level_quote
     remote_match = _REMOTE_PROGRAMME.search(text)
