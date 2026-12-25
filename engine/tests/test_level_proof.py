@@ -70,6 +70,25 @@ class Sentences(unittest.TestCase):
         self.assertEqual(lv("The Associate Dean for Undergraduate Affairs was honoured."), [])
 
 
+class FoundationPages(unittest.TestCase):
+    def levels_of(self, sentence):
+        return LP.of_sentence(sentence).all
+
+    def test_words_about_all_awards_prove_nothing(self):
+        for text in ("These include scholarships for high school, college, and graduate students pursuing a variety of fields.",
+                     "High school seniors, current college students, graduate students, and non-traditional students "
+                     "will be using the same application form."):
+            self.assertEqual(self.levels_of(text), set(), text)
+
+    def test_a_church_and_a_school_leaver_are_no_graduate_student(self):
+        self.assertEqual(self.levels_of("Applicants must be high school seniors who attend an A.M.E. Church."), {"high_school"})
+        self.assertEqual(self.levels_of("Applicants must be a graduate of a school in the Mildred District."), set())
+
+    def test_college_students_named_between_two_levels(self):
+        self.assertEqual(self.levels_of("Applicants must be graduating high school seniors, current college students, "
+                                        "or graduate students."), {"high_school", "undergrad", "grad"})
+
+
 class Rows(unittest.TestCase):
     def test_a_name_that_states_the_level_is_exact(self):
         got = judge(row("Summer Undergraduate Research Fellowship", "Open to undergraduate and master's students."))

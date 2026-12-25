@@ -305,7 +305,7 @@ _PER_RECIPIENT = re.compile(
 _TOTAL = re.compile(
     r"\b(?:in total|a total of|total(?:ling|ing)?\s+(?:of\s+)?(?:over|more than|nearly|about|around)?|overall|to date|so far|"
     r"since (?:its )?(?:inception|founding|\d{4})|cumulative(?:ly)?|altogether|in aggregate|annual budget|budget|endowment|"
-    r"raised|invested|portfolio|disburs\w+|makes? (?:\w+ )?grants|has (?:awarded|given|granted|distributed|provided|funded)|"
+    r"raised|goal of raising|invested|portfolio|disburs\w+|makes? (?:\w+ )?grants|has (?:awarded|given|granted|distributed|provided|funded)|"
     r"have (?:awarded|given|granted|distributed|provided|funded|been awarded)|were awarded|was awarded|"
     r"(?:we|it|the (?:foundation|trust|programme|program|organi[sz]ation)) (?:awards?|gives?|distributes?|provides?|invests?)"
     r" (?:over|more than|nearly|about|around|approximately|up to)?\s*(?:[$₹€£]|\d))\b"
@@ -329,6 +329,7 @@ _A_ROUND = re.compile(
 # $30,000 in scholarships", "$266,625 awarded in scholarships".
 _SHARED = re.compile(
     r"\ba pool of (?:up to )?[$₹€£]\s?\d"
+    r"|" + _NUMBER + r"\b[^.;$₹€£]{0,60}?\b(?:divided|shared|split)\s+(?:equally\s+)?(?:amongst|among|between)\b"
     r"|\b(?:over|more than|nearly)\s+[$₹€£]\s?" + _NUMBER + r"(?:\s?(?:k|K|M|million|thousand))?\+?\s+in\s+"
     r"(?:[\w-]+\s+){0,2}?(?:scholarships|fellowships|grants|awards|bursaries)\b"
     r"|" + _NUMBER + r"\+?\s+(?:awarded|given(?: out)?)\s+in\s+(?:[\w-]+\s+)?(?:scholarships|fellowships|grants)\b", re.I)

@@ -106,17 +106,23 @@ _CLASS_YEAR = re.compile(
 _HIGH = re.compile(r"\b(?:high|secondary)[- ]school|\bgrades?\s+(?:9|10|11|12)\b|\bk-?12\b", _I)
 _COLLEGE = re.compile(r"\b(?:college|universit\w+|undergrad\w*|major\w*|degree|semester|credits?|four[- ]year|"
                       r"full[- ]time|graduate\s+(?:school|stud\w+|programs?))\b", _I)
+# "high school seniors, current college students or graduate students": the ones between are undergraduates.
+_COLLEGE_BETWEEN = re.compile(r"\bhigh[- ]school\b.*\bcollege\b.*\bgraduate\s+students?\b", _I)
 _ONLY_CLASS = re.compile(r"\b(?:must\s+be|only|open\s+only\s+to|restricted\s+to|limited\s+to)\s+(?:(?:an?|current|incoming)\s+)*"
                          r"(?:(?:college|high[- ]school|university)\s+)?(?:" + _YEAR_NAME +
                          r"|first[- ]year\s+(?:undergraduates?|college\s+students?))\b" + _NOT_A_CLASS, _I)
 _GRADUATES_OF = re.compile(
     r"\b(?:open\s+to|must\s+be|to\s+be|applicants?\s+(?:are|should\s+be)|candidates?\s+(?:are|should\s+be)|available\s+to)\s+"
-    r"(?:(?:an?|all)\s+)?(?:(?:indian|university|college)\s+)?graduates?\b(?=\s+(?:of|from|with|in|who|holding)\b)", _I)
+    r"(?:(?:an?|all)\s+)?(?:(?:indian|university|college)\s+)?graduates?\b(?=\s+(?:of|from|with|in|who|holding)\b)"
+    r"(?!\s+(?:of|from)\s+(?:an?|any|the)\s+(?:public\s+|private\s+)?schools?\b)", _I)  # "a graduate of a school in Mildred"
 # Applicants "A or B" where one half names no level: none is the programme's level.
 _OPEN_HALF = re.compile(
     r"\bor\s+(?:(?:a|any)\s+)?(?:past|former|previous)\s+graduates?\b|\bor\s+just\s+pursuing\b|"
     r"\bdegree[- ]seeking\b[^.;]{0,30}?\bor\s+individuals\b|"
     r"(?:seniors?|students?|graduates?)\b[^.;]{0,40}?(?:,|\bor\b|\band\b)\s*(?:[\w-]+\s+){0,2}?adult\s+learners?\b", _I)
+# A foundation's words about all its awards, printed on each one's page.
+_ANY_AWARD = re.compile(r"^\W*these\s+include\s+scholarships\b|\busing\s+the\s+same\s+application\s+form\b", _I)
+_AME_CHURCH = re.compile(r"\bA\.\s?M\.\s?E\.?(?=\W)")  # not a Master of Engineering
 # One group's paperwork or closing day: it names that group, not who may apply.
 _GROUP_STEP = re.compile(r"\btranscripts?\s+must\b|\bmust\s+apply\s+by\s+the\b[^.;]{0,30}?\bdeadline\b", _I)
 # A "Type of Student" field: every kind of applicant the programme takes, as a comma list.
@@ -132,41 +138,6 @@ def student_types(page: str) -> Optional[Tuple[Set[str], str]]:
     proven = [of_sentence(kind).all for kind in found.group("value").split(",")]
     return (set().union(*proven) if all(proven) else set()), found.group(0)
 
-
-# A labelled field whose value is who studies: the label stands directly before it. "Eligibility:" only when
-# the value begins with the level.
-_LEVEL_FIELD = re.compile(
-    r"(?:^|[.\n]\s*)(?P<label>(?:educational\s+status|education\s+level|year\s+in\s+school|class\s+level)\s*:|"
-    r"eligibility\s*:(?=\s*(?:(?:current|currently|enrolled)\s+)*(?:under|post)?(?:graduate|doctoral|ph\.?d|postdoc|"
-    r"high[- ]school|master)))\s*(?P<value>[^.\n]{3,200})", re.I)
-
-
-def field_levels(page: str) -> Tuple[List[str], Optional[str]]:
-    """``(levels, quote)`` of the page's labelled level fields ("Type of Student", "Level of study:",
-    "Educational Status:"), in the stored vocabulary; fields that disagree name none."""
-    text = fact_quotes.normalise(page)
-    found = {}
-    types = student_types(text)
-    if types is not None:
-        found[tuple(STORED[lv] for lv in _ordered(types[0]))] = types[1]
-    boxed, box_quote = levels.boxed(text)
-    if boxed:
-        found[tuple(boxed)] = box_quote
-    for field in _LEVEL_FIELD.finditer(text):
-        proven = of_sentence(field.group("value")).all
-        found.setdefault(tuple(STORED[lv] for lv in _ordered(proven)), field.group(0).lstrip(". \n"))
-    if len(found) != 1:
-        return [], None
-    named_levels, quote = next(iter(found.items()))
-    return (list(named_levels), quote) if named_levels else ([], None)
-
-
-def title_levels(name: object) -> List[str]:
-    """The levels a programme's own title states for all its applicants, in the stored vocabulary."""
-    proven = of_title(name)
-    if not proven or proven == {"early_career"} or _AND_STUDENTS.search(str(name)):
-        return []
-    return [STORED[lv] for lv in _ordered(proven)]
 
 
 # "Graduates must be enrolled in 6 semester hours": students now, not people who finished a degree.
@@ -210,13 +181,15 @@ def of_sentence(sentence: object) -> Proof:
     """The served levels one sentence of a programme's own text proves."""
     text = written = fact_quotes.normalise(sentence)
     if (not text or _ADVERT.search(text) or _AWARD_LIST.search(text) or _SUBSET.search(text)
-            or _GROUP_STEP.search(text) or _OPEN_HALF.search(text) or fact_quotes.not_an_entry_rule(text)):
+            or _GROUP_STEP.search(text) or _OPEN_HALF.search(text) or _ANY_AWARD.search(text) or fact_quotes.not_an_entry_rule(text)):
         return Proof(set(), set())
-    text = _JOB_TITLE.sub(" ", text)
+    text = _AME_CHURCH.sub(" ", _JOB_TITLE.sub(" ", text))
     text = _PAST_SCHOOL.sub(" ", _OFFICE.sub(" ", _TAUGHT.sub(" ", _ASPIRATION.sub(" ", text))))
     box, _quote = levels.boxed(text)
     named = {_SERVED[lv] for lv in set(levels.named(text)) | set(box)}
     derived: Set[str] = set()
+    if {"high_school", "grad"} <= named and _COLLEGE_BETWEEN.search(text):
+        named.add("undergrad")
     if levels._NEGATED.search(levels._NOT_A_NEGATION.sub(" ", text)):
         # ``named`` judges the clauses; nothing more is read from a sentence that refuses someone.
         return Proof(named, derived)
@@ -318,18 +291,7 @@ def judge(row: Dict[str, Any], title: object = None, claimed: Optional[List[str]
     ``experience``: the row's official experienced-only sentence (``core.audience``)."""
     names = [n for n in (title, row.get("programme_name")) if n]
     if row.get("fact_policy") == "strong":
-        # core.strong_facts: the title, or the labelled field kept as the level's quote; never a loose sentence. A list's item is read as under its heading.
-        for name in names:
-            if title_levels(name):
-                return Judgement(TITLE, _ordered(of_title(name)), str(name))
-        field = (row.get("official_evidence") or {}).get("level") or {}
-        quoted, stated = str(field.get("quote") or ""), []
-        if field.get("basis") == "field":
-            stated = field_levels(quoted)[0]
-        elif field.get("basis") == "list" and quoted:
-            stated = (read_listed([quoted]) or ([], None))[0]
-        served = _ordered({_SERVED[lv] for lv in stated if lv in _SERVED})
-        return Judgement(QUOTE, served, field.get("quote")) if served else Judgement(NONE, [], None)
+        return Judgement(NONE, [], None)  # core.strong_facts: a page of unknown layout states no level
     named: Set[str] = set()
     for name in names:
         named |= of_title(name)

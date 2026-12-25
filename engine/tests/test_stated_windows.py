@@ -3,7 +3,8 @@ from datetime import date, datetime, timezone
 
 from categories.fellowships import fellowships
 from pipeline import rowshape
-from core.opportunity_text import classify_status, detect_applicant_windows, not_yet_open_statement
+from core import main_content
+from core.opportunity_text import classify_status, detect_applicant_windows, final_date, not_yet_open_statement
 
 TODAY = date(2026, 12, 25)
 
@@ -39,6 +40,44 @@ class ServedStatusTest(unittest.TestCase):
         row = fellowships.parse_programme(seed, html, datetime(2097, 12, 25, tzinfo=timezone.utc))[0]
         self.assertEqual(row["programme_status"], "opening_soon")
         self.assertEqual(rowshape.to_standard(row)["status"], "upcoming")
+
+
+class YearlyOpeningTest(unittest.TestCase):
+    YEARLY = "Applications open in early April and close June 1."
+
+    def test_an_opening_month_still_to_come_is_not_open(self):
+        self.assertEqual(not_yet_open_statement(self.YEARLY, date(2026, 12, 25)), self.YEARLY)
+        self.assertIsNone(not_yet_open_statement(self.YEARLY, date(2027, 4, 20)))
+
+    def test_a_window_over_new_year(self):
+        text = "Applications open in November and close February 15."
+        self.assertIsNone(not_yet_open_statement(text, date(2026, 12, 25)))
+        self.assertEqual(not_yet_open_statement(text, date(2026, 9, 1)), text)
+
+    def test_the_day_a_window_or_portal_closes(self):
+        for text in ("The application window will close September 1, 2026.", "The portal closes September 1, 2026."):
+            self.assertEqual([w["end"] for w in detect_applicant_windows(text, date(2026, 12, 25))], [date(2026, 9, 1)])
+
+    def test_a_start_day_without_a_year(self):
+        for text in ("Apply Starting January 15.", "Applications can be completed online beginning mid-January."):
+            self.assertEqual(not_yet_open_statement(text, date(2026, 12, 25)), text)
+            self.assertIsNone(not_yet_open_statement(text, date(2027, 2, 1)))
+
+    def test_deadline_extended_label(self):
+        text = "Deadline Extended: November 30th. Application timeline. Deadline: October 31st, 2026."
+        self.assertEqual(final_date(text, date(2026, 10, 31))[0], date(2026, 11, 30))
+        far = text.replace("Application timeline.", "About the award. " * 40)
+        self.assertEqual(final_date(far, date(2026, 10, 31))[0], date(2026, 11, 30))
+
+
+class NewsCardsTest(unittest.TestCase):
+    def test_teasers_of_other_pages_are_not_the_page(self):
+        html = ("<html><body><h1>Example Fellowship</h1><p>" + "Open throughout the year. " * 30 + "</p>"
+                "<div class='elementor-posts-container elementor-posts'><p>Submit by January 6, 2027</p></div>"
+                "<div class='elementor-post__text'><p>Own text</p></div></body></html>")
+        kept = main_content.of(html)
+        self.assertNotIn("January 6", kept)
+        self.assertIn("Own text", kept)
 
 
 class LabelledWindowTest(unittest.TestCase):

@@ -275,31 +275,56 @@ class ReaderTests(unittest.TestCase):
 
 
 class OneSchoolTests(unittest.TestCase):
-    """A donor-fund hub (``one_school_out``) leaves out an award only for one named high school or university."""
+    """A donor-fund hub (``one_school_out``) leaves out an award only for one to three named schools."""
 
-    def test_a_requirement_naming_one_school_is_one_school(self):
-        for text, school in (
-                ("Applicant must be graduating from Canastota High School.", "Canastota High School"),
-                ("Any graduating senior or graduate of Kaycee High School", "Kaycee High School"),
-                ("Must be a Sheridan High School graduate", "Sheridan High School"),
-                ("Institution\nAny undergraduate major at the University of Wyoming", "University of Wyoming"),
-                ("Graduating high school seniors from Simsbury High school", "Simsbury High school"),
+    def test_a_requirement_naming_up_to_three_schools_is_only_theirs(self):
+        for text, schools in (
+                ("Applicant must be graduating from Canastota High School.", ["Canastota High School"]),
+                ("Any graduating senior or graduate of Kaycee High School", ["Kaycee High School"]),
+                ("Must be a Sheridan High School graduate", ["Sheridan High School"]),
+                ("Applicants must plan to attend Wofford College.", ["Wofford College"]),
+                ("Any graduate of Lovell High School, excluding GED recipients.", ["Lovell High School"]),
+                ("Students expecting to receive a degree from Surry Central High School", ["Surry Central High School"]),
+                ("Applicant is a current student at St. Mary Health Center School of Nursing.",
+                 ["Mary Health Center School of Nursing"]),
+                ("Eligible applicants attend Episcopal School of Dallas as incoming freshmen", ["Episcopal School of Dallas"]),
+                ("Institution\nAny undergraduate major at the University of Wyoming", ["University of Wyoming"]),
+                ("Graduating high school seniors from Simsbury High school", ["Simsbury High school"]),
                 ("Type of Student Current High School Senior, Current Community College Student\n"
                  "Pursuing a Criminal Justice degree at Manchester Community College (MCC)",
-                 "Manchester Community College")):
-            self.assertEqual(ph.one_school(text), school, text)
+                 ["Manchester Community College"]),
+                ("Current high school seniors from Moodus High School\n2028, 2031: Griswold High School",
+                 ["Moodus High School", "Griswold High School"]),
+                ("Awarded to students graduating from Auburn High School and Union Springs High School",
+                 ["Auburn High School", "Union Springs High School"])):
+            self.assertEqual(ph.only_schools(text), schools, text)
 
-    def test_more_schools_a_preference_or_a_biography_is_not(self):
+    def test_a_longer_list_a_preference_or_a_biography_is_not(self):
         for text in (
-                "Applicants must be graduating from Henninger or Nottingham High School or Solvay High School.",
+                "Graduating from Haxtun High School, Sterling High School, Merino High School or Fleming High School must apply.",
                 "Preference for graduating seniors from Cathedral High School, but all may apply.",
                 "Graduates of a Wyoming High School who are residents.",
+                "Applicants must attend a Community College.",
+                "Current Community College students in any county",
                 "Students attending Winchester High School or other public high schools in the county.",
                 "Ann was a 1929 graduate of Sheridan High School.",
-                "After graduating from Johnson High School in 1926, she taught.",
-                "Current Community College students in any county",
-                "Current high school seniors from Moodus High School\n2028, 2031: Griswold High School"):
-            self.assertEqual(ph.one_school(text), "", text)
+                "In August 1939 he enrolled at Kansas State College.",
+                "She grew up in Kentucky before graduating from Berea College.",
+                "Applicants must be attending a Kansas College or University.",
+                "Type of Student Current Undergraduate College/University Student",
+                "Students must attend Yale Law School, Quinnipiac University, Western New England School of Law "
+                "or University of Connecticut.",
+                "Particular consideration is given to students attending Pender High School.",
+                "Seniors from one of these, in turn: Enka High (2028), Reed High (2029), Owen High (2030), "
+                "North High (2031) must apply.",
+                "After graduating from Johnson High School in 1926, she taught."):
+            self.assertEqual(ph.only_schools(text), [], text)
+
+    def test_a_bare_name_takes_the_noun_the_page_writes_it_with(self):
+        hub = {"organiser": "A Foundation", "one_school_out": True}
+        page = "<h1>Art Piz</h1><p>The Art Piz memorial scholarship helps students.</p>"
+        self.assertEqual(ph.programme_name(page, hub, ""), "Art Piz Memorial Scholarship")
+        self.assertEqual(ph.programme_name("<h1>Art Piz</h1><p>Art Piz taught.</p>", hub, ""), "Art Piz")
 
     def test_only_a_marked_hub_leaves_it_out(self):
         html = _page("Kemmerer Award", "<p>Apply now. Any graduating senior of Kemmerer High School</p>")
