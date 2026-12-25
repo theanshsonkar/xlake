@@ -145,5 +145,46 @@ class LevelTests(unittest.TestCase):
         self.assertEqual(level_proof.judge(row, "Sample Fund", None).levels, ["grad"])
 
 
+class BenefitTest(unittest.TestCase):
+    def test_what_the_programme_gives_is_no_condition(self):
+        for item in ("A $7,000 stipend", "On-campus housing", "Compensation for travel expenses to and from the site"):
+            self.assertFalse(el._is_condition(item), item)
+        self.assertTrue(el._is_condition("Be a U.S. citizen or permanent resident"))
+
+
+class NoEntryConditionTests(unittest.TestCase):
+    """What a page lists under "Eligibility" that says nothing about who may apply."""
+
+    def read(self, *items, lead=""):
+        html = "<h1>REU</h1><h2>Eligibility</h2>{}<ul>{}</ul>".format(lead, "".join("<li>%s</li>" % i for i in items))
+        found = el.read(html, "REU", "Example University")
+        return found.items if found else []
+
+    def test_duties_video_form_notices_and_wishes_are_left_out(self):
+        kept = ["You must be a US citizen or permanent resident", "Current undergraduate student"]
+        for noise in ("Students must attend weekly lab meetings.", "The video MUST be 1 minute or shorter.",
+                      "The University is an equal opportunity institution.",
+                      "Students from underrepresented groups and women are highly recommended to apply",
+                      "We prioritize diversity of majors and interests"):
+            with self.subTest(noise=noise):
+                self.assertEqual(self.read(*kept, noise), kept)
+
+    def test_real_conditions_stay(self):
+        items = ["Applicants must be able to attend the full ten week program",
+                 "Only U.S. citizens are encouraged to apply"]
+        self.assertEqual(self.read(*items), items)
+
+    def test_a_wish_beside_a_rule_in_one_sentence_stays(self):
+        self.assertFalse(el.fact_quotes.not_an_entry_rule("Open to undergraduates, and women are encouraged to apply."))
+
+    def test_an_encouragement_alone_is_no_list(self):
+        self.assertEqual(self.read("Students majoring in physics and math are encouraged to apply."), [])
+
+    def test_a_lead_in_before_traits_names_who(self):
+        self.assertEqual(self.read("Interested in networks", "Motivated to do research",
+                                   lead="<p>We seek sophomore engineering students who are:</p>"),
+                         ["sophomore engineering students"])
+
+
 if __name__ == "__main__":
     unittest.main()

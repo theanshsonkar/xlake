@@ -87,8 +87,9 @@ _FIXED_OWNERS = (
           merge_hand_edits=True),
     Owner("rendered-pages", _ops("rendered_cache/*"), propagate_deletions=True),
 )
-# Written by hand only (no workflow commits them): generated_seeds/finder_*, generated_seeds/found_* (pipeline.found_seeds), generated_seeds/review_rejected.json.
-HAND_EDITED = _ops("generated_seeds/finder_*.json", "generated_seeds/found_*.json", "generated_seeds/review_rejected.json")
+# Written by hand only (no workflow commits them): reu_pages.json (reviewed REU pages, pipeline.reu_leads), generated_seeds/finder_*, generated_seeds/found_* (pipeline.found_seeds), generated_seeds/review_rejected.json.
+HAND_EDITED = _ops("generated_seeds/finder_*.json", "generated_seeds/found_*.json", "generated_seeds/review_rejected.json",
+                   "reu_pages.json")
 
 
 def owner(name: str, category: Optional[str] = None) -> Owner:

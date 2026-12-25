@@ -179,8 +179,19 @@ _PROCESS = re.compile(
     r"(?:number|amount)\s+of|limit\s+of|entry\s+may|entries|word\s+count|words|plagiari\w+|"
     r"links?\s+below|information\s+below|can\s+be\s+found|listed\s+below|additional\s+(?:criteria|information)|see\s+(?:the|our)|"
     r"applications?\s+(?:is|are|will|period|open|close)\w*)\b|^\W*to\s+apply\b|^\s*\$|@", re.I)
+# What the programme gives ("A $7,000 stipend", "On-campus housing"), listed under the wrong heading.
+_BENEFIT = re.compile(r"^\W*(?:(?:an?|the)\s+)?(?:\$[\d,]+\s+)?(?:(?:generous|competitive|weekly|on-campus|free|paid|shared)\s+)*"
+                      r"(?:stipends?|housing|lodging|meals?|travel\s+(?:support|allowance|expenses?)|compensation)\b", re.I)
 _PREFERENCE = re.compile(r"^\W*(?:(?:strong\s+)?(?:preference|priority|ideally|special\s+consideration)\b|"
                          r"while\s+not\s+required\b)|\b(?:may|will)\s+(?:also\s+)?consider\b|\bis\s+not\s+required\b[^.]*\bpreference\b", re.I)
+# "Students majoring in physics ... are encouraged to apply": a wish. Alone under a heading it is no list of
+# conditions; beside real conditions it may still name the fields.
+_ENCOURAGED = re.compile(r"\b(?:are|is)\s+(?:(?:strongly|especially|particularly|highly|also)\s+)?"
+                         r"(?:encouraged|recommended|invited|welcomed?)\s+to\s+apply\b", re.I)
+# What the applicant is like, not who may apply.
+_TRAIT = re.compile(r"^\W*(?:interested\s+in|motivated\s+to|committed\s+to|ready\s+to|eager\s+to|excited\s+(?:to|about)|passionate\s+about)\b", re.I)
+# "We seek sophomore and junior engineering students who are:" (then traits): the lead-in names who.
+_SOUGHT = re.compile(r"^We\s+(?:seek|are\s+(?:seeking|looking\s+for))\s+(?P<who>[^:]+?)\s+who\s+are\s*:$", re.I)
 # Who is shut out for having won it before or for working for the funder: true, but it decides for almost nobody.
 _MINOR = re.compile(r"\b(?:previous|past|former)\s+(?:[\w-]+\s+)?(?:recipients?|winners?)\b|"
                     r"\b(?:staff|board|trustees|directors|committee)\b[^.]*\b(?:not\s+eligible|ineligible)\b|"
@@ -241,7 +252,7 @@ def _is_condition(item: str) -> bool:
     bare = _PARENTHESIS.sub(" ", item)
     return (len(item.split()) <= _MAX_ITEM_WORDS and (len(item.split()) > 1 or _rank(item) == 0)
             and not item.endswith(("?", ":", "!"))
-            and not (_DOCUMENT.search(bare) or _PROCESS.search(bare) or _PREFERENCE.search(item)
+            and not (_BENEFIT.search(item) or _DOCUMENT.search(bare) or _PROCESS.search(bare) or _PREFERENCE.search(item)
                      or (_QUALITY.search(item) and not _MEASURABLE.search(item)) or fact_quotes._not_a_rule(item)
                      or fact_quotes.not_an_entry_rule(item)))
 
@@ -285,6 +296,9 @@ def _section(blocks: List[_Block], start: int) -> Optional[List[str]]:
         if len(depths) > 1 or any(b.text.endswith(":") or re.search(r"\bor$", b.text) for b in listed):
             return None
         intro = [b.text for b in body if not b.item]
+        sought = _SOUGHT.match(list(fact_quotes.sentences(intro[-1]))[-1]) if intro else None
+        if sought and all(_TRAIT.search(b.text) for b in listed):
+            return [sought.group("who")]
         if intro and _ALTERNATIVES.search(intro[-1]):
             return None
         # Sentences before the list that set a condition of their own stand with the items.
@@ -340,7 +354,7 @@ def read(html: str, name: object = None, org: object = None) -> Optional[Conditi
         items = _section(blocks, at)
         if items is None:
             return None
-        if items:
+        if items and not (len(items) == 1 and _ENCOURAGED.search(items[0])):
             found.append((_owned(blocks, at, name, org), items))
     if not found:
         return None

@@ -33,7 +33,7 @@ _FUNDING_FIELDS = ("funding_amount", "funding_amount_usd", "funding_amount_max",
 _AWARD_WORD = re.compile(r"\b(?:awards?|scholarships?|fellowships?|stipends?|grants?|prizes?|bursar(?:y|ies)|"
                          r"(?:first|second|third|1st|2nd|3rd)[\s-]+place|winners?|recipients?|finalists?)\b", re.I)
 # "€190,- per week": an amount shown without its period says too little.
-_PER_PERIOD = re.compile(r"\b(?:per|a|each)\s+(?:day|week|month)\b|\b(?:daily|weekly|monthly)\b", re.I)
+_PER_PERIOD = re.compile(r"\b(?:per|a|each)\s+(?:day|week|month)\b|\b(?:daily|weekly|monthly)\b|/\s?(?:day|week|wk|month|mo)\b", re.I)
 
 
 def policy_of(source: Dict[str, Any]) -> str:

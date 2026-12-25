@@ -6,6 +6,7 @@ from unittest import mock
 from datetime import date
 
 from categories import programme_core as core
+from core import file_owners
 from core import reu_leads as rl
 from pipeline import reu_leads as pl
 
@@ -401,6 +402,175 @@ class SiteRootTests(unittest.TestCase):
         self.assertTrue(rl.homepage_matches("SUNY at Albany", page("University at Albany", "Albany, New York")))
 
 
+class NamedSiteTests(unittest.TestCase):
+    """A grant's title is often not the site's own wording."""
+    IOWA = {"award_id": "2548170", "title": "REU Site: Microbiology at the host-pathogen interface",
+            "institution": "University of Iowa"}
+    URL = "https://micro.medicine.uiowa.edu/undergraduate/summer-undergraduate-research"
+
+    def confirm(self, lead, body, url=URL, title="Summer Undergraduate Research | Department", domain="uiowa.edu"):
+        html = "<html><head><title>%s</title></head><body><h1>%s</h1>%s</body></html>" % (title, title, body)
+        return rl.confirm_site(html, lead, url, domain, TODAY)
+
+    def test_a_heading_that_writes_the_site_name(self):
+        ev = self.confirm(self.IOWA, "<h3>Summer Research Experience for Undergraduates (REU) in Microbiology at the "
+                                     "Host-Pathogen Interface</h3><p>At the University of Iowa.</p>")
+        self.assertEqual(ev["organiser_basis"], "site_name_on_page")
+        self.assertIn("Host-Pathogen Interface", ev["quote"])
+
+    def test_a_part_of_the_name_or_a_sentence_is_not_the_name(self):
+        part = "<h3>REU Site: Microbiology at the Interface, University of Iowa</h3>"
+        self.assertIsNone(self.confirm(self.IOWA, part))
+        sentence = "<p>We host an REU on microbiology at the host-pathogen interface at the University of Iowa.</p>"
+        self.assertIsNone(self.confirm(self.IOWA, sentence))
+
+    def test_running_text_or_another_domain_is_not_a_name(self):
+        prose = ("<p>Our department takes part in many things, and among them the Research Experiences for Undergraduates "
+                 "(REU) Microbiology at the Host-Pathogen Interface program is one that students of the University of "
+                 "Iowa have heard about from their advisers for a very long time now.</p>")
+        self.assertIsNone(self.confirm(self.IOWA, prose))
+        head = "<h3>REU in Microbiology at the Host-Pathogen Interface, University of Iowa</h3>"
+        self.assertIsNone(self.confirm(self.IOWA, head, "https://other.org/undergraduate/summer"))
+
+    def test_the_named_unit_reu_page(self):
+        lead = {"award_id": "1", "title": "REU Site: Multidisciplinary Physics at Purdue University",
+                "institution": "Purdue University"}
+        title = "Research Experience for Undergraduates (REU): Department of Physics and Astronomy"
+        url = "https://www.physics.purdue.edu/research/reu/"
+        ev = self.confirm(lead, "<p>Purdue.</p>", url, title, "purdue.edu")
+        self.assertEqual(ev["organiser_basis"], "unit_reu_page")
+        polymer = dict(lead, title="REU Site: Multidisciplinary Polymer Exploration")
+        self.assertIsNone(self.confirm(polymer, "<p>Purdue polymer.</p>",
+                                       "https://reu.eng.purdue.edu/programs/macromolecular-polymer/",
+                                       "Macromolecular Polymer Research Experience for Undergraduates", "purdue.edu"))
+
+    def test_the_site_acronym_in_the_page_name(self):
+        lead = {"award_id": "1", "title": "REU Site: Synthetic Biology at Northwestern: From Molecules (SynBREU2.0)",
+                "institution": "Northwestern University"}
+        self.assertEqual(rl.title_acronyms(lead["title"]), ["synbreu"])
+        body = "<p>Synthetic biology Research Experience for Undergraduates at Northwestern.</p>"
+        url = "https://synbio.northwestern.edu/education/synbreu/"
+        ev = self.confirm(lead, body, url, "SynBREU - Center for Synthetic Biology", "northwestern.edu")
+        self.assertEqual(ev["organiser_basis"], "acronym_on_page")
+        other = "<p>Research Experience for Undergraduates at Northwestern in law.</p>"
+        self.assertIsNone(self.confirm(lead, other, url, "SynBREU", "northwestern.edu"))
+
+    def test_an_internship_heading_is_not_another_subject(self):
+        lead = {"title": "REU Site: Polymer Research & Innovation Summer Mentorship", "institution": "University of Akron"}
+        head = page("REU Summer Internships : The University of Akron, Ohio", "<h3>Research Experience for "
+                    "Undergraduates (REU) in Polymer Science</h3>")
+        self.assertFalse(rl.heading_names_other_subject(head, lead))
+
+
+class ReviewedPageTests(unittest.TestCase):
+    ENTRY = {"url": "https://consortium.org/", "quote": "Our REU\u2019s funding comes from  NSF", "found_on": "2026-12-25"}
+
+    def test_quote_and_reu_are_required(self):
+        ok = page("Consortium", "Our <a>REU</a>'s funding comes from NSF, for undergraduates.")
+        ev = rl.confirm_reviewed(ok, self.ENTRY, self.ENTRY["url"], TODAY)
+        self.assertEqual(ev["organiser_basis"], "reviewed_page")
+        self.assertIsNone(rl.confirm_reviewed(page("Consortium", "Nothing here, REU."), self.ENTRY, ev["url"], TODAY))
+        plain = {"url": ev["url"], "quote": "Funding comes from NSF"}
+        self.assertIsNone(rl.confirm_reviewed(page("Lab", "Funding comes from NSF"), plain, ev["url"], TODAY))
+        summer = page("Fellows", "Summer Undergraduate Research Fellowship. Funding comes from NSF")
+        self.assertTrue(rl.confirm_reviewed(summer, plain, ev["url"], TODAY))
+
+    def finder(self, fetch, reviewed):
+        state = {"leads": [], "domains": {}, "sitemaps": {}}
+        return pl.Finder(fetch, pl.fp.Budget(20, sleep=lambda s: None), state, TODAY, lambda u: b"",
+                         lambda u: True, None, reviewed)
+
+    def lead(self, **official):
+        lead = {"award_id": "1", "title": "REU Site: Rocks", "institution": "X College"}
+        if official:
+            lead["official"] = official
+        return lead
+
+    def test_a_reviewed_page_is_taken_before_any_search(self):
+        asked = []
+
+        def fetch(url):
+            asked.append(url)
+            return 200, url, page("Consortium", "Our REU's funding comes from NSF"), None
+        rec = self.finder(fetch, {"1": self.ENTRY}).resolve(self.lead())
+        self.assertEqual((rec["outcome"], rec["basis"]), ("confirmed", "reviewed_page"))
+        self.assertEqual(asked, [self.ENTRY["url"]])
+
+    def test_a_failed_read_keeps_the_last_record(self):
+        finder = self.finder(lambda u: (503, u, "", "http_503"), {"1": self.ENTRY})
+        self.assertIsNone(finder.resolve(self.lead(outcome="no_candidate")))
+
+    def test_a_missing_quote_falls_back_to_the_search_once(self):
+        finder = self.finder(lambda u: (200, u, page("Consortium", "REU moved"), None), {"1": self.ENTRY})
+        finder.search = lambda lead: {"outcome": "no_candidate", "retry_after": "2027-01-24"}
+        rec = finder.resolve(self.lead(outcome="no_candidate"))
+        self.assertEqual(rec["reviewed_miss"], self.ENTRY["url"])
+        self.assertFalse(rl.review_pending(rec, self.ENTRY))
+        self.assertTrue(rl.review_pending({"outcome": "not_confirmed"}, self.ENTRY))
+
+    def test_recheck_judges_a_reviewed_page_by_its_quote(self):
+        finder = self.finder(lambda u: (200, u, page("Consortium", "Our REU's funding comes from NSF"), None),
+                             {"1": self.ENTRY})
+        lead = self.lead(outcome="confirmed", url=self.ENTRY["url"], basis="reviewed_page", v=1)
+        self.assertTrue(finder.recheck(lead))
+        self.assertEqual(lead["official"]["v"], rl.FINDER_VERSION)
+
+
+class SharedPageTests(unittest.TestCase):
+    URL = "https://optics.x.edu/undergraduate/reu.html"
+
+    def lead(self, aid, title, fit=0, institution="X University", exp="2029-01-01", url=URL):
+        return {"award_id": aid, "title": "REU Site: " + title, "institution": institution, "exp_date": exp,
+                "official": {"outcome": "confirmed", "url": url, "fit": fit}}
+
+    def awards(self, *leads, **kw):
+        return [s["discovered_from"][-7:] for s in rl.build_seeds(leads, TODAY, **kw)]
+
+    def test_a_renewed_site_seeds_once_title_fit_then_newest(self):
+        old = self.lead("2244259", "Beyond Language: Vector Embeddings", 2, exp="2027-01-31")
+        new = self.lead("2548192", "Knowledge Beyond Language with Vector Embeddings", 1)
+        self.assertEqual(self.awards(old, new), ["2244259"])
+        self.assertEqual(self.awards(self.lead("2244259", "Vector Embeddings", 2), self.lead(
+            "2548192", "Vector Embeddings", 2, url=self.URL.replace("//", "//www."))), ["2548192"])
+
+    def test_different_programmes_need_the_page_to_match_one_title(self):
+        a = self.lead("2244031", "Nanophotonics and Quantum Photonics", 1)
+        b = self.lead("2446653", "Astrophysics and Plasma", 0)
+        self.assertEqual(self.awards(a, b), ["2244031"])
+        b["official"]["fit"] = 1
+        self.assertEqual(self.awards(a, b), [])
+        held = rl.build_seeds([b], TODAY)
+        self.assertEqual(self.awards(a, b, previous=held), ["2446653"])  # a tie keeps what is already seeded
+
+    def test_an_existing_seed_keeps_its_ids_and_policy(self):
+        old = self.lead("2244259", "Vector Embeddings", 2, exp="2027-01-31")
+        held = dict(rl.build_seeds([old], TODAY)[0])
+        del held["fact_policy"]
+        again = rl.build_seeds([old, self.lead("2548192", "Vector Embeddings", 2)], TODAY, previous=[held])
+        self.assertEqual(again[0]["programme_id"], held["programme_id"])
+        self.assertNotIn("fact_policy", again[0])
+        self.assertEqual(rl.build_seeds([old], TODAY)[0]["fact_policy"], "strong")
+
+    def test_a_collaborative_site_belongs_to_the_institution_the_page_is_on(self):
+        url = "https://reu.host.edu/rocks"
+        a = self.lead("2447634", "Rock Deformation", institution="Alpha University", url=url)
+        b = self.lead("2447635", "Rock Deformation", institution="Beta University", url=url)
+        owners = {"host.edu": {"Alpha University"}}
+        seed = rl.build_seeds([a, b], TODAY, owners=owners)[0]
+        self.assertEqual((seed["organizer"], seed["discovered_from"]), ("Alpha University", "nsf_award:2447634"))
+        seed = rl.build_seeds([a], TODAY, reviewed={"2447634": {"organiser": "Gamma University"}})[0]
+        self.assertEqual(seed["organizer"], "Gamma University")
+
+    def test_no_new_seed_for_a_page_another_registry_holds(self):
+        a = self.lead("2244259", "Vector Embeddings", url="https://www.x.edu/reu/")
+        taken = ["http://x.edu/reu"]
+        self.assertEqual(self.awards(a, taken=taken), [])
+        self.assertEqual(self.awards(a, taken=taken, previous=rl.build_seeds([a], TODAY)), ["2244259"])
+
+    def test_reviewed_pages_file_is_hand_kept(self):
+        self.assertIn("data/operations/reu_pages.json", " ".join(file_owners.HAND_EDITED))
+
+
 class SeedTests(unittest.TestCase):
     def leads(self):
         return [{"award_id": "2548137", "title": "REU Site: Brooklyn Urban Ecology (BUEE)", "institution": "CUNY Brooklyn College",
@@ -760,6 +930,16 @@ class PipelineTests(unittest.TestCase):
         leads, stats = pl.fetch_leads(TODAY, get, lambda s: None, max_pages=2)
         self.assertIsNone(leads)
         self.assertEqual(stats["error"], "page_cap")
+
+
+class InstitutionNameTest(unittest.TestCase):
+    def test_the_name_students_know(self):
+        for legal, name in (("Regents of the University of Michigan - Ann Arbor", "University of Michigan - Ann Arbor"),
+                            ("The University of Central Florida Board of Trustees", "University of Central Florida"),
+                            ("University of Kentucky Research Foundation", "University of Kentucky"),
+                            ("The Ohio State University", "The Ohio State University"),
+                            ("Sea Research Foundation", "Sea Research Foundation")):
+            self.assertEqual(rl.institution_name(legal), name)
 
 
 if __name__ == "__main__":

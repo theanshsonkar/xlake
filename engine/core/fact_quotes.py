@@ -198,6 +198,16 @@ _NOT_ENTRY = re.compile(
     r"\bremain\s+eligible\s+for\s+(?:this\s+scholarship|subsequent|renewal)\b|\bsubsequent\s+years\b|\bno\s+longer\s+eligible\b|\bupon\s+receiving\s+an\s+award\b|"
     r"^(?:initial\s+)?(?:eligible\s+colleges\b|courses\s+eligible\s+for\b|eligibility\b[^:.]{0,50}(?:information|procedure|how\s+to\s+apply))[^:]{0,40}$|"
     r"^on\s+this\s+page\b[^.]*\brequirement\s+information\b|^start\s+by\s+searching\b|\bby\s+reviewing\s+the\s+eligibility\b|\bconsidered\s+for\s+all\s+scholarships\b|"
+    # An institution's non-discrimination notice, a wish about the cohort, a duty of those already in, and
+    # the form of an application video: none says who may apply.
+    r"\bequal[\s-]+(?:opportunity|access)\b[^.]{0,60}\b(?:institution|employer|educator|university)\b|"
+    r"\b(?:is|are)\s+an?\s+(?:equal[\s-]+opportunity|affirmative[\s-]+action)\b|\bdoes\s+not\s+discriminate\b|"
+    r"^we\s+(?:also\s+)?(?:prioriti[sz]e|value|seek|strive\s+for|encourage)\s+(?:a\s+)?diversity\b|"
+    r"^(?!.*\b(?:must|only|eligible|open\s+to)\b).*?\b(?:underrepresented|under-represented|women|minorit\w+)\b[^.]{0,120}"
+    r"\b(?:are|is)\s+(?:(?:strongly|especially|particularly|highly|also)\s+)?(?:encouraged|recommended|invited|welcomed?)\b|"
+    r"\b(?:students|participants|interns|fellows)\s+(?:must|will|are\s+(?:expected|required)\s+to)\s+(?:also\s+)?"
+    r"(?:attend|participate\s+in|present\s+at|give)\s+(?:[\w-]+\s+){0,3}?(?:meetings?|seminars?|symposi\w+|presentations?)\b|"
+    r"\bvideo\b[^.]*\b(?:(?:minutes?|seconds?)\s+(?:or\s+(?:shorter|less)|long|in\s+length)|no\s+(?:longer|more)\s+than\s+\w+\s+(?:minutes?|seconds?))\b|"
     r"\brenewal\s+consideration\b|\brecipients\s+will\s+be\s+eligible\s+to\s+receive\b|\beligible\s+to\s+receive\s+(?:their|the)\s+scholarships?\s+(?:immediately\s+)?upon\b", re.I)
 
 
