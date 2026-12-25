@@ -1049,6 +1049,13 @@
   "retry_after": "2027-01-05",
   "method": 2
  },
+ "grant-uicc-yamagiwa-yoshida": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
+  "method": 2,
+  "fail_count": 1
+ },
  "grant-unicef-innovation": {
   "outcome": "not_found",
   "checked_on": "2026-12-12",
