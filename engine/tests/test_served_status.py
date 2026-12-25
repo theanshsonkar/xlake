@@ -144,6 +144,8 @@ class ResultsAndPageStamps(unittest.TestCase):
 
     def test_an_old_stamp_and_a_stated_year_stand(self):
         self.assertEqual(self.years("Deadline: February 1.\nLast modified March 9, 2023"), [2023])
+        # last year's stamp read in December is nearly two years old: it still dates the page
+        self.assertEqual(self.years("Deadline: February 1.\nLast modified March 9, 2025"), [2025])
         self.assertEqual(self.years("The 2026 award. Deadline: February 1."), [2026])
 
 

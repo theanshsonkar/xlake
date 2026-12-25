@@ -619,6 +619,11 @@ FAR_YEAR_AHEAD = 1
 _PAGE_STAMP = re.compile(r"(?:\blast\s+(?:modified|updated|reviewed)\b|\b(?:modified|updated)\s+on\b|\u00a9|\bcopyright\b)[^.;|]{0,30}$", re.I)
 
 
+def _recent_stamp_year(today: date) -> int:
+    """The oldest year of a page stamp that still says the page is kept up: this year, and last year until June."""
+    return today.year - (1 if today.month <= 6 else 0)
+
+
 def _year_near(text: str, position: int, today: Optional[date] = None):
     """The year a page states near ``position`` (the nearest before it, else the nearest
     after it): an int, or (first, last) when that year is part of a two-year span
@@ -629,7 +634,7 @@ def _year_near(text: str, position: int, today: Optional[date] = None):
     window = text[max(0, position - 320):position + 320]
     years = [m for m in re.finditer(r"\b(20\d{2})\b", window)
              if today is None or int(m.group(1)) <= today.year + FAR_YEAR_AHEAD
-             and not (int(m.group(1)) >= today.year - 1 and _PAGE_STAMP.search(window[max(0, m.start() - 45):m.start()]))]
+             and not (int(m.group(1)) >= _recent_stamp_year(today) and _PAGE_STAMP.search(window[max(0, m.start() - 45):m.start()]))]
     if not years:
         return None
     before = [match for match in years if match.start() <= min(320, position)]
