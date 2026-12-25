@@ -331100,5 +331100,2080 @@
     "url": "https://nlnet.nl/funding/FAQ/"
    }
   }
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-google-cloud-research-credits",
+  "programme_id": "grant-google-cloud-research-credits",
+  "official_url": "https://cloud.google.com/edu/researchers",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Programmatic interfaces for Google Cloud services.",
+    "url": "https://cloud.google.com/edu/researchers"
+   },
+   "programme_name": {
+    "quote": "Google Cloud Research Credits",
+    "url": "https://cloud.google.com/edu/researchers"
+   },
+   "organizer": {
+    "quote": "Google Cloud",
+    "url": "https://cloud.google.com/edu/researchers"
+   },
+   "official_url": {
+    "quote": "https://cloud.google.com/edu/researchers",
+    "url": "https://cloud.google.com/edu/researchers"
+   },
+   "eligibility": {
+    "quote": "You must be 18 or older to use it.",
+    "url": "https://cloud.google.com/edu/researchers"
+   },
+   "application_url": {
+    "quote": "Application Modernization Modernize, automate, and scale your application and data portfolio using enterprise AI, intelligent engineering practices, and cloud-native infrastructure.",
+    "url": "https://cloud.google.com/solutions/modernize"
+   }
+  }
+ },
+ {
+  "source_id": "grant-azure-research",
+  "programme_id": "grant-azure-research",
+  "official_url": "https://www.microsoft.com/en-us/azure-academic-research/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Microsoft Azure provides an open, flexible, global platform that supports multiple programming languages, tools, and frameworks allowing researchers to achieve faster results using the cloud.",
+    "url": "https://www.microsoft.com/en-us/azure-academic-research/"
+   },
+   "programme_name": {
+    "quote": "Microsoft Azure Research Credits",
+    "url": "https://www.microsoft.com/en-us/azure-academic-research/"
+   },
+   "organizer": {
+    "quote": "Microsoft",
+    "url": "https://www.microsoft.com/en-us/azure-academic-research/"
+   },
+   "official_url": {
+    "quote": "https://www.microsoft.com/en-us/azure-academic-research/",
+    "url": "https://www.microsoft.com/en-us/azure-academic-research/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-aws-activate",
+  "programme_id": "grant-aws-activate",
+  "official_url": "https://aws.amazon.com/activate/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Whether your startup is just starting to ideate an MVP or is on track for an IPO, AWS offers a broad range of programs and resources that will support you to reach your next milestone.",
+    "url": "https://aws.amazon.com/activate/"
+   },
+   "programme_name": {
+    "quote": "AWS Activate Credits",
+    "url": "https://aws.amazon.com/activate/"
+   },
+   "organizer": {
+    "quote": "Amazon Web Services",
+    "url": "https://aws.amazon.com/activate/"
+   },
+   "official_url": {
+    "quote": "https://aws.amazon.com/activate/",
+    "url": "https://aws.amazon.com/activate/"
+   },
+   "eligibility": {
+    "quote": "AI startups ready to grow may be eligible for additional credits beyond Activate.",
+    "url": "https://aws.amazon.com/activate/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://aws.amazon.com/startups/join?destination=/credits/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-macarthur",
+  "programme_id": "grant-macarthur",
+  "official_url": "https://www.macfound.org/grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-nsf-career",
+  "programme_id": "grant-nsf-career",
+  "official_url": "https://new.nsf.gov/funding/opportunities/career-faculty-early-career-development-program",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Yes, if you satisfy all of the eligibility criteria on the proposal submission deadline date (fourth Wednesday in July).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Yes, if you satisfy all of the eligibility criteria on the proposal submission deadline date (fourth Wednesday in July).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "deadline": {
+    "quote": "Yes, if you satisfy all of the eligibility criteria on the proposal submission deadline date (fourth Wednesday in July).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "funding": {
+    "quote": "The minimum CAREER award size is expected to be $400,000, including indirect cost or overhead, for a 5- year period, except in the Directorate for Biological Sciences (BIO), the Directorate for Engineering (ENG), and the Office of Polar Programs (OPP).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To be eligible for a PECASE Award, an individual must be a U.S. citizen, national or permanent resident.",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "applicants": {
+    "quote": "To be eligible for a PECASE Award, an individual must be a U.S. citizen, national or permanent resident.",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "level": {
+    "quote": "Research Experiences for Undergraduates",
+    "url": "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program/updates"
+   }
+  }
+ },
+ {
+  "source_id": "grant-doe-sbir",
+  "programme_id": "grant-doe-sbir",
+  "official_url": "https://science.osti.gov/sbir",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The DOE SBIR/STTR programs are now managed by the DOE Office of Technology Commercialization (OTC) to streamline program administration and support technology commercialization.",
+    "url": "https://science.osti.gov/sbir"
+   },
+   "programme_name": {
+    "quote": "DOE SBIR/STTR",
+    "url": "https://science.osti.gov/sbir"
+   },
+   "organizer": {
+    "quote": "U.S. Department of Energy",
+    "url": "https://science.osti.gov/sbir"
+   },
+   "official_url": {
+    "quote": "https://science.osti.gov/sbir",
+    "url": "https://science.osti.gov/sbir"
+   }
+  }
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-unicef-ventures",
+  "programme_id": "grant-unicef-ventures",
+  "official_url": "https://www.unicefventurefund.org/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://www.unicefventurefund.org/apply-funding",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications due on November 11, 2026.",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "last_deadline": {
+    "quote": "Applications due on November 11, 2026.",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "programme_name": {
+    "quote": "UNICEF Venture Fund",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "organizer": {
+    "quote": "UNICEF",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "official_url": {
+    "quote": "https://www.unicefventurefund.org/apply-funding",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "funding": {
+    "quote": "Apply for up to $100K equity-free funding and one year of mentoring.",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   },
+   "application_url": {
+    "quote": "Application process",
+    "url": "https://www.unicefventurefund.org/apply-funding"
+   }
+  }
+ },
+ {
+  "source_id": "grant-solana-foundation",
+  "programme_id": "grant-solana-foundation",
+  "official_url": "https://solana.org/grants-funding",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Solana Foundation Funding Program aims to connect builders, creators, and founders to the best source of funding for their work.",
+    "url": "https://solana.org/grants-funding"
+   },
+   "programme_name": {
+    "quote": "Solana Foundation Grants",
+    "url": "https://solana.org/grants-funding"
+   },
+   "organizer": {
+    "quote": "Solana Foundation",
+    "url": "https://solana.org/grants-funding"
+   },
+   "official_url": {
+    "quote": "https://solana.org/grants-funding",
+    "url": "https://solana.org/grants-funding"
+   },
+   "eligibility": {
+    "quote": "When SFDP enforces this criterion, your votes landed must be at least a set percentage of the cluster median.",
+    "url": "https://solana.org/faq"
+   }
+  }
+ },
+ {
+  "source_id": "grant-sovereign-tech",
+  "programme_id": "grant-sovereign-tech",
+  "official_url": "https://www.sovereign.tech/programs/fund",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Expression of Interest: First, the Sovereign Tech Fund\u2019s program management team checks whether your expression of interest meets the eligibility requirements listed above.",
+    "url": "https://www.sovereign.tech/programs/fund"
+   },
+   "programme_name": {
+    "quote": "Sovereign Tech Fund",
+    "url": "https://www.sovereign.tech/programs/fund"
+   },
+   "organizer": {
+    "quote": "Sovereign Tech Agency",
+    "url": "https://www.sovereign.tech/programs/fund"
+   },
+   "official_url": {
+    "quote": "https://www.sovereign.tech/programs/fund",
+    "url": "https://www.sovereign.tech/programs/fund"
+   },
+   "eligibility": {
+    "quote": "Application platform: All applications must be initiated through our online application platform.",
+    "url": "https://www.sovereign.tech/programs/fund"
+   }
+  }
+ },
+ {
+  "source_id": "grant-nlnet",
+  "programme_id": "grant-nlnet",
+  "official_url": "https://nlnet.nl/propose/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/propose/"
+   },
+   "application": {},
+   "application_url": {
+    "quote": "application form",
+    "url": "https://nlnet.nl/propose"
+   },
+   "opening_date": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/propose/"
+   },
+   "deadline": {
+    "quote": "Next deadline January 3, 2027.",
+    "url": "https://nlnet.nl/propose/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-prototype-fund",
+  "programme_id": "grant-prototype-fund",
+  "official_url": "https://prototypefund.de/en/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-wikimedia-grants",
+  "programme_id": "grant-wikimedia-grants",
+  "official_url": "https://meta.wikimedia.org/wiki/Grants:Start",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "August 18, 2026: The process deadline extended for the Affiliate Recognition and Funding Eligibility proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Start"
+   },
+   "last_deadline": {
+    "quote": "August 18, 2026: The process deadline extended for the Affiliate Recognition and Funding Eligibility proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Start"
+   },
+   "programme_name": {
+    "quote": "Wikimedia Grants",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Start"
+   },
+   "organizer": {
+    "quote": "Wikimedia Foundation",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Start"
+   },
+   "official_url": {
+    "quote": "https://meta.wikimedia.org/wiki/Grants:Start",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Start"
+   },
+   "eligibility": {
+    "quote": "August 18, 2026: The process deadline extended for the Affiliate Recognition and Funding Eligibility proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Start"
+   },
+   "application_url": {
+    "quote": "Learn more and apply",
+    "url": "https://meta.wikimedia.org/wiki/Special:MyLanguage/Grants:Project/Rapid#How_to_apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wikimedia-rapid",
+  "programme_id": "grant-wikimedia-rapid",
+  "official_url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Cycle 4 (Deadline: February 1, 2027).",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Cycle 4 (Deadline: February 1, 2027).",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund"
+   },
+   "deadline": {
+    "quote": "Cycle 4 (Deadline: February 1, 2027).",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund"
+   },
+   "funding": {
+    "quote": "Are applying for funds between 500 - 5000 USD or its equivalent in another currency at the time of the application.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Read about what we fund and who can apply below.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Community_Fund/Rapid_Fund"
+   }
+  }
+ },
+ {
+  "source_id": "grant-erc-adv",
+  "programme_id": "grant-erc-adv",
+  "official_url": "https://erc.europa.eu/apply-grant/advanced-grant",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Applications for ERC Advanced Grants 2025: Facts and figures.",
+    "url": "https://erc.europa.eu/apply-grant/advanced-grant"
+   },
+   "programme_name": {
+    "quote": "ERC Advanced Grants",
+    "url": "https://erc.europa.eu/apply-grant/advanced-grant"
+   },
+   "organizer": {
+    "quote": "European Research Council",
+    "url": "https://erc.europa.eu/apply-grant/advanced-grant"
+   },
+   "official_url": {
+    "quote": "https://erc.europa.eu/apply-grant/advanced-grant",
+    "url": "https://erc.europa.eu/apply-grant/advanced-grant"
+   },
+   "eligibility": {
+    "quote": "Applicants for the ERC Advanced Grants - called Principal Investigators (PI) - are expected to be active researchers who have a track-record of significant research achievements.",
+    "url": "https://erc.europa.eu/apply-grant/advanced-grant"
+   },
+   "applicants": {
+    "quote": "ERC grants support projects carried out by an individual researcher who can employ researchers of any nationality as team members.",
+    "url": "https://erc.europa.eu/apply-grant/advanced-grant"
+   }
+  }
+ },
+ {
+  "source_id": "grant-eit",
+  "programme_id": "grant-eit",
+  "official_url": "https://eit.europa.eu/our-activities/opportunities",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Keep up to date with all the new courses, workshops, business creation programmes, innovation projects, calls and outreach as they open for applications!",
+    "url": "https://eit.europa.eu/our-activities/opportunities"
+   },
+   "programme_name": {
+    "quote": "EIT Funding",
+    "url": "https://eit.europa.eu/our-activities/opportunities"
+   },
+   "organizer": {
+    "quote": "European Institute of Innovation and Technology",
+    "url": "https://eit.europa.eu/our-activities/opportunities"
+   },
+   "official_url": {
+    "quote": "https://eit.europa.eu/our-activities/opportunities",
+    "url": "https://eit.europa.eu/our-activities/opportunities"
+   },
+   "eligibility": {
+    "quote": "It creates growth and jobs for Europe and improves the lives of citizens across Europe.",
+    "url": "https://www.eit.europa.eu/who-we-are/faq"
+   }
+  }
+ },
+ {
+  "source_id": "grant-innovate-uk",
+  "programme_id": "grant-innovate-uk",
+  "official_url": "https://www.ukri.org/councils/innovate-uk/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Closing date:: 27 April 2027 11:00am UK time.",
+    "url": "https://www.ukri.org/councils/innovate-uk/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Closing date:: 27 April 2027 11:00am UK time.",
+    "url": "https://www.ukri.org/councils/innovate-uk/"
+   },
+   "deadline": {
+    "quote": "Closing date:: 27 April 2027 11:00am UK time.",
+    "url": "https://www.ukri.org/councils/innovate-uk/"
+   },
+   "funding": {
+    "quote": "UK registered government research organisations can apply for grants from \u00a350,000 up to \u00a3250,000 to move viable public sector knowledge assets towards commercial readiness.",
+    "url": "https://www.ukri.org/councils/innovate-uk/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-ukri",
+  "programme_id": "grant-ukri",
+  "official_url": "https://www.ukri.org/opportunity/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Closing date:: 27 April 2027 11:00am UK time.",
+    "url": "https://www.ukri.org/opportunity/"
+   },
+   "application": {},
+   "application_url": {
+    "quote": "Before you apply",
+    "url": "https://www.ukri.org/apply-for-funding/before-you-apply/"
+   },
+   "opening_date": {
+    "quote": "Closing date:: 27 April 2027 11:00am UK time.",
+    "url": "https://www.ukri.org/opportunity/"
+   },
+   "deadline": {
+    "quote": "Closing date:: 27 April 2027 11:00am UK time.",
+    "url": "https://www.ukri.org/opportunity/"
+   },
+   "funding": {
+    "quote": "UK registered government research organisations can apply for grants from \u00a350,000 up to \u00a3250,000 to move viable public sector knowledge assets towards commercial readiness.",
+    "url": "https://www.ukri.org/opportunity/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "You must be based at a UK research organisation eligible for NERC funding.",
+    "url": "https://www.ukri.org/opportunity/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-open-phil",
+  "programme_id": "grant-open-phil",
+  "official_url": "https://www.openphilanthropy.org/career-development-and-transition-funding/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We\u2019re open to supporting a variety of career development and transition activities, including (but not necessarily limited to) graduate study, unpaid internships, independent study, career transition and exploration periods, postdocs, obtaining professional certifications, online courses, and other types of one-off career-capital-building activities.",
+    "url": "https://www.openphilanthropy.org/career-development-and-transition-funding/"
+   },
+   "programme_name": {
+    "quote": "Open Philanthropy Career Development and Transition Funding",
+    "url": "https://www.openphilanthropy.org/career-development-and-transition-funding/"
+   },
+   "organizer": {
+    "quote": "Open Philanthropy",
+    "url": "https://www.openphilanthropy.org/career-development-and-transition-funding/"
+   },
+   "official_url": {
+    "quote": "https://www.openphilanthropy.org/career-development-and-transition-funding/",
+    "url": "https://www.openphilanthropy.org/career-development-and-transition-funding/"
+   },
+   "level": {
+    "quote": "A final-year undergraduate student who wants to pursue a master\u2019s or a PhD program in machine learning in order to contribute to technical research that helps mitigate risks from advanced artificial intelligence.",
+    "url": "https://www.openphilanthropy.org/career-development-and-transition-funding/"
+   },
+   "applicants": {
+    "quote": "The program is open to applicants in any country.",
+    "url": "https://www.openphilanthropy.org/career-development-and-transition-funding/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-survival-flourishing",
+  "programme_id": "grant-survival-flourishing",
+  "official_url": "https://survivalandflourishing.fund/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "A standing group of grant evaluators, called Speculators, reviews new applications on a rolling basis and can make small, fast grants to promising projects.",
+    "url": "https://survivalandflourishing.fund/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "SFF has organized ~ $216MM in philanthropic gifts and grants.",
+    "url": "https://survivalandflourishing.fund/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Applicants must be awarded a Speculation Grant in order to be guaranteed eligibility for consideration in an SFF S-Process Grant Round.",
+    "url": "https://survivalandflourishing.fund/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-erc-proof-of-concept-grant",
+  "programme_id": "grant-erc-proof-of-concept-grant",
+  "official_url": "https://erc.europa.eu/apply-grant/proof-concept",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "All Principal Investigators in one of the ERC frontier research main grants (Starting, Consolidator, Advanced or Synergy) are eligible to participate and apply for an ERC Proof of Concept Grant.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "programme_name": {
+    "quote": "ERC Proof of Concept Grant",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "organizer": {
+    "quote": "European Research Council",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "official_url": {
+    "quote": "https://erc.europa.eu/apply-grant/proof-concept",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "funding": {
+    "quote": "Work Programme 2027 will continue to award Proof of Concept Grants on the basis of a lump sum of EUR 150,000 for a period of 18 months.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   },
+   "eligibility": {
+    "quote": "All Principal Investigators in one of the ERC frontier research main grants (Starting, Consolidator, Advanced or Synergy) are eligible to participate and apply for an ERC Proof of Concept Grant.",
+    "url": "https://erc.europa.eu/apply-grant/proof-concept"
+   }
+  }
+ },
+ {
+  "source_id": "grant-sui-foundation-grants",
+  "programme_id": "grant-sui-foundation-grants",
+  "official_url": "https://www.sui.io/programs-funding",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Join a program designed to help early-stage founders launch, grow, and raise on Sui.",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "programme_name": {
+    "quote": "Sui Foundation Grants",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "organizer": {
+    "quote": "Sui Foundation",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "official_url": {
+    "quote": "https://www.sui.io/programs-funding",
+    "url": "https://www.sui.io/programs-funding"
+   },
+   "funding": {
+    "quote": "If you're doing research that pushes forward the science or security of blockchain tech, you can apply for the $25k research award through this program.",
+    "url": "https://www.sui.io/programs-funding"
+   }
+  }
+ },
+ {
+  "source_id": "grant-sloan-foundation-technology-grants",
+  "programme_id": "grant-sloan-foundation-technology-grants",
+  "official_url": "https://sloan.org/programs/digital-technology",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Subscribe to the Technology program newsletter.",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "programme_name": {
+    "quote": "Sloan Foundation Technology Grants",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "organizer": {
+    "quote": "Alfred P. Sloan Foundation",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "official_url": {
+    "quote": "https://sloan.org/programs/digital-technology",
+    "url": "https://sloan.org/programs/digital-technology"
+   },
+   "eligibility": {
+    "quote": "Interested applicants should read carefully through the Foundation's program descriptions in the Programs section of the website.",
+    "url": "https://sloan.org/grants/apply"
+   }
+  }
+ },
+ {
+  "source_id": "grant-skoll-awards",
+  "programme_id": "grant-skoll-awards",
+  "official_url": "https://skoll.org/about/skoll-awards/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-foresight-institute-grants",
+  "programme_id": "grant-foresight-institute-grants",
+  "official_url": "https://foresight.org/engage/grants/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our grants support projects that use AI to advance science and safety \u2013 across security, privacy, decentralized cooperation, epistemics, neurotechnology, longevity biotechnology, and molecular nanotechnology.",
+    "url": "https://foresight.org/engage/grants/"
+   },
+   "programme_name": {
+    "quote": "Foresight Institute Grants",
+    "url": "https://foresight.org/engage/grants/"
+   },
+   "organizer": {
+    "quote": "Foresight Institute",
+    "url": "https://foresight.org/engage/grants/"
+   },
+   "official_url": {
+    "quote": "https://foresight.org/engage/grants/",
+    "url": "https://foresight.org/engage/grants/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://foresight.org/grants/ai-science-safety-nodes-rfp/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-open-technology-fund-rapid-response-fund",
+  "programme_id": "grant-open-technology-fund-rapid-response-fund",
+  "official_url": "https://www.opentech.fund/funds/rapid-response-fund/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "To respond to requests as quickly as possible, OTF maintains open agreements with these partners to provide digital security audits and mentoring, urgent risk mitigation, organizational security improvements, forensic analysis of digital attacks, secure web hosting, and other related services.",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "programme_name": {
+    "quote": "Open Technology Fund Rapid Response Fund",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "organizer": {
+    "quote": "Open Technology Fund",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "official_url": {
+    "quote": "https://www.opentech.fund/funds/rapid-response-fund/",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "funding": {
+    "quote": "Direct financial support awards are typically anywhere from $1 and $50,000 for a period of six months or less, although we can consider applications greater than this amount.",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "eligibility": {
+    "quote": "Individuals must be age 18 or older to be eligible to receive funding.",
+    "url": "https://www.opentech.fund/funds/rapid-response-fund/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://apply.opentech.fund/rapid-response-fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wikimedia-research-fund",
+  "programme_id": "grant-wikimedia-research-fund",
+  "official_url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Grants: Programs/Wikimedia Research & Technology Fund/Wikimedia Research Fund.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "programme_name": {
+    "quote": "Wikimedia Research Fund",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "organizer": {
+    "quote": "Wikimedia Foundation",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "official_url": {
+    "quote": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "funding": {
+    "quote": "Funding Amount: Funding of between 2,000-50,000 USD per proposal.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "eligibility": {
+    "quote": "Individuals, groups, and organizations may apply.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   },
+   "experience": {
+    "quote": "Applicants should be established Wikimedia researchers (i.e., people with a history of conducting research related to Wikimedia projects) or established researchers who want to become Wikimedia researchers.",
+    "url": "https://meta.wikimedia.org/wiki/Grants:Programs/Wikimedia_Research_Fund"
+   }
+  }
+ },
+ {
+  "source_id": "grant-foundation-for-contemporary-arts-grants-to-artists",
+  "programme_id": "grant-foundation-for-contemporary-arts-grants-to-artists",
+  "official_url": "https://www.foundationforcontemporaryarts.org/grants/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.foundationforcontemporaryarts.org/grants/faq/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are accepted on a rolling basis and are considered monthly by a multidisciplinary panel of artists.",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "application": {
+    "quote": "Grants by Application",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "application_url": {
+    "quote": "Grants by Application",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "While the Emergency Grants are open-call and provide up to $3,000 to address urgent needs, the Creative Research Grant offers $10,000 to support longer-term creative exploration for selected artists.",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "applicants": {
+    "quote": "Artists must also be currently living in the United States or U.S. territories and have a U.S. Tax ID Number (SSN, EIN, ITIN) and must not be enrolled in a degree-granting educational program.",
+    "url": "https://www.foundationforcontemporaryarts.org/grants/faq/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-pollock-krasner-foundation-grants",
+  "programme_id": "grant-pollock-krasner-foundation-grants",
+  "official_url": "https://www.pkf.org/how-to-apply/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are accepted year-round on a rolling basis.",
+    "url": "https://www.pkf.org/how-to-apply/"
+   },
+   "application": {
+    "quote": "General Application Questions",
+    "url": "https://www.pkf.org/how-to-apply/"
+   },
+   "application_url": {
+    "quote": "General Application Questions",
+    "url": "https://www.pkf.org/how-to-apply/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Grant amount: Up to $50,000, based on the individual circumstances of the artist, with most grants in the range of $35,000.",
+    "url": "https://www.pkf.org/how-to-apply/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Applicants must have a minimum of 10 exhibitions within the past 10 years at professional galleries, museums, or recognized exhibition spaces.",
+    "url": "https://www.pkf.org/how-to-apply/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-idfa-bertha-fund",
+  "programme_id": "grant-idfa-bertha-fund",
+  "official_url": "https://professionals.idfa.nl/training-funding/funding/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://professionals.idfa.nl/training-funding/funding/ibf-europe/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadlines: The following entry deadline is January 15, 2027.",
+    "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Deadlines: The following entry deadline is January 15, 2027.",
+    "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/"
+   },
+   "deadline": {
+    "quote": "Deadlines: The following entry deadline is January 15, 2027.",
+    "url": "https://professionals.idfa.nl/training-funding/funding/ibf-europe/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-birac-sbiri",
+  "programme_id": "grant-birac-sbiri",
+  "official_url": "https://birac.nic.in/sbiri.php",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "BIRAC SBIRI",
+    "url": "https://birac.nic.in/sbiri.php"
+   },
+   "organizer": {
+    "quote": "BIRAC",
+    "url": "https://birac.nic.in/sbiri.php"
+   },
+   "official_url": {
+    "quote": "https://birac.nic.in/sbiri.php",
+    "url": "https://birac.nic.in/sbiri.php"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://birac.nic.in/desc_new.php?id=1370"
+   }
+  }
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-erc-plus-grant",
+  "programme_id": "grant-erc-plus-grant",
+  "official_url": "https://erc.europa.eu/apply-grant/erc-plus-grant",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The new funding scheme, ERC Plus Grants, is planned to support outstanding researchers from Europe and anywhere in the world with bold ideas and a vision for transformative research that goes beyond the scope of existing ERC programmes.",
+    "url": "https://erc.europa.eu/apply-grant/erc-plus-grant"
+   },
+   "programme_name": {
+    "quote": "ERC Plus Grant",
+    "url": "https://erc.europa.eu/apply-grant/erc-plus-grant"
+   },
+   "organizer": {
+    "quote": "European Research Council",
+    "url": "https://erc.europa.eu/apply-grant/erc-plus-grant"
+   },
+   "official_url": {
+    "quote": "https://erc.europa.eu/apply-grant/erc-plus-grant",
+    "url": "https://erc.europa.eu/apply-grant/erc-plus-grant"
+   },
+   "eligibility": {
+    "quote": "ERC grant schemes are open to researchers of any age and nationality, residing anywhere in the world at the time of application, and wishing to carry out their research in Host Institutions based in the EU or associated country.",
+    "url": "https://erc.europa.eu/apply-grant/erc-plus-grant"
+   },
+   "applicants": {
+    "quote": "ERC grants support projects carried out by an individual researcher who can employ researchers of any nationality as team members.",
+    "url": "https://erc.europa.eu/apply-grant/erc-plus-grant"
+   }
+  }
+ },
+ {
+  "source_id": "grant-erc-science-journalism-initiative",
+  "programme_id": "grant-erc-science-journalism-initiative",
+  "official_url": "https://erc.europa.eu/apply-grant/science-journalism-initiative",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Such opportunities \u2013 organised for example in collaboration with ERC host institutions and in ERC grantees\u2019 teams and labs \u2013 should facilitate better understanding of frontier research, while respecting journalistic independence.",
+    "url": "https://erc.europa.eu/apply-grant/science-journalism-initiative"
+   },
+   "programme_name": {
+    "quote": "ERC Science Journalism Initiative",
+    "url": "https://erc.europa.eu/apply-grant/science-journalism-initiative"
+   },
+   "organizer": {
+    "quote": "European Research Council",
+    "url": "https://erc.europa.eu/apply-grant/science-journalism-initiative"
+   },
+   "official_url": {
+    "quote": "https://erc.europa.eu/apply-grant/science-journalism-initiative",
+    "url": "https://erc.europa.eu/apply-grant/science-journalism-initiative"
+   },
+   "eligibility": {
+    "quote": "Past efforts to bring science to the public focused predominantly on science communication i.e., encouraging researchers to inform and educate citizens.",
+    "url": "https://erc.europa.eu/apply-grant/science-journalism-initiative"
+   }
+  }
+ },
+ {
+  "source_id": "grant-eic-transition",
+  "programme_id": "grant-eic-transition",
+  "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The deadline for submitting your proposal is 14 September 2027 at 17h00 Brussels local time.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "application": {
+    "quote": "Apply for the EIC Transition",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2026-TRANSITIONOPEN"
+   },
+   "application_url": {
+    "quote": "Apply for the EIC Transition",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-EIC-2026-TRANSITIONOPEN"
+   },
+   "opening_date": {
+    "quote": "The deadline for submitting your proposal is 14 September 2027 at 17h00 Brussels local time.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "deadline": {
+    "quote": "The deadline for submitting your proposal is 14 September 2027 at 17h00 Brussels local time.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "funding": {
+    "quote": "Each of these successful proposals, selected among 611 submissions, will receive a grant of up to \u20ac2.5 million upon signing a grant agreement.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Who can apply SMEs and organisations.",
+    "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-transition_en"
+   }
+  }
+ },
+ {
+  "source_id": "grant-eit-food-risingfoodstars",
+  "programme_id": "grant-eit-food-risingfoodstars",
+  "official_url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Awarded to the strongest startups advancing from the EIT Food Accelerator Network, RisingFoodStars highlights companies that are ready for meaningful commercial partnerships, investment, and growth.",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "programme_name": {
+    "quote": "EIT Food RisingFoodStars",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "organizer": {
+    "quote": "EIT Food",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "official_url": {
+    "quote": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   },
+   "eligibility": {
+    "quote": "Starting from 2026, the RFS scaleup verification badge will only be open to EIT Food Accelerator Network alumni, RisingFoodStars alumni and referred companies.",
+    "url": "https://www.eitfood.eu/entrepreneurship/scale-risingfoodstars"
+   }
+  }
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-kscst-spp",
+  "programme_id": "grant-kscst-spp",
+  "official_url": "https://kscst.org.in/spp.html",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "21st September 2026. Last date for Submission of Proposals via Google Form: 30th November 2026, 5.00 PM. Announcement of Selected Proposals for Sponsorship.",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   },
+   "last_deadline": {
+    "quote": "21st September 2026. Last date for Submission of Proposals via Google Form: 30th November 2026, 5.00 PM. Announcement of Selected Proposals for Sponsorship.",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   },
+   "programme_name": {
+    "quote": "KSCST Student Project Programme",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   },
+   "organizer": {
+    "quote": "Karnataka State Council for Science and Technology",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   },
+   "official_url": {
+    "quote": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   },
+   "eligibility": {
+    "quote": "Preference is given to projects and teams with members from different disciplines / branches.",
+    "url": "https://kscst.org.in/spp/50_series/50S_SPP_Poster_Proposal_Format_Guidelines/02_SPP_50_Series_Guidelines_for_submission_of_project_proposals.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grant-natgeo-grants",
+  "programme_id": "grant-natgeo-grants",
+  "official_url": "https://www.nationalgeographic.org/explore/grants-investments/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "To maximize our collective impact, the National Geographic Society has transitioned from an open-call model to a specific Request for Proposals (RFP) style Grants Program.",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "programme_name": {
+    "quote": "National Geographic Society Grants",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "organizer": {
+    "quote": "National Geographic Society",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "official_url": {
+    "quote": "https://www.nationalgeographic.org/explore/grants-investments/",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   },
+   "eligibility": {
+    "quote": "You must be 18 or older to apply for a National Geographic Society grant.",
+    "url": "https://www.nationalgeographic.org/explore/grants-investments/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-biologists-travel",
+  "programme_id": "grant-biologists-travel",
+  "official_url": "https://www.biologists.com/grants/travelling-fellowships/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Three of The Company of Biologists\u2019 journals \u2013 Development, Journal of Cell Science and Journal of Experimental Biology \u2013 offer Travelling Fellowships of up to \u00a33,000 to graduate students and post-doctoral researchers wishing to make collaborative visits to other laboratories.",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "programme_name": {
+    "quote": "Company of Biologists Travelling Fellowships",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "organizer": {
+    "quote": "The Company of Biologists",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "official_url": {
+    "quote": "https://www.biologists.com/grants/travelling-fellowships/",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "funding": {
+    "quote": "Three of The Company of Biologists\u2019 journals \u2013 Development, Journal of Cell Science and Journal of Experimental Biology \u2013 offer Travelling Fellowships of up to \u00a33,000 to graduate students and post-doctoral researchers wishing to make collaborative visits to other laboratories.",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   },
+   "eligibility": {
+    "quote": "Applicants should be working in the field of the journal to which they apply and plan to visit another laboratory.",
+    "url": "https://www.biologists.com/grants/travelling-fellowships/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-starknet-grants",
+  "programme_id": "grant-starknet-grants",
+  "official_url": "https://www.starknet.io/grants/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed; second-hop evidence from https://www.starknet.io/faqs/",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The cut-off date for StarkEx users was June 1st, 2022, as stated in the Starknet Decentralization series ( Part 1, Part 2, and Part 3).",
+    "url": "https://www.starknet.io/faqs/"
+   },
+   "deadline": {
+    "quote": "The cut-off date for StarkEx users was June 1st, 2022, as stated in the Starknet Decentralization series ( Part 1, Part 2, and Part 3).",
+    "url": "https://www.starknet.io/faqs/"
+   },
+   "eligibility": {
+    "quote": "Provisions allocations are available to groups and individuals who have made genuine contributions to Starknet, by enhancing the quality and features of the Starknet stack and ecosystem, of Ethereum, and of select open-source software projects.",
+    "url": "https://www.starknet.io/faqs/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-aps-travel-grants",
+  "programme_id": "grant-aps-travel-grants",
+  "official_url": "https://www.aps.org/funding-recognition/travel-grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-iwmf-reporting-grants",
+  "programme_id": "grant-iwmf-reporting-grants",
+  "official_url": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The IWMF grant gave me the opportunity to look into those cracks, and bring those stories out.",
+    "url": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/"
+   },
+   "programme_name": {
+    "quote": "IWMF Reporting Grants",
+    "url": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/"
+   },
+   "organizer": {
+    "quote": "International Women's Media Foundation",
+    "url": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/"
+   },
+   "official_url": {
+    "quote": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/",
+    "url": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/"
+   },
+   "eligibility": {
+    "quote": "LIVING ON BORROWED TIME (I): How Nigeria\u2019s unchecked e-waste is poisoning residents, environment.",
+    "url": "https://www.iwmf.org/programs/howard-g-buffett-fund-for-women-journalists/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-internet-society-foundation-research-grants",
+  "programme_id": "grant-internet-society-foundation-research-grants",
+  "official_url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply Now. Timeline. 2 February 2027 to 25 February 2027 at 21:00 UTC: Letters of Interest will be accepted.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://isocfoundation.fluxx.io/apply/research"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://isocfoundation.fluxx.io/apply/research"
+   },
+   "opening_date": {
+    "quote": "Apply Now. Timeline. 2 February 2027 to 25 February 2027 at 21:00 UTC: Letters of Interest will be accepted.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/"
+   },
+   "deadline": {
+    "quote": "Apply Now. Timeline. 2 February 2027 to 25 February 2027 at 21:00 UTC: Letters of Interest will be accepted.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/"
+   },
+   "funding": {
+    "quote": "Independent researchers may apply for funding up to US$200,000.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Universities based outside the United States are eligible subject to an additional review by the Foundation before an award can be made.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/"
+   },
+   "level": {
+    "quote": "Independent researchers should have a postgraduate research degree (PhD, Masters) and peer reviewed publications, patents, or academic or independently published work in the relevant area.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-ripe-ncc-community-projects-fund",
+  "programme_id": "grant-ripe-ncc-community-projects-fund",
+  "official_url": "https://www.ripe.net/community/community-initiatives/cpf/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "RIPE NCC Community Projects Fund",
+    "url": "https://www.ripe.net/community/community-initiatives/cpf/"
+   },
+   "organizer": {
+    "quote": "RIPE NCC",
+    "url": "https://www.ripe.net/community/community-initiatives/cpf/"
+   },
+   "official_url": {
+    "quote": "https://www.ripe.net/community/community-initiatives/cpf/",
+    "url": "https://www.ripe.net/community/community-initiatives/cpf/"
+   },
+   "funding": {
+    "quote": "The RIPE NCC provided \u20ac250,000 per year to support projects of value to the operation, resilience, and sustainability of the Internet, with a focus on tools and services benefiting the technical community in its service region.",
+    "url": "https://www.ripe.net/community/community-initiatives/cpf/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-emergent-ventures",
+  "programme_id": "grant-emergent-ventures",
+  "official_url": "https://www.mercatus.org/emergent-ventures",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-washington-center-for-equitable-growth-grants",
+  "programme_id": "grant-washington-center-for-equitable-growth-grants",
+  "official_url": "https://equitablegrowth.org/grants/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Each grant represents our commitment to evidence-based solutions that promote broadly shared prosperity.",
+    "url": "https://equitablegrowth.org/grants/"
+   },
+   "programme_name": {
+    "quote": "Washington Center for Equitable Growth Grants",
+    "url": "https://equitablegrowth.org/grants/"
+   },
+   "organizer": {
+    "quote": "Equitable Growth",
+    "url": "https://equitablegrowth.org/grants/"
+   },
+   "official_url": {
+    "quote": "https://equitablegrowth.org/grants/",
+    "url": "https://equitablegrowth.org/grants/"
+   },
+   "application_url": {
+    "quote": "Apply for Funding",
+    "url": "https://www.equitablegrowth.org/our-work/grantmaking/funding-opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-british-society-for-immunology-travel-grants",
+  "programme_id": "grant-british-society-for-immunology-travel-grants",
+  "official_url": "https://www.immunology.org/grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The British Society for Immunology offers a number of prizes for oral communications and poster presentations at the annual BSI Congress and at other events held by our Regional and Affinity Groups.",
+    "url": "https://www.immunology.org/grants"
+   },
+   "programme_name": {
+    "quote": "British Society for Immunology Travel Grants",
+    "url": "https://www.immunology.org/grants"
+   },
+   "organizer": {
+    "quote": "BSI",
+    "url": "https://www.immunology.org/grants"
+   },
+   "official_url": {
+    "quote": "https://www.immunology.org/grants",
+    "url": "https://www.immunology.org/grants"
+   },
+   "funding": {
+    "quote": "The BSI-CIPN Clinical Audit Grants offer grants of up to \u00a35,000 for UK based clinical immunology audit activity, funded through an educational grant from Grifols and assessed independently.",
+    "url": "https://www.immunology.org/grants"
+   },
+   "eligibility": {
+    "quote": "The BSI will support the travel costs for eligible members who wish to attend in-person meetings hosted by our BSI Regional and Affinity Groups.",
+    "url": "https://www.immunology.org/grants"
+   }
+  }
+ },
+ {
+  "source_id": "grant-fogarty-k43",
+  "programme_id": "grant-fogarty-k43",
+  "official_url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadlines: December 3, 2026.",
+    "url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx"
+   },
+   "last_deadline": {
+    "quote": "Deadlines: December 3, 2026.",
+    "url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx"
+   },
+   "programme_name": {
+    "quote": "Fogarty Emerging Global Leader Award (K43)",
+    "url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx"
+   },
+   "organizer": {
+    "quote": "Fogarty International Center, NIH",
+    "url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx"
+   },
+   "official_url": {
+    "quote": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx",
+    "url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx"
+   },
+   "eligibility": {
+    "quote": "Only low- or middle-income country (LMIC) institutions are eligible.",
+    "url": "https://www.fic.nih.gov/Programs/Pages/emerging-global-leader.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "grant-uicc-yamagiwa-yoshida",
+  "programme_id": "grant-uicc-yamagiwa-yoshida",
+  "official_url": "https://www.uicc.org/what-we-do/member-benefits/learning-and-development/fellowships/yamagiwa-yoshida-memorial",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "hub-grants-www-agu-org-honors-fmstg-e5744c",
+  "programme_id": "grants-hub-www-agu-org-honors-fmstg-e5744c",
+  "official_url": "https://www.agu.org/honors/fmstg",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-aps-org-funding-recognition-grant-45d0eb",
+  "programme_id": "grants-hub-www-aps-org-funding-recognition-grant-45d0eb",
+  "official_url": "https://www.aps.org/funding-recognition/grant/innovation-fund",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
+  "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
+  "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-grants-cohere-com-research-grants-48add1",
+  "programme_id": "grants-hub-cohere-com-research-grants-48add1",
+  "official_url": "https://cohere.com/research/grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "programme_id": "grants-hub-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "official_url": "https://www.conservationleadershipprogramme.org/awards-opportunities/team-awards/future-conservationist-award",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-grants-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "programme_id": "grants-hub-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "official_url": "https://www.forwomeninscience.com/authority/international-awards",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "programme_id": "grants-hub-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "official_url": "https://www.isf.org.il/Files/GuidelinesPersonalGrant_En_3111_2.pdf",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-isocfoundation-org-grant-programme-research-grant-progra-9dc2f6",
+  "programme_id": "grants-hub-www-isocfoundation-org-grant-programme-research-grant-progra-9dc2f6",
+  "official_url": "https://www.isocfoundation.org/grant-programme/research-grant-programme",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply Now. Timeline. 2 February 2027 to 25 February 2027 at 21:00 UTC: Letters of Interest will be accepted.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://isocfoundation.fluxx.io/apply/research"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://isocfoundation.fluxx.io/apply/research"
+   },
+   "opening_date": {
+    "quote": "Apply Now. Timeline. 2 February 2027 to 25 February 2027 at 21:00 UTC: Letters of Interest will be accepted.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme"
+   },
+   "deadline": {
+    "quote": "Apply Now. Timeline. 2 February 2027 to 25 February 2027 at 21:00 UTC: Letters of Interest will be accepted.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme"
+   },
+   "funding": {
+    "quote": "Independent researchers may apply for funding up to US$200,000.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Universities based outside the United States are eligible subject to an additional review by the Foundation before an award can be made.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme"
+   },
+   "level": {
+    "quote": "Independent researchers should have a postgraduate research degree (PhD, Masters) and peer reviewed publications, patents, or academic or independently published work in the relevant area.",
+    "url": "https://www.isocfoundation.org/grant-programme/research-grant-programme"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-mla-org-resources-career-a722fa",
+  "programme_id": "grants-hub-www-mla-org-resources-career-a722fa",
+  "official_url": "https://www.mla.org/Resources/Career/MLA-Grants-and-Awards/Humanities-Innovation-Grants-Workforce-Equity",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "programme_id": "grants-hub-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "official_url": "https://www.nhmrc.gov.au/funding/find-funding/investigator-grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-grants-www-nsf-gov-funding-opportunities-fc5905",
+  "programme_id": "grants-hub-www-nsf-gov-funding-opportunities-fc5905",
+  "official_url": "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Yes, if you satisfy all of the eligibility criteria on the proposal submission deadline date (fourth Wednesday in July).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Yes, if you satisfy all of the eligibility criteria on the proposal submission deadline date (fourth Wednesday in July).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "deadline": {
+    "quote": "Yes, if you satisfy all of the eligibility criteria on the proposal submission deadline date (fourth Wednesday in July).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "funding": {
+    "quote": "The minimum CAREER award size is expected to be $400,000, including indirect cost or overhead, for a 5- year period, except in the Directorate for Biological Sciences (BIO), the Directorate for Engineering (ENG), and the Office of Polar Programs (OPP).",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To be eligible for a PECASE Award, an individual must be a U.S. citizen, national or permanent resident.",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "applicants": {
+    "quote": "To be eligible for a PECASE Award, an individual must be a U.S. citizen, national or permanent resident.",
+    "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
+   },
+   "level": {
+    "quote": "Research Experiences for Undergraduates",
+    "url": "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program/updates"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-www-nsfc-gov-cn-english-site-1-07b404",
+  "programme_id": "grants-hub-www-nsfc-gov-cn-english-site-1-07b404",
+  "official_url": "https://www.nsfc.gov.cn/english/site_1/international/D5/index.html",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Pilot Group Program of the Research Fund for International Senior Scientists (RFIS-III) Call for Proposal FY 2023 [Aug 25, 2023].",
+    "url": "https://www.nsfc.gov.cn/english/site_1/international/D5/index.html"
+   },
+   "programme_name": {
+    "quote": "NSFC Research Fund for International Scientists",
+    "url": "https://www.nsfc.gov.cn/english/site_1/international/D5/index.html"
+   },
+   "organizer": {
+    "quote": "nsfc.gov.cn",
+    "url": "https://www.nsfc.gov.cn/english/site_1/international/D5/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.nsfc.gov.cn/english/site_1/international/D5/index.html",
+    "url": "https://www.nsfc.gov.cn/english/site_1/international/D5/index.html"
+   },
+   "application_url": {
+    "quote": "FAQs for the Application of Research Fund for International Scientists (RFIS)",
+    "url": "https://www.nsfc.gov.cn/english/site_1/international/D5/2025/02-19/392.html"
+   },
+   "eligibility": {
+    "quote": "Once the applications are received by NSFC, eligibility checks will be carried out in accordance with relevant qualification requirements of different programs.",
+    "url": "https://www.nsfc.gov.cn/english/site_1/funding/E1/2022/01-12/25901.html"
+   },
+   "level": {
+    "quote": "RFIS-II is open to applicants who obtained their doctoral degree within the past 15 years.",
+    "url": "https://www.nsfc.gov.cn/english/site_1/international/D5/2025/02-19/392.html"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-sloan-org-grants-apply-005a70",
+  "programme_id": "grants-hub-sloan-org-grants-apply-005a70",
+  "official_url": "https://sloan.org/grants/apply",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Foundation does not make grants to individuals except through its Books program.",
+    "url": "https://sloan.org/grants/apply"
+   },
+   "programme_name": {
+    "quote": "grant program",
+    "url": "https://sloan.org/grants/apply"
+   },
+   "organizer": {
+    "quote": "sloan.org",
+    "url": "https://sloan.org/grants/apply"
+   },
+   "official_url": {
+    "quote": "https://sloan.org/grants/apply",
+    "url": "https://sloan.org/grants/apply"
+   },
+   "eligibility": {
+    "quote": "Interested applicants should read carefully through the Foundation's program descriptions in the Programs section of the website.",
+    "url": "https://sloan.org/grants/apply"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-www-sony-com-en-sonyinfo-6e25ff",
+  "programme_id": "grants-hub-www-sony-com-en-sonyinfo-6e25ff",
+  "official_url": "https://www.sony.com/en/SonyInfo/research-award-program",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-tech-alibabagroup-com-6d423d",
+  "programme_id": "grants-hub-tech-alibabagroup-com-6d423d",
+  "official_url": "https://tech.alibabagroup.com/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-trelis-com-trelis-ai-grants-f363b0",
+  "programme_id": "grants-hub-trelis-com-trelis-ai-grants-f363b0",
+  "official_url": "https://trelis.com/trelis-ai-grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Selected applicants will be emailed for a 15-minute interview on a rolling basis throughout the quarter.",
+    "url": "https://trelis.com/trelis-ai-grants"
+   },
+   "application": {
+    "quote": "this application form",
+    "url": "https://forms.gle/NQhd43hHLQ5Kfhgp8"
+   },
+   "application_url": {
+    "quote": "this application form",
+    "url": "https://forms.gle/NQhd43hHLQ5Kfhgp8"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "This program offers $500 grants per quarter to individuals pursuing advances in the field of AI models.",
+    "url": "https://trelis.com/trelis-ai-grants"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Individuals of any age and location that have an active GitHub/GitLab account.",
+    "url": "https://trelis.com/trelis-ai-grants"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-wennergren-org-program-post-phd-research-grant-3fca38",
+  "programme_id": "grants-hub-wennergren-org-program-post-phd-research-grant-3fca38",
+  "official_url": "https://wennergren.org/program/post-phd-research-grant",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-wholemind-tech-x4-grants-9a3231",
+  "programme_id": "grants-hub-wholemind-tech-x4-grants-9a3231",
+  "official_url": "https://wholemind.tech/x4/grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application deadline is April 1, 2027.",
+    "url": "https://wholemind.tech/x4/grants"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "The application deadline is April 1, 2027.",
+    "url": "https://wholemind.tech/x4/grants"
+   },
+   "deadline": {
+    "quote": "The application deadline is April 1, 2027.",
+    "url": "https://wholemind.tech/x4/grants"
+   },
+   "funding": {
+    "quote": "Each award is $75,000, with five awards expected.",
+    "url": "https://wholemind.tech/x4/grants"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Eligibility includes private institutions of higher education, and other entities as described in the Additional Information on Eligibility section of the notice.",
+    "url": "https://wholemind.tech/x4/grants"
+   }
+  }
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "bench-grants-www-surgeahead-com-9c566d",
+  "programme_id": "grants-bench-www-surgeahead-com-9c566d",
+  "official_url": "https://www.surgeahead.com/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "programme_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "official_url": "https://eit-hei.eu/funding-support/funding-opportunities/open-calls/call-for-proposals-2026/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "programme_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "official_url": "https://cipher-eu.com/open-call-1/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-strategic-innovation-open-call-1d26479d",
+  "programme_id": "grants-list-eu-cascade-strategic-innovation-open-call-1d26479d",
+  "official_url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/",
+  "checked_at": "2026-12-25T15:42:35+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline for applications: 28 January 2027",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   },
+   "application": {
+    "quote": "Application form sample",
+    "url": "https://www.eiturbanmobility.eu/wp-content/uploads/2026/10/Strategic-Innovation-Open-Call-Application-form-sample_4th-cutoff-1.docx"
+   },
+   "application_url": {
+    "quote": "Application form sample",
+    "url": "https://www.eiturbanmobility.eu/wp-content/uploads/2026/10/Strategic-Innovation-Open-Call-Application-form-sample_4th-cutoff-1.docx"
+   },
+   "opening_date": {
+    "quote": "Deadline for applications: 28 January 2027",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   },
+   "deadline": {
+    "quote": "Deadline for applications: 28 January 2027",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "EIT Urban Mobility will reimburse up to 65% of the eligible project costs, while the minimum co-funding rate for all proposals is 35%.",
+    "url": "https://www.eiturbanmobility.eu/call-for-proposals/strategic-innovation-open-call/"
+   }
+  }
  }
 ]
