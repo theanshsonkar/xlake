@@ -1,7 +1,7 @@
 name: archive-run-artifacts
 
-# One-off: copy the newest shard artifact of each shard and day to private S3 and check every copy,
-# plus that each shard's canonical file is in S3. Deletes nothing. Prints names and sizes only.
+# One-off, second half: count the copies of old shard artifacts in private S3 (made and size-checked on
+# 2026-12-25) and list the canonical shard files. Read-only. Prints names, sizes and dates only.
 on:
   workflow_dispatch: {}
 
@@ -20,29 +20,7 @@ jobs:
       AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
       AWS_DEFAULT_REGION: ap-south-1
     steps:
-      - name: Copy and check
+      - name: Check the copies and the canonical files
         run: |
-          set -uo pipefail
-          R="repos/$GITHUB_REPOSITORY/actions/artifacts"
-          total=$(gh api "$R?per_page=1" --jq .total_count)
-          for p in $(seq 1 $(( total / 100 + 1 ))); do
-            gh api "$R?per_page=100&page=$p" --jq '.artifacts[]|select((.expired|not) and (.name|startswith("shard-")))|[.name,.created_at[0:10],.created_at,.id]|@tsv' || exit 1
-          done | sort -u | awk -F'\t' '{k=$1"\t"$2; last[k]=$4} END {for (k in last) print k"\t"last[k]}' | sort > pick.tsv
-          echo "to copy: $(wc -l < pick.tsv)"
-          bad=0; ok=0
-          while IFS=$'\t' read -r name day id; do
-            key="archive/run-artifacts/$name/$day.zip"
-            gh api "$R/$id/zip" > a.zip </dev/null && unzip -tq a.zip >/dev/null || { echo "::error::$name $day not readable"; bad=$((bad+1)); continue; }
-            size=$(stat -c %s a.zip)
-            aws s3 cp a.zip "s3://$AWS_S3_BUCKET/$key" --only-show-errors </dev/null
-            got=$(aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "$key" --query ContentLength --output text </dev/null)
-            if [ "$got" = "$size" ]; then ok=$((ok+1)); echo "copied $name $day $size"; else echo "::error::$name $day copy differs"; bad=$((bad+1)); fi
-          done < pick.tsv
-          for name in $(cut -f1 pick.tsv | sort -u); do
-            shard=${name#shard-}
-            for s in "$shard" "jobs-$shard"; do
-              aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "lake/shards/$s.json" --query '[ContentLength,LastModified]' --output text 2>/dev/null </dev/null | sed "s/^/canonical $s /"
-            done
-          done
-          echo "result ok=$ok bad=$bad"
-          [ "$bad" = 0 ]
+          echo "copies: $(aws s3 ls "s3://$AWS_S3_BUCKET/archive/run-artifacts/" --recursive | awk '$3 > 0' | wc -l)"
+          aws s3 ls "s3://$AWS_S3_BUCKET/lake/shards/" | awk '$3 > 0 {print "canonical", $4, $3, $1, $2}'
