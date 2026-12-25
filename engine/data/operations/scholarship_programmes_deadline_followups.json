@@ -19,10 +19,10 @@
  },
  "scholarship-academia-partnerships-africa-france-programme": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarship-academic-merit-scholarship-for-africa": {
   "outcome": "not_found",
@@ -68,8 +68,8 @@
  },
  "scholarship-afrotc": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.afrotc.com/scholarships/enlisted/application/"
  },
@@ -119,6 +119,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-22",
   "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "scholarship-alaska-performance-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarship-aleasha-burnell-engineering-pathways-scholarship": {
@@ -632,10 +638,10 @@
  },
  "scholarship-choose-ohio-first-scholarship-bgsu": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarship-choose-ohio-first-scholarship-program-cleveland-state-university": {
   "outcome": "not_found",
@@ -832,8 +838,8 @@
  },
  "scholarship-cybercorps-scholarship-for-service-at-pennsylvania-state-university": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://sites.google.com/view/psu-sfs/application"
  },
@@ -918,8 +924,8 @@
  },
  "scholarship-daad": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarship-daad-alecosta-alemania-costa-rica": {
@@ -1057,8 +1063,8 @@
  },
  "scholarship-davidson": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/how-to-apply/"
  },
@@ -1697,6 +1703,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-hyset": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarship-emjm-i-mesc": {
@@ -2775,10 +2787,10 @@
  },
  "scholarship-in-bennett-university-merit-based-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarship-in-ffe": {
   "outcome": "not_found",
@@ -2820,10 +2832,10 @@
  },
  "scholarship-in-lpu-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarship-in-manipal-academy-of-higher-education-scholarships": {
   "outcome": "not_found",
@@ -2948,10 +2960,10 @@
  },
  "scholarship-in-woxsen-university-scholarships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarship-in-xim-university-ug-scholarship": {
   "outcome": "not_found",
@@ -2963,6 +2975,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-indiana-frank-o-bannon-grant": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarship-indiana-national-guard-tuition-supplement-grant": {
@@ -3713,6 +3731,12 @@
   "retry_after": "2027-01-05",
   "method": 2
  },
+ "scholarship-nacme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
  "scholarship-nahj": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
@@ -3775,8 +3799,8 @@
  },
  "scholarship-nebraska-career-scholarship-at-community-colleges": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://ccpe.nebraska.gov/sites/default/files/NCS_Guidelines_Comm.Colleges.pdf"
  },
@@ -3909,8 +3933,8 @@
  },
  "scholarship-nsf-sstem2": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.nsf.gov/funding/opportunities/s-stem-nsf-scholarships-science-technology-engineering-mathematics/updates/115972"
  },
@@ -3934,8 +3958,8 @@
  },
  "scholarship-ntu-scholarships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarship-ntu-science-and-technology-undergraduate-scholarship": {
@@ -4075,8 +4099,8 @@
  },
  "scholarship-padua-international-excellence-scholarship-programme": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf"
  },
@@ -5288,8 +5312,8 @@
  },
  "scholarship-upes-scholarships": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.upes.ac.in/admissions/important-dates"
  },
@@ -5525,8 +5549,8 @@
  },
  "scholarship-vlir-uos": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.vliruos.be/get-funded/calls/icp-connect-scholarships-2026-2027"
  },
@@ -6235,8 +6259,8 @@
  },
  "scholarships-hub-pointfoundation-org-scholarships-2d7062": {
   "outcome": "found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-12",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://pointfoundation.org/scholarships/cte"
  },
@@ -6255,8 +6279,8 @@
  },
  "scholarships-hub-rfkhumanrights-org-our-impact-education-4e952a": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "scholarships-hub-scholarshipamerica-org-982f3c": {
@@ -6845,8 +6869,8 @@
  },
  "scholarships-hub-www-sumnersfoundation-org-scholarships-at-large-4b3650": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.sumnersfoundation.org/grants/faq/"
  },
@@ -13253,6 +13277,12 @@
   "retry_after": "2027-01-06",
   "method": 2
  },
+ "scholarships-list-award-unb-unb-leadership-scholarship-eaf47e14": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
  "scholarships-list-award-unb-unb-loran-award-acd27243": {
   "outcome": "not_found",
   "checked_on": "2026-12-21",
@@ -14854,6 +14884,12 @@
   "retry_after": "2026-12-17",
   "method": 2,
   "url": "https://www.psl.eu/app/uploads/sites/2/2026/12/mathematics-graduate-program-spring-call-2027.pdf"
+ },
+ "scholarships-list-cb-1596": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
  },
  "scholarships-list-cb-1602": {
   "outcome": "not_found",
