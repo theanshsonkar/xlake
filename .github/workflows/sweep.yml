@@ -247,6 +247,15 @@ jobs:
           fi
 
 
+      # The sync job reads the finalized shard from private S3, not from an artifact: anyone can
+      # download a public repo's artifacts. One object per leg, dry runs too; it carries its run id.
+      - name: Hand the finalized shard to the sync job
+        run: |
+          echo "$GITHUB_RUN_ID" > data/lake/shards/RUN_ID
+          tar -czf "$RUNNER_TEMP/handoff.tar.gz" -C data/lake/shards RUN_ID $(cd data/lake/shards && ls "$SHARD.json" "$SHARD.hidden.json" 2>/dev/null)
+          rm data/lake/shards/RUN_ID
+          aws s3 cp "$RUNNER_TEMP/handoff.tar.gz" "s3://$AWS_S3_BUCKET/handoff/sweep/$SHARD.tar.gz" --only-show-errors
+
       # The finalized shard reaches the serving store in the sync job below, one leg at a
       # time. This marker says the leg got this far (finalize, the S3 write on a live run);
       # a leg that failed earlier has none, and its shard is not synced.
@@ -272,22 +281,11 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Upload shard artifact
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: shard-${{ matrix.platform }}
-          path: |
-            engine/data/lake/shards/jobs-${{ matrix.platform }}.json
-            engine/data/lake/shards/jobs-${{ matrix.platform }}.hidden.json
-          retention-days: 14
-          if-no-files-found: ignore
-
   # Store sync, ONE LEG AT A TIME (max-parallel 1). Every leg plans against and writes to the
   # same jobs and internships DBs, on the one Turso group that also serves the public API;
   # legs syncing in parallel stacked their reads there and slowed API queries. The crawl
-  # above stays parallel. Each leg's finalized shard comes from its shard artifact, and only
-  # when the leg left its sync marker.
+  # above stays parallel. Each leg's finalized shard comes from private S3
+  # (handoff/, overwritten every run), and only when the leg left its sync marker.
   sync:
     needs: [plan, sweep]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
@@ -327,10 +325,17 @@ jobs:
 
       - name: Restore the finalized shard
         if: ${{ steps.ready.outcome == 'success' }}
-        uses: actions/download-artifact@v4
-        with:
-          name: shard-${{ matrix.platform }}
-          path: engine/data/lake/shards
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: |
+          mkdir -p data/lake/shards
+          aws s3 cp "s3://$AWS_S3_BUCKET/handoff/sweep/$SHARD.tar.gz" "$RUNNER_TEMP/handoff.tar.gz" --only-show-errors
+          tar -xzf "$RUNNER_TEMP/handoff.tar.gz" -C data/lake/shards
+          [ "$(cat data/lake/shards/RUN_ID)" = "$GITHUB_RUN_ID" ] || { echo "::error::the handed-over shard is another run's"; exit 1; }
+          rm data/lake/shards/RUN_ID
 
       - name: Leg not finished
         if: ${{ steps.ready.outcome != 'success' }}

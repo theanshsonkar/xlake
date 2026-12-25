@@ -366,12 +366,3 @@ jobs:
         if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' }}
         run: |
           python3 -m pipeline.commit_owned --owner category --category "$CAT" -m "$CAT: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
-
-      - name: Upload artifact
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: shard-${{ inputs.category }}
-          path: engine/data/lake/shards/${{ inputs.category }}.json
-          retention-days: 7
-          if-no-files-found: ignore
