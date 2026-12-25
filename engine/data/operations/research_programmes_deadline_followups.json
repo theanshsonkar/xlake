@@ -1138,8 +1138,8 @@
  },
  "research-hub-hsrpkm-bwh-harvard-edu-dd832a": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://hsrpkm.bwh.harvard.edu/program/"
  },
@@ -1511,8 +1511,8 @@
  },
  "research-hub-sfp-caltech-edu-undergraduate-research-programs-5622a9": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information"
  },
@@ -2937,10 +2937,10 @@
  },
  "research-in-iisc-cense-summer-and-winter-school": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-in-iit-bombay-internship-programmes-academic-office": {
   "outcome": "not_found",
@@ -3060,8 +3060,8 @@
  },
  "research-ista-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://phd.pages.ista.ac.at/apply/"
  },
@@ -4164,8 +4164,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
