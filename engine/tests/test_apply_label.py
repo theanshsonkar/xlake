@@ -5,6 +5,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from categories import programme_enrich as enrich  # noqa: E402
+from core import apply_label  # noqa: E402
 from core.apply_label import foreign, names_other, site_apply  # noqa: E402
 from pipeline import rowshape  # noqa: E402
 from tests.liveness import lake  # noqa: E402
@@ -127,6 +128,28 @@ class Serving(unittest.TestCase):
         reu = "https://www.csi.cuny.edu/x/reu"
         self.assertEqual(rowshape.programme_apply_url("https://www.csi.cuny.edu/admissions/applying-csi", reu, None,
                                                       "REU Computer Science", "CUNY"), reu)
+
+
+class ForeignAddress(unittest.TestCase):
+    PAGE = "https://mila.example/en/education/summer-school-in-responsible-ai"
+
+    def test_an_address_naming_another_programme(self):
+        self.assertEqual(apply_label.foreign("Apply now", "https://mila.example/en/ventures/venture-scientist-bootcamp",
+                                             self.PAGE, "Summer School in Responsible AI", "Mila"), "names_other_address")
+
+    def test_own_pages_forms_and_portals_are_kept(self):
+        for href in ("https://mila.example/en/apply/responsible-ai-scholarship",
+                     "https://mila.example/online-fellowship-administration-portals/",
+                     "https://forms.example/venture-scientist-bootcamp"):
+            self.assertFalse(apply_label.names_other_address(href, self.PAGE, "Summer School in Responsible AI", "Mila"),
+                             href)
+        self.assertFalse(apply_label.names_other_address("https://mila.example/en/domestic-undergraduate-scholarships",
+                                                         self.PAGE, "Summer School in Responsible AI", "Mila"))
+
+    def test_graduate_admissions_for_an_undergraduate_programme(self):
+        page = "https://x.example/academics/undergraduate/sure/"
+        self.assertEqual(apply_label.foreign("Apply", "https://x.example/robotics/graduate-how-to-apply", page,
+                                             "Robotics SURE", "X"), "admissions")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,81 @@
+"""Whose fact it is (pure): a date or link can be real and still not be this programme's.
+
+The one owner check, used at reading time (``categories.programme_core``), on stored rows
+(``core.deadline_proof``) and for apply links (``core.apply_label``). It uses only what a stored
+row holds: the programme's name and own page, the quote, and the page the quote or link is on.
+
+``foreign(title, page, quote, url)`` says why the quote's date is not this programme's, else None:
+
+  other_track    the title names a country track, the quote is from another page and never names that country
+  job_listing    the quote is from a list of job openings that is not the programme's own page
+  admissions     the quote is from a graduate admissions page and the programme is for undergraduates or school students
+  letters        the date is the one for reference letters, not for the application
+  offer_reply    the date is for answering an offer
+  mentor_call    a student programme's page dating a call for proposals (from the people who host students)
+"""
+from __future__ import annotations
+
+import re
+from typing import Optional
+from urllib.parse import urlsplit
+
+from core import roles
+
+OTHER_TRACK, JOB_LISTING, ADMISSIONS = "other_track", "job_listing", "admissions"
+LETTERS, OFFER_REPLY, MENTOR_CALL = "letters", "offer_reply", "mentor_call"
+
+_TITLE_TRACK = re.compile(r"\(([^()]+)\)\s*$")
+_JOB_LIST_PATH = re.compile(r"/(?:careers|jobs|vacancies|job-openings)$", re.I)
+# A programme for people without a degree yet, by its name; a name that also says graduate is not judged.
+_BEFORE_DEGREE = re.compile(r"\b(?:undergraduates?|undergrad|reu|surf|urop|srop|summer|high[- ]?school)\b", re.I)
+_GRADUATE = re.compile(r"\b(?:graduates?|postgraduates?|masters?|msc|mres|phd|doctoral|doctorate|postdoc\w*|mba)\b", re.I)
+_GRADUATE_PATH = re.compile(
+    r"(?:^|/)(?:(?:grad(?:uate)?|masters?|postgraduate)[-_/](?:admissions?|apply|how[-_]to[-_]apply|application)|"
+    r"apply[-_/](?:grad(?:uate)?|masters?)\b|how[-_]to[-_]apply[-_]grad(?:uate)?|admissions?[-_/](?:msc\w*|masters?|grad(?:uate)?|phd))", re.I)
+_LETTERS = r"(?:letters?\s+of\s+(?:recommendation|reference|support)|(?:recommendation|reference)\s+letters?)"
+_LETTERS_DATE = re.compile(
+    r"\b(?:deadline|due\s+date|closing\s+date|last\s+date)\s+(?:for|to\s+(?:submit|receive))\s+(?:(?:the|your|all)\s+)?" + _LETTERS +
+    r"|\b" + _LETTERS + r"\s+(?:deadline|(?:are\s+|is\s+|must\s+be\s+)?(?:due|received|submitted)\b)", re.I)
+_APPLICATION_TOO = re.compile(r"\bapplications?\b(?!\s+portal)", re.I)
+_OFFER = re.compile(r"\b(?:accept(?:ing)?|declin(?:e|ing)|respond(?:ing)?\s+to)\b(?:\s+or\s+\w+)?\s+(?:(?:your|our|an|the|any)\s+)?offers?\b", re.I)
+_PROPOSAL_CALL = re.compile(r"\bcall\s+for\s+(?:(?:project|research)\s+)?proposals?\b|\b(?:standard|beam\s?time)\s+proposals?\b", re.I)
+_STUDENT_NAME = re.compile(r"\b(?:undergraduate|reu|surf|summer|interns?(?:hips?)?|students?)\b", re.I)
+
+
+def _page(url: Optional[str]) -> tuple:
+    parts = urlsplit(url or "")
+    return parts.netloc.lower().removeprefix("www."), parts.path.rstrip("/")
+
+
+def admissions_page(title: Optional[str], page: Optional[str], url: Optional[str]) -> bool:
+    """``url`` is a graduate admissions page and the programme (``title``, own ``page``) is for people
+    before their first degree: a summer research programme never takes graduate applications."""
+    name = title or ""
+    before = _BEFORE_DEGREE.search(name) or "undergrad" in _page(page)[1].lower()
+    if not url or not before or _GRADUATE.search(name) or _page(url) == _page(page):
+        return False
+    path = _page(url)[1]
+    if _BEFORE_DEGREE.search(path) or "undergrad" in path.lower():
+        return False  # ".../admissions/graduate-education/summer-undergraduate" is the summer programme's page
+    return bool(_GRADUATE_PATH.search(path)) and not _GRADUATE_PATH.search(_page(page)[1])
+
+
+def foreign(title: Optional[str], page: Optional[str], quote: str, url: Optional[str]) -> Optional[str]:
+    """``title``/``page``: the programme's name and own page; ``quote``/``url``: the evidence and where it was read."""
+    title = title or ""
+    if url and page and _page(url) != _page(page):
+        track = _TITLE_TRACK.search(title)
+        if track and roles.country_of(track.group(1)) and track.group(1).lower() not in (quote + " " + url).lower():
+            return OTHER_TRACK
+        if _JOB_LIST_PATH.search(_page(url)[1]):
+            return JOB_LISTING
+    if admissions_page(title, page, url):
+        return ADMISSIONS
+    letters = _LETTERS_DATE.search(quote)
+    if letters and not _APPLICATION_TOO.search(quote[:letters.start()]):
+        return LETTERS
+    if _OFFER.search(quote):
+        return OFFER_REPLY
+    if _STUDENT_NAME.search(title) and _PROPOSAL_CALL.search(quote):
+        return MENTOR_CALL
+    return None

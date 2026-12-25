@@ -25,7 +25,8 @@ open", "accepting applications"). Plural "applications" alone is a topic ("Quant
 today", "Software & Applications", "Pedagogical Applications"), never an application link.
 
 ``foreign(label, href, official_url, name, org)``: the reason a link is not this programme's
-application (``not_apply_label`` / ``names_other`` / ``other_purpose`` / ``site_apply``), else None.
+application (``not_apply_label`` / ``names_other`` / ``other_purpose`` / ``site_apply`` / ``admissions``,
+``core.fact_owner`` / ``names_other_address``), else None.
 
 One rule for extraction (``categories.programme_enrich.find_application_link``, the fallback in
 ``categories.programme_core.parse_programme``) and for serving stored links
@@ -37,7 +38,7 @@ import re
 from typing import Iterable
 from urllib.parse import urlparse
 
-from core import jobmeta, name_match
+from core import fact_owner, jobmeta, name_match
 
 # Words that only say "this is an application link" or which kind of programme it is.
 APPLY_WORDS = frozenset((
@@ -184,6 +185,36 @@ def other_purpose(label: object, href: object, name: object) -> bool:
     return bool(found) and found.group(1).lower().rstrip("s") not in str(name or "").lower()
 
 
+# Programme nouns that, in the last words of an address, name one programme.
+_ONE_PROGRAMME = frozenset(("scholarship", "fellowship", "studentship", "bursary", "bootcamp", "accelerator",
+                            "prize", "award", "internship", "hackathon", "challenge"))
+# Words of an address that are about applying or paying, not a programme's name.
+_PORTAL_WORDS = frozenset(("portal", "portals", "apply", "application", "applications", "form", "forms", "submit",
+                           "submission", "submissions", "administration", "filter", "search", "committee", "awards"))
+
+
+def names_other_address(href: object, official_url: object, name: object, org: object = None) -> bool:
+    """The link's address is another programme's page on the same site: a part of it names one
+    programme ("/venture-scientist-bootcamp") whose words are none of this programme's, its
+    organiser's or its page's. Application forms and portals are never judged."""
+    link, page = urlparse(str(href or "")), urlparse(str(official_url or ""))
+    if not link.hostname or jobmeta.registrable_domain(link.hostname) != jobmeta.registrable_domain(page.hostname or ""):
+        return False
+    if (link.path.rstrip("/") + "/").startswith(page.path.rstrip("/") + "/"):
+        return False
+    words_of = lambda text: name_match.tokens(re.sub(r"[-_/.]+", " ", str(text or "")))
+    known = [w for s in (name, org, page.path, page.hostname) for w in words_of(s)]
+    inits = {name_match.initials(name), name_match.initials(org)} - {""}
+    for segment in link.path.split("/"):
+        words = re.findall(r"[a-z0-9]+", re.sub(r"\.\w{2,4}$", "", segment).lower())  # unstemmed: a plural is a list
+        if not set(words) & _ONE_PROGRAMME or set(words) & _PORTAL_WORDS or any("form" in w for w in words):
+            continue
+        own = [w for w in name_match.tokens(" ".join(words)) if len(w) >= 3 and w not in APPLY_WORDS and w not in _LINK_WORDS and not w.isdigit()]
+        if own and not any(related(w, known, inits) for w in own):
+            return True
+    return False
+
+
 def foreign(label: object, href: object, official_url: object, name: object, org: object = None):
     """Why ``href`` (with link text ``label``) is not this programme's application, else None."""
     if label and not is_apply_label(label):
@@ -194,4 +225,8 @@ def foreign(label: object, href: object, official_url: object, name: object, org
         return "other_purpose"
     if site_apply(href, official_url, name):
         return "site_apply"
+    if fact_owner.admissions_page(str(name or ""), str(official_url or ""), str(href or "")):
+        return fact_owner.ADMISSIONS
+    if names_other_address(href, official_url, name, org):
+        return "names_other_address"
     return None

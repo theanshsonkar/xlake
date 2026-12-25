@@ -18,7 +18,7 @@ import re
 from html.parser import HTMLParser
 from typing import List, Optional, Tuple
 
-from core import applicant_countries
+from core import applicant_countries, name_match, page_subject
 
 MIN_COUNTRY_SECTIONS = 3
 _LABEL_TAGS = frozenset(("h2", "h3", "h4", "h5", "h6", "summary"))
@@ -95,3 +95,40 @@ def section_country(html: str, quote: object) -> Optional[str]:
             # The quote itself must name its section's country ("Taiwanese citizens").
             return current if current and current in applicant_countries.countries_named(quote) else None
     return None
+
+
+_AWARD_NOUNS = frozenset(name_match.tokens(
+    "scholarship fellowship studentship bursary award prize grant internship"))
+
+
+def other_award_section(html: str, quote: object, name: object, org: object = None) -> bool:
+    """A page that lists several awards dates each in its own section. True when ``quote`` sits under a
+    heading that names another award (a programme noun, and none of this programme's distinctive words)
+    while some other heading of the page carries all of them: this programme has its own section, and
+    the quote is not in it. A quote under a generic heading ("Key dates", "How to apply") is never judged."""
+    needle = _key(quote)[:60]
+    own = set(page_subject.name_words(name)) - set(name_match.tokens(org))  # a heading rarely repeats the organiser
+    if len(needle) < 20 or not own or not html:
+        return False
+    stream = _Stream()
+    try:
+        stream.feed(html)
+        stream.close()
+    except (TypeError, ValueError):
+        return False
+    labels = [set(name_match.tokens(text)) for is_label, text in stream.items if is_label]
+    if not any(own <= words for words in labels):
+        return False
+    heading, body, found = "", "", []
+    for is_label, text in stream.items:
+        if is_label:
+            heading, body = text, ""
+            continue
+        body += _key(text)
+        if needle in body:
+            found.append(heading)
+            body = ""
+    # Every place the quote appears is another award's section.
+    return bool(found) and all(
+        set(name_match.tokens(h)) & _AWARD_NOUNS and page_subject.name_words(h)
+        and not own & set(name_match.tokens(h)) for h in found)

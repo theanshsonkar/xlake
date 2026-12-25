@@ -8,7 +8,7 @@
   OTHER_SUBJECT  a date about something else: a term or programme period, results, an opening
   QUESTION       the quote asks instead of stating
   PAST_CLOSE     the quote says applications have closed and writes no year for this day, which is still ahead
-  NOT_OWN        the date is another track's or a job opening's (``core.date_owner``)
+  NOT_OWN        the date is not this programme's (``core.fact_owner``)
 
 Only PROVEN serves a date. Nothing is guessed and the stored row is not changed: the event keeps its own dates.
 """
@@ -18,7 +18,7 @@ import re
 from datetime import date
 from typing import Iterable, Optional, Tuple
 
-from core import date_owner, stated_close
+from core import fact_owner, stated_close
 from core.opportunity_text import numeric_date_order, quote_has_date, unbacked_deadline
 
 PROVEN, UNSHOWN, EVENT_DATE, OTHER_SUBJECT, QUESTION, PAST_CLOSE, NOT_OWN = (
@@ -133,7 +133,7 @@ def judge(day: date, quote: str, url: Optional[str] = None,
         return QUESTION
     if today and day >= today and stated_close.closed_before(day, _own_sentences(quote, day, url) or [quote], quote):
         return PAST_CLOSE
-    if owner and date_owner.foreign(owner[0], owner[1], quote, url):
+    if owner and fact_owner.foreign(owner[0], owner[1], quote, url):
         return NOT_OWN
     closes = _CLOSE_CUE.search(quote)
     if event and event[0] <= day <= event[1] and not closes:

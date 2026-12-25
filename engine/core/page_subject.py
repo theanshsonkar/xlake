@@ -116,7 +116,7 @@ def headings(html: str) -> Tuple[str, str]:
 
 
 _CALL_TO_ACTION = re.compile(
-    r"^(?:apply|become|join|learn|get|why|how|what|about|welcome|meet|explore|see|view|start|sign|register)\b", re.I)
+    r"^(?:apply|become|join|learn|get|why|how|what|about|welcome|meet|explore|browse|search|find|see|view|start|sign|register)\b", re.I)
 _NAME_MAX = 80
 
 
@@ -293,6 +293,20 @@ def names_other_programme(subject: Dict, organiser: object = "") -> bool:
                and not words[i - 1].isdigit() for i, w in enumerate(words)):
             return True
     return False
+
+
+_ERROR_PAGE = re.compile(r"/(?:error/)?404(?![0-9])|errorpage|page-?not-?found|[?&]code=404\b", re.I)
+GONE = "page_gone"
+
+
+def gone(row: Dict) -> Optional[str]:
+    """``GONE`` when the official page's last good read landed on the site's error page: it says
+    nothing about the programme. The row is withheld, never closed."""
+    subject = row.get(FIELD)
+    final = str((subject or {}).get("final_url") or "") if isinstance(subject, dict) else ""
+    if row.get("manually_verified") or not _ERROR_PAGE.search(final) or _ERROR_PAGE.search(str(row.get("official_url") or "")):
+        return None
+    return GONE
 
 
 def mismatch(row: Dict) -> Optional[str]:

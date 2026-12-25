@@ -22,7 +22,7 @@ from urllib.parse import urljoin, urlparse
 
 from core import aggregators, audience, bot_challenge
 from core import deadline_followup as followup
-from core import cycles, date_source, evidence_page, fact_quotes, lifecycle, main_content, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
+from core import cycles, date_source, evidence_page, fact_owner, fact_quotes, lifecycle, main_content, name_match, org_names, page_sections, page_subject, pagetext, pdftext, recheck, robots, shards
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
@@ -529,6 +529,8 @@ def _hop_page_matches_seed(seed: Dict, hop_url: str, hop_text: str, category: st
     """Return whether a same-origin hop is plausibly about the seed programme: its text carries
     most distinctive name words, or its URL is one of the programme's
     (``deadline_followup.same_programme_url``, the one same-programme URL check)."""
+    if fact_owner.admissions_page(seed.get("programme_name"), seed.get("official_url"), hop_url):
+        return False  # graduate admissions never dates a programme for undergraduates
     if evidence_page.names_other(hop_url, seed.get("official_url", ""), str(seed.get("programme_name") or ""),
                                  str(seed.get("organizer") or ""), category):
         return False  # its address names another programme; the site's menu names this one on every page
@@ -1061,7 +1063,10 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
     # A date whose quote is neither evidence nor names an applicant action ("received by
     # May 1.", cut from an institution-partner FAQ) cannot show whose date it is.
     windows = [w for w in detect_applicant_windows(text, today, order=order) if not _vacancy_window(text, w)
-               and (is_quality_evidence(w["quote"]) or _APPLY_WORD.search(str(w["quote"])))]
+               and (is_quality_evidence(w["quote"]) or _APPLY_WORD.search(str(w["quote"])))
+               # ... and nor is a date that is another award's, or not the application's (core.fact_owner)
+               and not page_sections.other_award_section(html, w["quote"], name, org)
+               and not fact_owner.foreign(name, seed["official_url"], str(w["quote"]), seed["official_url"])]
     structured_deadline = structured.get("deadline")
     if structured_deadline:
         sd = date.fromisoformat(structured_deadline)

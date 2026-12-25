@@ -33,7 +33,7 @@ import unicodedata
 from typing import Dict, Iterable, List, Optional
 from urllib.parse import urlsplit
 
-from core import aggregators, audience
+from core import aggregators, audience, name_match
 from core.url_clean import clean_url
 
 # --------------------------------------------------------------------------- #
@@ -67,7 +67,11 @@ _INDEX_TITLE = re.compile(
     r"^(?:(?:the\s+)?(?:complete\s+|ultimate\s+|curated\s+)?list\s+of\b"
     r"|awesome[\s-](?!foundation)"
     r"|resources\s+for\b"
-    r"|(?:a\s+)?(?:directory|database|collection)\s+of\b)", re.I)
+    r"|(?:a\s+)?(?:directory|database|collection)\s+of\b"
+    r"|how\s+to\s+apply\b"                                    # a guide to applying, for many awards
+    r"|current\s+funding\s+opp\w+)", re.I)
+# A news digest or briefing reports on many calls.
+_DIGEST_TITLE = re.compile(r"\b(?:briefing|digest|newsletter|round-?up)\b", re.I)
 _INDEX_SUFFIX = re.compile(
     r"(?:\boverview|\bprograms?\s+list|\bprogrammes?\s+list|\bfaqs?|\bhome(?:\s?page)?)\s*$", re.I)
 # "... Opportunities" is an index page unless it names a real scheme.
@@ -142,7 +146,7 @@ def title_gate(title: object, url: object = None) -> Optional[str]:
     words = _WORD.findall(low)
     if words and len(words) <= 5 and set(words) <= _GENERIC_WORDS | _INDEX_WORDS and set(words) & _INDEX_WORDS:
         return "generic_title"
-    if _INDEX_TITLE.match(t) or _INDEX_SUFFIX.search(t):
+    if _INDEX_TITLE.match(t) or _INDEX_SUFFIX.search(t) or _DIGEST_TITLE.search(t):
         return "index_title"
     if _OPPORTUNITIES_SUFFIX.search(t) and not _SCHEME_WORDS.search(t):
         return "index_title"
@@ -203,6 +207,7 @@ def org_name_title(title: object, org: object = None, url: object = None) -> boo
     """Is a programme title only its organisation's name ("Cornell" for cs.cornell.edu,
     "Cornell University")? It names no programme (no programme word), every word belongs to
     the organiser's name or the official host's name, and either
+      * the title's initials are the official host's name ("American Chemical Society" on acs.org), or
       * the organiser is itself only a host name (a hub link's text taken as the name, as
         "Cornell" for cs.cornell.edu), or
       * the title is (part of) an institution's name: it, or the organiser, has an
@@ -213,6 +218,9 @@ def org_name_title(title: object, org: object = None, url: object = None) -> boo
     words = set(_WORD.findall(clean_title(title).casefold()))
     if not words or words & _PROGRAMME_WORDS:
         return False
+    initials = name_match.initials(clean_title(title))
+    if len(initials) >= 3 and initials not in words and initials in _brand_labels(url):
+        return True
     org_s = _norm_ws(org).casefold()
     org_is_host = _is_host(org_s)
     org_words = set(_brand_labels("https://" + org_s)) if org_is_host else set(_WORD.findall(org_s))
