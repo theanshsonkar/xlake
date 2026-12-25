@@ -1,0 +1,107 @@
+[
+ {
+  "source_id": "research-found-helmholtz-berlin-de-a0a939d2",
+  "programme_id": "research-found-helmholtz-berlin-de-a0a939d2",
+  "programme_name": "HZB International Summer Student Programme (ISSP)",
+  "organizer": "Helmholtz-Zentrum Berlin",
+  "official_url": "https://helmholtz-berlin.de/jobskarriere/schule-und-studium/summer-schools/sommerstudierende/index_en.html",
+  "allowed_path_hints": [
+   "jobskarriere/schule-und-studium/summer-schools/sommerstudierende/index_en.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-nmfonline-org-338f045f",
+  "programme_id": "research-found-nmfonline-org-338f045f",
+  "programme_name": "ALLIANT Health Solutions/NMF Research Program",
+  "organizer": "National Medical Fellowships",
+  "official_url": "https://nmfonline.org/scholarships-programs/service-learning-programs/alliant-health-solutions-nmf-research-program/",
+  "allowed_path_hints": [
+   "scholarships-programs/service-learning-programs/alliant-health-solutions-nmf-research-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-studyinestonia-ee-26184730",
+  "programme_id": "research-found-studyinestonia-ee-26184730",
+  "programme_name": "Estophilus Scholarship for Estonia-specific research",
+  "organizer": "Education and Youth Board of Estonia",
+  "official_url": "https://studyinestonia.ee/study/scholarships/scholarship-estonia-specific-research-estophilus",
+  "allowed_path_hints": [
+   "study/scholarships/scholarship-estonia-specific-research-estophilus"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-aalto-fi-2f0ec44a",
+  "programme_id": "research-found-www-aalto-fi-2f0ec44a",
+  "programme_name": "Aalto Science Institute (AScI) International Summer Research Programme",
+  "organizer": "Aalto University Science Institute",
+  "official_url": "https://www.aalto.fi/en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme",
+  "allowed_path_hints": [
+   "en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-astron-nl-7f0751d6",
+  "programme_id": "research-found-www-astron-nl-7f0751d6",
+  "programme_name": "ASTRON/JIVE Summer Research Programme",
+  "organizer": "ASTRON and JIVE",
+  "official_url": "https://www.astron.nl/astronomy-group/summer-research-programme/",
+  "allowed_path_hints": [
+   "astronomy-group/summer-research-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-avmf-org-6fdce661",
+  "programme_id": "research-found-www-avmf-org-6fdce661",
+  "programme_name": "AVMA/AVMF 2nd Opportunity Summer Research Stipend",
+  "organizer": "American Veterinary Medical Foundation",
+  "official_url": "https://www.avmf.org/grants-and-scholarships/research-support/2nd-opportunity/",
+  "allowed_path_hints": [
+   "grants-and-scholarships/research-support/2nd-opportunity"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-dunlap-utoronto-ca-f3be92bf",
+  "programme_id": "research-found-www-dunlap-utoronto-ca-f3be92bf",
+  "programme_name": "Summer Undergraduate Research Program (SURP) in Astronomy and Astrophysics",
+  "organizer": "Dunlap Institute, University of Toronto",
+  "official_url": "https://www.dunlap.utoronto.ca/training/surp/",
+  "allowed_path_hints": [
+   "training/surp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ }
+]
