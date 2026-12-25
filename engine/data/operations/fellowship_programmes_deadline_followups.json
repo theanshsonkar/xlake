@@ -337,10 +337,16 @@
   "retry_after": "2027-01-06",
   "method": 2
  },
+ "fellowship-daad-india-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
+  "method": 2
+ },
  "fellowship-daad-research": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "fellowship-dalai-lama": {
@@ -868,8 +874,8 @@
  },
  "fellowship-john-s-knight-journalism-fellowships": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://jsk.stanford.edu/become-a-fellow/faq"
  },
@@ -2680,8 +2686,8 @@
  },
  "fellowships-hub-luddy-indiana-edu-research-student-research-565ba1": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "fellowships-hub-lymphaticnetwork-org-treating-lymphedema-lern-postdoctoral-f-8b33a3": {
@@ -2982,8 +2988,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://sloan.org/fellowships/apply-2"
  },

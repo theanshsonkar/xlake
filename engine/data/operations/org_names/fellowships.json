@@ -2247,9 +2247,9 @@
    "url": "https://conchologistsofamerica.org/"
   },
   "connect.wooster.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://wooster.edu/Admissions-and-Financial-Aid"
   },
@@ -2510,9 +2510,9 @@
    "url": "https://csirnet.nta.ac.in/"
   },
   "csiro.au": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.csiro.au/"
   },
@@ -2576,11 +2576,25 @@
    "url": "https://cyber.harvard.edu/"
   },
   "daad.de": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://daad.de/"
+  },
+  "daad.in": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://daad.in/"
+  },
+  "daad.org": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://daad.org/"
   },
   "dalailamafellows.org": {
    "checked_at": "2026-12-23",
@@ -3367,9 +3381,9 @@
    "url": "https://www.femmefirst.org/"
   },
   "fftf.slb.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://fftf.slb.com/"
   },
@@ -3656,9 +3670,9 @@
    "url": "https://www.genome.gov/"
   },
   "geoprisms.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://www.geoprisms.org/"
   },
@@ -4294,6 +4308,13 @@
    "state": "named",
    "url": "https://hesc.ny.gov/"
   },
+  "hfsp.org": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://hfsp.org/"
+  },
   "hhmi.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4717,9 +4738,9 @@
    "url": "https://www.iiserb.ac.in/"
   },
   "iisermohali.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-21",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://iisermohali.ac.in/"
   },
@@ -4767,6 +4788,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.iisertvm.ac.in/"
+  },
+  "iitbbs.ac.in": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://new.iitbbs.ac.in/"
   },
   "iitbhu.ac.in": {
    "checked_at": "2026-12-22",
@@ -4894,8 +4922,8 @@
    "url": "https://imprs-aps.mpg.de/"
   },
   "imprs-astro.mpg.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 171,
@@ -4903,7 +4931,7 @@
     "state": "crisp",
     "url": "https://www.imprs-astro.mpg.de/sites/default/files/imprs_logo.png"
    },
-   "retry_after": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://imprs-astro.mpg.de/"
   },
@@ -4945,9 +4973,9 @@
    "url": "https://www.imprs-hd.mpg.de/"
   },
   "imprs-ls.opencampus.net": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://imprs-ls.opencampus.net/"
   },
@@ -5307,9 +5335,9 @@
    "url": "https://iswn.grainger.illinois.edu/"
   },
   "itri.org.tw": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://itri.org.tw/"
   },
@@ -5498,9 +5526,9 @@
    "url": "https://jsk.stanford.edu/"
   },
   "jsps.go.jp": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://jsps.go.jp/"
   },
@@ -5563,9 +5591,9 @@
    "url": "https://www.kanthari.org/"
   },
   "kasf.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://kasf.org/"
   },
@@ -5872,9 +5900,9 @@
    "url": "https://leadlikegandhi.org/"
   },
   "leslie.dartmouth.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://leslie.dartmouth.edu/"
   },
@@ -5893,9 +5921,9 @@
    "url": "https://www.lgtvp.com/en"
   },
   "limeconnect.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://limeconnect.com/"
   },
@@ -6048,9 +6076,9 @@
    "url": "https://www.lungcancerresearchfoundation.org/"
   },
   "lwtsquad.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://lwtsquad.com/"
   },
@@ -6141,6 +6169,13 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://marshallscholarship.org/"
+  },
+  "massey.ac.nz": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://massey.ac.nz/"
   },
   "mastercardfdn.org": {
    "checked_at": "2026-12-19",
@@ -6300,9 +6335,9 @@
    "url": "https://metp.olemiss.edu/"
   },
   "michigan.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://michigan.gov/"
   },
@@ -6983,9 +7018,9 @@
    "url": "https://www.gendigital.com/us/en/"
   },
   "novartis.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://novartis.com/"
   },
@@ -7219,9 +7254,9 @@
    "url": "https://online-inspire.gov.in/"
   },
   "onr.navy.mil": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-25",
+   "fail_count": 2,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://onr.navy.mil/"
   },
@@ -8118,6 +8153,13 @@
    "state": "no_name",
    "url": "https://reutersinstitute.politics.ox.ac.uk/"
   },
+  "rhodeshouse.ox.ac.uk": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://rhodeshouse.ox.ac.uk/"
+  },
   "rig-internships.de": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -8134,9 +8176,9 @@
    "url": "https://rig-internships.de/"
   },
   "riken.jp": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://riken.jp/"
   },
@@ -8257,6 +8299,13 @@
    "state": "named",
    "url": "https://royalsociety.org/"
   },
+  "rri.res.in": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://rri.res.in/"
+  },
   "samuelhuntingtonaward.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -8320,9 +8369,9 @@
    "url": "https://santafe.edu/"
   },
   "schev.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.schev.edu/"
   },
@@ -8443,9 +8492,9 @@
    "url": "https://seagrant.uconn.edu/"
   },
   "seagrant.umaine.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 3,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://seagrant.umaine.edu/"
   },
@@ -8479,9 +8528,9 @@
    "url": "https://seagrant.wisc.edu/"
   },
   "servicenow.swoogo.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://servicenow.swoogo.com/"
   },
@@ -8614,9 +8663,9 @@
    "url": "https://siteprogram.wixsite.com/"
   },
   "sites.nationalacademies.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://sites.nationalacademies.org/"
   },
@@ -8635,9 +8684,9 @@
    "url": "https://www.smithfellows.org/"
   },
   "snapresearchfs.splashthat.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://snapresearchfs.splashthat.com/"
   },
@@ -8693,9 +8742,9 @@
    "url": "https://soffenfund.org/"
   },
   "sony.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.sony.com:443/"
   },
@@ -8891,9 +8940,9 @@
    "url": "https://stemfellowships.org/"
   },
   "stripe.events": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://stripe.events/"
   },
@@ -8959,9 +9008,9 @@
    "url": "https://www.sustain-cdt.ai/"
   },
   "swinburne.edu.au": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://swinburne.edu.au/"
   },
@@ -9414,9 +9463,9 @@
    "url": "https://udall.gov/"
   },
   "ugc.ac.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://ugc.ac.in/"
   },
@@ -9866,9 +9915,9 @@
    "url": "https://www.wvspacegrant.org/"
   },
   "www2.daad.de": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www2.daad.de/"
   },
