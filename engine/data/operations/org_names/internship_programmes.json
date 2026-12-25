@@ -97,9 +97,9 @@
    "url": "https://akunacapital.com/"
   },
   "ameslab.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://ameslab.gov/"
   },
@@ -1351,11 +1351,11 @@
    "url": "https://lcls.slac.stanford.edu/"
   },
   "library.si.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
-   "url": "https://library.si.edu/"
+   "url": "https://librariesarchives.si.edu/"
   },
   "lifeatspotify.com": {
    "checked_at": "2026-12-18",
@@ -1373,9 +1373,9 @@
    "url": "https://lifeatspotify.com/"
   },
   "lpsc.gov.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://lpsc.gov.in/"
   },
@@ -1648,9 +1648,9 @@
    "url": "https://opportunities.rbi.org.in/"
   },
   "oracle.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.oracle.com/"
   },
