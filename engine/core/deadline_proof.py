@@ -8,7 +8,7 @@
   OTHER_SUBJECT  a date about something else: a term or programme period, results, an opening
   QUESTION       the quote asks instead of stating
   PAST_CLOSE     the quote says applications have closed and writes no year for this day, which is still ahead
-  NOT_OWN        the date is another track's, a job opening's or an entrance test's (``core.date_owner``)
+  NOT_OWN        the date is another track's or a job opening's (``core.date_owner``)
 
 Only PROVEN serves a date. Nothing is guessed and the stored row is not changed: the event keeps its own dates.
 """

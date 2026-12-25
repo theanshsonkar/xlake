@@ -23,13 +23,6 @@ class Foreign(unittest.TestCase):
         self.assertIsNone(date_owner.foreign("Acme Fellowship", "https://acme.org/careers", "Apply by January 3.",
                                              "https://acme.org/careers"))
 
-    def test_an_entrance_test_date(self):
-        title = "Acme University Scholarships"
-        self.assertEqual(date_owner.foreign(title, PAGE, "Design Entrance Test deadline: 1 January 2027", PAGE),
-                         date_owner.ENTRANCE_TEST)
-        self.assertIsNone(date_owner.foreign("Acme Research Fellowships", PAGE,
-                                             "Fellowship Entrance Examination last date 30.12.2026", PAGE))
-
     def test_judge_serves_no_foreign_date(self):
         owner = ("Acme Scholarship (India)", PAGE)
         self.assertEqual(dp.judge(date(2027, 2, 1), "Deadline: February 1, 2027.", LIST, owner=owner), dp.NOT_OWN)
