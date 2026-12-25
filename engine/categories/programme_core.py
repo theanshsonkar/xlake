@@ -1090,7 +1090,9 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
         later = final_date(text, windows[0]["end"], seed["official_url"], today)
         if later:
             day, sentence = later
-            windows.insert(0, dict(windows[0], start=min(windows[0]["start"], day), end=day, quote=sentence,
+            first = windows[0]
+            start = day if first["start"] == first["end"] else min(first["start"], day)  # a lone date is no opening
+            windows.insert(0, dict(first, start=start, end=day, quote=sentence,
                                    date_quote=sentence, basis="applicant_deadline"))
     status = classify_status(text, windows, today, formal, resolved_apply)
     lexical_status, lexical_quote = _lexical_status(text, today) if status == "non_actionable" else (None, None)

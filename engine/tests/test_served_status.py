@@ -120,3 +120,19 @@ class Served(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReaderKeepsTheFinalDate(unittest.TestCase):
+    def test_a_priority_page_reads_the_final_date_and_stays_open(self):
+        from datetime import datetime, timezone
+        from categories import programme_core
+        from categories.scholarships import scholarships
+        config = next(v for v in vars(scholarships).values() if isinstance(v, programme_core.ProgrammeConfig))
+        html = ("<html><head><title>Sample Scholarship</title></head><body><h1>Sample Scholarship</h1>"
+                "<p>The Sample Scholarship supports students. Applications are now open.</p>"
+                "<p>Priority Deadline: February 12, 2027</p><p>Final Deadline: March 8, 2027</p>"
+                "<p><a href=\"/apply\">Apply now</a></p></body></html>")
+        seed = {"programme_id": "s", "source_id": "s", "programme_name": "Sample Scholarship",
+                "organizer": "Sample University", "official_url": "https://example.edu/scholarship"}
+        record, _ = programme_core.parse_programme(seed, html, datetime(2026, 12, 25, tzinfo=timezone.utc), config=config)
+        self.assertEqual((record["programme_status"], record["deadline"]), ("open", "2027-03-08"))
