@@ -176,6 +176,21 @@
    "state": "named",
    "url": "https://www.acls.org/"
   },
+  "acorjordan.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 290,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://acorjordan.org/wp-content/uploads/2023/04/logo.png"
+   },
+   "name": "Acor Jordan",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://acorjordan.org/"
+  },
   "act.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1096,6 +1111,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.autismspeaks.org/"
+  },
+  "avmf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.avmf.org/wp-content/uploads/2023/02/AVMF-Logo-Footer.svg"
+   },
+   "name": "AVMF",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.avmf.org/"
   },
   "awis.org": {
    "checked_at": "2026-12-21",
@@ -3624,6 +3654,20 @@
    "state": "named",
    "url": "https://www.gcamerica.org/"
   },
+  "gcsaa.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 325,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://gcsaa.org/style/gcsaa/assets/logo.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://gcsaa.org/"
+  },
   "gem.coop": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4561,6 +4605,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.icfj.org/"
+  },
+  "ichr.ac.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://ichr.ac.in/assets/header-footer-img/ichr-favicon.png": "small_32"
+    },
+    "state": "failed"
+   },
+   "name": "Indian Council of Historical Research",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ichr.ac.in/"
   },
   "icssr.org": {
    "checked_at": "2026-12-19",
@@ -5734,6 +5793,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://kscste.kerala.gov.in/"
+  },
+  "kshec.kerala.gov.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://kshec.kerala.gov.in/images/logo/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Kerala State Higher Education Council",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://kshec.kerala.gov.in/"
   },
   "ksj.mit.edu": {
    "checked_at": "2026-12-22",
@@ -7065,6 +7139,21 @@
    "retry_after": "2027-02-16",
    "state": "no_name",
    "url": "https://nserc-crsng.canada.ca"
+  },
+  "nspe.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nspe.org/themes/custom/nspe_2k24/images/NSPE-logo-blue.svg"
+   },
+   "name": "National Society of Professional Engineers",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nspe.org/"
   },
   "ntu.edu.sg": {
    "checked_at": "2026-12-18",
@@ -9087,6 +9176,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://taiwan-etaprogram.org/"
+  },
+  "taiwanfellowship.ncl.edu.tw": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://taiwanfellowship.ncl.edu.tw/apple-touch-icon.png": "http_406",
+     "https://taiwanfellowship.ncl.edu.tw/favicon.ico": "http_406"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://taiwanfellowship.ncl.edu.tw/eng/index.aspx"
   },
   "takshashila.org.in": {
    "checked_at": "2026-12-19",
