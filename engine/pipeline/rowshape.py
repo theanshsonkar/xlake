@@ -474,7 +474,7 @@ def prove_deadline(row: dict, deadline: Optional[str], url: Optional[str],
         return None, None, ""
     day = date.fromisoformat(deadline)
     item, state = deadline_proof.choose(day, _deadline_items(row, day, url, apply_url), _event_span(row),
-                                        date.today())
+                                        date.today(), (row.get("programme_name") or row.get("title"), url))
     if not item:
         return None, None, state
     return deadline, {k: v for k, v in item.items()}, state
