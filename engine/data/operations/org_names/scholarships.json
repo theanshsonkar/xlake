@@ -11926,6 +11926,21 @@
    "state": "no_name",
    "url": "https://www.ukesf.org/"
   },
+  "umanitoba.ca": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://umanitoba.ca/themes/custom/umanitoba/apple-touch-icon.png"
+   },
+   "name": "University of Manitoba",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://umanitoba.ca/"
+  },
   "umassd.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -11940,6 +11955,36 @@
    "source": "home_ld_website",
    "state": "named",
    "url": "https://www.umassd.edu/"
+  },
+  "umgc.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 181,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.umgc.edu/content/dam/umgc/favicons/umgc-logo-favicon-180x180.png"
+   },
+   "name": "University of Maryland Global Campus",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.umgc.edu/"
+  },
+  "umlp.fr": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.umlp.fr/src/img/favicon/web-app-manifest-512x512.png"
+   },
+   "name": "Université Marie & Louis Pasteur",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.umlp.fr/"
   },
   "unb.ca": {
    "checked_at": "2026-12-18",
@@ -11957,6 +12002,51 @@
    "state": "named",
    "url": "https://www.unb.ca/"
   },
+  "uncf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://uncf.org/wp-content/uploads/favicon.png"
+   },
+   "name": "UNCF",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://uncf.org/"
+  },
+  "und.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://und.edu/_files/images/flame-logo.jpg"
+   },
+   "name": "University of North Dakota",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://und.edu/"
+  },
+  "uni-hamburg.de": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://assets.rrz.uni-hamburg.de/assets/uhh-logo-16dab7756eecc70a7649a242498868c6bb37872e5eae6023b38026faeef923c3.svg"
+   },
+   "name": "Universität Hamburg",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.uni-hamburg.de/"
+  },
   "unibocconi.it": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -11971,6 +12061,45 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.unibocconi.it/it"
+  },
+  "unic.eu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://unic.eu/storage/app/media/faviconUnic.svg"
+   },
+   "name": "UNIC European University",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://unic.eu/en"
+  },
+  "unilim.fr": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-26",
+   "state": "fetch_failed",
+   "url": "https://www.unilim.fr/"
+  },
+  "unipd.it": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://www.unipd.it/apple-touch-icon.png": "http_404",
+     "https://www.unipd.it/favicon.ico": "small_16",
+     "https://www.unipd.it/favicon.ico?favicon.fe08e1ad.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Università di Padova",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.unipd.it/"
   },
   "uniroma1.it": {
    "fail_count": 3,
@@ -11993,6 +12122,39 @@
    "state": "no_name",
    "url": "https://www.unistra.fr/fr"
   },
+  "unite-codas-master.eu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 692,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://unite-codas-master.eu/assets/codas_logo.png"
+   },
+   "name": "CoDaS",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://unite-codas-master.eu/"
+  },
+  "univ-cotedazur.eu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 800,
+    "rejected": {
+     "https://univ-cotedazur.eu/uas/ksup-en/FAVICON/favicon.ico": "small_16"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://univ-cotedazur.eu/uas/ksup-en/LOGO/UCAlogoQlarge-inverse.png"
+   },
+   "name": "Université Côte d'Azur",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://univ-cotedazur.eu/"
+  },
   "universite-paris-saclay.fr": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -12007,6 +12169,51 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.universite-paris-saclay.fr/"
+  },
+  "universityofgalway.ie": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://www.universityofgalway.ie/media/nuigalwayie/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "University of Galway",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://universityofgalway.ie/"
+  },
+  "unomaha.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.unomaha.edu/favicon.svg"
+   },
+   "name": "University of Nebraska at Omaha",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.unomaha.edu/"
+  },
+  "unu.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://unu.edu/images/unu-logo.svg"
+   },
+   "name": "UNU",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://unu.edu/"
   },
   "uottawa.ca": {
    "checked_at": "2026-12-18",
@@ -12038,6 +12245,54 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.uow.edu.au/"
+  },
+  "up.pt": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "rejected": {
+     "https://www.up.pt/portal/static/images/favicons/favicon.ico": "small_32"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.up.pt/minder/web/assets/img/apple-touch-icon.png"
+   },
+   "name": "University of Porto",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.up.pt/portal/en/"
+  },
+  "upes.ac.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.upes.ac.in/assets/images/UPES-logo.svg"
+   },
+   "name": "UPES",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.upes.ac.in/"
+  },
+  "upliftedcf.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5665ed977086d72f84395b71/b3571d69-1de7-4cd0-abf1-0c3398fbcf95/favicon.ico?format=100w"
+   },
+   "name": "upliftED",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://upliftedcf.org/"
   },
   "uramscholarship.in": {
    "checked_at": "2026-12-20",
@@ -12114,6 +12369,21 @@
    "state": "no_name",
    "url": "https://usief.org.in/"
   },
+  "utep.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.utep.edu/_assets/images-template/webclip.png"
+   },
+   "name": "The University of Texas at El Paso",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.utep.edu/"
+  },
   "utexas.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -12160,6 +12430,21 @@
    "state": "named",
    "url": "https://www.utwente.nl/"
   },
+  "uu.nl": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.uu.nl/themes/custom/corp/src/images/favicons/apple-touch-icon.png"
+   },
+   "name": "Universiteit Utrecht",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.uu.nl/"
+  },
   "uva.nl": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -12190,6 +12475,81 @@
    "state": "named",
    "url": "https://www.uvic.ca/"
   },
+  "uwf.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://uwf.edu/media/uwf-mstoner/site-assets/images/UWF_Logo_Horizontal.png"
+   },
+   "name": "University of West Florida",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://uwf.edu/"
+  },
+  "uwsp.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.uwsp.edu/wp-content/themes/uwsp2/assets/images/favicons/favicon.svg"
+   },
+   "name": "University of Wisconsin-Stevens Point",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.uwsp.edu/"
+  },
+  "uwsuper.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://uwsuper.edu/wp-content/uploads/UWS_Logo_Horizontal_Full_RGB_Color-1.svg"
+   },
+   "name": "University of Wisconsin-Superior and",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://uwsuper.edu/"
+  },
+  "uy.ambafrance.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://uy.diplomatie.gouv.fr/themes/custom/sdp/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "La France en Uruguay",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://uy.diplomatie.gouv.fr/fr"
+  },
+  "v.hdfcbank.com": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://www.hdfc.bank.in/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "HDFC Bank",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hdfc.bank.in/?icid=website_redirect"
+  },
   "vfw.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -12206,6 +12566,36 @@
    "state": "named",
    "url": "https://vfw.org/"
   },
+  "vgu.ac.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 756,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://vgu.ac.in/assets/images/vgu-logo-n.png"
+   },
+   "name": "VGU",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://vgu.ac.in/"
+  },
+  "viaa.gov.lv": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://www.viaa.gov.lv/files/viaa-s3/s3fs-public/favikona_iesta_de_m_mazais_g_erbonis_vienkarsa_pilnkrasu_rgb_3.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Valsts izglītības attīstības aģentūra",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.viaa.gov.lv/lv"
+  },
   "vidyadhan.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -12220,6 +12610,20 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://www.vidyadhan.org/web/index.php"
+  },
+  "vliruos.be": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.vliruos.be/sites/default/files/i_green.svg"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.vliruos.be/"
   },
   "vsgc.odu.edu": {
    "checked_at": "2026-12-20",
@@ -12295,6 +12699,50 @@
    "state": "no_name",
    "url": "https://wagsonline.org/"
   },
+  "waopportunityscholarship.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 1000,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://waopportunityscholarship.org/wp-content/uploads/2020/03/WSOS-Logo-Blog-Size-e1585090495254.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://waopportunityscholarship.org/"
+  },
+  "web.uri.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.uri.edu/wp-content/uploads/home/2018/05/apple-touch-icon-180x180.png"
+   },
+   "name": "The University of Rhode Island",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.uri.edu/"
+  },
+  "wef.org": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.wef.org/wp-content/uploads/2026/11/wef-logo-full-2026.svg"
+   },
+   "name": "WEF",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.wef.org/"
+  },
   "westernsydney.edu.au": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -12340,6 +12788,33 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://wie.ieee.org/"
+  },
+  "williamdemantfonden.dk": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "state": "failed"
+   },
+   "name": "William Demant Fonden",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.williamdemantfonden.dk/"
+  },
+  "wintour-master.eu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 145,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.wintour-master.eu/media/comu/logo-wintour_10a.jpg"
+   },
+   "name": "Màster WINTOUR",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.wintour-master.eu/en/"
   },
   "wissenschaft.hessen.de": {
    "checked_at": "2026-12-19",
@@ -12404,6 +12879,21 @@
    "state": "named",
    "url": "https://wooster.edu/"
   },
+  "woxsen.edu.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 200,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://woxsen.edu.in/uploads/L20241112111757.webp"
+   },
+   "name": "Woxsen University",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://woxsen.edu.in/"
+  },
   "wsac.wa.gov": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -12433,12 +12923,78 @@
    "state": "no_name",
    "url": "https://wtp.mit.edu/"
   },
+  "wvhepc.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 1149,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.wvhepc.edu/wp-content/uploads/2020/11/cropped-WVHEPC_Main_Logo_COLOR-e1605738324377.png"
+   },
+   "name": "West Virginia Higher Education Policy Commission",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.wvhepc.edu/"
+  },
   "www2.daad.de": {
    "fail_count": 3,
    "last_attempt": "2026-12-21",
    "retry_after": "2026-12-25",
    "state": "fetch_failed",
    "url": "https://www2.daad.de/"
+  },
+  "wyse.grainger.illinois.edu": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "rejected": {
+     "https://cdn.brand.illinois.edu/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Illinois",
+   "retry_after": "2027-06-23",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://wyse.grainger.illinois.edu/"
+  },
+  "xim.edu.in": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://xim.edu.in/wp-content/uploads/2021/06/cropped-xim-university-logo-1.png"
+   },
+   "name": "XIM University",
+   "retry_after": "2027-06-23",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://xim.edu.in/"
+  },
+  "yifapplication.ashoka.edu.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2026-12-26",
+   "state": "fetch_failed",
+   "url": "https://yifapplication.ashoka.edu.in/"
+  },
+  "you-and-europe.de": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.toepfer-stiftung.de/favicons/apple-icon-180x180.png"
+   },
+   "retry_after": "2027-02-23",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.toepfer-stiftung.de/en/what-we-do/you-and-europe"
   },
   "you.ubc.ca": {
    "checked_at": "2026-12-18",
@@ -12457,6 +13013,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://you.ubc.ca/"
+  },
+  "zukunftsfonds.cz": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.zukunftsfonds.cz/wp-content/uploads/2022/12/logo-fond-budoucnosti.svg"
+   },
+   "name": "Česko-německý fond budoucnosti",
+   "retry_after": "2027-06-23",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fondbudoucnosti.cz/"
+  },
+  "zuseschoolrelai.de": {
+   "checked_at": "2026-12-25",
+   "logo": {
+    "checked_at": "2026-12-25",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://zuseschoolrelai.de/wp-content/uploads/2022/09/cropped-relAI_Favicon_512x512_2-180x180.png"
+   },
+   "name": "relAI",
+   "retry_after": "2027-06-23",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://zuseschoolrelai.de/"
   }
  },
  "version": 1
