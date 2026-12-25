@@ -156,6 +156,7 @@ _CLOSED_PATTERNS = (
     re.compile(r"\b(?:applications?|nominations)\s+(?:for\s+[^.;:,]{1,60}?\s+)?(?:are|is)\s+"
                r"(?:now\s+|currently\s+)?closed\b", re.I),
     re.compile(r"\bno\s+longer\s+accepting\s+(?:new\s+)?applications?\b", re.I),
+    re.compile(r"\bclosed\s+to\s+new\s+(?:applicants|applications|entrants)\b", re.I),
     # "Applications for 2027 Fellowships have now closed" (never "once applications have closed").
     re.compile(r"^(?:(?!\b(?:once|after|when|whenever|if|until|before|unless)\b).)*?\bapplications?\s+"
                r"(?:for\s+[^.;:,]{1,60}?\s+)?(?:have|has)\s+(?:now\s+)?closed\b", re.I),
@@ -182,6 +183,7 @@ _ENDED_PATTERN = re.compile(
     r"|\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
     r"|\bno\s+(?:more\s+)?(?:new\s+)?app?lications\s+are\s+(?:being\s+)?(?:sought|accepted)\s+for\s+this\b"
     r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b"
+    r"|\bno\s+(?:further|more|future|new)\s+(?:open\s+)?(?:calls?|rounds?)\b[^.;]{0,50}?\b(?:planned|scheduled|foreseen|expected)\b"
     # "Not offered for 2027 commencing students", "further programs will not be offered", "There will not be a call in 2023"
     r"|\bnot\s+(?:being\s+)?offered\s+(?:for|in)\s+(?:the\s+)?20\d{2}\b"
     r"|\b(?:further|future|new)\s+(?:program(?:me)?s?|scholarships?|awards?|calls?|rounds?)\s+will\s+not\s+be\s+(?:offered|held|awarded)\b"
@@ -1286,7 +1288,7 @@ def stated_closed(text: str) -> Optional[str]:
     for _, _, sentence in _sentences(text):
         if _OTHER_ROLE.search(sentence) or parse_dates(sentence, 2000):
             continue
-        if any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS[:6]):
+        if any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS[:7]):
             return _clean_quote(sentence)
     return None
 
