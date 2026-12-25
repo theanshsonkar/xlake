@@ -13,8 +13,8 @@ row holds: the programme's name and own page, the quote, and the page the quote 
   offer_reply    the date is for answering an offer
   mentor_call    a student programme's page dating a call for proposals (from the people who host students)
 
-``after_applying`` judges one day of a quote that lists several: the day is labelled as the referees' or an
-offer's deadline.
+``after_applying`` judges one day of a quote that lists several: the day is labelled as the referees', an
+offer's, an invited step's or another role's.
 """
 from __future__ import annotations
 
@@ -94,9 +94,35 @@ _AFTER_BEFORE = re.compile(_AFTER_APPLYING + r"\b[^.;:]{0,50}$", re.I)
 _AFTER_BEHIND = re.compile(r"^[^.;]{0,20}?:\s*" + _AFTER_APPLYING, re.I)
 
 
-def after_applying(quote: str, day: date, url: Optional[str]) -> bool:
-    """Every mention of ``day`` is labelled as the deadline for referees or for answering an offer."""
+# A step that binds nobody: not the day applications close.
+_NOT_THE_STEP = r"(?:pre-?registration|register(?:ing)?\s+(?:your\s+)?interest|interest\s+form)\s+(?:deadline|closes?(?:\s+on)?|ends?)"
+# "you should hear from us before 1st of February": when the answer comes.
+_STEP_BEFORE = re.compile(_NOT_THE_STEP + r"\s*:?\s*$|\bhear\s+(?:back\s+)?from\s+(?:us|the\s+\w+)\s+(?:before|by)(?:\s+the)?\s*$", re.I)
+# Somebody else's applications, unless the programme's name is about them. "faculty" only on a student programme's page.
+_ROLE = r"(team[\s-]+leaders?|staff|judges?|mentors?|faculty)\s+(?:applications?|components?|openings?|positions?|recruitment)\b"
+_ROLE_BEFORE = re.compile(r"\b" + _ROLE + r"[^.;:]{0,40}$", re.I)
+_ROLE_BEHIND = re.compile(r"^[^.;:]{0,20}?\b" + _ROLE + r"[^.;:]{0,20}?\b(?:deadline|due)\b", re.I)
+
+
+def _other_role(match, title: str) -> bool:
+    if not match:
+        return False
+    role = match.group(1).lower()
+    if role == "faculty":
+        return bool(_STUDENT_NAME.search(title)) and "faculty" not in title.lower()
+    return role.split()[-1].split("-")[-1].rstrip("s") not in title.lower()
+
+
+def after_applying(quote: str, day: date, url: Optional[str], title: Optional[str] = None) -> bool:
+    """Every mention of ``day`` is labelled as another step's or another applicant's date: referees, answering an
+    offer, an invited or non-binding step, or (``title``: the programme's name) a role the name is not about."""
     found = [d for d in parse_dates(quote, day.year, order=numeric_date_order(url, quote))
              if (d["start"].month, d["start"].day) == (day.month, day.day)]
-    return bool(found) and all(_AFTER_BEFORE.search(quote[:d["span"][0]]) or _AFTER_BEHIND.search(quote[d["span"][1]:])
-                               for d in found)
+    def labelled(d: dict) -> bool:
+        before, behind = quote[:d["span"][0]], quote[d["span"][1]:]
+        if _AFTER_BEFORE.search(before) or _AFTER_BEHIND.search(behind) or _STEP_BEFORE.search(before):
+            return True
+        return title is not None and (_other_role(_ROLE_BEFORE.search(before), title)
+                                      or _other_role(_ROLE_BEHIND.search(behind), title))
+
+    return bool(found) and all(map(labelled, found))

@@ -697,16 +697,19 @@ def recheck_reason(row: Dict) -> Optional[str]:
 # What the row's own dates and words say today, strongest first. ``served`` is the only place that turns
 # them into a status; the stored row is not changed.
 OPENS_AHEAD = "opens_ahead"      # a stated opening day still ahead
+OPENS_LATER = "opens_later"      # its words say applications will open in a period that has not begun
 OLD_DATES = "old_dates"          # the newest date it has is over a whole cycle old, no recurring statement
 SAYS_CLOSED = "says_closed"      # its words say applications have closed (and no deadline is proven)
 NOT_YET_OPEN = "not_yet_open"    # its words say applications will open, naming no day
 ROLLED_YEAR = "rolled_year"      # the deadline's year was inferred and that day has just passed
 NOTHING_AGAINST = "nothing_against"
-EVIDENCE = (OPENS_AHEAD, OLD_DATES, SAYS_CLOSED, NOT_YET_OPEN, ROLLED_YEAR, NOTHING_AGAINST)
+EVIDENCE = (OPENS_AHEAD, OPENS_LATER, OLD_DATES, SAYS_CLOSED, NOT_YET_OPEN, ROLLED_YEAR, NOTHING_AGAINST)
 # (state, evidence) -> served status; a pair not listed leaves the state as it is.
 SERVED = {
     (OPEN, OPENS_AHEAD): UPCOMING,
     (LISTED, OPENS_AHEAD): UPCOMING,
+    (OPEN, OPENS_LATER): UPCOMING,
+    (LISTED, OPENS_LATER): UPCOMING,
     (OPEN, SAYS_CLOSED): RECHECK_DUE,
     (OPEN, NOT_YET_OPEN): RECHECK_DUE,
     (OPEN, ROLLED_YEAR): RECHECK_DUE,

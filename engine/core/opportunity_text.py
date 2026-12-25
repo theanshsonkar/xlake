@@ -156,6 +156,7 @@ _CLOSED_PATTERNS = (
     re.compile(r"\b(?:applications?|nominations)\s+(?:for\s+[^.;:,]{1,60}?\s+)?(?:are|is)\s+"
                r"(?:now\s+|currently\s+)?closed\b", re.I),
     re.compile(r"\bno\s+longer\s+accepting\s+(?:new\s+)?applications?\b", re.I),
+    re.compile(r"\bclosed\s+to\s+new\s+(?:applicants|applications|entrants)\b", re.I),
     # "Applications for 2027 Fellowships have now closed" (never "once applications have closed").
     re.compile(r"^(?:(?!\b(?:once|after|when|whenever|if|until|before|unless)\b).)*?\bapplications?\s+"
                r"(?:for\s+[^.;:,]{1,60}?\s+)?(?:have|has)\s+(?:now\s+)?closed\b", re.I),
@@ -182,6 +183,7 @@ _ENDED_PATTERN = re.compile(
     r"|\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
     r"|\bno\s+(?:more\s+)?(?:new\s+)?app?lications\s+are\s+(?:being\s+)?(?:sought|accepted)\s+for\s+this\b"
     r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b"
+    r"|\bno\s+(?:further|more|future|new)\s+(?:open\s+)?(?:calls?|rounds?)\b[^.;]{0,50}?\b(?:planned|scheduled|foreseen|expected)\b"
     # "Not offered for 2027 commencing students", "further programs will not be offered", "There will not be a call in 2023"
     r"|\bnot\s+(?:being\s+)?offered\s+(?:for|in)\s+(?:the\s+)?20\d{2}\b"
     r"|\b(?:further|future|new)\s+(?:program(?:me)?s?|scholarships?|awards?|calls?|rounds?)\s+will\s+not\s+be\s+(?:offered|held|awarded)\b"
@@ -613,15 +615,26 @@ _YEAR_SPAN = re.compile(r"\b(20\d{2})\s*[-\u2013\u2014/]\s*(20\d{2}|\d{2})\b(?!\
 FAR_YEAR_AHEAD = 1
 
 
+# "Last modified March 9, 2026", "(c) 2026": when the page was touched, not the year of a date beside it.
+_PAGE_STAMP = re.compile(r"(?:\blast\s+(?:modified|updated|reviewed)\b|\b(?:modified|updated)\s+on\b|\u00a9|\bcopyright\b)[^.;|]{0,30}$", re.I)
+
+
+def _recent_stamp_year(today: date) -> int:
+    """The oldest year of a page stamp that still says the page is kept up: this year, and last year until June."""
+    return today.year - (1 if today.month <= 6 else 0)
+
+
 def _year_near(text: str, position: int, today: Optional[date] = None):
     """The year a page states near ``position`` (the nearest before it, else the nearest
     after it): an int, or (first, last) when that year is part of a two-year span
     ("2026-2027"), which does not pin one year (see ``_span_occurrence``). None when no
     year is near. With ``today`` (the read date), a year more than ``FAR_YEAR_AHEAD``
-    after the read's year is not a candidate."""
+    after the read's year is not a candidate, nor is the year of a recent page stamp (an old
+    stamp still dates the page)."""
     window = text[max(0, position - 320):position + 320]
     years = [m for m in re.finditer(r"\b(20\d{2})\b", window)
-             if today is None or int(m.group(1)) <= today.year + FAR_YEAR_AHEAD]
+             if today is None or int(m.group(1)) <= today.year + FAR_YEAR_AHEAD
+             and not (int(m.group(1)) >= _recent_stamp_year(today) and _PAGE_STAMP.search(window[max(0, m.start() - 45):m.start()]))]
     if not years:
         return None
     before = [match for match in years if match.start() <= min(320, position)]
@@ -1085,9 +1098,46 @@ _ATTACHED = 60  # characters around a date in which "priority" is said of it
 _LABEL_FOLLOWS = re.compile(r"^[\s,]{0,3}(?:\d{4}\s+)?(?:final|regular)\b[^.:]{0,20}?deadline\b(?!\s*[:\-\u2013])", re.I)
 
 
+# "There are four deadlines each year: March 31, June 30, September 30, and December 31." (yearless, listed)
+_YEARLESS_DAY = r"(?:{m})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?(?!\s*,?\s*20\d\d)".format(m=MONTH_PATTERN)
+_DAY_LIST = re.compile(r"\b{d}(?:\s*(?:,\s*(?:and\s+|&\s*)?|\band\b|&)\s*{d})+".format(d=_YEARLESS_DAY), re.I)
+_DEADLINES_LISTED = re.compile(r"\bdeadlines\b|\bdeadline\b.*\b(?:each|every)\s+year\b|\bannual\s+deadline\b", re.I)
+# "between February 1 and March 31" is one window, not two deadlines.
+_A_WINDOW = re.compile(r"\b(?:between|from)\s+$", re.I)
+
+
+def _next_of_year(text: str, day: date, today: date) -> Optional[tuple]:
+    """``(day, its sentence)``: the text lists several deadlines of every year, ``day`` among them, and another of
+    them comes first from ``today``."""
+    for _, _, sentence in _sentences(_ABBREV_DOT.sub(r"\1", text)):
+        listed = _DAY_LIST.search(sentence)
+        if not listed or not _DEADLINES_LISTED.search(sentence) or _A_WINDOW.search(sentence[:listed.start()]):
+            continue
+        ahead = [infer for infer in (_coming(d["start"], today) for d in parse_dates(listed.group(0), today.year)) if infer]
+        if any((d.month, d.day) == (day.month, day.day) for d in ahead) and min(ahead) < day:
+            return min(ahead), _clean_quote(sentence)
+    return None
+
+
+def _coming(day: date, today: date) -> Optional[date]:
+    """The next occurrence of ``day``'s month and day from ``today`` on (none for 29 February in a common year)."""
+    for year in (today.year, today.year + 1):
+        try:
+            found = day.replace(year=year)
+        except ValueError:
+            continue
+        if found >= today:
+            return found
+    return None
+
+
 def final_date(text: str, day: date, url: Optional[str] = None, today: Optional[date] = None) -> Optional[tuple]:
-    """``(later day, its sentence)``: the text gives ``day`` as a priority or early date, or says it was extended,
-    and states the later one that applicants have. ``None`` when ``day`` is the only one stated."""
+    """``(day, its sentence)`` applicants have in place of ``day``: the text gives ``day`` as a priority or early
+    date, or says it was extended, and states the later one; or ``day`` is one of several deadlines of every year
+    and another comes sooner. ``None`` when ``day`` stands."""
+    listed = _next_of_year(text, day, today) if today else None
+    if listed:
+        return listed
     order = numeric_date_order(url, text)
     mentions = [d for d in parse_dates(text, day.year, today, order=order)
                 if (d["start"].month, d["start"].day) == (day.month, day.day)]
@@ -1097,20 +1147,32 @@ def final_date(text: str, day: date, url: Optional[str] = None, today: Optional[
         if _LABEL_FOLLOWS.match(text[mention["span"][1]:mention["span"][1] + 60]):
             continue  # this date is itself the final one
         early = bool(_EARLY_DATE.search(text[max(0, mention["span"][0] - _ATTACHED):mention["span"][1] + _ATTACHED]))
+        label_after = any(d["label_after"] for d in date_roles(near, day.year, today, order))
         for label in _LAST_DATE.finditer(near):
             if _NOT_THE_APPLICANTS.search(near[max(0, label.start() - 40):label.end()]):
                 continue
             if not early and not _EXTENDED.search(label.group(0)):
                 continue
-            tail = near[label.end():label.end() + 30]
-            later = parse_dates(tail, day.year, today, order=order)
-            if not later or later[0]["span"][0] > 3 or not re.search(r"\b\d{1,2}(?:st|nd|rd|th)?\b", later[0]["quote"]):
+            # A timetable that writes each date before its label gives the date in front of "Final deadline".
+            if label_after:
+                head = near[max(0, label.start() - 40):label.start()]
+                later = parse_dates(head, day.year, today, order=order)[-1:]
+                if not later or head[later[0]["span"][1]:].strip(" \t\n.,:;|-\u2013\u2014"):
+                    continue
+                tail, end = head, label.end()
+            else:
+                tail = near[label.end():label.end() + 30]
+                later = parse_dates(tail, day.year, today, order=order)
+                if not later or later[0]["span"][0] > 3:
+                    continue
+                end = label.end() + later[0]["span"][1]
+            if not re.search(r"\b\d{1,2}(?:st|nd|rd|th)?\b", later[0]["quote"]):
                 continue
             last = later[0]["start"]
             if last < day and str(last.year) not in tail:
                 last = last.replace(year=last.year + 1)  # "Priority: December 1. Final: January 15"
             if 0 < (last - day).days <= 200:
-                start, end = max(0, label.start() - 80), label.end() + later[0]["span"][1]
+                start = max(0, label.start() - 80)
                 if start:  # whole words only
                     start = near.find(" ", start, label.start()) + 1 or label.start()
                 return last, _clean_quote(near[start:end])
@@ -1237,7 +1299,7 @@ def stated_closed(text: str) -> Optional[str]:
     for _, _, sentence in _sentences(text):
         if _OTHER_ROLE.search(sentence) or parse_dates(sentence, 2000):
             continue
-        if any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS[:6]):
+        if any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS[:7]):
             return _clean_quote(sentence)
     return None
 

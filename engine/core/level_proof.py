@@ -66,9 +66,12 @@ _JOB_TITLE = re.compile(r"\b(?:(?:trained\s+)?(?:post[- ]?)?graduate\s+(?:teache
 _PAST_SCHOOL = re.compile(r"\b(?:beyond|above|past)\s+(?:the\s+)?high[- ]school(?:\s+level)?\b", _I)
 _PRE_AND_POST_DOC = re.compile(r"\bpre-?\s*(?:/|and|or|&)\s*post-?\s?doc", _I)
 _CLASS_FIELD = re.compile(r"\bclass(?:\s+(?:year|level|standing))?\s*:\s*(?:sophomore|junior|senior|freshman)\b", _I)
-# A sentence that sets a rule or addresses an applicant; needed where nothing was stored to begin with.
+# A sentence that sets a rule or addresses an applicant; needed where nothing was stored to begin with. A list item
+# may open with the rule ("Be an incoming freshman", "1) Full-time undergraduate majoring in ...").
 _RULE = re.compile(r"\b(?:must|should|require[sd]?|welcome|you\s+(?:have|are|hold|will)|(?:student|study|degree)\s+level|"
-                   r"level\s+of\s+study)\b", _I)
+                   r"level\s+of\s+study|majoring\s+in)\b|^\W*(?:\d{1,2}[).]\s*)?be\s+an?\b|"
+                   r"\b(?:offers?|awards?)\b[^.;]{0,60}?\b(?:placements?|internships?|fellowships?|scholarships?)\b[^.;]{0,40}?"
+                   r"\bto\s+(?:[\w'’-]+\s+){0,3}?(?:undergraduate|graduate|master|ph\.?d|doctoral)", _I)
 
 # A description sentence whose subject is the programme itself, naming whom it is for.
 _FOR_WHOM = re.compile(r"\b(?:scholarships?|fellowships?|grants?|awards?|programmes?|programs?|internships?|bursar(?:y|ies))\b"
@@ -109,6 +112,15 @@ _ONLY_CLASS = re.compile(r"\b(?:must\s+be|only|open\s+only\s+to|restricted\s+to|
 _GRADUATES_OF = re.compile(
     r"\b(?:open\s+to|must\s+be|to\s+be|applicants?\s+(?:are|should\s+be)|candidates?\s+(?:are|should\s+be)|available\s+to)\s+"
     r"(?:(?:an?|all)\s+)?(?:(?:indian|university|college)\s+)?graduates?\b(?=\s+(?:of|from|with|in|who|holding)\b)", _I)
+# A freshman who is new to the place is a college one, unless the sentence says high school.
+_NEW_FRESHMAN = re.compile(r"\b(?:incoming|new|entering)\s+freshm[ae]n\b", _I)
+_CLASS_LEVEL_STUDENT = re.compile(r"\b(?:junior|senior)[- ]level\s+(?:college\s+|university\s+)?students?\b", _I)
+# "students in good standing in a counseling graduate program": studying in it now.
+_IN_GRADUATE_PROGRAM = re.compile(r"\bstudents?\b[^.;]{0,40}?\bin\s+(?:a|an|the)\s+(?:[\w-]+\s+){0,2}graduate\s+program", _I)
+# Indian degrees by their letters, only beside "students": "Final year students of B.E., M.Tech and MCA".
+_STUDENTS_OF = re.compile(r"\bstudents?\s+(?:of|pursuing)\s+(?:[BM]\.\s?[A-Z]|[BM]Tech|MBA\b|MCA\b)")
+_BACHELOR_LETTERS = re.compile(r"\bB\.\s?(?:E\b|Tech\b|Sc\b|Arch\b)|\bB\.?Tech\b")
+_MASTER_LETTERS = re.compile(r"\bM\.\s?(?:E\b|Tech\b|Sc\b)|\bM\.?Tech\b|\bMBA\b|\bMCA\b")
 # Degrees named without a level word: "a BE(Hons) student", "a full-time bachelor or master at ...".
 _UNDERGRAD_DEGREE = re.compile(r"\bBE\s?\(Hons\)|\bBEng\b")
 _BACHELOR_OR_MASTER = re.compile(r"\bbachelor(?:['’]?s)?\s+or\s+(?:an?\s+)?master(?:['’]?s)?\b", _I)
@@ -162,6 +174,17 @@ def of_sentence(sentence: object) -> Proof:
             derived.add("high_school")
         elif _COLLEGE.search(written):
             derived.add("undergrad")
+    if _NEW_FRESHMAN.search(text) and not _HIGH.search(text):
+        derived.add("undergrad")
+    if _CLASS_LEVEL_STUDENT.search(text) and not _HIGH.search(text):
+        derived.add("undergrad")
+    if _IN_GRADUATE_PROGRAM.search(text):
+        derived.add("grad")
+    if _STUDENTS_OF.search(text):
+        if _BACHELOR_LETTERS.search(text):
+            derived.add("undergrad")
+        if _MASTER_LETTERS.search(text):
+            derived.add("grad")
     if _GRADUATES_OF.search(text) and not _HIGH.search(text):
         derived.add("grad")
     if _PRE_AND_POST_DOC.search(text):

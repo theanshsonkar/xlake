@@ -536,7 +536,7 @@ def _status_evidence(row: dict, out: Dict[str, Any], kind: str, today: date) -> 
                                                   date.fromisoformat(opened) if opened else None):
         return lifecycle.SAYS_CLOSED, None
     if said and not said[0] and not deadline:
-        return lifecycle.NOT_YET_OPEN, None
+        return lifecycle.OPENS_LATER if said[1] else lifecycle.NOT_YET_OPEN, None
     if deadline and _rolled_year(row, deadline, quote, today):
         return lifecycle.ROLLED_YEAR, None
     return lifecycle.NOTHING_AGAINST, None

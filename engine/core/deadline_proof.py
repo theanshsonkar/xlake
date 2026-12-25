@@ -141,7 +141,7 @@ def judge(day: date, quote: str, url: Optional[str] = None,
     own = _own_sentences(quote, day, url) or [quote]
     if all(_names_a_period(sentence) for sentence in own):  # another sentence's "applications" is no closing of this date
         return OTHER_SUBJECT
-    if fact_owner.after_applying(quote, day, url):
+    if fact_owner.after_applying(quote, day, url, owner[0] if owner else None):
         return NOT_OWN
     said = _BUTTON.sub(" ", quote)
     if not event and _DAY_RANGE.search(said) and not (_CLOSE_CUE.search(said) or _WINDOW_WORD.search(said)):

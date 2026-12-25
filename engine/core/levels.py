@@ -133,7 +133,7 @@ _NEGATED = re.compile(
     r"no longer|unless|nor)\b|\bno\s+(?:\w+\s+)?(?:students?|applicants?|undergraduates?|graduates?)\b", _I)
 # "whether or not", "regardless of": no rule against anyone.
 _NOT_A_NEGATION = re.compile(
-    r"\b(?:whether or not|regardless of whether(?: or not)?|if not all|no (?:longer|more|later|earlier) than|"
+    r"\b(?:whether or not|regardless of whether(?: or not)?|if not all|(?:but\s+)?not\s+limited\s+to|no (?:longer|more|later|earlier) than|"
     # a timing rule, not a rule against a level: "who will not graduate before December"
     r"(?:will|must|should|do|does|did|have|has|had)\s+not\s+(?:yet\s+)?(?:have\s+)?(?:graduat\w*|completed?|finish\w*)|"
     r"not\s+yet\s+(?:graduat\w*|completed?))\b", _I)
