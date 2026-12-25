@@ -76,6 +76,21 @@ _PATTERNS = {
         re.compile(r"\bUG\b"),
         re.compile(r"\b(?:baccalaureate|associate'?s?)\s+(?:degree|program|programme|students?)\b", _I),
         re.compile(r"\bcommunity college students?\b", _I),
+        # "high school and college students": beside high school, college is the next level up
+        re.compile(r"(?:(?<=high school and )|(?<=high school or )|(?<=high-school and )|(?<=high school & ))"
+                   r"college\s+students?\b", _I),
+        # "graduating from high school or in college", "high school seniors or current college students"
+        re.compile(r"(?:(?<=high school or )|(?<=high school and ))(?:already\s+)?in\s+college\b", _I),
+        re.compile(r"(?:(?<=seniors or )|(?<=seniors and ))(?:current\s+)?college\s+students?\b", _I),
+        # "students at a 2 or 4-year college": students there now, never a college someone plans to attend
+        re.compile(r"\b(?:students?|applicants?\s+(?:must|should)\s+be)\s+(?:currently\s+)?(?:at|in|attending|enrolled\s+(?:at|in))\s+"
+                   r"(?:an?\s+)?(?:accredited\s+)?(?:(?:2|two)\s*(?:-\s*)?(?:or|and|/|-|to)\s*)?(?:4|four)[- ]year[- ]"
+                   r"(?:colleges?|universit\w+|institutions?)\b", _I),
+        # "Associate, Bachelor, Master, or Doctorate ... degree program": a list of degrees
+        re.compile(r"\b(?:associate|bachelor)(?:['’]?s)?\b(?=\s*,\s*(?:(?:bachelor|master|doctora\w+|ph\.?d)(?:['’]?s)?\b"
+                   r"\s*,?\s*(?:(?:or|and)\s+)?)+[^.;]{0,50}?\b(?:degrees?|programs?|programmes?|courses?)\b)", _I),
+        # "final year BA students", "BA, MA or PhD students"
+        re.compile(r"\bBA\b(?=(?:\s*(?:,|/|and|or|&)\s*(?:MA|MSc|PhD)\b)*\s+students?\b)"),
         re.compile(r"\b(?:freshm[ae]n|sophomores?)\b(?=[^.]*\b(?:college|university|universities|undergraduate)\b)(?![^.]*\bhigh[- ]school)", _I),
     ],
     GRAD: [
@@ -87,6 +102,9 @@ _PATTERNS = {
         re.compile(r"\bundergrad(?:uate)?s?\s*(?:,|and|or|&|/)\s*(?:\w+\s+)?grad(?:uate)?s?\b", _I),
         re.compile(r"\bgraduate\s*(?:and|or|&|/)\s*(?:undergrad(?:uate)?|post-?doctoral|doctoral|phd)\b", _I),
         re.compile(r"\bgrad students?\b", _I),
+        re.compile(r"\bmaster(?:['’]?s)?\b(?=\s*,\s*(?:(?:or|and)\s+)?(?:doctora\w+|ph\.?d)\b[^.;]{0,50}?"
+                   r"\b(?:degrees?|programs?|programmes?|courses?)\b)", _I),
+        re.compile(r"\bMA(?=\s*(?:,|/|and|or|&)\s*(?:MSc|PhD)\s+students?\b)"),
         re.compile(r"\bmasters?(?:['’]s)?\s+(?:degrees?|students?|programs?|programmes?|level|courses?|studies|study|candidates?|thesis)\b", _I),
         re.compile(r"\bmaster['’]s\b", _I),
         re.compile(r"\bmasters\s+students?\b", _I),
@@ -103,11 +121,12 @@ _PATTERNS = {
         re.compile(r"\bph\.?\s?d\.?s?(?![\w])", _I),
         re.compile(r"\b(?<!post)(?<!post-)doctoral\s+(?:students?|candidates?|researchers?|degrees?|studies|study|programs?|programmes?|"
                    r"level|scholars?|training|research|thesis|dissertation)\b", _I),
-        re.compile(r"\bdoctorate\b", _I),
+        re.compile(r"(?<!post)(?<!post-)(?<!post )\bdoctorate\b", _I),
     ],
     POSTDOC: [
         re.compile(r"\bpost-?docs?\b", _I),
         re.compile(r"\bpost-?doctoral\b", _I),
+        re.compile(r"\bpost[- ]?doctorates?\b", _I),
     ],
     EARLY: [
         re.compile(r"\bearly[- ]career\b", _I),
@@ -125,7 +144,7 @@ _PATTERNS = {
 }
 
 # Clause boundaries: a parenthesis, a semicolon, a comma (not one before and/or), or a contrast word.
-_CLAUSE = re.compile(r"\s*(?:([;()\[\]])|,(?!\s*(?:and|or|undergrad\w*|graduate|post-?graduate|masters?|master['’]s|bachelors?|bachelor['’]s|doctoral|ph\.?\s?d|high[- ]school|college|university)\b)|\s(?=(?:but|except|excluding|other than|apart from|however|"
+_CLAUSE = re.compile(r"\s*(?:([;()\[\]])|,(?!\s*(?:and|or|undergrad\w*|graduate|post-?graduate|masters?|master['’]s|bachelors?|bachelor['’]s|doctoral|doctorate|ph\.?\s?d|high[- ]school|college|university)\b)|\s(?=(?:but|except|excluding|other than|apart from|however|"
                      r"while|whereas|although|though|nor)\b))\s*", _I)
 _CONTRAST = re.compile(r"^(?:but|except|excluding|other than|apart from|however|while|whereas|although|though|nor)\b", _I)
 _NEGATED = re.compile(
@@ -166,9 +185,11 @@ _NOW_BEFORE = re.compile(
     r"(?:(?:in|into|a|an|the|their|full-time|part-time|first|year|of|[\w-]+)\s+){0,3}$", _I)
 # Applicant words: the sentence is about who applies or takes part.
 _APPLICANT = re.compile(
-    r"\b(?:eligib\w*|apply|applying|applicants?|applications?\s+(?:to|for|from)|open to|enrol(?:l)?(?:ed|ing|ment)|pursuing|"
+    r"\b(?:eligib\w*|apply|applying|applied\s+(?:for\s+)?by|applicants?|applications?\s+(?:to|for|from)|open to|enrol(?:l)?(?:ed|ing|ment)|pursuing|"
     r"currently|candidates?|nominat\w+|who can|who may|invit\w+|intended for|designed for|aimed at|targeted at|"
-    r"available to|limited to|restricted to|reserved for|must be|should be|award(?:ed|s)? to|receives?|are paid|"
+    r"available (?:to|for)|limited to|restricted to|reserved for|must be|should be|award(?:ed|s)? to|receives?|are paid|"
+    # "We offer three-month internships ... for international Bachelor's and Master's students"
+    r"we\s+offer\b[^.;]{0,90}?\bfor\s+(?:[\w'’-]+\s+){0,4}?students|"
     # "Awarded on the basis of financial need to a ... student"
     r"awarded\b[^.;]{0,90}?\bto\s+(?:an?|one|the)\s+(?:[\w-]+\s+){0,4}?student|"
     r"entering|commencing|incoming|"

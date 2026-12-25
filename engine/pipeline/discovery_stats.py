@@ -54,7 +54,7 @@ NEW_COUNTRIES_SHOWN = 8
 FIELDS = ("served", "tech", "confirmed", "new_7d", "new_7d_tech")
 # Registry file name prefix -> origin label (a file named exactly <category> holds hub seeds).
 FILE_ORIGINS = (("finder_", "finder"), ("benchmark_", "benchmark"), ("reu_", "reu"), ("list_", "list"),
-                ("uni_", "uni"), ("cc_", "cc"))
+                ("uni_", "uni"), ("cc_", "cc"), ("found_", "found"))
 HUB = "hub"
 
 

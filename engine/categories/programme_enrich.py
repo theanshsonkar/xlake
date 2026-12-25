@@ -16,7 +16,8 @@ from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
-from core import aggregators, applicant_countries, apply_label, fact_quotes, logos, org_names, page_facts, page_sections
+from core import aggregators, applicant_countries, apply_label, eligibility_list, fact_quotes, logos, org_names, page_facts
+from core import page_sections
 from core import audience as audience_rules
 from core import level_proof
 from core import levels as levels_rule
@@ -496,16 +497,52 @@ def _sentence_split(text: str) -> List[str]:
 def _fully_funded(text: str):
     """The first "fully funded" statement that is not negated ("these are not fully funded positions")."""
     return next((m for m in _FULLY_FUNDED.finditer(text)
-                 if not re.search(r"(?:\bnot|n't)\s+(?:\w+\s+)?$", text[max(0, m.start() - 24):m.start()], re.I)), None)
+                 if not re.search(r"(?:\bnot|n't)\s+(?:\w+\s+)?$", text[max(0, m.start() - 24):m.start()], re.I)
+                 # "also apply for X, a fully funded program": another programme's funding
+                 and not re.search(r"\balso\s+(?:apply|submit\s+an\s+application)\b[^.]*$",
+                                   text[max(0, m.start() - 250):m.start()], re.I)), None)
+
+
+# "between $500 and $5,000"; "award amounts are $10,000, $7,500 and $2,000".
+_AND_TAIL = re.compile(r"\s*\band\s+(?:US\$|USD|INR|Rs\.?|[$€£₹])\s?(?P<num>" + _NUM + r")\s?(?P<mult>" + _MULT + r")?", re.I)
+_LIST_TAIL = re.compile(r"(?:\s*,\s*(?:(?:and|or)\s+)?|\s*\b(?:and|or)\s+)(?:US\$|USD|INR|Rs\.?|[$€£₹])\s?(?P<num>" + _NUM
+                        + r")\s?(?P<mult>" + _MULT + r")?", re.I)
+
+
+def _amount_range(sentence: str, match, number: float, mult: str) -> Tuple[float, Optional[float], int]:
+    """``(low, high, end)`` of the amount at ``match``: a range ("$500 to $5,000", "between ... and ..."),
+    or the list of an award's amounts ("award amounts are A, B and C"); ``high`` is None for one amount."""
+    def value(found):
+        return float(found.group("num").replace(",", "")) * _MULT_VALUE.get((found.group("mult") or mult).casefold(), 1)
+
+    before = sentence[:match.start()]
+    tail = _RANGE_TAIL.match(sentence, match.end())
+    if not tail and re.search(r"\bbetween\s*$", before, re.I):
+        tail = _AND_TAIL.match(sentence, match.end())
+    if tail and number < value(tail) <= number * 1000:
+        return number, value(tail), tail.end()
+    if re.search(r"\bamounts\b[^$€£₹]{0,30}$", before, re.I):
+        values, end = [number], match.end()
+        while True:
+            item = _LIST_TAIL.match(sentence, end)
+            if not item:
+                break
+            values.append(value(item))
+            end = item.end()
+        if len(set(values)) > 1 and max(values) <= min(values) * 1000:
+            return min(values), max(values), end
+    return number, None, match.end()
 
 
 def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[str]]:
     """Return ``(short_text, usd_amount, quote)`` for a page's funding facts."""
     text = (text or "").replace("\xa0", " ")
     best = None
+    if fact_quotes.one_application_for_many(text):
+        return None, None, None
     for sentence in _sentence_split(text):
         lowered = sentence.casefold()
-        if not any(label in lowered for label, _ in _FUND_LABELS):
+        if not any(label in lowered for label, _ in _FUND_LABELS) or fact_quotes.shared_or_condition(sentence):
             continue
         for match in _AMOUNT.finditer(sentence):
             pre = (match.group("pre") or match.group("post") or "").casefold().rstrip(".")
@@ -521,19 +558,10 @@ def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[s
             number *= _MULT_VALUE.get(mult, 1)
             if number < 100 or number > (5e8 if code != "INR" else 5e10):
                 continue
-            upper = None
-            range_match = _RANGE_TAIL.match(sentence, match.end())
-            if range_match:
-                try:
-                    upper = float(range_match.group("num").replace(",", ""))
-                    upper *= _MULT_VALUE.get((range_match.group("mult") or mult).casefold(), 1)
-                except ValueError:
-                    upper = None
-                if upper is not None and not number < upper <= number * 1000:
-                    upper = None
+            number, upper, end = _amount_range(sentence, match, number, mult)
             window_before = sentence[max(0, match.start() - 45):match.start()]
             window_after = sentence[match.end():match.end() + 45]
-            near = window_before + " " + window_after
+            near = window_before + " " + window_after + " " + sentence[end:end + 45]
             if _FUND_NEGATIVE.search(window_before) or re.match(r"\s*(?:application )?(?:fee|fees)\b", window_after, re.I):
                 continue
             label = None
@@ -548,13 +576,15 @@ def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[s
                     best_pos, label = len(before_l) - found - 16, name
             if not label:
                 continue
-            if code == "INR":
-                shown = format_inr(number) if number == int(number) else "{:,.2f}".format(number)
-                if upper is not None:
-                    shown = "{}\u2013{}{}".format(shown, symbol, format_inr(upper))
-            else:
-                shown = "{:,.0f}".format(number) if number == int(number) else "{:,.2f}".format(number)
-            if code != "INR" and mult in ("m", "million") and number % 1e5 == 0:
+            def written(value):
+                if code == "INR" and value == int(value):
+                    return format_inr(value)
+                return "{:,.0f}".format(value) if value == int(value) else "{:,.2f}".format(value)
+
+            shown = written(number)
+            if upper is not None:
+                shown = "{}\u2013{}{}".format(shown, symbol, written(upper))
+            elif code != "INR" and mult in ("m", "million") and number % 1e5 == 0:
                 shown = "{:g}M".format(number / 1e6)
             elif code != "INR" and mult in ("k", "thousand") and number % 100 == 0:
                 shown = "{:g}K".format(number / 1e3)
@@ -564,9 +594,11 @@ def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[s
             elif re.search(r"per year|annual|a year|/\s?year|each year|per annum|p\.a\.|\bp\.?a\b|yearly", near, re.I):
                 period = " per year"
             prefix = "Up to " if re.search(r"\bup to\s*$", window_before, re.I) else ""
+            if upper is None and fact_quotes.MINIMUM_BEFORE.search(sentence[:match.start()]):
+                prefix = "From "
             amount_text = "{}{}{}".format(prefix, symbol, shown)
             result = "{} {}{}".format(amount_text, label, period).strip()
-            usd = int(number) if code == "USD" else None
+            usd = int(number) if code == "USD" and prefix != "From " else None
             if best is None:
                 best = (result, usd, clean_text(sentence))
             break
@@ -1362,12 +1394,16 @@ def is_discontinued(text: str) -> bool:
     return bool(_DISCONTINUED.search(_ROUND_ENDED.sub(" ", text or "")))
 
 
+# More than two yearly cycles without a new date: not expected again from this page.
+STALE_DEADLINE_DAYS = 800
+
+
 def is_recurring_programme(text: str, last_deadline: Optional[date], today: date, year_stated: bool = True) -> bool:
     if is_discontinued(text):
         return False
     age = (today - last_deadline).days if last_deadline is not None else None
-    if age is not None and age > 800 and year_stated:
-        return False  # more than two yearly cycles without a new date: not expected again from this page
+    if age is not None and age > STALE_DEADLINE_DAYS and year_stated:
+        return False
     if age is not None and age <= 400:
         return True
     return bool(_RECURRING.search(text or ""))
@@ -1467,9 +1503,11 @@ def quoted_facts(out: Dict, text: str) -> None:
             out.pop("eligibility", None)
             out.pop("_eligibility_quote", None)
     legacy = out.get("_funding_quote")
-    if legacy and (fact_quotes.is_fragment(legacy) or fact_quotes.is_org_total(legacy)):
+    if legacy and (fact_quotes.is_fragment(legacy) or fact_quotes.not_an_award(legacy)):
         for key in ("funding", "_funding_quote", "funding_amount_usd"):
             out.pop(key, None)
+    if fact_quotes.one_application_for_many(text):
+        return  # each award has its own amount
     box = fact_quotes.labelled_award(text)  # the page's own "Award value" box says it best
     value, usd, _ = extract_funding("Award " + box) if box else (None, None, None)
     if value:
@@ -1562,10 +1600,15 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["application_cost"] = cost
         out["_application_cost_quote"] = cost_quote
     eligibility, cues = extract_eligibility(text)
-    if eligibility:
+    if eligibility and not fact_quotes.not_an_entry_rule(eligibility):
         out["eligibility"] = eligibility
         out["_eligibility_quote"] = eligibility
     quoted_facts(out, text)
+    lists_awards = level_proof.lists_awards(text, name, org)
+    if lists_awards and out.get("_eligibility_quote") and level_proof.of_sentence(out["_eligibility_quote"]).all:
+        # On a list of awards, one award's level rule is not the page's.
+        out.pop("eligibility", None)
+        out.pop("_eligibility_quote", None)
     # ``text`` keeps the page's blocks apart; text joined across them runs a list into one long sentence.
     applicants = applicants_quote(text, html, base)
     if applicants:
@@ -1577,6 +1620,11 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         # One partner country's rule on a multi-country page is not the programme's eligibility.
         out.pop("eligibility", None)
         out.pop("_eligibility_quote", None)
+    # The page's own list of entry conditions, when it has one, is the eligibility: one sentence of it is not.
+    listed = None if lists_awards else eligibility_list.read(html, name, org)
+    if listed:
+        out["eligibility"] = out["_eligibility_quote"] = listed.text
+        out["_eligibility_list"] = True
     flag_text = " ".join(cues + [structured.get("audience", ""), out.get("description", "")])
     intl, _ = eligibility_flags(flag_text if flag_text.strip() else "")
     if intl is None:
@@ -1586,9 +1634,12 @@ def enrich_fields(html: str, text: str, url: str, final_url: Optional[str] = Non
         out["intl_eligible"] = intl
     # Levels only from a page sentence about the applicants (or the name as the page writes it),
     # kept with that sentence as the level's quote.
-    levels, level_quote = level_proof.read_page(text, name, html, org)
+    from_list = level_proof.read_listed(listed.items, name, org, text) if listed else None
+    levels, level_quote = from_list if from_list is not None else level_proof.read_page(text, name, html, org)
     if levels:
         out["levels"], out["_level_quote"] = levels, level_quote
+        if from_list is not None:
+            out["_level_list"] = True
     remote_match = _REMOTE_PROGRAMME.search(text)
     remote = bool(remote_match)
     # The region is never read from site chrome: a menu listing "SWE Around the World: Africa, Europe,

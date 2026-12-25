@@ -191,6 +191,13 @@ class Rules:
         return best_allow >= best_deny
 
 
+def _seconds(value: str) -> Optional[float]:
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
+
 def _parse(text: str) -> Rules:
     """Parse robots.txt, taking the most specific User-agent group that applies.
 
@@ -200,6 +207,7 @@ def _parse(text: str) -> Rules:
     groups: Dict[str, Rules] = {}
     current: List[str] = []
     sitemaps: List[str] = []
+    stray_delay: Optional[float] = None
     # A blank line ends a group's user-agent list, so consecutive User-agent
     # lines share one rule block but `UA: a / Disallow / UA: b` do not.
     expect_new_group = True
@@ -231,7 +239,11 @@ def _parse(text: str) -> Rules:
             continue
 
         if not current:
-            continue  # a directive before any User-agent line: ignore
+            # A directive before any User-agent line has no group: ignored, except a waiting time, which can
+            # only be meant for everyone (www.avmf.org).
+            if field == "crawl-delay":
+                stray_delay = _seconds(value)
+            continue
         expect_new_group = False
 
         for agent in current:
@@ -244,10 +256,7 @@ def _parse(text: str) -> Rules:
                 if value:
                     r.allow.append(urllib.parse.unquote(value))
             elif field == "crawl-delay":
-                try:
-                    r.delay = float(value)
-                except ValueError:
-                    pass
+                r.delay = _seconds(value) if _seconds(value) is not None else r.delay
 
     # §2.2.1: a group naming our product token is used alone; the `*` group is
     # consulted only when no group matches us. Groups repeating the same
@@ -263,6 +272,8 @@ def _parse(text: str) -> Rules:
             chosen = r
             break
     chosen.sitemaps = sitemaps
+    if chosen.delay is None:
+        chosen.delay = stray_delay
     return chosen
 
 
