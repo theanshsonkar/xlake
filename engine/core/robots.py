@@ -54,7 +54,7 @@ import urllib.parse
 import urllib.request
 from typing import Dict, List, Optional, Tuple
 
-from core import tls
+from core import no_read, tls
 
 # Kept in one place so fetch.py, resolve.py and the page reader all present the
 # same identity. A contact address is what makes good faith checkable by a
@@ -326,6 +326,8 @@ def allowed(url: str) -> Tuple[bool, str]:
     identical in the stats — the same conflation of "did not look" with "looked
     and found nothing" that this project keeps having to fix.
     """
+    if no_read.stopped(url):
+        return False, "robots_disallow_" + no_read.SOURCE_TERMS  # we decided not to read this site (core.no_read)
     if os.environ.get("LAKE_IGNORE_ROBOTS") == "1":
         # Deliberately loud and deliberately not the default. Exists only so a
         # single URL can be checked by hand while debugging.
