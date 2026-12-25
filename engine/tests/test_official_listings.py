@@ -21,7 +21,8 @@ FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "list
 NOW = datetime(2026, 12, 7, 12, tzinfo=timezone.utc)
 SPECS = {s["listing_id"]: s for s in OL.load_specs("scholarship") if not s.get("university_portal")}  # portals: test_university_portals
 FIXTURE_OF = {"nsp-central-sector": "nsp_central.html", "nsp-centrally-sponsored": "nsp_sponsored.html",
-              "nsp-state": "nsp_state.html"}
+              "nsp-state": "nsp_state.html", "haryana-har-chhatravratti": "haryana_schemes.html",
+              "vidyadhan-programmes": "vidyadhan_apply.html", "mahadbt-schemes": "mahadbt_menu.html"}
 
 
 def page(listing_id):
@@ -43,10 +44,11 @@ class RulesPerFixture(unittest.TestCase):
 
     def test_counts_per_fixture(self):
         for listing_id, (total, dated) in {"nsp-central-sector": (13, 12), "nsp-centrally-sponsored": (16, 15),
-                                           "nsp-state": (6, 5)}.items():
+                                           "nsp-state": (6, 5), "haryana-har-chhatravratti": (14, 14),
+                                           "vidyadhan-programmes": (4, 1), "mahadbt-schemes": (55, 0)}.items():
             rows = rows_of(listing_id)
             self.assertEqual((len(rows), sum(1 for r in rows if r["deadline"])), (total, dated), listing_id)
-            self.assertTrue(all(r["organiser"] for r in rows))
+            self.assertTrue(all(r.get("organiser") for r in rows) or listing_id == "vidyadhan-programmes")
             self.assertTrue(all(len(r["text"]) <= 300 for r in rows))
 
     def test_central_fields(self):
@@ -84,6 +86,116 @@ class RulesPerFixture(unittest.TestCase):
         self.assertIsNone(OL.official_link(spec, "https://example.org/x"))
         rec = OL.row_record(spec, rows[1], "p", NOW, scholarships.SCHOLARSHIP_CONFIG)
         self.assertEqual(rec["official_url"], spec["official_url"])
+
+
+class StatePortals(unittest.TestCase):
+    def records(self, listing_id):
+        run = OL.read_listings([SPECS[listing_id]], scholarships.SCHOLARSHIP_CONFIG,
+                               lambda u: (page(listing_id), u), NOW, [])
+        return run.records
+
+    def test_haryana_table(self):
+        recs = {r["programme_name"]: r for r in self.records("haryana-har-chhatravratti")}
+        pose = recs["Promotion of Science Education (POSE) Scholarship Scheme"]
+        self.assertEqual((pose["lifecycle"], pose["deadline"]), ("open", "2027-01-12"))
+        self.assertEqual(pose["organizer"], "Directorate of Science & Technology, Haryana")
+        self.assertEqual(pose["official_url"], "https://harchhatravratti.highereduhry.ac.in/")
+        self.assertTrue(pose["guidelines_url"].endswith(".pdf"))
+        merit = recs["Merit-cum-Means Scholarship"]
+        self.assertEqual((merit["lifecycle"], merit["deadline"], merit["last_deadline"]),
+                         ("closed", None, "2024-06-30"))
+
+    def test_vidyadhan_blocks(self):
+        rows = {r["name"]: r for r in rows_of("vidyadhan-programmes")}
+        mathura = rows["Vidyadhan Mathura Scholarship for Women in STEM – UP"]
+        self.assertEqual((mathura["deadline"], mathura["deadline_quote"], mathura["closed_quote"]),
+                         ("2026-12-31", "31st December 2026: Application last date", None))
+        goa = rows["Vidyadhan Scholarship: Goa 11th Program"]  # the year, "for" and "Program Closed" are not part of the name
+        self.assertIsNone(goa["deadline"])  # exam and interview dates are never deadlines
+        self.assertTrue(goa["closed_quote"].startswith("The Last date for applications"))
+        spec = dict(SPECS["vidyadhan-programmes"], min_rows=1)
+        run = OL.read_listings([spec], scholarships.SCHOLARSHIP_CONFIG,
+                               lambda u: (page("vidyadhan-programmes"), u), NOW, [])
+        rec = next(r for r in run.records if r["programme_name"] == "Vidyadhan Scholarship: Goa 11th Program")
+        self.assertEqual((rec["lifecycle"], rec["programme_status"], rec["deadline"], rec["organizer"]),
+                         ("closed", "closed", None, "Sarojini Damodaran Foundation"))
+
+    def test_application_portal_only_while_the_scheme_page_says_so(self):
+        spec = SPECS["mahadbt-schemes"]
+        stated = "<p>{} Portal: (https://mahadbt2.maharashtra.gov.in/)</p>".format(spec["application_portal"]["quote"])
+
+        def links(scheme_page):
+            def fetch(url):
+                if url == spec["official_url"]:
+                    return page("mahadbt-schemes"), url
+                if scheme_page is None:
+                    raise RuntimeError("http_503")
+                return scheme_page, url
+            run = OL.read_listings([spec], scholarships.SCHOLARSHIP_CONFIG, fetch, NOW, [])
+            self.assertEqual((len(run.records), run.reads[0].outcome), (55, "ok"))
+            return {r.get("application_url") for r in run.records}
+        self.assertEqual(links(stated), {spec["application_portal"]["url"]})
+        self.assertEqual(links("<p>Applications are accepted here.</p>"), {None})
+        self.assertEqual(links(None), {None})
+
+    def test_label_names_give_the_body_the_scheme_page_names(self):
+        orgs = {r["organiser"] for r in rows_of("mahadbt-schemes")}
+        self.assertIn("Maharashtra Council of Agriculture Education and Research (MCAER), Government of Maharashtra", orgs)
+        self.assertFalse(any("Rahuri" in o for o in orgs))
+
+    def test_mahadbt_tabs_and_banner_date(self):
+        rows = rows_of("mahadbt-schemes")
+        self.assertIn("30th June 2025", page("mahadbt-schemes"))
+        self.assertFalse(any(r["deadline"] or r["opens"] for r in rows))
+        same = "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna(EBC)"
+        orgs = {r["organiser"] for r in rows if r["name"] == same}
+        self.assertEqual(len(orgs), 4)
+        self.assertIn("MAFSU Nagpur, Government of Maharashtra", orgs)
+        self.assertEqual(len(set(OL.programme_ids(SPECS["mahadbt-schemes"], rows))), 55)
+        self.assertTrue(all("/SchemeData/SchemeData?str=" in r["scheme_url"] for r in rows))
+
+    def test_tab_labels_that_do_not_pair_give_no_rows(self):
+        html = page("mahadbt-schemes").replace("<li>MAFSU Nagpur</li>", "")
+        self.assertEqual(LR.parse_listing(html, SPECS["mahadbt-schemes"]), [])
+
+
+class SmallRules(unittest.TestCase):
+    def parse(self, html, fields, **spec):
+        spec = dict({"official_url": "https://x.example/", "row": {"tag": "tr"},
+                     "fields": dict({"name": {"tag": "td"}}, **fields)}, **spec)
+        return LR.parse_listing(html, spec, today=NOW.date())
+
+    def test_nth_cell(self):
+        html = "<tr><td>1</td><td>Alpha</td></tr><tr><td>2</td></tr>"
+        self.assertEqual([r["name"] for r in self.parse(html, {"name": {"tag": "td", "nth": 2}})], ["Alpha"])
+
+    def test_colon_is_required_unless_optional(self):
+        html = "<tr><td>A</td><td>Open till 31/12/2026</td></tr>"
+        rule = {"label": ["Open till"]}
+        self.assertIsNone(self.parse(html, {"deadline": rule}, date_order="dmy")[0]["deadline"])
+        rule["colon"] = "optional"
+        self.assertEqual(self.parse(html, {"deadline": rule}, date_order="dmy")[0]["deadline"], "2026-12-31")
+
+    def test_date_first_takes_only_the_date_right_before_the_label(self):
+        rule = {"label": ["Application last date"], "date_first": True}
+        row = lambda text: self.parse("<tr><td>A</td><td>%s</td></tr>" % text, {"deadline": rule})[0]["deadline"]
+        self.assertEqual(row("31st December 2026: Application last date"), "2026-12-31")
+        self.assertIsNone(row("31st December 2026: Results. Application last date"))
+        self.assertIsNone(row("Application last date: 31st December 2026"))
+
+    def test_closed_words_and_a_current_deadline(self):
+        fields = {"closed": {"text": ["applications are over"]}}
+        self.assertTrue(self.parse("<tr><td>A</td><td>Applications are over</td></tr>", fields)[0]["closed_quote"])
+        self.assertIsNone(self.parse("<tr><td>A</td><td>Apply now</td></tr>", fields)[0]["closed_quote"])
+        row = {"name": "A", "name_quote": "A", "text": "A", "closed_quote": "applications are over",
+               "deadline": "2027-01-10", "deadline_quote": "Open till: 10-01-2027"}
+        rec = OL.row_record(SPECS["nsp-state"], row, "p", NOW, scholarships.SCHOLARSHIP_CONFIG)
+        self.assertEqual(rec["lifecycle"], "open")
+
+    def test_name_drop_pattern_is_end_only(self):
+        rows = self.parse("<tr><td>Class of 2026 Award</td></tr><tr><td>Award 2026</td></tr>", {},
+                          name_drop_pattern=r"\s*20\d\d")
+        self.assertEqual([r["name"] for r in rows], ["Class of 2026 Award", "Award"])
 
 
 class JudgeRead(unittest.TestCase):
@@ -253,7 +365,7 @@ class CollectRuns(unittest.TestCase):
 class BenchmarkCoverage(unittest.TestCase):
     def test_india_nsp_items_match_listing_rows(self):
         records = []
-        for listing_id in FIXTURE_OF:
+        for listing_id in (i for i in FIXTURE_OF if i.startswith("nsp-")):
             spec = dict(SPECS[listing_id], min_rows=1)  # fixtures are trimmed pages
             run = OL.read_listings([spec], scholarships.SCHOLARSHIP_CONFIG,
                                    lambda u, i=listing_id: (page(i), u), NOW, [])
