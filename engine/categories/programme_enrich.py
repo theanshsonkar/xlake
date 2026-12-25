@@ -471,6 +471,9 @@ _FUND_LABELS = (
     ("salary", "salary"), ("fellowship", "fellowship"), ("funding", "funding"), ("fund", "funding"),
     ("honorarium", "honorarium"), ("bursary", "bursary"), ("support", "support"),
 )
+_PER_WEEK_AFTER = re.compile(r"\s*(?:(?:stipend|allowance)\s*)?(?:(?:/|per\s+|a\s+|each\s+)\s*(?:week|wk)\b|weekly\b(?!\s+(?!for\b)\w))", re.I)
+_WEEKLY_BEFORE = re.compile(r"\bweekly\s+(?:(?:stipend|allowance|salary|pay(?:ment)?)\s+)?(?:of\s+|is\s+|:\s*)?(?:up\s+to\s+)?$", re.I)
+_PER_MONTH_AFTER = re.compile(r"\s*/\s?mo\b", re.I)
 _FUND_NEGATIVE = re.compile(
     r"\b(?:fee|fees|dues|donat\w*|cost|costs|price|purchase|ticket|revenue|raised|valuation|"
     r"series [a-e]|investors?|deposit|refund\w*|membership|registration|loan|debt|salary range)\b", re.I)
@@ -589,7 +592,11 @@ def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[s
             elif code != "INR" and mult in ("k", "thousand") and number % 100 == 0:
                 shown = "{:g}K".format(number / 1e3)
             period = ""
-            if re.search(r"per month|monthly|a month|/\s?month|each month", near, re.I):
+            # A week is said of the amount itself ("$700/week", "weekly stipend of $700"), never of something nearby.
+            weekly = _PER_WEEK_AFTER.match(sentence, end) or _WEEKLY_BEFORE.search(window_before)
+            if weekly:
+                period = " per week"
+            elif re.search(r"per month|monthly|a month|/\s?month|each month", near, re.I) or _PER_MONTH_AFTER.match(sentence, end):
                 period = " per month"
             elif re.search(r"per year|annual|a year|/\s?year|each year|per annum|p\.a\.|\bp\.?a\b|yearly", near, re.I):
                 period = " per year"
@@ -598,7 +605,8 @@ def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[s
                 prefix = "From "
             amount_text = "{}{}{}".format(prefix, symbol, shown)
             result = "{} {}{}".format(amount_text, label, period).strip()
-            usd = int(number) if code == "USD" and prefix != "From " else None
+            # A weekly rate is no award total to compare or sort by.
+            usd = int(number) if code == "USD" and prefix != "From " and not weekly else None
             if best is None:
                 best = (result, usd, clean_text(sentence))
             break
@@ -1312,7 +1320,7 @@ def normalise_funding(funding_text: Optional[str]) -> Dict:
         out["funding_amount_max"] = int(high) if high == int(high) else high
     out["funding_currency"] = code
     lowered = (funding_text or "").casefold()
-    out["funding_period"] = "month" if "per month" in lowered else ("year" if "per year" in lowered else "total")
+    out["funding_period"] = next((p for p in ("week", "month", "year") if "per " + p in lowered), "total")
     return out
 
 

@@ -703,7 +703,10 @@ class _VisibleText(HTMLParser):
     def handle_data(self, data):
         if self._hidden_depth:
             return
+        # A line break in the source is a space, as a browser shows it (not inside <pre>).
         stripped = data.strip()
+        if not any(tag == "pre" for tag, _ in self._tag_stack):
+            stripped = re.sub(r"[ \t\r\n\f]+", " ", stripped)
         if not stripped:
             self._space = self._space or bool(data)
             return

@@ -17,6 +17,8 @@ Usage (from ``engine/``):
    A page is accepted only by ``core.reu_leads.confirm_site`` (``core.official_link.confirm`` + it says REU, or
    it cites this award's number on the institution's domain under an REU title).
    The NSF award page, and NSF's own REU directory (robots-disallowed, bot-challenged), are never used.
+   A page a person reviewed (``data/operations/reu_pages.json``, kept by hand) is read before any search and is
+   confirmed when it still carries the stored quote and speaks of an REU (``core.reu_leads.confirm_reviewed``).
 3. Write ``data/operations/reu_leads.json`` (state, with the per-lead outcome) and
    ``generated_seeds/reu_research.json`` (finder-style seeds, ``seed_origin: nsf_reu_lead``). The research
    collector reads the page and decides open / closed / unverified from its own text; no date is invented here.
@@ -51,6 +53,8 @@ from pipeline.polite_reader import PoliteReader  # noqa: E402
 STATE_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "reu_leads.json")
 SEEDS_DIR = fp.SEEDS_DIR
 SEEDS_FILE = "reu_research.json"
+OTHER_SEEDS_FILES = ("research.json", "finder_research.json", "benchmark_research.json")   # loaded before ours
+REVIEWED_PATH = os.path.join(ENGINE_ROOT, "data", "operations", "reu_pages.json")   # kept by hand
 RPP, MAX_PAGES, API_DELAY, MAX_RETRY_WAIT = 25, 40, 1.0, 20.0
 PAGES_PER_LEAD = 3
 READS_PER_LEAD = 8
@@ -130,6 +134,31 @@ def load_state(path: str = STATE_PATH) -> Dict[str, Any]:
     except (OSError, ValueError):
         pass
     return {"version": 1, "source": "nsf_awards_api", "leads": [], "domains": {}, "sitemaps": {}}
+
+
+def load_reviewed(path: str = REVIEWED_PATH) -> Dict[str, Dict[str, Any]]:
+    """The reviewed pages by award id (``{url, quote, found_on}``, optionally ``organiser``); {} without a file."""
+    if not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as h:
+        return json.load(h)
+
+
+def load_seeds(path: str) -> List[Dict[str, Any]]:
+    if not os.path.isfile(path):
+        return []
+    with open(path, encoding="utf-8") as h:
+        return json.load(h)
+
+
+def domain_owners(state: Dict[str, Any]) -> Dict[str, set]:
+    """domain -> the institutions whose own it is (the verified domains the finder kept)."""
+    names = {" ".join(rl.name_words(l["institution"])): l["institution"] for l in state["leads"]}
+    owners: Dict[str, set] = {}
+    for key, rec in state["domains"].items():
+        if rec.get("domain") and key in names:
+            owners.setdefault(rec["domain"], set()).add(names[key])
+    return owners
 
 
 def _write_json(path: str, data: Any) -> None:
@@ -216,13 +245,14 @@ class CCIndex:
 class Finder(PoliteReader):
     def __init__(self, fetch: Fetch, budget: "fp.Budget", state: Dict[str, Any], today: date,
                  get: Callable[[str], bytes] = fp.http_get, allowed: Optional[Callable[[str], bool]] = None,
-                 cc_index: Optional[CCIndex] = None):
+                 cc_index: Optional[CCIndex] = None, reviewed: Optional[Dict[str, Dict[str, Any]]] = None):
         def recorded(url: str) -> Tuple[Optional[int], str, str, Optional[str]]:
             result = fetch(url)
             self.last_status = result[0]
             return result
         super().__init__(recorded, budget, get, allowed, sitemap_files=SITEMAP_FILES, sitemap_keep=rl.is_reu_path)
         self.state, self.today, self.cc_index = state, today, cc_index
+        self.reviewed = reviewed or {}
         self.last_status: Optional[int] = None
         self.unread = ""  # why the institution's site or index could not be read for the current lead
         self.state.setdefault("sitemaps", {})
@@ -339,11 +369,28 @@ class Finder(PoliteReader):
         kind, html, final = self.read(official["url"])
         if kind != "ok":
             return None
-        dom = (self.domain(lead) or {}).get("domain") or ol.registrable(final)
-        if not rl.confirm_site(html, lead, final, dom, self.today):
+        if official.get("basis") == rl.REVIEWED_BASIS:
+            entry = self.reviewed.get(lead["award_id"]) or official
+            ok = rl.confirm_reviewed(html, entry, final, self.today)
+        else:
+            dom = (self.domain(lead) or {}).get("domain") or ol.registrable(final)
+            ok = rl.confirm_site(html, lead, final, dom, self.today)
+        if not ok:
             return False
-        official.update({"checked_at": self.today.isoformat(), "v": rl.FINDER_VERSION})
+        official.update({"checked_at": self.today.isoformat(), "v": rl.FINDER_VERSION,
+                         "fit": rl.title_fit(html, lead)})
         return True
+
+    def _confirmed(self, ev: Dict[str, Any], lead: Dict, html: str) -> Dict[str, Any]:
+        return {"outcome": "confirmed", "url": ev["url"], "quote": ev["quote"], "basis": ev["organiser_basis"],
+                "fit": rl.title_fit(html, lead), "checked_at": self.today.isoformat(), "v": rl.FINDER_VERSION,
+                **({"deadline": ev["deadline"]} if ev.get("deadline") else {})}
+
+    def read_reviewed(self, lead: Dict, entry: Dict) -> Tuple[str, Optional[Dict]]:
+        """(kind of the read, the confirmed record or None when the page no longer carries the quote)."""
+        kind, html, final = self.read(entry["url"])
+        ev = rl.confirm_reviewed(html, entry, final, self.today) if kind == "ok" else None
+        return kind, self._confirmed(ev, lead, html) if ev else None
 
     def _unknown_or(self, outcome: str) -> str:
         """``outcome`` ("no page") only when the institution's site and index were read; a blocked or failed read
@@ -351,7 +398,26 @@ class Finder(PoliteReader):
         return {"robots": "robots_blocked", "failed": "fetch_failed", "cc": "fetch_failed"}.get(self.unread, outcome)
 
     def resolve(self, lead: Dict) -> Optional[Dict]:
-        """The lead's new ``official`` record, or None to leave it unchanged (budget or host refusals)."""
+        """The lead's new ``official`` record, or None to leave it unchanged (budget or host refusals). A reviewed
+        page is taken before any search; a failed read of it keeps the last record, a missing quote falls back to
+        the search."""
+        entry = self.reviewed.get(lead["award_id"])
+        missed = ""
+        if entry:
+            kind, rec = self.read_reviewed(lead, entry)
+            if rec:
+                return rec
+            if kind == "ok":
+                missed = entry["url"]
+            elif lead.get("official") or kind == "skipped":
+                return None
+        record = self.search(lead)
+        if record and missed and record["outcome"] != "confirmed":
+            record["reviewed_miss"] = missed
+        return record
+
+    def search(self, lead: Dict) -> Optional[Dict]:
+        """``resolve`` without a reviewed page: find the site's own page and judge it."""
         urls, dom = self.candidates(lead)
         if not urls:
             if self.budget.left <= 0 or self.unread == "cc_budget":
@@ -359,7 +425,7 @@ class Finder(PoliteReader):
             outcome = self._unknown_or("no_candidate")
         else:
             kinds: List[str] = []
-            outcome, detail = "", {}
+            outcome = ""
             queue, read, expanded = list(urls), set(), False
             while queue and len(kinds) < READS_PER_LEAD:
                 url = queue.pop(0)
@@ -376,17 +442,18 @@ class Finder(PoliteReader):
                 if kind != "ok":
                     continue
                 ev = rl.confirm_site(html, lead, final, dom, self.today)
+                page_of = {ev["url"]: html} if ev else {}
                 deeper = rl.named_link(dl.extract_anchors(html, final), lead, dom, final) if ev else None
                 if deeper and fp.url_key(deeper) not in read and len(kinds) < READS_PER_LEAD:
                     # the page names the site and links to a page named for it (a list of programmes): prefer it
                     read.add(fp.url_key(deeper))
                     k2, h2, f2 = self.read(deeper)
                     kinds.append(k2)
-                    ev = (rl.confirm_site(h2, lead, f2, dom, self.today) if k2 == "ok" else None) or ev
+                    better = rl.confirm_site(h2, lead, f2, dom, self.today) if k2 == "ok" else None
+                    if better:
+                        ev, page_of[better["url"]] = better, h2
                 if ev:
-                    return {"outcome": "confirmed", "url": ev["url"], "quote": ev["quote"],
-                            "basis": ev["organiser_basis"], "checked_at": self.today.isoformat(),
-                            "v": rl.FINDER_VERSION, **({"deadline": ev["deadline"]} if ev.get("deadline") else {})}
+                    return self._confirmed(ev, lead, page_of.get(ev["url"], html))
                 if not expanded and rl.is_reu_page(html):
                     # An REU page that is not this site's (a department's REU list): follow its links once.
                     links = rl.rank_links(dl.extract_anchors(html, final), lead, dom, PAGES_PER_LEAD)
@@ -418,8 +485,10 @@ class Finder(PoliteReader):
 def resolve_due(state: Dict[str, Any], finder: Finder, max_confirm: int) -> Dict[str, int]:
     v = rl.FINDER_VERSION
     order = sorted((l for l in state["leads"] if rl.due(l.get("official"), finder.today, v)
-                    or rl.needs_recheck(l.get("official"), v)),
-                   key=lambda l: (bool(l.get("official")), (l.get("official") or {}).get("checked_at", ""),
+                    or rl.needs_recheck(l.get("official"), v)
+                    or rl.review_pending(l.get("official"), finder.reviewed.get(l["award_id"]))),
+                   key=lambda l: (not rl.review_pending(l.get("official"), finder.reviewed.get(l["award_id"])),
+                                  bool(l.get("official")), (l.get("official") or {}).get("checked_at", ""),
                                   not l.get("hints"), l["award_id"]))
     confirmed = 0
     out = {"due": len(order), "confirmed": 0, "not_confirmed": 0, "no_candidate": 0, "fetch_failed": 0,
@@ -449,7 +518,8 @@ def run(state_path: str = STATE_PATH, seeds_dir: str = SEEDS_DIR, today: Optiona
         get_json: GetJson = http_get_json, fetch: Optional[Fetch] = None, refresh: bool = True,
         max_requests: int = 600, max_confirm: int = 150, dry_run: bool = False,
         sleep: Callable[[float], None] = time.sleep, get: Callable[[str], bytes] = fp.http_get,
-        allowed: Optional[Callable[[str], bool]] = None, cc_index: Optional[CCIndex] = None) -> Dict[str, Any]:
+        allowed: Optional[Callable[[str], bool]] = None, cc_index: Optional[CCIndex] = None,
+        reviewed_path: str = REVIEWED_PATH) -> Dict[str, Any]:
     today = today or date.today()
     if fetch is None:
         from core import webfetch
@@ -458,9 +528,13 @@ def run(state_path: str = STATE_PATH, seeds_dir: str = SEEDS_DIR, today: Optiona
     fresh, api = (fetch_leads(today, get_json, sleep) if refresh else (None, {"pages": 0, "total": 0, "error": "skipped"}))
     merged = merge_leads(state, fresh, today)
     budget = fp.Budget(max_requests, sleep=sleep)
-    finder = Finder(fetch, budget, state, today, get, allowed, cc_index)
+    reviewed = load_reviewed(reviewed_path)
+    finder = Finder(fetch, budget, state, today, get, allowed, cc_index, reviewed)
     resolved = resolve_due(state, finder, max_confirm)
-    seeds = rl.build_seeds(state["leads"], today)
+    taken = [s.get("official_url") for name in OTHER_SEEDS_FILES
+             for s in load_seeds(os.path.join(seeds_dir, name))]
+    seeds = rl.build_seeds(state["leads"], today, load_seeds(os.path.join(seeds_dir, SEEDS_FILE)),
+                           domain_owners(state), reviewed, taken)
     if not dry_run:
         _write_json(state_path, state)
         _write_json(os.path.join(seeds_dir, SEEDS_FILE), seeds)
