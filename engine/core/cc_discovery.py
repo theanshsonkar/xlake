@@ -34,7 +34,7 @@ import zlib
 from datetime import date, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from core import audience, org_names, seed_filters
+from core import audience, no_read, org_names, seed_filters
 from core import university_programmes as up
 
 SEED_ORIGIN = "common_crawl"
@@ -249,6 +249,8 @@ def prefilter(url: str) -> Tuple[Optional[str], str]:
         return None, "bad_url"
     if parts.query:
         return None, "query"
+    if no_read.stopped(url):
+        return None, no_read.SOURCE_TERMS
     if seed_filters.link_trust_reason(url) or seed_filters.non_page_host_reason(url):
         return None, "untrusted_host"
     category = route(url)

@@ -20,7 +20,7 @@ the official page, the organisation name or the logo host:
   * ``official_first`` never picks a platform link as ``url`` while an official link exists.
   * ``platform_only``: every link is a platform (or aggregator) link and at least one is a
     platform: no official source, not served (reason ``platform_only``).
-  * ``withheld_reason``: the one answer for both rules (``RULE_WITHHELD_REASONS``).
+  * ``withheld_reason``: the one answer for these rules and ``core.no_read`` (``RULE_WITHHELD_REASONS``).
   * ``is_unofficial_org``: an organisation name that is an aggregator or a platform host (an aggregator's own
     name is an organiser only on its organiser-run hosts, ``ORGANISER_RUN_OWNERS``).
 
@@ -37,7 +37,7 @@ import re
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlparse
 
-from core import university_portals
+from core import no_read, university_portals
 
 AGGREGATOR_HOSTS: Tuple[str, ...] = (
     # hackathon and competition platforms
@@ -117,7 +117,7 @@ AGGREGATOR_NAMES = frozenset({
 # Serving-exclusion reasons that come from this deterministic rule (counted in sync_d1's stats).
 # Like every present-but-unserved row, its removal never counts toward a guard (core/removal_guard).
 AGGREGATOR_ONLY, PLATFORM_ONLY = "aggregator_only", "platform_only"
-RULE_WITHHELD_REASONS: Tuple[str, ...] = (AGGREGATOR_ONLY, PLATFORM_ONLY)
+RULE_WITHHELD_REASONS: Tuple[str, ...] = (AGGREGATOR_ONLY, PLATFORM_ONLY, no_read.SOURCE_TERMS)
 
 # Raw lake fields that can hold an opportunity link. ``official_site`` (a site found on an
 # aggregator listing) is NOT one: it is a candidate until ``core/official_link.confirm`` passes on
@@ -210,7 +210,10 @@ def row_links(row: dict) -> List[str]:
 def withheld_reason(row: dict) -> Optional[str]:
     """Why a row with links has no official source, else None: ``aggregator_only`` when every link
     is an aggregator; ``platform_only`` when every link is an aggregator or platform link and at
-    least one is a platform. Such a row is not served (it stays in the lake untouched)."""
+    least one is a platform; ``source_terms`` when its official page is on a site we do not read
+    (``core.no_read``). Such a row is not served (it stays in the lake untouched)."""
+    if no_read.stopped(row.get("official_url") or row.get("url")):
+        return no_read.SOURCE_TERMS
     links = row_links(row)
     if not links or any(is_official_url(u) for u in links) or university_portals.own_award_urls(row, links):
         return None

@@ -41,7 +41,7 @@ from datetime import date, datetime, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urlencode
 
-from core import aggregators, cycles, lifecycle
+from core import aggregators, cycles, lifecycle, no_read
 
 FOUND, NO_CAPTURE, NO_MATCH, FETCH_FAILED, BLOCKED = "found", "no_capture", "no_match", "fetch_failed", "blocked"
 OUTCOMES = (FOUND, NO_CAPTURE, NO_MATCH, FETCH_FAILED, BLOCKED)
@@ -73,7 +73,7 @@ def _record(row: Dict) -> Dict:
 def official_url(row: Dict) -> Optional[str]:
     """The row's own official page, or None when it is missing or an aggregator."""
     url = row.get("official_url")
-    if isinstance(url, str) and url.startswith("http") and not aggregators.is_aggregator_url(url):
+    if isinstance(url, str) and url.startswith("http") and not no_read.stopped(url) and not aggregators.is_aggregator_url(url):
         return url
     return None
 
@@ -92,7 +92,7 @@ def lookup_url(row: Dict) -> Optional[str]:
     for key in ("last_deadline", "deadline", "programme_status"):
         item = ev.get(key)
         url = item.get("url") if isinstance(item, dict) and item.get("quote") else None
-        if (isinstance(url, str) and url.startswith("http") and not aggregators.is_aggregator_url(url)
+        if (isinstance(url, str) and url.startswith("http") and not no_read.stopped(url) and not aggregators.is_aggregator_url(url)
                 and official_link.registrable(url) == official_link.registrable(base)):
             return url
     return base
