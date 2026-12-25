@@ -116,8 +116,8 @@
  },
  "research-bench-inde-campusfrance-org-f8fbf5": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "research-bench-www-anu-edu-au-91cc47": {
@@ -824,10 +824,10 @@
  },
  "research-heidelberg-laureate-forum-young-researchers": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hkust-engineering-summer-camp": {
   "outcome": "found",
@@ -838,10 +838,10 @@
  },
  "research-hkust-postgraduate-visiting-and-internship-students": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hkust-undergraduate-research-opportunities-program": {
   "outcome": "not_found",
@@ -1542,8 +1542,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -2468,8 +2468,8 @@
  },
  "research-hub-www-s-u-tokyo-ac-jp-en-utrip-4f55c5": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/"
  },
@@ -2588,8 +2588,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2026-12-26",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -3145,10 +3145,10 @@
  },
  "research-kaust-vsrp": {
   "outcome": "blocked",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "research-keio-research-internship-at-science-and-technology": {
   "outcome": "not_found",
@@ -3713,10 +3713,10 @@
  },
  "research-ntu-ccds-short-term-internship-for-overseas-undergraduates": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-ohio-supercomputer-center-ai-research-experience-for-undergraduates": {
   "outcome": "not_found",
@@ -4115,8 +4115,8 @@
  },
  "research-reu-2447503-www-jmu-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "research-reu-2447660-www-marshall-edu": {
@@ -4133,8 +4133,8 @@
  },
  "research-reu-2447670-www-smu-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-11",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "research-reu-2447694-www-cshl-edu": {
@@ -4240,8 +4240,8 @@
  },
  "research-reu-brandeis-mrsec": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-08",
   "method": 2
  },
  "research-reu-charlotte": {
@@ -4561,10 +4561,10 @@
  },
  "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-surf-rochester-scholars": {
   "outcome": "found",
@@ -4660,10 +4660,10 @@
  },
  "research-unc-summer-undergraduate-research-fellowships-surf": {
   "outcome": "blocked",
-  "checked_on": "2026-12-21",
-  "retry_after": "2026-12-25",
+  "checked_on": "2026-12-25",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-university-of-southern-mississippi-mathematics-reu": {
   "outcome": "not_found",
