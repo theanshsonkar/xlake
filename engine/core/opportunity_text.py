@@ -156,6 +156,12 @@ _CLOSED_PATTERNS = (
     re.compile(r"\b(?:applications?|nominations)\s+(?:for\s+[^.;:,]{1,60}?\s+)?(?:are|is)\s+"
                r"(?:now\s+|currently\s+)?closed\b", re.I),
     re.compile(r"\bno\s+longer\s+accepting\s+(?:new\s+)?applications?\b", re.I),
+    # "Applications for 2027 Fellowships have now closed" (never "once applications have closed").
+    re.compile(r"^(?:(?!\b(?:once|after|when|whenever|if|until|before|unless)\b).)*?\bapplications?\s+"
+               r"(?:for\s+[^.;:,]{1,60}?\s+)?(?:have|has)\s+(?:now\s+)?closed\b", re.I),
+    # "NASA is not accepting NPP applications at this time" (not late, incomplete or paper ones).
+    re.compile(r"\bnot\s+accepting\s+(?:(?!late\b|incomplete\b|paper\b|international\b|e-?mail)[\w-]+\s+){0,2}"
+               r"applications?\s+(?:at\s+this\s+time|at\s+present|at\s+the\s+moment)\b", re.I),
     re.compile(r"\bnot\s+(?:currently\s+)?(?:open\s+for|accepting)\s+(?:new\s+)?applications?\b", re.I),
     re.compile(r"\bclosed\s+for\s+(?:20\d{2}(?:\s*/\s*20\d{2})?|the\s+20\d{2}\s+(?:cohort|cycle))\b", re.I),
     # "The application portal for 2026/2027 has closed for this cycle", "the application period ... is closed";
@@ -1063,6 +1069,54 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 
+# A date that replaces an earlier one: the final or regular date beside a priority one, or an extension.
+_EARLY_DATE = re.compile(r"\bpriority\b|\bearly[\s-]+(?:bird|admission|decision|deadline|application)\b|\bfull\s+consideration\b", re.I)
+_LAST_DATE = re.compile(
+    r"\b(?:final(?:\s+application)?(?:\s+deadline)?|regular(?:\s+(?:application\s+)?deadline)?|"
+    r"(?:stay|remain)s?\s+open\s+(?:until|till)|extended\s+(?:to|until|till))\b"
+    r"\s*(?:is\b|on\b|:|-|\u2013|\u2014)?\s*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?", re.I)
+_EXTENDED = re.compile(r"\bextended\b", re.I)
+_NOT_THE_APPLICANTS = re.compile(
+    r"\b(?:letters?|references?|recommendations?|referees?|transcripts?|decisions?|results?|reports?|offers?|enrol\w*|"
+    r"review|mentors?|judges?|volunteers?|sponsors?)\b", re.I)
+_REPLACE_REACH = 300  # characters either side of the date it replaces
+_ATTACHED = 60  # characters around a date in which "priority" is said of it
+# "Mar 19, 2027 Final deadline": a timetable that writes each date before its label.
+_LABEL_FOLLOWS = re.compile(r"^[\s,]{0,3}(?:\d{4}\s+)?(?:final|regular)\b[^.:]{0,20}?deadline\b(?!\s*[:\-\u2013])", re.I)
+
+
+def final_date(text: str, day: date, url: Optional[str] = None, today: Optional[date] = None) -> Optional[tuple]:
+    """``(later day, its sentence)``: the text gives ``day`` as a priority or early date, or says it was extended,
+    and states the later one that applicants have. ``None`` when ``day`` is the only one stated."""
+    order = numeric_date_order(url, text)
+    mentions = [d for d in parse_dates(text, day.year, today, order=order)
+                if (d["start"].month, d["start"].day) == (day.month, day.day)]
+    for mention in mentions:
+        lo = max(0, mention["span"][0] - _REPLACE_REACH)
+        near = text[lo:mention["span"][1] + _REPLACE_REACH]
+        if _LABEL_FOLLOWS.match(text[mention["span"][1]:mention["span"][1] + 60]):
+            continue  # this date is itself the final one
+        early = bool(_EARLY_DATE.search(text[max(0, mention["span"][0] - _ATTACHED):mention["span"][1] + _ATTACHED]))
+        for label in _LAST_DATE.finditer(near):
+            if _NOT_THE_APPLICANTS.search(near[max(0, label.start() - 40):label.end()]):
+                continue
+            if not early and not _EXTENDED.search(label.group(0)):
+                continue
+            tail = near[label.end():label.end() + 30]
+            later = parse_dates(tail, day.year, today, order=order)
+            if not later or later[0]["span"][0] > 3 or not re.search(r"\b\d{1,2}(?:st|nd|rd|th)?\b", later[0]["quote"]):
+                continue
+            last = later[0]["start"]
+            if last < day and str(last.year) not in tail:
+                last = last.replace(year=last.year + 1)  # "Priority: December 1. Final: January 15"
+            if 0 < (last - day).days <= 200:
+                start, end = max(0, label.start() - 80), label.end() + later[0]["span"][1]
+                if start:  # whole words only
+                    start = near.find(" ", start, label.start()) + 1 or label.start()
+                return last, _clean_quote(near[start:end])
+    return None
+
+
 def unbacked_deadline(quote: str, deadline: date, today: Optional[date] = None,
                       order: str = MONTH_FIRST) -> Optional[str]:
     """Why ``quote`` states the day of ``deadline`` (month and day, any year) but does
@@ -1183,7 +1237,7 @@ def stated_closed(text: str) -> Optional[str]:
     for _, _, sentence in _sentences(text):
         if _OTHER_ROLE.search(sentence) or parse_dates(sentence, 2000):
             continue
-        if any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS[:4]):
+        if any(pattern.search(sentence) for pattern in _CLOSED_PATTERNS[:6]):
             return _clean_quote(sentence)
     return None
 

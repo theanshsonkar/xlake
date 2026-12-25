@@ -4,6 +4,10 @@
 on ..."). ``says_closed_now``: a sentence says the call is closed. ``shows_closed``: all of a row's quotes together
 say the call has closed and none of them says it still takes applications. A sentence about one part of a call (a
 round, a track, a priority date) closes nothing.
+
+``not_yet_open``: a sentence says applications will open and no day it names has come. ``range_opening``: the
+opening of a labelled "Month D - Month D" application window that ends on the deadline. Which status follows is
+decided by ``core.lifecycle.served``.
 """
 from __future__ import annotations
 
@@ -55,6 +59,60 @@ def says_closed_now(sentence: str) -> bool:
 
 def quote_says_closed(quote: str) -> bool:
     return any(says_closed_now(s) for s in _sentences(quote))
+
+
+_WILL_OPEN = re.compile(
+    r"\b(?:applications?|call|portal|application\s+(?:process|period|window|phase))\b[^.;:]{0,90}?"
+    r"\bwill\s+(?:(?:re-?)?open|(?:begin|start)\s+(?:being\s+)?accept\w+)\b", re.I)
+_DATE_WORDS = re.compile(r"\b(?:soon|shortly|later|spring|summer|autumn|fall|winter|early|mid|late|" + text_rules.MONTH_PATTERN
+                         + r")\b|\b20\d\d\b|\d{1,2}[./]\d{1,2}", re.I)
+
+
+def not_yet_open(quotes: Iterable[str], url: Optional[str], today: date) -> Optional[tuple]:
+    """``(day,)`` when the quotes say applications will open: the day they name when it is ahead, else
+    ``None`` (no day: "soon", "in winter", a month). ``None`` alone: no such statement, a named day that has
+    come, a round or other part of the call, or a quote that says applications are open now."""
+    quotes = [q for q in quotes if q]
+    if any(text_rules._open_now(q) or text_rules.states_rolling(q) for q in quotes):
+        return None
+    undated = False
+    for quote in quotes:
+        order = text_rules.numeric_date_order(url, quote)
+        for sentence in _sentences(re.sub(r"(?<=\d)\s*[ap]\.\s?m\.", "", quote)):
+            said = _WILL_OPEN.search(sentence)
+            if not said or _PART.search(sentence) or text_rules._OTHER_ROLE.search(sentence):
+                continue
+            tail = sentence[said.end():said.end() + 80]
+            days = [d for d in text_rules.parse_dates(tail, None, today, order=order) if d["exact"]]
+            if days:
+                if days[0]["start"] > today:
+                    return (days[0]["start"],)
+                return None  # the day it named has come
+            undated = undated or bool(_DATE_WORDS.search(tail))
+    return (None,) if undated else None
+
+
+_RANGE_LABEL = re.compile(
+    r"\b(?:application\s+(?:deadlines?|period|window)|applications?|deadline)\s*:?\s+"
+    r"((?:" + text_rules.MONTH_PATTERN + r")\.?\s+\d{1,2})(?:st|nd|rd|th)?\s*(?:-|\u2013|\u2014|\bto\b)\s*"
+    r"((?:" + text_rules.MONTH_PATTERN + r")\.?\s+\d{1,2})", re.I)
+
+
+def range_opening(quote: str, deadline: date) -> Optional[date]:
+    """"Application deadline: February 15 - April 30" with ``deadline`` on April 30: February 15 before it."""
+    for match in _RANGE_LABEL.finditer(quote or ""):
+        ends = [text_rules.parse_dates(part, deadline.year, order=text_rules.MONTH_FIRST) for part in match.groups()]
+        if not all(ends):
+            continue
+        start, end = ends[0][0]["start"], ends[1][0]["start"]
+        if (end.month, end.day) != (deadline.month, deadline.day):
+            continue
+        try:
+            opening = start.replace(year=deadline.year - ((start.month, start.day) > (end.month, end.day)))
+        except ValueError:
+            continue
+        return opening
+    return None
 
 
 def closed_before(day: date, sentences: Iterable[str], quote: str) -> bool:

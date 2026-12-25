@@ -693,6 +693,35 @@ def recheck_reason(row: Dict) -> Optional[str]:
     return DETAILS_UNCONFIRMED
 
 
+# --- Served status (the stored state read against today) -------------------------
+# What the row's own dates and words say today, strongest first. ``served`` is the only place that turns
+# them into a status; the stored row is not changed.
+OPENS_AHEAD = "opens_ahead"      # a stated opening day still ahead
+OLD_DATES = "old_dates"          # the newest date it has is over a whole cycle old, no recurring statement
+SAYS_CLOSED = "says_closed"      # its words say applications have closed (and no deadline is proven)
+NOT_YET_OPEN = "not_yet_open"    # its words say applications will open, naming no day
+ROLLED_YEAR = "rolled_year"      # the deadline's year was inferred and that day has just passed
+NOTHING_AGAINST = "nothing_against"
+EVIDENCE = (OPENS_AHEAD, OLD_DATES, SAYS_CLOSED, NOT_YET_OPEN, ROLLED_YEAR, NOTHING_AGAINST)
+# (state, evidence) -> served status; a pair not listed leaves the state as it is.
+SERVED = {
+    (OPEN, OPENS_AHEAD): UPCOMING,
+    (LISTED, OPENS_AHEAD): UPCOMING,
+    (OPEN, SAYS_CLOSED): RECHECK_DUE,
+    (OPEN, NOT_YET_OPEN): RECHECK_DUE,
+    (OPEN, ROLLED_YEAR): RECHECK_DUE,
+    (OPEN, OLD_DATES): RECHECK_DUE,
+    (UPCOMING, OLD_DATES): RECHECK_DUE,
+}
+
+
+def served(current: str, evidence: str) -> str:
+    """The status served for a row in state ``current`` given today's ``evidence``."""
+    if evidence not in EVIDENCE:
+        raise ValueError("unknown status evidence: {!r}".format(evidence))
+    return SERVED.get((current, evidence), current)
+
+
 class LegacyColumns(NamedTuple):
     """The legacy Supabase liveness columns of a row (a projection of its state)."""
     is_live: bool

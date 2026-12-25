@@ -81,6 +81,7 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     _evidence,
     _infer_date,
     _lexical_status,
+    final_date,
     _month_number,
     _open_now,
     _open_now_sentence,
@@ -1084,6 +1085,13 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                   and not _DEGREE_DATE.search(str(w.get("quote") or ""))]
         if future:
             windows.insert(0, min(future, key=lambda w: w["end"]))
+    # A priority, early or since-extended date never stands for the final one the page gives beside it.
+    if windows and windows[0].get("deadline_cue"):
+        later = final_date(text, windows[0]["end"], seed["official_url"], today)
+        if later:
+            day, sentence = later
+            windows.insert(0, dict(windows[0], start=min(windows[0]["start"], day), end=day, quote=sentence,
+                                   date_quote=sentence, basis="applicant_deadline"))
     status = classify_status(text, windows, today, formal, resolved_apply)
     lexical_status, lexical_quote = _lexical_status(text, today) if status == "non_actionable" else (None, None)
     if lexical_status == "opening_soon" and not opening_is_this_programmes(lexical_quote or "", seed):

@@ -23,6 +23,7 @@ from urllib.parse import urlparse
 from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
 from core.opportunity_text import numeric_date_order, quote_has_date
+from core.opportunity_text import final_date
 from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, lifecycle, logos, org_logo, org_names, roles, serving_quality, stated_close, work_auth
 from pipeline import publish_supabase as ps
 
@@ -419,6 +420,8 @@ def _event_span(row: dict):
     return date.fromisoformat(start or end), date.fromisoformat(end or start)
 
 
+# A date with no written year this far ahead was rolled over from a day that passed within about two months.
+ROLLED_AHEAD_DAYS = 305
 # A submission period no longer than this is the event itself (a sprint), not a window to apply in.
 SPRINT_DAYS = 4
 
@@ -477,19 +480,75 @@ def prove_deadline(row: dict, deadline: Optional[str], url: Optional[str],
                                         date.today(), (row.get("programme_name") or row.get("title"), url))
     if not item:
         return None, None, state
+    for stored in _deadline_items(row, day, url, apply_url):  # a priority or extended date never wins
+        later = final_date(stored["quote"], day, stored.get("url"), date.today())
+        if later:
+            return later[0].isoformat(), dict(stored), state
     return deadline, {k: v for k, v in item.items()}, state
 
 
 _STATUS_EVIDENCE = ("programme_status", "status", "deadline", "application", "application_window")
 
 
-def _shows_closed(row: dict, url: Optional[str], proof_quote: Optional[str]) -> bool:
-    """The row's own status quotes say its call has closed (``core.stated_close``)."""
+def _status_quotes(row: dict, proof_quote: Optional[str]) -> List[str]:
     ev = row.get("official_evidence") if isinstance(row.get("official_evidence"), dict) else {}
     quotes = [ev[k].get("quote") for k in _STATUS_EVIDENCE if isinstance(ev.get(k), dict)]
+    return [q for q in quotes + [proof_quote] if q]
+
+
+def _rolled_year(row: dict, deadline: str, quote: str, today: date) -> bool:
+    """The served year is not in the quote, the date is most of a year off and the same day has just passed."""
+    day = date.fromisoformat(deadline)
+    ahead = (day - today).days
+    return (ROLLED_AHEAD_DAYS <= ahead <= 366 and str(day.year) not in quote and not _dated_opens(row)
+            and not stated_close.text_rules.states_rolling(quote))
+
+
+def _old_dates(row: dict, out: Dict[str, Any], today: date) -> bool:
+    """The newest date the row has is more than a whole cycle old and no quoted recurring statement or
+    next opening carries it forward."""
+    if any(isinstance(row.get(k), dict) and row[k].get("quote") for k in ("opens_pattern", "deadline_pattern")):
+        return False
+    history = [to_date(row.get("opening_date")), to_date(out["last_deadline"])]
+    for cycle in row.get("cycles") or []:
+        if isinstance(cycle, dict):
+            history += [to_date(cycle.get("deadline")), to_date(cycle.get("opens"))]
+    history = [d for d in history if d]
+    if not history:
+        return False  # a stored date no quote proved says nothing by itself; it can only be the newer one
+    stored = to_date(_first(row.get("deadline"), row.get("registration_deadline")))
+    newest = max(history + ([stored] if stored else []))
+    return (today - date.fromisoformat(newest)).days > cycles.PREDICT_HORIZON_DAYS
+
+
+def _status_evidence(row: dict, out: Dict[str, Any], kind: str, today: date) -> Tuple[str, Optional[str]]:
+    """``(evidence, the opening day it states)`` for ``core.lifecycle.served``."""
+    opens, deadline = out["opens"], out["deadline"]
+    if opens and opens > today.isoformat():
+        return lifecycle.OPENS_AHEAD, opens
+    if kind not in ("programme", "hackathon"):
+        return lifecycle.NOTHING_AGAINST, None
+    quote = out["proof"].get("quote") or ""
+    quotes = _status_quotes(row, quote)
+    said = stated_close.not_yet_open(quotes, out["url"], today)
+    day = said[0].isoformat() if said and said[0] else None
+    if deadline:
+        opening = stated_close.range_opening(quote, date.fromisoformat(deadline))
+        if opening and opening > today:
+            day = opening.isoformat()
+    if day and (not deadline or day < deadline):
+        return lifecycle.OPENS_AHEAD, day
+    if not deadline and _old_dates(row, out, today):
+        return lifecycle.OLD_DATES, None
     opened = _dated_opens(row)
-    return stated_close.shows_closed(quotes + [proof_quote], url, date.fromisoformat(_today_utc()),
-                                     date.fromisoformat(opened) if opened else None)
+    if not deadline and stated_close.shows_closed(quotes, out["url"], today,
+                                                  date.fromisoformat(opened) if opened else None):
+        return lifecycle.SAYS_CLOSED, None
+    if said and not said[0] and not deadline:
+        return lifecycle.NOT_YET_OPEN, None
+    if deadline and _rolled_year(row, deadline, quote, today):
+        return lifecycle.ROLLED_YEAR, None
+    return lifecycle.NOTHING_AGAINST, None
 
 
 def _source_fields_proof(row: dict, url: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -820,26 +879,27 @@ def to_standard(row: dict) -> Dict[str, Any]:
         # A passed opening on a row that is not open is the last cycle's, history: never served
         # as an opening (the next one is ``expected_opens``, from core.cycles, when known).
         out["opens"] = None
-    if t == "hackathon" and out["status"] in ("open", "upcoming"):
-        # A dated registration opening still ahead (UTC) makes the row upcoming; otherwise the
-        # status is left as it was. A deadline not after that opening is stale.
-        opens = out["opens"]
-        if opens and opens > _today_utc():
-            out["status"] = "upcoming"
-            if out["deadline"] and out["deadline"] <= opens:
-                out["deadline"] = None
     out.update(audience_fields(row, t, title))
     if out["audience"]:
         out["level"] = _audience_level(out["level"], out["audience"], title)
     out["eligibility"] = _eligibility(row, out["level"], t)
-    # Never called open against the row's own words: with no proven date left, a stated close means not confirmed.
-    closed = (t in ("programme", "hackathon") and out["status"] == lifecycle.OPEN and not out["deadline"]
-              and _shows_closed(row, out["url"], out["proof"].get("quote")))
-    if closed:
-        out["status"] = lifecycle.RECHECK_DUE
+    # The one served status: the stored state read against what the row's dates and words say today.
+    today = date.fromisoformat(_today_utc())
+    evidence, opening = _status_evidence(row, out, t, today)
+    stored = out["status"]
+    out["status"] = lifecycle.served(stored, evidence)
+    unconfirmed = out["status"] == lifecycle.RECHECK_DUE and stored != out["status"]
+    if evidence == lifecycle.OPENS_AHEAD and out["status"] == lifecycle.UPCOMING:
+        out["opens"] = opening
+        if out["deadline"] and out["deadline"] <= opening:
+            out["deadline"] = None  # not after the opening: stale
+    elif unconfirmed and evidence == lifecycle.ROLLED_YEAR:
+        out["deadline"] = None
+    elif unconfirmed and evidence == lifecycle.OLD_DATES:
+        out["next_cycle"] = None  # an expected month built on a cycle long gone
     out["last_checked"] = _first(row.get("last_checked_at"), row.get("last_seen"), row.get("checked_at"))
     # The last successful read that found the row (core.lifecycle.last_confirmed) and, on a
     # recheck_due row only, why a recheck is due (lifecycle.RECHECK_REASONS).
     out["last_confirmed"] = lifecycle.last_confirmed(row)
-    out["recheck_reason"] = lifecycle.DETAILS_UNCONFIRMED if closed else lifecycle.recheck_reason(row)
+    out["recheck_reason"] = lifecycle.DETAILS_UNCONFIRMED if unconfirmed else lifecycle.recheck_reason(row)
     return {k: out[k] for k in FIELDS}

@@ -1,7 +1,7 @@
 import os
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -164,11 +164,13 @@ class IntegrationTest(unittest.TestCase):
         self.assertNotIn("cycles", rows[1])
 
     def test_rowshape(self):
+        last = date.today() - timedelta(days=100)  # an older cycle than a year supports no next one
         r = prog(lifecycle="upcoming", category="fellowship", title="X Fellowship",
-                 cycles=[{"opens": None, "deadline": "2025-03-15", "first_seen": "x"}])
+                 cycles=[{"opens": None, "deadline": last.isoformat(), "first_seen": "x"}])
         out = rowshape.to_standard(r)
-        self.assertEqual(out["last_deadline"], "2025-03-15")
-        self.assertTrue(out["next_cycle"].startswith("Last cycle suggests it closes around 15 March"))
+        self.assertEqual(out["last_deadline"], last.isoformat())
+        self.assertTrue(out["next_cycle"].startswith(
+            "Last cycle suggests it closes around {} {}".format(last.day, last.strftime("%B"))))
         self.assertEqual(len(out), 32)  # + last_confirmed, recheck_reason, audience, experience_required
 
     def test_backfill(self):
