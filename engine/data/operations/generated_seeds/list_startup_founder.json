@@ -466,36 +466,6 @@
  },
  {
   "allowed_path_hints": [
-   "quadrant-i-startup-launch"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:gatech-create-x",
-  "official_url": "https://create-x.gatech.edu/quadrant-i-startup-launch",
-  "organizer": "Georgia Tech CREATE-X",
-  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
-  "programme_name": "CREATE-X: Quadrant-i Startup Launch",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "learn/startup-lab"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:gatech-create-x",
-  "official_url": "https://create-x.gatech.edu/learn/startup-lab",
-  "organizer": "Georgia Tech CREATE-X",
-  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
-  "programme_name": "CREATE-X: Startup Lab",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "launch/startup-launch"
   ],
   "check_cadence": "monthly",
@@ -1021,32 +991,32 @@
  },
  {
   "allowed_path_hints": [
-   "fintech-centre-of-excellence"
+   "fintech-coe"
   ],
   "check_cadence": "monthly",
   "discovered_from": "programme_hub:nsrcel-programmes",
-  "official_url": "https://nsrcel.org/fintech-centre-of-excellence/",
+  "official_url": "https://nsrcel.org/fintech-coe/",
   "organizer": "NSRCEL, IIM Bangalore",
-  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-f02d9c00",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-31ee7e1a",
   "programme_name": "NSRCEL: Fintech Centre of Excellence",
   "region_hint": "India",
   "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-f02d9c00",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-fintech-centre-of-excellence-31ee7e1a",
   "source_kind": "official"
  },
  {
   "allowed_path_hints": [
-   "impact-orbit-agetech-innovations"
+   "impact-orbit-silver-economy"
   ],
   "check_cadence": "monthly",
   "discovered_from": "programme_hub:nsrcel-programmes",
-  "official_url": "https://nsrcel.org/impact-orbit-agetech-innovations/",
+  "official_url": "https://nsrcel.org/impact-orbit-silver-economy/",
   "organizer": "NSRCEL, IIM Bangalore",
-  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-98b5b82f",
+  "programme_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-95c8a3e1",
   "programme_name": "NSRCEL: Impact Orbit - AgeTech Innovations",
   "region_hint": "India",
   "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-98b5b82f",
+  "source_id": "startup_founder-list-hub-nsrcel-programmes-nsrcel-impact-orbit-agetech-innovations-95c8a3e1",
   "source_kind": "official"
  },
  {

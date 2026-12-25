@@ -33100,17 +33100,17 @@
    "tech_word": "computer science",
    "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1981"
   },
-  "scholarships.unsw.edu.au/scholarships/id/1982/7242": {
+  "scholarships.unsw.edu.au/scholarships/id/1982": {
    "db": "unsw",
    "incoming": true,
    "name": "Academic Achievement Award (AAA) - 2027",
-   "read_at": "2026-12-19",
+   "read_at": "2026-12-25",
    "rule": "commencing",
-   "rules": 3,
+   "rules": 4,
    "snippet": "Commencing Undergraduate",
    "tech": false,
    "tech_word": "not_tech",
-   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1982/7242"
+   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1982"
   },
   "scholarships.unsw.edu.au/scholarships/id/1983": {
    "db": "unsw",
@@ -33148,17 +33148,17 @@
    "tech_word": "any_field",
    "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1985"
   },
-  "scholarships.unsw.edu.au/scholarships/id/1986/7243": {
+  "scholarships.unsw.edu.au/scholarships/id/1986": {
    "db": "unsw",
    "incoming": true,
    "name": "Scientia Scholarship - Term 1, 2027",
-   "read_at": "2026-12-19",
+   "read_at": "2026-12-25",
    "rule": "commencing",
-   "rules": 3,
+   "rules": 4,
    "snippet": "Commencing Undergraduate",
    "tech": false,
    "tech_word": "not_tech",
-   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1986/7243"
+   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1986"
   },
   "scholarships.unsw.edu.au/scholarships/id/1995/7297": {
    "db": "unsw",
@@ -38543,17 +38543,6 @@
    "tech": false,
    "tech_word": "not_tech"
   },
-  "surrey.ac.uk/fees-and-funding/scholarships-and-bursaries/grundy-educational-trust-awards": {
-   "db": "surrey",
-   "incoming": true,
-   "name": "",
-   "read_at": "2026-12-19",
-   "rule": "first_year",
-   "rules": 3,
-   "snippet": "Based on: Fee status (Home/UK or Overseas), First-year student / Year of study, Nationality or country of domicile, Self-funded",
-   "tech": false,
-   "tech_word": "not_tech"
-  },
   "surrey.ac.uk/fees-and-funding/scholarships-and-bursaries/gsa-atg-scholarships-2024": {
    "db": "surrey",
    "incoming": false,
@@ -39120,15 +39109,6 @@
    "rules": 4,
    "tech": true,
    "tech_word": "cybersecurity"
-  },
-  "surrey.ac.uk/fees-and-funding/studentships/fully-funded-phd-studentship-predictability-romance-verbal-inflection": {
-   "db": "surrey",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
   },
   "surrey.ac.uk/fees-and-funding/studentships/galactic-archaeology-carbon-enhanced-metal-poor-stars": {
    "db": "surrey",
@@ -77466,30 +77446,6 @@
    "tech_why": "none",
    "url": "https://create-x.gatech.edu/launch/startup-launch"
   },
-  "create-x.gatech.edu/learn/startup-lab": {
-   "audience": "unknown",
-   "db": "gatech-create-x",
-   "name": "CREATE-X: Startup Lab",
-   "programme": true,
-   "read_at": "2026-12-21",
-   "rule": "apply",
-   "rules": 2,
-   "tech": false,
-   "tech_why": "none",
-   "url": "https://create-x.gatech.edu/learn/startup-lab"
-  },
-  "create-x.gatech.edu/quadrant-i-startup-launch": {
-   "audience": "unknown",
-   "db": "gatech-create-x",
-   "name": "CREATE-X: Quadrant-i Startup Launch",
-   "programme": true,
-   "read_at": "2026-12-21",
-   "rule": "apply",
-   "rules": 2,
-   "tech": false,
-   "tech_why": "none",
-   "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
-  },
   "csac.ca.gov/cal-grant": {
    "audience": "unknown",
    "db": "csac-programs",
@@ -88529,7 +88485,7 @@
     "rmit": 382,
     "royalholloway": 41,
     "stirling": 64,
-    "surrey": 95,
+    "surrey": 93,
     "swinburne": 80,
     "sydney": 1116,
     "ucalgary": 217,
@@ -88543,12 +88499,12 @@
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6985,
-   "read_at": "2026-12-24"
+   "leads": 6983,
+   "read_at": "2026-12-25"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2026-12-24"
+   "read_at": "2026-12-25"
   },
   "daad": {
    "leads": 145,
@@ -88556,7 +88512,7 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2026-12-24"
+   "read_at": "2026-12-25"
   },
   "eu_cascade": {
    "leads": 166,
@@ -88589,7 +88545,7 @@
     "fossunited-grants": 4,
     "fulbright-us-student": 325,
     "gafutures-state-aid": 8,
-    "gatech-create-x": 4,
+    "gatech-create-x": 2,
     "google-for-startups": 53,
     "google-research-faculty": 3,
     "google-research-programs-sitemap": 18,
@@ -88653,8 +88609,8 @@
     "wi-heab-programs": 9,
     "wv-cfwv-state-aid": 8
    },
-   "leads": 1121,
-   "read_at": "2026-12-24"
+   "leads": 1119,
+   "read_at": "2026-12-25"
   }
  }
 }
