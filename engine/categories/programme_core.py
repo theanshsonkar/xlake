@@ -1067,7 +1067,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                and (is_quality_evidence(w["quote"]) or _APPLY_WORD.search(str(w["quote"])))
                # ... and nor is a date that is another award's, or not the application's (core.fact_owner)
                and not page_sections.other_award_section(html, w["quote"], name, org)
-               and not fact_owner.foreign(name, seed["official_url"], str(w["quote"]), seed["official_url"])]
+               and not fact_owner.foreign(name, seed["official_url"], str(w["quote"]), seed["official_url"])
+               and not fact_owner.after_applying(str(w["quote"]), w["end"], seed["official_url"], name)]
     structured_deadline = structured.get("deadline")
     if structured_deadline:
         sd = date.fromisoformat(structured_deadline)

@@ -54,5 +54,26 @@ class Foreign(unittest.TestCase):
         self.assertIsNone(fact_owner.foreign("Acme Research Grant", PAGE, quote, PAGE))
 
 
+
+class OtherSteps(unittest.TestCase):
+    def other(self, quote, day, title="Summer Undergraduate Research Program"):
+        return fact_owner.after_applying(quote, day, None, title)
+
+    def test_team_leaders_and_staff(self):
+        self.assertTrue(self.other("Team Leader applications are due on 12 January 2027.", date(2027, 1, 12), "Student Volunteers"))
+        self.assertTrue(self.other("After the 12 January 2027 Team Leader application deadline, we review.", date(2027, 1, 12),
+                                   "Student Volunteers"))
+        self.assertFalse(self.other("Team Leader applications are due on 12 January 2027.", date(2027, 1, 12), "Team Leader Award"))
+        self.assertFalse(self.other("Student applications are due on 9 February 2027.", date(2027, 2, 9)))
+
+    def test_faculty_openings_beside_internships(self):
+        quote = "Faculty positions close on 3 March 2027."
+        self.assertFalse(self.other(quote, date(2027, 3, 3), "Visiting Faculty Fellowship"))
+        self.assertTrue(self.other("Faculty applications are due 3 March 2027.", date(2027, 3, 3)))
+
+    def test_non_binding_steps(self):
+        self.assertTrue(self.other("Pre-registration closes: March 23, 2027.", date(2027, 3, 23)))
+        self.assertFalse(self.other("Registration closes: March 23, 2027.", date(2027, 3, 23)))
+
 if __name__ == "__main__":
     unittest.main()
