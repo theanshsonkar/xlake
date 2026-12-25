@@ -132,6 +132,11 @@ class Audience(unittest.TestCase):
 class Reader(unittest.TestCase):
     """The reader keeps the sentence that proves the level (``read_page``)."""
 
+    def test_a_sentence_never_overrules_a_plain_name(self):
+        text = "The wider goal is to increase the number of applicants and of the students recruited on PhD programmes."
+        self.assertEqual(LP.read_page(text, "Example Undergraduate Research Experience"), ([], None))
+        self.assertEqual(LP.read_page(text, "Example Research Experience")[0], ["phd"])
+
     def test_the_best_proving_sentence_is_kept_whole(self):
         text = ("Example Fellowship. Fellows are mentored by PhD researchers. Applicants must have completed two "
                 "years of university. Apply by March.")

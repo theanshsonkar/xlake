@@ -26,6 +26,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -1018,6 +1019,12 @@ def open_pools(st: Stats, shard: str, needed: List[str], max_writes: int, max_in
         st.ledger = ledger.state
 
 
+def level_line(shard: str, recs: List[dict]) -> str:
+    """How many served rows state each level, and how many state none: the size of a level filter's answer."""
+    counts = Counter(lv for r in recs for lv in json.loads(r.get("level") or "[]") or ["none"])
+    return "d1 level %s: rows=%d %s" % (shard, len(recs), " ".join("%s=%d" % kv for kv in sorted(counts.items())))
+
+
 def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MAX_WRITES,
          now: Optional[datetime] = None, rows: Optional[List[dict]] = None,
          stats: Optional[Stats] = None, log=print, force: bool = False,
@@ -1047,6 +1054,8 @@ def sync(shard: str, client, dry_run: bool = False, max_writes: int = DEFAULT_MA
     st.gate = gate
     for line in ex.format_report(gate, "d1 %s " % shard):
         log(line)
+    if not shards.is_job_shard(shard):
+        log(level_line(shard, [r for recs in routed.values() for r in recs]))
     explained = explain_excluded(rows, {r["id"] for recs in routed.values() for r in recs})
     for _, why in explained.values():
         if why in RULE_REASONS:

@@ -377,6 +377,9 @@ def read_page(text: object, name: object = None, html: str = "", org: object = N
     named = of_title(written)
     if named and (not best or not named & best[0]):
         best = (named, written)
+    plain = of_title(name)
+    if best and plain and not plain & best[0] and not _AND_STUDENTS.search(str(name)):
+        return [], None  # a sentence never overrules what the name states plainly; serving judges the name
     if not best:
         reu = levels._REU.search(page)
         best = ({"undergrad"}, reu.group(0)) if reu else None

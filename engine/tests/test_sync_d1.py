@@ -213,6 +213,12 @@ class UnconfirmedPostingTest(unittest.TestCase):
         self.assertEqual(s.est, 1)
 
 
+class LevelLineTest(unittest.TestCase):
+    def test_counts_each_level_and_the_rows_stating_none(self):
+        recs = [{"level": '["undergrad", "grad"]'}, {"level": "[]"}, {"level": '["grad"]'}, {}]
+        self.assertEqual(sync_d1.level_line("grants", recs), "d1 level grants: rows=4 grad=2 none=2 undergrad=1")
+
+
 class RowHashTest(unittest.TestCase):
     def test_unset_added_columns_keep_the_old_hash(self):
         rec = {c: None for c in ex.COLUMNS}
