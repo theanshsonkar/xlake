@@ -23,8 +23,8 @@ from urllib.parse import urlparse
 from categories import programme_enrich
 from categories.programme_enrich import clean_location, is_placeholder
 from core.opportunity_text import numeric_date_order, quote_has_date
-from core.opportunity_text import final_date
-from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, level_proof, lifecycle, logos, org_logo, org_names, roles, serving_quality, stated_close, work_auth
+from core.opportunity_text import final_date, not_yet_open_statement
+from core import aggregators, audience as audience_rules, applicant_countries, apply_label, cycles, deadline_proof, fact_quotes, filters, jobmeta, level_proof, lifecycle, logos, org_logo, org_names, roles, serving_quality, stated_close, strong_facts, work_auth
 from pipeline import publish_supabase as ps
 
 FIELDS = (
@@ -521,6 +521,8 @@ def _status_evidence(row: dict, out: Dict[str, Any], kind: str, today: date) -> 
         return lifecycle.NOTHING_AGAINST, None
     quote = out["proof"].get("quote") or ""
     quotes = _status_quotes(row, quote)
+    if any(not_yet_open_statement(q, today) for q in quotes):
+        return lifecycle.OPENS_LATER, None
     said = stated_close.not_yet_open(quotes, out["url"], today)
     day = said[0].isoformat() if said and said[0] else None
     if deadline:
@@ -759,7 +761,7 @@ def _programme_amount(row: dict, funding: Optional[str]):
     ev = row.get("official_evidence")
     stated = ev.get("funding") if isinstance(ev, dict) else None
     quote = stated.get("quote") if isinstance(stated, dict) else None
-    if isinstance(quote, str) and fact_quotes.is_org_total(quote):
+    if isinstance(quote, str) and (fact_quotes.not_an_award(quote) or fact_quotes.states_minimum(quote)):
         return None, None
     if fact_quotes.implausible_award(amount, currency, _type_of(row)):
         return None, None
@@ -836,6 +838,7 @@ def map_contribution(row: dict) -> Dict[str, Any]:
 # Entry point
 # --------------------------------------------------------------------------- #
 def to_standard(row: dict) -> Dict[str, Any]:
+    row = strong_facts.apply(row)  # a no-op unless the row's source shows only strongly stated facts
     t = ps.record_type(row)
     if t == "programme":
         part = map_programme(row)

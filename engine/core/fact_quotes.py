@@ -188,10 +188,27 @@ _ELIG_OTHER = re.compile(
     re.I)
 
 
+# A sentence that is no rule of who may apply: a donor's or family's story, the staff's process, a pointer,
+# or a rule for keeping or collecting an award already won.
+_NOT_ENTRY = re.compile(
+    r"\bwho\s+died\b|\bis\s+a\s+believer\b|\bare\s+benefiting\b|^to\s+honou?r\b|"
+    r"\bstarted\s+the\b[^.]*\bin\s+the\s+(?:19|20)\d0s\b|"
+    r"\bstaff\s+(?:must|will)\s+review\b|^(?:none\s*:|eligibility\s+and\s+how\s+to\s+apply|below\s+are)|"
+    r"\bcan\s+find\s+more\s+information\b|"
+    r"\bremain\s+eligible\s+for\s+(?:this\s+scholarship|subsequent|renewal)\b|\bsubsequent\s+years\b|\bno\s+longer\s+eligible\b|\bupon\s+receiving\s+an\s+award\b|"
+    r"^(?:initial\s+)?(?:eligible\s+colleges\b|courses\s+eligible\s+for\b|eligibility\b[^:.]{0,50}(?:information|procedure|how\s+to\s+apply))[^:]{0,40}$|"
+    r"^on\s+this\s+page\b[^.]*\brequirement\s+information\b|^start\s+by\s+searching\b|\bby\s+reviewing\s+the\s+eligibility\b|\bconsidered\s+for\s+all\s+scholarships\b|"
+    r"\brenewal\s+consideration\b|\brecipients\s+will\s+be\s+eligible\s+to\s+receive\b|\beligible\s+to\s+receive\s+(?:their|the)\s+scholarships?\s+(?:immediately\s+)?upon\b", re.I)
+
+
+def not_an_entry_rule(sentence: Optional[str]) -> bool:
+    return bool(_NOT_ENTRY.search(normalise(sentence)))
+
+
 def eligibility_ok(sentence: Optional[str]) -> bool:
     """One complete sentence that states who can apply (see the module docstring)."""
     s = normalise(sentence)
-    return (_statement(s) and not _not_a_rule(s) and not _ELIG_OTHER.search(s)
+    return (_statement(s) and not _not_a_rule(s) and not _ELIG_OTHER.search(s) and not _NOT_ENTRY.search(s)
             and bool(_ELIG_CUE.search(s)) and bool(_WHO.search(_ELIG_CUE.sub(" ", s))))
 
 
@@ -293,7 +310,7 @@ _TOTAL = re.compile(
     r"(?:we|it|the (?:foundation|trust|programme|program|organi[sz]ation)) (?:awards?|gives?|distributes?|provides?|invests?)"
     r" (?:over|more than|nearly|about|around|approximately|up to)?\s*(?:[$₹€£]|\d))\b"
     r"|\b(?:thousands|hundreds|millions) of\b"
-    r"|\b(?:were|was|have been|has been) (?:supported|awarded|funded|given|selected|granted)\b|\breceived\b"
+    r"|\b(?:were|was|have been|has been) (?:supported|awarded|funded|given|selected|granted)\b|\breceived\b(?!\s+(?:awards?\s+)?(?:ranging\s+)?(?:from|between)\s+[$₹€£])"
     r"|\b(?:over|more than|nearly|about|around|approximately|some)\s+" + _NUMBER +
     r"\+?\s+(?:scholarships|fellowships|grants|awards|students|scholars|fellows|recipients|projects|young people)\b"
     r"|\b" + _NUMBER + r"\+?\s+(?:scholarships|fellowships|grants|awards|recipients|scholars|fellows)\s+"
@@ -308,6 +325,13 @@ _SPREAD = re.compile(
 _A_ROUND = re.compile(
     r"\b(?:annually|each year|every year|(?:in|at)\s+(?:the\s+)?(?:19|20)\d{2}(?![-/–]\d)|through\s+\d+|"
     r"to\s+\d+\s+(?:students|scholars|fellows|recipients))\b", re.I)
+# A sum shared by many, said so in its own words: "a pool of $15,000" (one district's to share), "over
+# $30,000 in scholarships", "$266,625 awarded in scholarships".
+_SHARED = re.compile(
+    r"\ba pool of (?:up to )?[$₹€£]\s?\d"
+    r"|\b(?:over|more than|nearly)\s+[$₹€£]\s?" + _NUMBER + r"(?:\s?(?:k|K|M|million|thousand))?\+?\s+in\s+"
+    r"(?:[\w-]+\s+){0,2}?(?:scholarships|fellowships|grants|awards|bursaries)\b"
+    r"|" + _NUMBER + r"\+?\s+(?:awarded|given(?: out)?)\s+in\s+(?:[\w-]+\s+)?(?:scholarships|fellowships|grants)\b", re.I)
 # A programme's pool ("Amount awarded: $24,405,784", "a fund of $750,000"), unless the
 # sentence says it is per recipient ("funds are available up to $5,000 per student").
 _POOL = re.compile(
@@ -327,9 +351,67 @@ def is_org_total(quote: Optional[str]) -> bool:
     awarded", "a fund of") with no per-recipient unit: not what one
     recipient gets."""
     q = normalise(quote)
-    if _TOTAL.search(q) or (_SPREAD.search(q) and _A_ROUND.search(q) and not _PER_RECIPIENT.search(q)):
+    if _TOTAL.search(q) or _SHARED.search(q) or (_SPREAD.search(q) and _A_ROUND.search(q) and not _PER_RECIPIENT.search(q)):
         return True
     return bool(_BIG.search(q) or _POOL.search(q)) and not _PER_RECIPIENT.search(q)
+
+
+# An amount that is a condition or a limit on the applicant, not what the award pays.
+_CONDITION = re.compile(
+    r"\blifetime\s+(?:[\w-]+\s+){0,2}(?:limit|maximum|cap)\b|\bnet price\b|"
+    r"\b(?:income|AGI|earnings)\b[^.;$₹€£]{0,40}?(?:between\s+)?[$₹€£]\s?\d|"
+    r"\b(?:funding|aid|support|income|awards?|scholarships?)\s+(?:of\s+)?(?:greater|more|less)\s+than\s+[$₹€£]\s?\d", re.I)
+
+
+def is_condition(quote: Optional[str]) -> bool:
+    """The sentence's money is a rule about the applicant ("family income between ...", "students with
+    funding greater than $1000", "the lifetime funding limit is ...", "a net price of $0")."""
+    return bool(_CONDITION.search(normalise(quote)))
+
+
+def shared_or_condition(quote: Optional[str]) -> bool:
+    """The sentence itself says its sum is shared by many or is a rule about the applicant: never read as an
+    amount. (``is_org_total`` also refuses on size alone, which the statement sentence is judged on later.)"""
+    q = normalise(quote)
+    return bool(_SHARED.search(q) or _PAID_OUT.search(q)) or is_condition(quote) or is_open_ended(quote)
+
+
+# One application, matched against every scholarship: the page speaks for many awards, none of them alone.
+_MANY_AWARDS = re.compile(r"\b(?:considered\s+for|matched\b[^.]{0,40}?\bwith)\s+all\s+(?:the\s+|of\s+the\s+)?scholarships?\b", re.I)
+
+
+def one_application_for_many(text: Optional[str]) -> bool:
+    return bool(_MANY_AWARDS.search(normalise(text)))
+
+
+# Money already paid out ("awarded $148,000 in scholarships", "students have received from $1,000"): history.
+_PAID_OUT = re.compile(r"\bawarded\s+[$₹€£]\s?[\d,.]+(?:\s+million)?\s+in\s+scholarships\b|"
+                       r"\bstudents\s+have\s+received\s+from\b|\b(?:award|amount)\s+sanctioned\s+was\b", re.I)
+
+
+# "from $1,000 or less to several thousand dollars", "the average award was $7,230": no amount of the award.
+_OPEN_ENDED = re.compile(r"[$₹€£]\s?[\d,]+\s+or\s+less\s+to\b|\bto\s+several\s+(?:hundred|thousand)\b|"
+                         r"^[^$₹€£]*?\baverage\s+(?:\w+\s+){0,2}?(?:award|scholarship|grant)\b[^.;$₹€£]{0,40}?\bwas\s+[$₹€£]", re.I)
+# What stands right before an amount that is only the least an award can be.
+MINIMUM_BEFORE = re.compile(
+    r"(?:\bminimum\s+(?:(?:[\w-]+\s+)?(?:award|amount|scholarship|grant|stipend)\b[^$₹€£.;]{0,30}?\b(?:is|of)|of)|"
+    r"\bat\s+least)\s*$", re.I)
+
+
+def is_open_ended(quote: Optional[str]) -> bool:
+    return bool(_OPEN_ENDED.search(normalise(quote)))
+
+
+def states_minimum(quote: Optional[str]) -> bool:
+    """The sentence's first amount is a minimum, not what the award is."""
+    q = normalise(quote)
+    amount = _AMOUNT.search(q)
+    return bool(amount and MINIMUM_BEFORE.search(q[:amount.start()]))
+
+
+def not_an_award(quote: Optional[str]) -> bool:
+    """The amount in this sentence is not what one recipient gets."""
+    return is_org_total(quote) or is_condition(quote) or is_open_ended(quote) or bool(_PAID_OUT.search(normalise(quote)))
 
 
 # One recipient's award above this (USD-equivalent) is a programme's budget or total, never a
@@ -359,7 +441,7 @@ def implausible_award(amount: object, currency: Optional[str], opportunity_type:
 def funding_ok(sentence: Optional[str]) -> bool:
     """One complete sentence that states what one recipient gets (module docstring)."""
     s = normalise(sentence)
-    if not _statement(s) or _not_a_rule(s) or _NOT_AWARD.search(s) or is_org_total(s):
+    if not _statement(s) or _not_a_rule(s) or _NOT_AWARD.search(s) or not_an_award(s):
         return False
     return bool(_AWARD.search(s)) and bool(_AMOUNT.search(s) or _COVERED.search(s))
 
