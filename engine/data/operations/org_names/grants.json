@@ -296,9 +296,9 @@
    "url": "https://apply.ruffordsmallgrants.org/"
   },
   "aps.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.aps.org:443/"
   },
@@ -2378,9 +2378,9 @@
    "url": "https://modal.com/"
   },
   "moore.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://moore.org/"
   },
@@ -3238,9 +3238,9 @@
    "url": "https://www.snf.ch/en"
   },
   "snowflake.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-25",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.snowflake.com/en/"
   },
