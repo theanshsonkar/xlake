@@ -88336,5 +88336,2462 @@
     "url": "https://www.fau.edu/research/administration/technology-development/internship-program/"
    }
   }
+ },
+ {
+  "source_id": "internship_programmes-list-hub-onr-education-onr-naval-research-enterprise-internship-86f40e08",
+  "programme_id": "internship_programmes-list-hub-onr-education-onr-naval-research-enterprise-internship-86f40e08",
+  "official_url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The online application period is now open through November 30th for the Summer 2027 internship program.",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "The online application period is now open through November 30th for the Summer 2027 internship program.",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "deadline": {
+    "quote": "The online application period is now open through November 30th for the Summer 2027 internship program.",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "U.S. citizen (Permanent resident alien status considered at some labs); Sophomore, junior, senior or graduate students; Enrolled at a participating university; All majors relevant to the research interests of the laboratories",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Sophomore, junior, senior or graduate students",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "U.S. citizen (Permanent resident alien status considered at some labs).",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-mygov-internship",
+  "programme_id": "internship-mygov-internship",
+  "official_url": "https://innovateindia.mygov.in/mygov-internship/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A certificate of internship will be issued by MyGov on the completion of Internship and submission of report duly countersigned and accepted by the Competent Authority.",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "programme_name": {
+    "quote": "MyGov Internship",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "organizer": {
+    "quote": "MyGov (Ministry of Electronics and IT)",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "official_url": {
+    "quote": "https://innovateindia.mygov.in/mygov-internship/",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "level": {
+    "quote": "Undergraduate or a graduate.",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   },
+   "eligibility": {
+    "quote": "MyGov is the citizen engagement platform of the Government of India (GoI).",
+    "url": "https://innovateindia.mygov.in/mygov-internship/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-alaska-space-grant-nasa-internships",
+  "programme_id": "internship-alaska-space-grant-nasa-internships",
+  "official_url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "January 15 - Recommended Deadline to Request ASGP Sponsorship.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "last_deadline": {
+    "quote": "January 15 - Recommended Deadline to Request ASGP Sponsorship.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "programme_name": {
+    "quote": "Alaska Space Grant: NASA Internships",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "organizer": {
+    "quote": "Alaska Space Grant Consortium",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "funding": {
+    "quote": "NASA Summer Internships of up to $8,200 (+$1,000 travel stipend) will be awarded through a competitive process.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   },
+   "eligibility": {
+    "quote": "Must be US Citizen; Must be enrolled in an ASGP-affiliated University (for ASGP Sponsorship); At least a 3.0 GPA; At least 16 years old at time of application",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "Must be US Citizen.",
+    "url": "https://spacegrant.alaska.edu/funding-opportunities/students/undergraduate/nasa-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-illinois-space-grant-nasa-internships",
+  "programme_id": "internship-illinois-space-grant-nasa-internships",
+  "official_url": "https://isgc.aerospace.illinois.edu/nasa-internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "If you are selected, a NASA Coordinator will contact the Illinois Space Grant to request sponsorship on your behalf.",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   },
+   "programme_name": {
+    "quote": "Illinois Space Grant: NASA Internships",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   },
+   "organizer": {
+    "quote": "Illinois Space Grant Consortium",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   },
+   "official_url": {
+    "quote": "https://isgc.aerospace.illinois.edu/nasa-internships/",
+    "url": "https://isgc.aerospace.illinois.edu/nasa-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-montana-space-grant-apprenticeships",
+  "programme_id": "internship-montana-space-grant-apprenticeships",
+  "official_url": "https://spacegrant.montana.edu/student_research/apprenticeships.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The MSGC Apprenticeship Program is an opportunity for Montana students working in",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "programme_name": {
+    "quote": "Montana Space Grant: Apprenticeships",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "organizer": {
+    "quote": "Montana Space Grant Consortium",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.montana.edu/student_research/apprenticeships.html",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html"
+   },
+   "eligibility": {
+    "quote": "Must be a student who is enrolled full-time; Must be attending a MSGC affiliated Montana Institution; Must be working in Science, Technology, Engineering, and Mathematics (STEM) on a major research project with an advisor on their campus",
+    "url": "https://spacegrant.montana.edu/student_research/apprenticeships.html",
+    "basis": "list"
+   },
+   "application_url": {
+    "quote": "Apply for an Apprenticeship!",
+    "url": "https://spacegrantmontana.submittable.com/submit/129319/apprenticeship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-north-dakota-space-grant-nasa-internships",
+  "programme_id": "internship-north-dakota-space-grant-nasa-internships",
+  "official_url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will open November 1st and close February 15th.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   },
+   "application": {
+    "quote": "Step 2: Apply with NDSGC",
+    "url": "https://ndspacegrant.submittable.com/submit/157714/ndsgc-nasa-internship-form"
+   },
+   "application_url": {
+    "quote": "Step 2: Apply with NDSGC",
+    "url": "https://ndspacegrant.submittable.com/submit/157714/ndsgc-nasa-internship-form"
+   },
+   "opening_date": {
+    "quote": "Applications will open November 1st and close February 15th.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   },
+   "deadline": {
+    "quote": "Applications will open November 1st and close February 15th.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "must be enrolled in an NDSGC Affiliate College or University; must be a U.S. Citizen; must have a minimum 3.0 GPA; is limited to one NASA internship supported by the NDSGC per degree program",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "must be a U.S. Citizen.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/nasa-internships.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-north-dakota-space-grant-industry-internships",
+  "programme_id": "internship-north-dakota-space-grant-industry-internships",
+  "official_url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are due on the 1st of each month.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "If you are employed at a STEM-relevant company and would like to work with a qualified and fully-funded North Dakota student intern, please reach out to the NDSGC team.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "must be enrolled at an NDSGC Affiliate College or University; must be a U.S. Citizen; must be in good academic standing; is limited to one NDSGC Industry Internship per degree program",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "must be a U.S. Citizen.",
+    "url": "https://ndspacegrant.und.edu/nd-space-grant/college-students/internships-and-fellowships/industry-internships.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-vermont-space-grant-nasa-internships-and-other-programs",
+  "programme_id": "internship-vermont-space-grant-nasa-internships-and-other-programs",
+  "official_url": "https://www.uvm.edu/spacegrant/nasa-internships-and-other-programs",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "RockOn Workshop (applications open now).",
+    "url": "https://www.uvm.edu/spacegrant/nasa-internships-and-other-programs"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-wisconsin-space-grant-wisconsin-internships",
+  "programme_id": "internship-wisconsin-space-grant-wisconsin-internships",
+  "official_url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Companies/organizations interested in partnering with the Wisconsin Space Grant Consortium for future internship opportunities should reach out to the Wisconsin Space Grant Consortium.",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "programme_name": {
+    "quote": "Wisconsin Space Grant: Wisconsin Internships",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "organizer": {
+    "quote": "Wisconsin Space Grant Consortium",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "funding": {
+    "quote": "Each year, WSGC awards $25,000 to Wisconsin companies providing a 1:1 Industry Internship Award.",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/wisconsin-internships/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://wsgc.carthage.edu/apps/account/signup/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-wisconsin-space-grant-nasa-academy-center-internships",
+  "programme_id": "internship-wisconsin-space-grant-nasa-academy-center-internships",
+  "official_url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {},
+   "last_deadline": {},
+   "programme_name": {
+    "quote": "Wisconsin Space Grant: NASA Academy/Center Internships",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "organizer": {
+    "quote": "Wisconsin Space Grant Consortium",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "official_url": {
+    "quote": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "eligibility": {
+    "quote": "Be a U.S. citizen or U.S. national.",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "applicants": {
+    "quote": "Be a U.S. citizen or U.S. national.",
+    "url": "https://spacegrant.carthage.edu/funding-programs/undergraduate/nasa-internships/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://wsgc.carthage.edu/apps/account/signup/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-fda-research-participation-program",
+  "programme_id": "internship-fda-research-participation-program",
+  "official_url": "https://orise.orau.gov/fda/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Are you ready to jump-start your career with a FDA internship or fellowship in the ORISE Research Participation Program?",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "programme_name": {
+    "quote": "FDA Research Participation Program",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "organizer": {
+    "quote": "U.S. Food and Drug Administration via ORISE",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/fda/",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/fda/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. pre-college, college or university pursuing a degree in a science, technology, engineering or math (STEM), and must maintain satisfactory progress in academic coursework.",
+    "url": "https://orise.orau.gov/fda/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dhs-transportation-security-laboratory-visiting-scientist-program",
+  "programme_id": "internship-dhs-transportation-security-laboratory-visiting-scientist-program",
+  "official_url": "https://orise.orau.gov/tsl/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Transportation Security Laboratory (TSL) Visiting Scientist Program is designed to allow students and researchers across multiple disciplines and academic levels the opportunity for research training and education on Department of Homeland Security (DHS) mission-relevant science and technology at a one-of-a kind federal research laboratory.",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "programme_name": {
+    "quote": "DHS Transportation Security Laboratory Visiting Scientist Program",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "organizer": {
+    "quote": "Department of Homeland Security via ORISE",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/tsl/",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "eligibility": {
+    "quote": "To be considered for any opportunity with the TSL, you must be a sole U.S. citizen at the time of application.",
+    "url": "https://orise.orau.gov/tsl/"
+   },
+   "applicants": {
+    "quote": "To be considered for any opportunity with the TSL, you must be a sole U.S. citizen at the time of application.",
+    "url": "https://orise.orau.gov/tsl/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nsf-national-center-for-science-and-engineering-statistics-research-participation",
+  "programme_id": "internship-nsf-national-center-for-science-and-engineering-statistics-research-participation",
+  "official_url": "https://orise.orau.gov/ncses/index.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In 2020, Alexis Doreste spent his summer contributing to statistical research projects as part of the National Center for Science and Engineering Statistics (NCSES) Research Ambassadors Program.",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "programme_name": {
+    "quote": "NSF National Center for Science and Engineering Statistics Research Participation Program",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "organizer": {
+    "quote": "National Science Foundation via ORISE",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/ncses/index.html",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. pre-college, college or university pursuing a degree in a science, technology, engineering or math (STEM), and must maintain satisfactory progress towards the completion of a degree.",
+    "url": "https://orise.orau.gov/ncses/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dod-research-participation-programs-via-orise",
+  "programme_id": "internship-dod-research-participation-programs-via-orise",
+  "official_url": "https://orise.orau.gov/dodprograms/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Are you ready to jump-start your career with a DoD internship or fellowship in the ORISE Research Participation Program?",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "programme_name": {
+    "quote": "DoD Research Participation Programs via ORISE",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "organizer": {
+    "quote": "U.S. Department of Defense via ORISE",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "official_url": {
+    "quote": "https://orise.orau.gov/dodprograms/",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "funding": {
+    "quote": "Stipend: Participants receive a monthly stipend to help defray living and other expenses during the appointment.",
+    "url": "https://orise.orau.gov/dodprograms/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in an accredited U.S. college or university pursuing a degree in science, technology, engineering or math (STEM), and must maintain satisfactory progress in academic coursework.",
+    "url": "https://orise.orau.gov/dodprograms/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-odni-student-programs-and-internships",
+  "programme_id": "internship-odni-student-programs-and-internships",
+  "official_url": "https://www.intelligencecareers.gov/ODNI/students-and-internships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The VSFS is the world's longest-running remote internship program run by the U.",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "programme_name": {
+    "quote": "ODNI Student Programs and Internships",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "organizer": {
+    "quote": "Office of the Director of National Intelligence",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "official_url": {
+    "quote": "https://www.intelligencecareers.gov/ODNI/students-and-internships",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "eligibility": {
+    "quote": "You must be a U.S. citizen who\u2014at the time of the application\u2014holds a TS/SCI security clearance based on a Single Scope Background Investigation (SSBI) that was completed within the past five years.",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   },
+   "applicants": {
+    "quote": "You must be a U.S. citizen who\u2014at the time of the application\u2014holds a TS/SCI security clearance based on a Single Scope Background Investigation (SSBI) that was completed within the past five years.",
+    "url": "https://www.intelligencecareers.gov/ODNI/students-and-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ames-national-laboratory-metallic-internship-program",
+  "programme_id": "internship-ames-national-laboratory-metallic-internship-program",
+  "official_url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "METALLIC Internship Program at Ames National Laboratory.",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "programme_name": {
+    "quote": "Ames National Laboratory METALLIC Internship Program",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "organizer": {
+    "quote": "Ames National Laboratory",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "official_url": {
+    "quote": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "level": {
+    "quote": "Eligibility: Undergraduate and graduate students.",
+    "url": "https://www.ameslab.gov/metallic-internship-program-at-ames-national-laboratory"
+   },
+   "application_url": {
+    "quote": "Apply to the METALLIC Internship Program at Ames National Laboratory!",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLScQV3tUDI2gfz_6CHEJIt5g036YPVmIzFpPDHcQW5sGSSbn4A/viewform?usp=publish-editor"
+   }
+  }
+ },
+ {
+  "source_id": "internship-dc-space-grant-nasa-pathways-internship-program",
+  "programme_id": "internship-dc-space-grant-nasa-pathways-internship-program",
+  "official_url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The DC Space Grant Consortium hosted a webinar on best practices to apply for a NASA Pathways Internship.",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "programme_name": {
+    "quote": "DC Space Grant: NASA Pathways Internship Program",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "organizer": {
+    "quote": "District of Columbia Space Grant Consortium",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "official_url": {
+    "quote": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "eligibility": {
+    "quote": "Applicants must be at least 16 years of age, a U.S. citizen, be enrolled as (at least) a part-time student at an accredited college or university, have at least a 2.9 GPA, and be able to complete at least 640 hours of work in the NASA Pathways Program prior to completing their degree.",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   },
+   "applicants": {
+    "quote": "Applicants must be at least 16 years of age, a U.S. citizen, be enrolled as (at least) a part-time student at an accredited college or university, have at least a 2.9 GPA, and be able to complete at least 640 hours of work in the NASA Pathways Program prior to completing their degree.",
+    "url": "http://dcspacegrant.org/index.php?page=nasa-pathways-internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-asme-the-eclipse-program",
+  "programme_id": "internship-asme-the-eclipse-program",
+  "official_url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Download the application checklist. Apply Now. Application deadline is Monday, February 1, 2027. Why ECLIPSE?.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://access.asme.org/engagement/opportunity/?c__opportunityId=a8jTN0000000DJpYAM"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://access.asme.org/engagement/opportunity/?c__opportunityId=a8jTN0000000DJpYAM"
+   },
+   "opening_date": {
+    "quote": "Download the application checklist. Apply Now. Application deadline is Monday, February 1, 2027. Why ECLIPSE?.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   },
+   "deadline": {
+    "quote": "Download the application checklist. Apply Now. Application deadline is Monday, February 1, 2027. Why ECLIPSE?.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "level": {
+    "quote": "Are under age 35 or within 10 years of completing a bachelor's degree.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   },
+   "experience": {
+    "quote": "Have at least three years of professional experience in industry or academia.",
+    "url": "https://www.asme.org/get-involved/fellowships-and-internships/the-eclipse-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-asme-met-apprenticeship-program",
+  "programme_id": "internship-asme-met-apprenticeship-program",
+  "official_url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through the use of augmented and virtual reality (AR/VR), instructor guided learning, and on-the-job training, ASME\u2019s mechanical engineering technology registered apprenticeship program will help fill the knowledge and skills gap for community college engineering (or closely related field) graduates.",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "programme_name": {
+    "quote": "ASME: MET Apprenticeship Program",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "organizer": {
+    "quote": "ASME",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "official_url": {
+    "quote": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "level": {
+    "quote": "However, these individuals are unable to secure a job in the engineering field because they lack the basic knowledge and skills required for an entry level position.",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   },
+   "eligibility": {
+    "quote": "Tax credit incentives are available to most companies.",
+    "url": "https://www.asme.org/asme-programs/workforce-development/met-apprenticeship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-sme-board-of-directors-internship-program",
+  "programme_id": "internship-sme-board-of-directors-internship-program",
+  "official_url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by June 1 for Consideration.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "application": {
+    "quote": "SME Board of Directors Application (PDF)",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "application_url": {
+    "quote": "SME Board of Directors Application (PDF)",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "opening_date": {
+    "quote": "Apply by June 1 for Consideration.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "deadline": {
+    "quote": "Apply by June 1 for Consideration.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To be considered, please submit your application, reference letters, and a 500 word essays by June 1.",
+    "url": "https://www.smenet.org/membership-benefits/sme-bod-internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "programme_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "official_url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-jax-facilities-apprenticeship-program",
+  "programme_id": "internship-jax-facilities-apprenticeship-program",
+  "official_url": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This program includes opportunities to work part time during the school period and full time within school breaks.",
+    "url": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program"
+   },
+   "programme_name": {
+    "quote": "JAX: Facilities Apprenticeship Program",
+    "url": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program"
+   },
+   "organizer": {
+    "quote": "The Jackson Laboratory",
+    "url": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program"
+   },
+   "official_url": {
+    "quote": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program",
+    "url": "https://www.jax.org/careers-and-training/programs/facilities-apprenticeship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-jpl-student-independent-research-internship",
+  "programme_id": "internship-jpl-student-independent-research-internship",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Student Independent Research Intern, or SIRI, program offers academic-term internships at JPL for students enrolled in an independent study course at participating institutions.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "programme_name": {
+    "quote": "JPL: Student Independent Research Internship",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "organizer": {
+    "quote": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "official_url": {
+    "quote": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "level": {
+    "quote": "Students majoring in science, engineering or mathematics who are enrolled as undergraduates at the program's partner campuses:.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "eligibility": {
+    "quote": "Open to U.S. citizens and lawful permanent residents (LPRs).",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "applicants": {
+    "quote": "Open to U.S. citizens and lawful permanent residents (LPRs).",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/student-independent-research-intern/"
+   },
+   "application_url": {
+    "quote": "Explore Programs & Apply",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+  "programme_id": "internship-jpl-nasa-community-college-aerospace-scholars",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The NASA Community College Aerospace Scholars, or NCAS, program is an educational experience for 2-year community college students seeking a STEM degree.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "programme_name": {
+    "quote": "JPL: NASA Community College Aerospace Scholars",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "organizer": {
+    "quote": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "official_url": {
+    "quote": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "eligibility": {
+    "quote": "U.S. citizenship; High-school graduate or equivalent; At least 18 years of age; Attending a U.S. community college; Concurrent enrollment or completion of nine or more hours of STEM coursework; Able to commit to a five-week online session; Internet access; Have not previously participated in NCAS",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "U.S. citizenship.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-community-college-aerospace-scholars/"
+   },
+   "application_url": {
+    "quote": "Explore Programs & Apply",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-business-internships",
+  "programme_id": "internship-google-business-internships",
+  "official_url": "https://careers.google.com/students/business-internships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-microsoft-university-internships",
+  "programme_id": "internship-microsoft-university-internships",
+  "official_url": "https://careers.microsoft.com/v2/global/en/universityinternship",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Where can I learn more about Microsoft\u2019s inclusive hiring program?",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "programme_name": {
+    "quote": "Microsoft University Internships",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "organizer": {
+    "quote": "Microsoft",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "official_url": {
+    "quote": "https://careers.microsoft.com/v2/global/en/universityinternship",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   },
+   "eligibility": {
+    "quote": "This four-week internship is open to rising first-year college students, based in Redmond, Washington or Atlanta, Georgia.",
+    "url": "https://careers.microsoft.com/v2/global/en/universityinternship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-lanl-undergraduate-student-programs",
+  "programme_id": "internship-lanl-undergraduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-graduate-student-programs",
+  "programme_id": "internship-lanl-graduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/graduate",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-internships",
+  "programme_id": "internship-lanl-internships",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-summer-schools",
+  "programme_id": "internship-lanl-summer-schools",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-slac-summer-internship-program",
+  "programme_id": "internship-slac-summer-internship-program",
+  "official_url": "https://careers.slac.stanford.edu/slac-summer-internship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "What is the SLAC Summer Internship Program?",
+    "url": "https://careers.slac.stanford.edu/slac-summer-internship-program"
+   },
+   "programme_name": {
+    "quote": "SLAC Summer Internship Program",
+    "url": "https://careers.slac.stanford.edu/slac-summer-internship-program"
+   },
+   "organizer": {
+    "quote": "SLAC National Accelerator Laboratory",
+    "url": "https://careers.slac.stanford.edu/slac-summer-internship-program"
+   },
+   "official_url": {
+    "quote": "https://careers.slac.stanford.edu/slac-summer-internship-program",
+    "url": "https://careers.slac.stanford.edu/slac-summer-internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-barclays-summer-analyst",
+  "programme_id": "internship-barclays-summer-analyst",
+  "official_url": "https://search.jobs.barclays/early-careers",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Get practical advice and insider tips to help you navigate the Barclays internship and graduate application process \u2014 from completing your application form to preparing for assessments and interviews.",
+    "url": "https://search.jobs.barclays/early-careers"
+   },
+   "programme_name": {
+    "quote": "Barclays Summer Internship Programmes",
+    "url": "https://search.jobs.barclays/early-careers"
+   },
+   "organizer": {
+    "quote": "Barclays",
+    "url": "https://search.jobs.barclays/early-careers"
+   },
+   "official_url": {
+    "quote": "https://search.jobs.barclays/early-careers",
+    "url": "https://search.jobs.barclays/early-careers"
+   }
+  }
+ },
+ {
+  "source_id": "internship-blackrock-summer-internship",
+  "programme_id": "internship-blackrock-summer-internship",
+  "official_url": "https://careers.blackrock.com/early-careers",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "See programs in the Americas.",
+    "url": "https://careers.blackrock.com/early-careers"
+   },
+   "programme_name": {
+    "quote": "BlackRock Summer Internship Program",
+    "url": "https://careers.blackrock.com/early-careers"
+   },
+   "organizer": {
+    "quote": "BlackRock",
+    "url": "https://careers.blackrock.com/early-careers"
+   },
+   "official_url": {
+    "quote": "https://careers.blackrock.com/early-careers",
+    "url": "https://careers.blackrock.com/early-careers"
+   }
+  }
+ },
+ {
+  "source_id": "internship-mastercard-internships",
+  "programme_id": "internship-mastercard-internships",
+  "official_url": "https://careers.mastercard.com/us/en/students",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-deloitte-internships",
+  "programme_id": "internship-deloitte-internships",
+  "official_url": "https://www.deloitte.com/us/en/careers/students.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "If you\u2019re ready to move beyond the classroom and into your early career, apply for an internship at Deloitte.",
+    "url": "https://www.deloitte.com/us/en/careers/students.html"
+   },
+   "programme_name": {
+    "quote": "Deloitte Internships",
+    "url": "https://www.deloitte.com/us/en/careers/students.html"
+   },
+   "organizer": {
+    "quote": "Deloitte",
+    "url": "https://www.deloitte.com/us/en/careers/students.html"
+   },
+   "official_url": {
+    "quote": "https://www.deloitte.com/us/en/careers/students.html",
+    "url": "https://www.deloitte.com/us/en/careers/students.html"
+   },
+   "level": {
+    "quote": "We encourage early career candidates to get to know Deloitte through coffee chats, events, and by exploring Deloitte online.",
+    "url": "https://www.deloitte.com/us/en/careers/students.html"
+   },
+   "application_url": {
+    "quote": "Recruiting tips Our recruitment process, from start to success. Hear from various Deloitte professionals as they share their advice on each step of the recruitment journey, from applying, to interviewing and onboarding, and more. Learn more",
+    "url": "https://www.deloitte.com/us/en/careers/join-deloitte/recruiting-tips.html?icid=mosaic-grid_recruiting-tips"
+   }
+  }
+ },
+ {
+  "source_id": "internship-general-motors-internships",
+  "programme_id": "internship-general-motors-internships",
+  "official_url": "https://search-careers.gm.com/en/early-careers/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "That\u2019s why our early career programs are designed to provide a variety of growth, mentorship, and development opportunities to help you explore different career paths and find the role where you can make the biggest impact.",
+    "url": "https://search-careers.gm.com/en/early-careers/"
+   },
+   "programme_name": {
+    "quote": "GM Internships",
+    "url": "https://search-careers.gm.com/en/early-careers/"
+   },
+   "organizer": {
+    "quote": "General Motors",
+    "url": "https://search-careers.gm.com/en/early-careers/"
+   },
+   "official_url": {
+    "quote": "https://search-careers.gm.com/en/early-careers/",
+    "url": "https://search-careers.gm.com/en/early-careers/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-nasa-jpl-internships",
+  "programme_id": "internship-nasa-jpl-internships",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "internship-jpmorgan-operations-analyst-program",
+  "programme_id": "internship-jpmorgan-operations-analyst-program",
+  "official_url": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This program will give you the opportunity to learn about Operations and develop your career.",
+    "url": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst"
+   },
+   "programme_name": {
+    "quote": "J.P. Morgan Operations Analyst Program",
+    "url": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst"
+   },
+   "organizer": {
+    "quote": "J.P. Morgan",
+    "url": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst"
+   },
+   "official_url": {
+    "quote": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst",
+    "url": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst"
+   },
+   "eligibility": {
+    "quote": "You should be excited to solve problems and work to resolve them quickly.",
+    "url": "https://careers.jpmorgan.com/us/en/students/programs/oap-summer-analyst"
+   }
+  }
+ },
+ {
+  "source_id": "internship-jpmorgan-commercial-and-specialized-industries-program",
+  "programme_id": "internship-jpmorgan-commercial-and-specialized-industries-program",
+  "official_url": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In this nine-week internship program, you\u2019ll dive into one of our Commercial & Specialized Industries businesses, which will prepare you for a career in banking, treasury management or credit risk.",
+    "url": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer"
+   },
+   "programme_name": {
+    "quote": "J.P. Morgan Commercial & Specialized Industries Program",
+    "url": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer"
+   },
+   "organizer": {
+    "quote": "J.P. Morgan",
+    "url": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer"
+   },
+   "official_url": {
+    "quote": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer",
+    "url": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer"
+   },
+   "eligibility": {
+    "quote": "We\u2019re looking for individuals with a positive attitude and who are open to challenges and new learning experiences.",
+    "url": "https://careers.jpmorgan.com/global/en/students/programs/mmbsi-summer"
+   }
+  }
+ },
+ {
+  "source_id": "internship-draper-scholars-program",
+  "programme_id": "internship-draper-scholars-program",
+  "official_url": "https://www.draper.com/education-programs/draper-scholars-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Scholar applications open: November 15, 2026. Research proposals are due by professors and our staff: January 15, 2027.",
+    "url": "https://www.draper.com/education-programs/draper-scholars-program"
+   },
+   "application": {
+    "quote": "submit your application",
+    "url": "https://www.draper.com/education-programs/draper-scholars-program"
+   },
+   "application_url": {
+    "quote": "submit your application",
+    "url": "https://www.draper.com/education-programs/draper-scholars-program"
+   },
+   "opening_date": {
+    "quote": "Scholar applications open: November 15, 2026.",
+    "url": "https://www.draper.com/education-programs/draper-scholars-program"
+   },
+   "deadline": {
+    "quote": "Scholar applications open: November 15, 2026. Research proposals are due by professors and our staff: January 15, 2027.",
+    "url": "https://www.draper.com/education-programs/draper-scholars-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Must be a U.S. citizen; Scholar Awards will be contingent on the Scholar being accepted and enrolled in a thesis-bearing degree program at one of our partner universities. Simultaneous application to the Scholars Program and the university is acceptable",
+    "url": "https://www.draper.com/education-programs/draper-scholars-program",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "Must be a U.S. citizen.",
+    "url": "https://www.draper.com/education-programs/draper-scholars-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-ubs-tomorrows-talent-spring-insight",
+  "programme_id": "internship-ubs-tomorrows-talent-spring-insight",
+  "official_url": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "UBS Tomorrow's Talent (Spring Insight) Program.",
+    "url": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html"
+   },
+   "programme_name": {
+    "quote": "UBS Tomorrow's Talent (Spring Insight) Program",
+    "url": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html"
+   },
+   "organizer": {
+    "quote": "UBS",
+    "url": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html"
+   },
+   "official_url": {
+    "quote": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html",
+    "url": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html"
+   },
+   "eligibility": {
+    "quote": "1st year of 3-year degree; 2nd year of 4-year degree",
+    "url": "https://www.ubs.com/global/en/careers/early-careers/tomorrows-talent-program.html",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-europol-internships",
+  "programme_id": "internship-europol-internships",
+  "official_url": "https://www.europol.europa.eu/work-with-us/careers/internships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internship-arm-internship-programs",
+  "programme_id": "internship-arm-internship-programs",
+  "official_url": "https://careers.arm.com/internships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Many interns continue into our graduate program, building on the projects, relationships and confidence they've already developed.",
+    "url": "https://careers.arm.com/internships"
+   },
+   "programme_name": {
+    "quote": "Arm: Internship Programs",
+    "url": "https://careers.arm.com/internships"
+   },
+   "organizer": {
+    "quote": "Arm",
+    "url": "https://careers.arm.com/internships"
+   },
+   "official_url": {
+    "quote": "https://careers.arm.com/internships",
+    "url": "https://careers.arm.com/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-isro-internship",
+  "programme_id": "internship-isro-internship",
+  "official_url": "https://www.isro.gov.in/Internship.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-cloudflare-early-talent-programs",
+  "programme_id": "internship-cloudflare-early-talent-programs",
+  "official_url": "https://www.cloudflare.com/careers/early-talent/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The internship program offers workshops tailored for early talent, such as 'How to Contribute to Open Source,' 'Improving Speaking and Presentation Skills,' 'Developing Resumes and LinkedIn Presence,' and more.",
+    "url": "https://www.cloudflare.com/careers/early-talent/"
+   },
+   "programme_name": {
+    "quote": "Cloudflare Early Talent Programs",
+    "url": "https://www.cloudflare.com/careers/early-talent/"
+   },
+   "organizer": {
+    "quote": "Cloudflare",
+    "url": "https://www.cloudflare.com/careers/early-talent/"
+   },
+   "official_url": {
+    "quote": "https://www.cloudflare.com/careers/early-talent/",
+    "url": "https://www.cloudflare.com/careers/early-talent/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.cloudflare.com/careers/jobs/?department=Early+Talent"
+   }
+  }
+ },
+ {
+  "source_id": "internship-adobe-university-programs",
+  "programme_id": "internship-adobe-university-programs",
+  "official_url": "https://careers.adobe.com/us/en/university",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-student-programs-india",
+  "programme_id": "internship-google-student-programs-india",
+  "official_url": "https://www.google.com/about/careers/applications/students/in/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-bytedance-early-careers-program",
+  "programme_id": "internship-bytedance-early-careers-program",
+  "official_url": "https://joinbytedance.com/earlycareers",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-cisa-cyber-and-it-internships",
+  "programme_id": "internship-cisa-cyber-and-it-internships",
+  "official_url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "CISA Cyber and IT Internships",
+    "url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns"
+   },
+   "organizer": {
+    "quote": "CISA",
+    "url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns"
+   },
+   "official_url": {
+    "quote": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns",
+    "url": "https://www.cisa.gov/careers/work-rolescyber-and-it-interns"
+   }
+  }
+ },
+ {
+  "source_id": "internship-canadian-space-agency-internships-and-student-jobs",
+  "programme_id": "internship-canadian-space-agency-internships-and-student-jobs",
+  "official_url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "To help you, here are the answers to some of the most common questions regarding opportunities, internships and student jobs at the Canadian Space Agency (CSA) and in the space sector.",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "programme_name": {
+    "quote": "Canadian Space Agency Internships and Student Jobs",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "organizer": {
+    "quote": "Canadian Space Agency",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "official_url": {
+    "quote": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "eligibility": {
+    "quote": "This means that to be eligible for an internship or a student job at the CSA, students must be enrolled in one of the following approved programs.",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp"
+   },
+   "application_url": {
+    "quote": "How do I apply for an internship or a student job at the CSA ?",
+    "url": "https://www.asc-csa.gc.ca/eng/jobs/internships-and-student-jobs.asp#apply"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-cisco-apprenticeship-programme",
+  "programme_id": "internship-in-cisco-apprenticeship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/etr/apprenticeships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-cisco-women-internship-programme",
+  "programme_id": "internship-in-cisco-women-internship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/cwip",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-qualcomm-india-internships",
+  "programme_id": "internship-in-qualcomm-india-internships",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-ill-internships-and-work-placements",
+  "programme_id": "internship-ill-internships-and-work-placements",
+  "official_url": "https://www.ill.eu/en/careers/internships-work-placements/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Building on previous work carried out at ILL, this internship will explore a complementary approach: combining neutron tomography with high-resolution X-ray tomography to exploit the contrast of both techniques.",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "programme_name": {
+    "quote": "ILL Internships and Work Placements",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "organizer": {
+    "quote": "Institut Laue-Langevin",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "official_url": {
+    "quote": "https://www.ill.eu/en/careers/internships-work-placements/",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   },
+   "eligibility": {
+    "quote": "You must be able to communicate in English or in French.",
+    "url": "https://www.ill.eu/en/careers/internships-work-placements/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-vssc-apprenticeship-training",
+  "programme_id": "internship-in-vssc-apprenticeship-training",
+  "official_url": "https://www.vssc.gov.in/apprenticeshipTraining.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-in-bosch-india-graduate-apprentice-programme",
+  "programme_id": "internship-in-bosch-india-graduate-apprentice-programme",
+  "official_url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our Graduate Apprentice Program will help you \u2018learn by doing\u2019 at Bosch.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "programme_name": {
+    "quote": "Bosch India Graduate Apprentice Programme",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "organizer": {
+    "quote": "Bosch India",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "official_url": {
+    "quote": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   },
+   "eligibility": {
+    "quote": "Candidates who have appeared for the final engineering examinations in the year of selection only, are eligible for selection as GA.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/graduate-apprentice/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-bosch-india-technical-management-trainee-program",
+  "programme_id": "internship-in-bosch-india-technical-management-trainee-program",
+  "official_url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our Technical Management Trainee Program will help you \u2018learn by doing\u2019 at Bosch.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "programme_name": {
+    "quote": "Bosch India Technical Management Trainee Program",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "organizer": {
+    "quote": "Bosch India",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "official_url": {
+    "quote": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   },
+   "eligibility": {
+    "quote": "Full time Engineering graduates from institutes identified by Bosch, with a record of 65% and above through out their academics will be eligible to apply.",
+    "url": "https://www.bosch.in/careers/students-and-graduates/technical-management-trainee-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-in-cpr-internships",
+  "programme_id": "internship-in-cpr-internships",
+  "official_url": "https://cprindia.org/intern-with-us/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Established in 1973, CPR is a non-profit, non-partisan, independent institution dedicated to conducting research that contributes to high-quality scholarship, better policies, and a more robust public discourse.",
+    "url": "https://cprindia.org/intern-with-us/"
+   },
+   "programme_name": {
+    "quote": "CPR Internships",
+    "url": "https://cprindia.org/intern-with-us/"
+   },
+   "organizer": {
+    "quote": "Centre for Policy Research",
+    "url": "https://cprindia.org/intern-with-us/"
+   },
+   "official_url": {
+    "quote": "https://cprindia.org/intern-with-us/",
+    "url": "https://cprindia.org/intern-with-us/"
+   },
+   "eligibility": {
+    "quote": "\u25cf Open to candidates from all disciplines but preference would be given to recent graduates and students currently pursuing a Master\u2019s degree",
+    "url": "https://cprindia.org/intern-with-us/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-imc-trading-internship-programme-europe",
+  "programme_id": "internship-imc-trading-internship-programme-europe",
+  "official_url": "https://www.imc.com/eu/careers/students-graduates",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Check out IMC's diverse range of in-house programmes designed to give university students exclusive insight into what it's like to work at the cutting edge of financial markets.",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "programme_name": {
+    "quote": "IMC Trading Internship Programme Europe",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "organizer": {
+    "quote": "IMC Trading",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "official_url": {
+    "quote": "https://www.imc.com/eu/careers/students-graduates",
+    "url": "https://www.imc.com/eu/careers/students-graduates"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.imc.com/eu/careers/jobs/4907430101"
+   }
+  }
+ },
+ {
+  "source_id": "internship-drw-internship-program",
+  "programme_id": "internship-drw-internship-program",
+  "official_url": "https://www.drw.com/work-at-drw/interns",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We review applications on a rolling basis so we encourage you to apply early when our roles are posted.",
+    "url": "https://www.drw.com/work-at-drw/interns"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://drw.com/work-at-drw/listings"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://drw.com/work-at-drw/listings"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Our application process is straightforward and only requires you to submit your most recent resume to be considered.",
+    "url": "https://www.drw.com/work-at-drw/interns"
+   }
+  }
+ },
+ {
+  "source_id": "internship-g-research-engineering-internships-programme",
+  "programme_id": "internship-g-research-engineering-internships-programme",
+  "official_url": "https://www.gresearch.com/students-graduates/engineering-internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Applications for our engineering internships are open.",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "programme_name": {
+    "quote": "G-Research Engineering Internships Programme",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "organizer": {
+    "quote": "G-Research",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "official_url": {
+    "quote": "https://www.gresearch.com/students-graduates/engineering-internships/",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   },
+   "eligibility": {
+    "quote": "You should be graduating in 2028, studying Computer Science or a related discipline with a 2:1 or above, and have experience in an object-oriented programming language such as C#, Java or C++.",
+    "url": "https://www.gresearch.com/students-graduates/engineering-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-samsung-internships-program",
+  "programme_id": "internship-samsung-internships-program",
+  "official_url": "https://www.samsung.com/us/careers/internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Buy Direct Get More Holiday Holiday Gift Guide AI Living SmartThings Samsung Rewards Samsung Offer Programs Samsung Experience Stores Samsung Galaxy Card Carrier Deals on Samsung.",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "programme_name": {
+    "quote": "Samsung Internships",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "organizer": {
+    "quote": "Samsung",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.samsung.com/us/careers/internships/",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   },
+   "eligibility": {
+    "quote": "A: To be eligible for Samsung\u2019s Internship program you must be currently enrolled in a qualifying degree or certificate program.",
+    "url": "https://www.samsung.com/us/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-micron-registered-apprenticeship-program",
+  "programme_id": "internship-micron-registered-apprenticeship-program",
+  "official_url": "https://www.micron.com/about/careers/apprenticeship",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Micron's registered apprenticeship program.",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "programme_name": {
+    "quote": "Micron Registered Apprenticeship Program",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "organizer": {
+    "quote": "Micron",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "official_url": {
+    "quote": "https://www.micron.com/about/careers/apprenticeship",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "level": {
+    "quote": "Apprentices must enroll in an approved technical related certificate or 2-year associate degree.",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   },
+   "eligibility": {
+    "quote": "No, you must be a high school graduate or have earned your GED in order to qualify for our apprenticeship program.",
+    "url": "https://www.micron.com/about/careers/apprenticeship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-toyota-research-institute-internship-program",
+  "programme_id": "internship-toyota-research-institute-internship-program",
+  "official_url": "https://www.tri.global/tri-internship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-oracle-product-development-internships-program",
+  "programme_id": "internship-oracle-product-development-internships-program",
+  "official_url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore all of our development and engineering internships.",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "programme_name": {
+    "quote": "Oracle Product Development Internships",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "organizer": {
+    "quote": "Oracle",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.oracle.com/careers/students-grads/development-engineering/internships/",
+    "url": "https://www.oracle.com/careers/students-grads/development-engineering/internships/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://careers.oracle.com/en/sites/jobsearch/jobs?lastSelectedFacet=locations&selectedLocationsFacet=300000000106749%3B300000000149325&selectedFlexFieldsFacets=%22AttributeChar13%7CCampus%7C%7CAttributeChar16%7CInternSoftware%22"
+   }
+  }
+ },
+ {
+  "source_id": "internship-pinterest-apprenticeship-program",
+  "programme_id": "internship-pinterest-apprenticeship-program",
+  "official_url": "https://www.pinterestcareers.com/early-career/apprenticeships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Pinterest Apprenticeship Program is an opportunity for professionals from non-tech backgrounds and those who may face barriers of entry into the industry to experience engineering, product management, design and research at Pinterest.",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "programme_name": {
+    "quote": "Pinterest Apprenticeship Program",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "organizer": {
+    "quote": "Pinterest",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "official_url": {
+    "quote": "https://www.pinterestcareers.com/early-career/apprenticeships/",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   },
+   "eligibility": {
+    "quote": "For this role, applicants must be currently legally authorized to work in the United States on a full-time basis.",
+    "url": "https://www.pinterestcareers.com/early-career/apprenticeships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-cyberagent-internship-programs",
+  "programme_id": "internship-cyberagent-internship-programs",
+  "official_url": "https://www.cyberagent.co.jp/careers/students/event/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-mastercard-internship-program",
+  "programme_id": "internship-mastercard-internship-program",
+  "official_url": "https://careers.mastercard.com/us/en/early-careers/internships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-rocket-lab-internship-program",
+  "programme_id": "internship-rocket-lab-internship-program",
+  "official_url": "https://rocketlabcorp.com/careers/internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "As a global company, each Rocket Lab site has its own unique internship offerings, but each position is designed to provide students with real-world experience and an opportunity to impact real programs within the space industry.",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   },
+   "programme_name": {
+    "quote": "Rocket Lab Internship Program",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   },
+   "organizer": {
+    "quote": "Rocket Lab",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   },
+   "official_url": {
+    "quote": "https://rocketlabcorp.com/careers/internships/",
+    "url": "https://rocketlabcorp.com/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-preferred-networks-internship-program",
+  "programme_id": "internship-preferred-networks-internship-program",
+  "official_url": "https://www.preferred.jp/en/careers/internship",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline: At 23:59 on Sunday, April 19, 2026 (JST)",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline: At 23:59 on Sunday, April 19, 2026 (JST)",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "programme_name": {
+    "quote": "Preferred Networks Internship Program",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "organizer": {
+    "quote": "Preferred Networks",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "official_url": {
+    "quote": "https://www.preferred.jp/en/careers/internship",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "eligibility": {
+    "quote": "However, those who have already participated in a PFN internship program or have prior part-time work experience with PFN are not eligible to apply.",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "applicants": {
+    "quote": "\u30fb Legal Eligibility: Applicants must have the legal right to engage in internship or part-time work in Japan (e.g., Japanese nationality, permanent residency, or a valid student visa).",
+    "url": "https://www.preferred.jp/en/careers/internship"
+   },
+   "application_url": {
+    "quote": "Apply for Internship",
+    "url": "https://forms.gle/itjgoK1SXdXdXZfv8"
+   },
+   "level": {
+    "quote": "A. If you have prior experience as a full-time employee, you are applying as a mid-career hire (second-career new graduate) rather than as a new graduate.",
+    "url": "https://www.preferred.jp/en/careers/faq"
+   }
+  }
+ },
+ {
+  "source_id": "internship-rbc-borealis-technical-co-op-program",
+  "programme_id": "internship-rbc-borealis-technical-co-op-program",
+  "official_url": "https://rbcborealis.com/technical-co-ops/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications close September 21, 2026.",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "last_deadline": {
+    "quote": "Applications close September 21, 2026.",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "programme_name": {
+    "quote": "RBC Borealis Technical Co-op Program",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "organizer": {
+    "quote": "RBC Borealis",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "official_url": {
+    "quote": "https://rbcborealis.com/technical-co-ops/",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   },
+   "eligibility": {
+    "quote": "Students must be enrolled in a university co-op program to participate in the engineering co-op program.",
+    "url": "https://rbcborealis.com/technical-co-ops/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-uber-university-internship-program",
+  "programme_id": "internship-uber-university-internship-program",
+  "official_url": "https://www.uber.com/us/en/careers/teams/university/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internship-uber-she-program",
+  "programme_id": "internship-uber-she-program",
+  "official_url": "https://www.uber.com/us/en/careers/sheplusplus/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "programme_id": "internship_programmes-hub-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "official_url": "https://www.bdi.ox.ac.uk/study/bdi-summer-studentship-programme",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-gist-ac-kr-en-html-d00cb5",
+  "programme_id": "internship_programmes-hub-www-gist-ac-kr-en-html-d00cb5",
+  "official_url": "https://www.gist.ac.kr/en/html/sub07/0702.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-oecd-org-careers-internship-programme-7b1d78",
+  "programme_id": "internship_programmes-hub-www-oecd-org-careers-internship-programme-7b1d78",
+  "official_url": "https://www.oecd.org/careers/internship-programme",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-pasteur-fr-en-education-df5403",
+  "programme_id": "internship_programmes-hub-www-pasteur-fr-en-education-df5403",
+  "official_url": "https://www.pasteur.fr/en/education/robert-cantarini-internship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-internship_programmes-training-curie-fr-article502-html-b74203",
+  "programme_id": "internship_programmes-hub-training-curie-fr-article502-html-b74203",
+  "official_url": "https://training.curie.fr/article502.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-training-nih-gov-programs-sip-920df9",
+  "programme_id": "internship_programmes-hub-www-training-nih-gov-programs-sip-920df9",
+  "official_url": "https://www.training.nih.gov/programs/sip",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "application": {
+    "quote": "Start your application",
+    "url": "https://www2.training.nih.gov/xfer/nihac"
+   },
+   "application_url": {
+    "quote": "Start your application",
+    "url": "https://www2.training.nih.gov/xfer/nihac"
+   },
+   "opening_date": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "deadline": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To apply for the NIH SIP and SIP subprograms in Summer 2027, you must be a U.S. citizen or permanent resident.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "applicants": {
+    "quote": "To apply for the NIH SIP and SIP subprograms in Summer 2027, you must be a U.S. citizen or permanent resident.",
+    "url": "https://www.training.nih.gov/programs/sip"
+   },
+   "level": {
+    "quote": "Undergraduate levels include enrollment at least half-time in an accredited college (including community college and two-year tribal colleges) in the U.S.",
+    "url": "https://www.training.nih.gov/stipends/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-internship_programmes-www-training-nih-gov-research-training-pb-4727d4",
+  "programme_id": "internship_programmes-hub-www-training-nih-gov-research-training-pb-4727d4",
+  "official_url": "https://www.training.nih.gov/research-training/pb/sip",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/research-training/pb/sip"
+   },
+   "application": {
+    "quote": "Start your application",
+    "url": "https://www2.training.nih.gov/xfer/nihac"
+   },
+   "application_url": {
+    "quote": "Start your application",
+    "url": "https://www2.training.nih.gov/xfer/nihac"
+   },
+   "opening_date": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/research-training/pb/sip"
+   },
+   "deadline": {
+    "quote": "The application will close on Tuesday, January 26, 2027 at 12 pm (noon) ET.",
+    "url": "https://www.training.nih.gov/research-training/pb/sip"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To apply for the NIH SIP and SIP subprograms in Summer 2027, you must be a U.S. citizen or permanent resident.",
+    "url": "https://www.training.nih.gov/research-training/pb/sip"
+   },
+   "applicants": {
+    "quote": "To apply for the NIH SIP and SIP subprograms in Summer 2027, you must be a U.S. citizen or permanent resident.",
+    "url": "https://www.training.nih.gov/research-training/pb/sip"
+   },
+   "level": {
+    "quote": "Undergraduate levels include enrollment at least half-time in an accredited college (including community college and two-year tribal colleges) in the U.S.",
+    "url": "https://www.training.nih.gov/stipends/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-cern-1776c2",
+  "programme_id": "internship_programmes-bench-careers-cern-1776c2",
+  "official_url": "https://careers.cern/technical-students",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Software is crucial to CERN's mission of producing particle beams for physics experiments, coordinating thousands of devices through a sophisticated accelerator control system.",
+    "url": "https://careers.cern/technical-students"
+   },
+   "programme_name": {
+    "quote": "CERN Technical Student Programme",
+    "url": "https://careers.cern/technical-students"
+   },
+   "organizer": {
+    "quote": "CERN",
+    "url": "https://careers.cern/technical-students"
+   },
+   "official_url": {
+    "quote": "https://careers.cern/technical-students",
+    "url": "https://careers.cern/technical-students"
+   },
+   "eligibility": {
+    "quote": "You are a national of a CERN Member or Associate Member State; Our Member and Associate Member States; Educational background and student status; Language skills; You have a good knowledge of English or French; and more conditions on the page",
+    "url": "https://careers.cern/technical-students",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-esa-int-8c505c",
+  "programme_id": "internship_programmes-bench-www-esa-int-8c505c",
+  "official_url": "https://www.esa.int/About_Us/Careers_at_ESA",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "If you\u2019re looking to combine technical excellence with real impact in a dynamic international environment, the ESA Junior Professional Programme is a unique opportunity to launch your career.",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   },
+   "programme_name": {
+    "quote": "ESA Young Graduate Trainee",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   },
+   "organizer": {
+    "quote": "European Space Agency",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   },
+   "official_url": {
+    "quote": "https://www.esa.int/About_Us/Careers_at_ESA",
+    "url": "https://www.esa.int/About_Us/Careers_at_ESA"
+   }
+  }
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-whitehouse-gov-a16c75",
+  "programme_id": "internship_programmes-bench-www-whitehouse-gov-a16c75",
+  "official_url": "https://www.whitehouse.gov/get-involved/internships/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.whitehouse.gov/internships/apply/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Deadline \u2013 January 4, 2027.",
+    "url": "https://www.whitehouse.gov/internships/apply/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://www.whitehouse.gov/internships/apply/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://www.whitehouse.gov/internships/apply/"
+   },
+   "opening_date": {
+    "quote": "Application Deadline \u2013 January 4, 2027.",
+    "url": "https://www.whitehouse.gov/internships/apply/"
+   },
+   "deadline": {
+    "quote": "Application Deadline \u2013 January 4, 2027.",
+    "url": "https://www.whitehouse.gov/internships/apply/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship_programmes-list-hub-jpl-internships-jpl-nasa-science-mission-design-schools-534c0f8e",
+  "programme_id": "internship_programmes-list-hub-jpl-internships-jpl-nasa-science-mission-design-schools-534c0f8e",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "internship_programmes-list-hub-mitacs-programs-mitacs-ai-advantage-187ad9b6",
+  "programme_id": "internship_programmes-list-hub-mitacs-programs-mitacs-ai-advantage-187ad9b6",
+  "official_url": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply before August 17, 2026.",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/"
+   },
+   "last_deadline": {
+    "quote": "Apply before August 17, 2026.",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/"
+   },
+   "programme_name": {
+    "quote": "Mitacs AI Advantage",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/"
+   },
+   "organizer": {
+    "quote": "Mitacs",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/"
+   },
+   "official_url": {
+    "quote": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/"
+   },
+   "eligibility": {
+    "quote": "Recent graduates (must be within two years of graduation at the start of their project), and non-degree students (diploma, certificate, etc) are eligible at the academic institution\u2019s discretion.",
+    "url": "https://www.mitacs.ca/our-programs/mitacs-ai-advantage/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://apply-accelerate.mitacs.ca/"
+   }
+  }
+ },
+ {
+  "source_id": "cc-internship_programmes-ece-hkust-edu-hk-b9509c69",
+  "programme_id": "internship_programmes-cc-ece-hkust-edu-hk-b9509c69",
+  "official_url": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991",
+  "checked_at": "2026-12-25T21:47:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Enrollment in ELEC2991/CPEG1971 will continue until student has completed a full-time internship of at least 6 weeks (or a cumulative of 240 working hours) at a company, in a position relevant to the student\u2019s program of study.",
+    "url": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991"
+   },
+   "programme_name": {
+    "quote": "Internship Program",
+    "url": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991"
+   },
+   "organizer": {
+    "quote": "DEPARTMENT OF ELECTRONIC & COMPUTER ENGINEERING",
+    "url": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991"
+   },
+   "official_url": {
+    "quote": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991",
+    "url": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991"
+   },
+   "eligibility": {
+    "quote": "All ELEC/CPEG students will be automatically registered in a new zero-credit course, ELEC2991 Industrial Experience (Electronic Engineering)/CPEG1971 Industrial Experience (Computer Engineering), starting from the spring semester of their year 2; and more conditions on the page",
+    "url": "https://ece.hkust.edu.hk/programs/internshipprogramelec2991",
+    "basis": "list"
+   }
+  }
  }
 ]
