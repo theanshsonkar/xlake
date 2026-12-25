@@ -216,6 +216,17 @@ jobs:
           if [ "$P" = "careersite" ] && [ -d data/lake/page_index ]; then aws s3 cp data/lake/page_index/ "s3://$AWS_S3_BUCKET/lake/page_index/" --recursive; fi
           if [ -f "data/lake/twins/$SHARD.json" ]; then aws s3 cp "data/lake/twins/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/twins/$SHARD.json"; fi
 
+      # Daily history (core/history), private S3 only, one new file per run. Its own step so a
+      # failure here never fails the run; it shows as a warning.
+      - name: Save history
+        if: ${{ !cancelled() && env.DRY_RUN != 'true' }}
+        continue-on-error: true
+        run: |
+          [ -d data/lake/history ] || { echo "no history files this run"; exit 0; }
+          aws s3 cp data/lake/history/ "s3://$AWS_S3_BUCKET/history/" --recursive --quiet 2>/dev/null \
+            && echo "history saved: $(find data/lake/history -name '*.gz' | wc -l) files" >> "$GITHUB_STEP_SUMMARY" \
+            || { echo "::warning::history not saved to S3"; echo "WARNING: history not saved to S3" >> "$GITHUB_STEP_SUMMARY"; }
+
       # Jobs reach the plugin via Cloudflare D1. The Supabase free plan ran out of
       # disk IO, so the jobs shards no longer write to it unless the repo variable
       # SUPABASE_PUBLISH_JOBS is 'true' (default: off). Categories are unaffected.

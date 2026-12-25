@@ -36,7 +36,7 @@ from core import cycles, date_rejudge, dedupe, linkcheck, lifecycle, shards
 from core import front_replace
 from core.paths import (FRONT_READS_PATH, HIDDEN_PATH, LAKE_DIR, OPPORTUNITIES_PATH, PROGRAMME_TWINS_DIR,
                         TWINS_DIR)
-from pipeline import archive_cycles, official_facts, official_links, org_names
+from pipeline import archive_cycles, history, official_facts, official_links, org_names
 
 PREV_COUNT = os.path.join(LAKE_DIR, "shards", ".prev_count")
 
@@ -245,6 +245,8 @@ def main(argv=None) -> int:
     if err:
         print("ERROR: " + err, file=sys.stderr)
         return 3
+    # Changed facts against the restored shard, which is still on disk until save_shard.
+    history.save_changes(cat, lambda: shards.load_shard(cat), mine, now)
     shards.save_shard(cat, mine)
     if shards.is_job_shard(cat):
         write_twin_index(cat, mine, now.isoformat(timespec="seconds"))

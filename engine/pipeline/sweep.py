@@ -30,7 +30,7 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
-from core import (board_access, dedupe, filters, front_replace, job_scope, jobmeta, lifecycle,
+from core import (board_access, dedupe, filters, front_replace, history, job_scope, jobmeta, lifecycle,
                   pacing, quality, read_scope, retire, shards, tiering)
 from core.paths import (
     DATA_ROOT, FRONT_READS_PATH, HIDDEN_PATH, OPPORTUNITIES_PATH, REGISTRY_PATH, RUNS_PATH,
@@ -38,6 +38,7 @@ from core.paths import (
 )
 from adapters.boards import (DETAIL_PLATFORMS, board_lane, is_deferred, list_board,
                              posting_detail, refinish_meta, wants_detail)
+from pipeline import history as history_files
 
 DATA = DATA_ROOT
 REGISTRY = os.environ.get("LAKE_REGISTRY", REGISTRY_PATH)
@@ -500,7 +501,7 @@ def _note_refusal(tier_state: Dict, entry: Dict, why) -> None:
 
 
 def sweep(entries: List[Dict], workers: int = WORKERS,
-          budget_seconds: float = None, shard: str = None) -> Dict:
+          budget_seconds: float = None, shard: str = None, rotated_out: List[Dict] = ()) -> Dict:
     started = time.time()
     if budget_seconds is None:
         budget_seconds = SWEEP_BUDGET_MIN * 60
@@ -533,6 +534,10 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
     board_qualifying: Dict[Tuple[str, str], int] = collections.defaultdict(int)
 
     print("sweeping {} registry entries...".format(len(entries)))
+    # Daily history (core.history): every posting a board listed, counted before any filter.
+    tally = history.Tally()
+    for e in list(skipped_entries) + list(rotated_out):
+        tally.board(e, state=history.NOT_DUE)
     attempted = {(e["platform"], e["token"]) for e in entries}
     full_registry = load_registry()
     registry_boards = {(e.get("platform"), e.get("token")) for e in full_registry} or None
@@ -567,6 +572,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
         if why is not None:
             # Deferred: not read and not failed. Never enters boards_read,
             # never touches tier history; read on a later run.
+            tally.board(entry, why=why)
             s["deferred"] += 1
             deferred[str(why)[:48]] += 1
             # A pacer that gave up on the cluster (bot challenge, 429s) labels the board's rows.
@@ -582,6 +588,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
         covered = r.coverage()
         if covered:
             boards_read[board] = covered
+        tally.board(entry, result=r, covered=covered)
         if entry.get("fronts"):
             rec = front_replace.record("{}:{}".format(*board), entry["fronts"],
                                        datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -651,6 +658,7 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
                 else:
                     s["detail_deferred"] += 1
             resolution = filters.resolve_stage(v.stage, p.description, p.title)
+            tally.posting(entry, p, v, resolution)
             gates_found, gates_missing = filters.gates_of(
                 resolution, v.stage, p.title)
             if not v.keep:
@@ -783,6 +791,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
     store_reconciled = _reconcile_jobs_with_hidden(
         hidden_rows, jobs_path=OUT_JOBS, jobs_rows=unique)
     tiering.save_tier_state(tier_state)
+    history_files.save_boards(tally, shard or "all", datetime.now(timezone.utc),
+                              os.path.join(DATA, "lake", "history"))
 
     job_rows = [r for r in unique if r.get("record_type") is None]
     report = {
@@ -891,10 +901,14 @@ def main() -> None:
     if LIMIT:
         entries = entries[:LIMIT]
     max_boards = int(os.environ.get("LAKE_MAX_BOARDS", "0"))
+    rotated_out: List[Dict] = []
     if max_boards:
         n = len(entries)
-        entries = rotate_boards(entries, max_boards,
-                                datetime.now(timezone.utc).toordinal())
+        selected = rotate_boards(entries, max_boards,
+                                 datetime.now(timezone.utc).toordinal())
+        chosen = {id(e) for e in selected}
+        rotated_out = [e for e in entries if id(e) not in chosen]
+        entries = selected
         if len(entries) < n:
             print("rotation: sweeping {} of {} boards this run".format(len(entries), n))
 
@@ -908,7 +922,7 @@ def main() -> None:
                   " for segment={}".format(segment) if segment else ""))
         sys.exit(1)
 
-    rep = sweep(entries, shard=shard)
+    rep = sweep(entries, shard=shard, rotated_out=rotated_out)
 
     print("\n" + "=" * 72)
     print("SWEEP REPORT   {}   ({}s)".format(rep["ts"], rep["seconds"]))

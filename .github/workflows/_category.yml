@@ -245,6 +245,17 @@ jobs:
           # One writer: this category's run.
           if [ -f "data/lake/programme_twins/$CAT.json" ]; then aws s3 cp "data/lake/programme_twins/$CAT.json" "s3://$AWS_S3_BUCKET/lake/programme_twins/$CAT.json"; fi
 
+      # Daily history (core/history), private S3 only, one new file per run. Its own step so a
+      # failure here never fails the run; it shows as a warning.
+      - name: Save history
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        continue-on-error: true
+        run: |
+          [ -d data/lake/history ] || { echo "no history files this run"; exit 0; }
+          aws s3 cp data/lake/history/ "s3://$AWS_S3_BUCKET/history/" --recursive --quiet 2>/dev/null \
+            && echo "history saved: $(find data/lake/history -name '*.gz' | wc -l) files" >> "$GITHUB_STEP_SUMMARY" \
+            || { echo "::warning::history not saved to S3"; echo "WARNING: history not saved to S3" >> "$GITHUB_STEP_SUMMARY"; }
+
       # Supabase is the legacy projection: when it fails (it returns HTTP 500 at times), the
       # job still fails visibly, but D1 (the serving store) and the operational commit run
       # whenever the shard itself was written (!cancelled() + the s3 / finalize outcome).
