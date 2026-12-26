@@ -747,6 +747,21 @@
    "state": "no_name",
    "url": "https://www.akerscholarship.no/"
   },
+  "alaskacf.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://alaskacf.org/wp-content/uploads/2026/08/cropped-ACF-Logo-Mark-Full-Color-CMYK-1-180x180.png"
+   },
+   "name": "Alaska Community Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://alaskacf.org/"
+  },
   "alliance.edu.in": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -978,6 +993,21 @@
    "rules": 2,
    "state": "no_name",
    "url": "https://apps.grad.illinois.edu/"
+  },
+  "apta.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.apta.org/favicon.svg"
+   },
+   "name": "APTA",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.apta.org/"
   },
   "architectsfoundation.org": {
    "checked_at": "2026-12-19",
@@ -1999,6 +2029,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://choreomundus.org/"
+  },
+  "chugachheritagefoundation.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 264,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.chugachheritagefoundation.org/wp-content/uploads/2021/04/logo-white@2x.png?ver=1618521415"
+   },
+   "name": "Chugach Heritage Foundation (CHF)",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.chugachheritagefoundation.org/"
   },
   "churchillscholarship.org": {
    "checked_at": "2026-12-20",
@@ -4267,6 +4312,21 @@
    "state": "named",
    "url": "https://www.faccmi.org/"
   },
+  "faeaindia.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 84,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://faeaindia.org/images/logoNew.gif"
+   },
+   "name": "FAEA India",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://faeaindia.org/"
+  },
   "faitfellowship.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -5430,6 +5490,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.hedenielsensfond.dk/"
+  },
+  "hesaa.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "http://hesaa.org/Pages/Default.aspx"
   },
   "highered.ohio.gov": {
    "fail_count": 2,
@@ -7015,6 +7082,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://life.univ-cotedazur.fr/"
+  },
+  "lilapoonawallafoundation.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 730,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.lilapoonawallafoundation.com/wp-content/themes/twentyseventeen/img/LPF-Mobile-Logo.png"
+   },
+   "name": "Lila Poonawalla Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.lilapoonawallafoundation.com/"
   },
   "linksim.org": {
    "checked_at": "2026-12-20",
@@ -8839,6 +8921,24 @@
    "state": "named",
    "url": "https://nextgenwebsolutions.com/"
   },
+  "nhcf.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "rejected": {
+     "https://www.nhcf.org/": "type"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.nhcf.org/wp-content/uploads/2018/11/cropped-favicon-180x180.png"
+   },
+   "name": "New Hampshire Charitable Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.nhcf.org/"
+  },
   "nhs.us": {
    "checked_at": "2026-12-23",
    "logo": {
@@ -8853,6 +8953,13 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://nhs.principals.org/"
+  },
+  "niaf.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://niaf.org/"
   },
   "niu.edu.in": {
    "checked_at": "2026-12-23",
@@ -10650,6 +10757,20 @@
    "state": "no_name",
    "url": "https://learnmoreindiana.org/scholars/"
   },
+  "scholarship.jih.org.in": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://scholarship.jih.org.in/jihlogo.svg"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://scholarship.jih.org.in/"
+  },
   "scholarshipamerica.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -11725,6 +11846,21 @@
    },
    "name": "Study in Czechia",
    "retry_after": "2027-06-22",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://studyin.gov.cz/"
+  },
+  "studyin.gov.cz": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://studyin.gov.cz/assets/favicon/favicon.svg"
+   },
+   "name": "Study in Czechia",
+   "retry_after": "2027-06-24",
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://studyin.gov.cz/"
@@ -13291,6 +13427,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.hdfc.bank.in/?icid=website_redirect"
+  },
+  "vahanischolarship.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/0e374c_dda04a9463904243a55aee66d584fe7a%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/0e374c_dda04a9463904243a55aee66d584fe7a%7Emv2.png"
+   },
+   "name": "Vahani Scholarship Trust",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.vahanischolarship.com/"
   },
   "vfw.org": {
    "checked_at": "2026-12-19",
