@@ -1,5 +1,20 @@
 [
  {
+  "source_id": "scholarships-found-alaskacf-org-95f45af8",
+  "programme_id": "scholarships-found-alaskacf-org-95f45af8",
+  "programme_name": "Alaska Community Foundation Scholarships",
+  "organizer": "The Alaska Community Foundation",
+  "official_url": "https://alaskacf.org/scholarships/",
+  "allowed_path_hints": [
+   "scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-asabe-org-3273cb65",
   "programme_id": "scholarships-found-asabe-org-3273cb65",
   "programme_name": "James Koelliker NRES Scholarship",
@@ -45,6 +60,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-automotivescholarships-com-0822eb32",
+  "programme_id": "scholarships-found-automotivescholarships-com-0822eb32",
+  "programme_name": "Mitchell 1 Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "official_url": "https://automotivescholarships.com/scholarships/mitchell",
+  "allowed_path_hints": [
+   "scholarships/mitchell"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-automotivescholarships-com-0afd987d",
+  "programme_id": "scholarships-found-automotivescholarships-com-0afd987d",
+  "programme_name": "Automotive Communications Council Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "official_url": "http://automotivescholarships.com/scholarships/automotive-communication-council",
+  "allowed_path_hints": [
+   "scholarships/automotive-communication-council"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-automotivescholarships-com-1ba8100b",
   "programme_id": "scholarships-found-automotivescholarships-com-1ba8100b",
   "programme_name": "WAI Bill Ernst Scholarship",
@@ -67,6 +112,36 @@
   "official_url": "https://automotivescholarships.com/ase-chairmans-scholarship",
   "allowed_path_hints": [
    "ase-chairmans-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-automotivescholarships-com-544f954c",
+  "programme_id": "scholarships-found-automotivescholarships-com-544f954c",
+  "programme_name": "Tire Industry Scholarships",
+  "organizer": "University of the Aftermarket Foundation",
+  "official_url": "https://automotivescholarships.com/scholarships/the-tire-industry-association",
+  "allowed_path_hints": [
+   "scholarships/the-tire-industry-association"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-automotivescholarships-com-884a2b3c",
+  "programme_id": "scholarships-found-automotivescholarships-com-884a2b3c",
+  "programme_name": "Garage Gurus Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "official_url": "https://automotivescholarships.com/garage-gurus-technician-scholarship",
+  "allowed_path_hints": [
+   "garage-gurus-technician-scholarship"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -112,6 +187,36 @@
   "official_url": "https://automotivescholarships.com/scholarships/bci-foundation",
   "allowed_path_hints": [
    "scholarships/bci-foundation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-automotivescholarships-com-a0111651",
+  "programme_id": "scholarships-found-automotivescholarships-com-a0111651",
+  "programme_name": "Federated Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "official_url": "https://automotivescholarships.com/scholarships/federated-car-care-scholarship",
+  "allowed_path_hints": [
+   "scholarships/federated-car-care-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-automotivescholarships-com-f5264975",
+  "programme_id": "scholarships-found-automotivescholarships-com-f5264975",
+  "programme_name": "AAAMS / NYSAAA Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "official_url": "https://automotivescholarships.com/scholarships/aaams",
+  "allowed_path_hints": [
+   "scholarships/aaams"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -225,6 +330,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-gcsaa-org-547a7405",
+  "programme_id": "scholarships-found-gcsaa-org-547a7405",
+  "programme_name": "Larry Powell Scholarship",
+  "organizer": "GCSAA Foundation",
+  "official_url": "https://gcsaa.org/career/scholarships/larry-powell-scholarship",
+  "allowed_path_hints": [
+   "career/scholarships/larry-powell-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-greaterhartfordgives-org-569777ee",
   "programme_id": "scholarships-found-greaterhartfordgives-org-569777ee",
   "programme_name": "South Asian Bar Association Endowed Fund",
@@ -300,6 +420,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-highered-ohio-gov-45a2476f",
+  "programme_id": "scholarships-found-highered-ohio-gov-45a2476f",
+  "programme_name": "Ohio War Orphan and Severely Disabled Veterans' Children Scholarship",
+  "organizer": "Ohio Department of Higher Education",
+  "official_url": "https://highered.ohio.gov/educators/financial-aid/sgs/wos",
+  "allowed_path_hints": [
+   "educators/financial-aid/sgs/wos"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-highered-ohio-gov-b45ca04d",
   "programme_id": "scholarships-found-highered-ohio-gov-b45ca04d",
   "programme_name": "Ohio College Adoption Grant",
@@ -322,6 +457,21 @@
   "official_url": "https://highered.ohio.gov/educators/financial-aid/sgs/gms",
   "allowed_path_hints": [
    "educators/financial-aid/sgs/gms"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-highered-ohio-gov-f18b3c7e",
+  "programme_id": "scholarships-found-highered-ohio-gov-f18b3c7e",
+  "programme_name": "Ohio Grow Your Own Teacher Scholarship",
+  "organizer": "Ohio Department of Higher Education",
+  "official_url": "https://highered.ohio.gov/educators/financial-aid/sgs/gyo",
+  "allowed_path_hints": [
+   "educators/financial-aid/sgs/gyo"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -367,6 +517,21 @@
   "official_url": "http://mfscholarship.org/",
   "allowed_path_hints": [
    ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-mtcf-org-05f1507f",
+  "programme_id": "scholarships-found-mtcf-org-05f1507f",
+  "programme_name": "Montana Community Foundation Scholarships",
+  "organizer": "Montana Community Foundation",
+  "official_url": "https://mtcf.org/scholarships/about-scholarships",
+  "allowed_path_hints": [
+   "scholarships/about-scholarships"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -525,6 +690,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-nrffoundation-org-cde32688",
+  "programme_id": "scholarships-found-nrffoundation-org-cde32688",
+  "programme_name": "NRF University Retail Challenge",
+  "organizer": "NRF Foundation",
+  "official_url": "https://nrffoundation.org/retail-scholarships/university-retail-challenge",
+  "allowed_path_hints": [
+   "retail-scholarships/university-retail-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-nrffoundation-org-d16bd988",
   "programme_id": "scholarships-found-nrffoundation-org-d16bd988",
   "programme_name": "NRF Retail Store Management Scholarship",
@@ -675,6 +855,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-rifoundation-org-61d7b616",
+  "programme_id": "scholarships-found-rifoundation-org-61d7b616",
+  "programme_name": "Carter Roger Williams Scholarship",
+  "organizer": "Rhode Island Foundation",
+  "official_url": "https://rifoundation.org/grants-scholarships/browse-scholarships/carterscholarship",
+  "allowed_path_hints": [
+   "grants-scholarships/browse-scholarships/carterscholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-rifoundation-org-8dad7b0d",
   "programme_id": "scholarships-found-rifoundation-org-8dad7b0d",
   "programme_name": "Nursing Scholarships",
@@ -715,6 +910,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-studyin-gov-cz-0f9ce543",
+  "programme_id": "scholarships-found-studyin-gov-cz-0f9ce543",
+  "programme_name": "Czech Ministry of Education Scholarships for Bachelor's, Master's and Doctoral Students from India (bilateral agreement)",
+  "organizer": "Ministry of Education, Youth and Sports of the Czech Republic",
+  "official_url": "https://studyin.gov.cz/scholarships/scholarship-detail/?id=118",
+  "allowed_path_hints": [
+   "scholarships/scholarship-detail"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -802,6 +1012,36 @@
   "official_url": "https://www.aacnnursing.org/students/scholarships-financial-aid/uniform-advantage-scholarship",
   "allowed_path_hints": [
    "students/scholarships-financial-aid/uniform-advantage-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-aacnnursing-org-86476b15",
+  "programme_id": "scholarships-found-www-aacnnursing-org-86476b15",
+  "programme_name": "Nursethink Scholarship",
+  "organizer": "American Association of Colleges of Nursing",
+  "official_url": "https://www.aacnnursing.org/foundation/scholarships/nursethink-scholarship",
+  "allowed_path_hints": [
+   "foundation/scholarships/nursethink-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-aacnnursing-org-8a993ebf",
+  "programme_id": "scholarships-found-www-aacnnursing-org-8a993ebf",
+  "programme_name": "Hurst Review Scholarship",
+  "organizer": "American Association of Colleges of Nursing",
+  "official_url": "https://www.aacnnursing.org/students/scholarships-financial-aid/hurst-review-scholarship",
+  "allowed_path_hints": [
+   "students/scholarships-financial-aid/hurst-review-scholarship"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -945,6 +1185,81 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-www-apta-org-1f2df287",
+  "programme_id": "scholarships-found-www-apta-org-1f2df287",
+  "programme_name": "APTA Catherine Worthingham Fellows CSM Student Scholarship Award",
+  "organizer": "American Physical Therapy Association",
+  "official_url": "https://www.apta.org/apta-and-you/honors-awards/catherine-worthingham-fellows-csm-student-scholarship-award",
+  "allowed_path_hints": [
+   "apta-and-you/honors-awards/catherine-worthingham-fellows-csm-student-scholarship-award"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-apta-org-81d23bac",
+  "programme_id": "scholarships-found-www-apta-org-81d23bac",
+  "programme_name": "Mary McMillan Scholarship Award",
+  "organizer": "American Physical Therapy Association",
+  "official_url": "https://www.apta.org/apta-and-you/honors-awards/mary-mcmillan-scholarship-award",
+  "allowed_path_hints": [
+   "apta-and-you/honors-awards/mary-mcmillan-scholarship-award"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-apta-org-90928a11",
+  "programme_id": "scholarships-found-www-apta-org-90928a11",
+  "programme_name": "Access and Opportunity Scholarship Fund Awards",
+  "organizer": "American Physical Therapy Association",
+  "official_url": "https://www.apta.org/apta-and-you/honors-awards/access-opportunity-scholarship-fund-awards",
+  "allowed_path_hints": [
+   "apta-and-you/honors-awards/access-opportunity-scholarship-fund-awards"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-ashfoundation-org-1e79b5a2",
+  "programme_id": "scholarships-found-www-ashfoundation-org-1e79b5a2",
+  "programme_name": "ASHFoundation New Century Scholars Doctoral Scholarship",
+  "organizer": "American Speech-Language-Hearing Foundation",
+  "official_url": "https://www.ashfoundation.org/apply/new-century-scholars-doctoral-scholarship/",
+  "allowed_path_hints": [
+   "apply/new-century-scholars-doctoral-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-ashfoundation-org-b7e6d08d",
+  "programme_id": "scholarships-found-www-ashfoundation-org-b7e6d08d",
+  "programme_name": "ASHFoundation Graduate Student Scholarship",
+  "organizer": "American Speech-Language-Hearing Foundation",
+  "official_url": "https://www.ashfoundation.org/apply/graduate-student-scholarship/",
+  "allowed_path_hints": [
+   "apply/graduate-student-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-www-avmf-org-22b7e439",
   "programme_id": "scholarships-found-www-avmf-org-22b7e439",
   "programme_name": "Durvet Animal Health Future Food Animal Veterinarian Scholarship",
@@ -952,6 +1267,21 @@
   "official_url": "https://www.avmf.org/grants-and-scholarships/scholarships/durvet/",
   "allowed_path_hints": [
    "grants-and-scholarships/scholarships/durvet"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-avmf-org-29944f8f",
+  "programme_id": "scholarships-found-www-avmf-org-29944f8f",
+  "programme_name": "The Dr. Hidayah Martinez-Jaka NAVLE Testing Scholarship",
+  "organizer": "American Veterinary Medical Foundation",
+  "official_url": "https://www.avmf.org/grants-and-scholarships/scholarships/hidaya-navle-testing-scholarship/",
+  "allowed_path_hints": [
+   "grants-and-scholarships/scholarships/hidaya-navle-testing-scholarship"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1095,6 +1425,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-www-avmf-org-ed7c43a4",
+  "programme_id": "scholarships-found-www-avmf-org-ed7c43a4",
+  "programme_name": "Merck Animal Health/AVMF Veterinary Technician Student Scholarship",
+  "organizer": "American Veterinary Medical Foundation",
+  "official_url": "https://www.avmf.org/grants-and-scholarships/scholarships/merck-vet-tech/",
+  "allowed_path_hints": [
+   "grants-and-scholarships/scholarships/merck-vet-tech"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-www-cfnc-org-90780dd1",
   "programme_id": "scholarships-found-www-cfnc-org-90780dd1",
   "programme_name": "NC Need-Based Scholarship for Private College Students",
@@ -1117,6 +1462,21 @@
   "official_url": "https://www.cfwv.com/financial-aid/stand/",
   "allowed_path_hints": [
    "financial-aid/stand"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-chugachheritagefoundation-org-e180a30d",
+  "programme_id": "scholarships-found-www-chugachheritagefoundation-org-e180a30d",
+  "programme_name": "Chugach Heritage Foundation Scholarships",
+  "organizer": "Chugach Heritage Foundation",
+  "official_url": "https://www.chugachheritagefoundation.org/scholarships/",
+  "allowed_path_hints": [
+   "scholarships"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1245,6 +1605,66 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-www-hesaa-org-0cfb34d2",
+  "programme_id": "scholarships-found-www-hesaa-org-0cfb34d2",
+  "programme_name": "New Jersey Tuition Aid Grant",
+  "organizer": "New Jersey Higher Education Student Assistance Authority",
+  "official_url": "https://www.hesaa.org/Pages/TAG.aspx",
+  "allowed_path_hints": [
+   "Pages/TAG.aspx"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-hesaa-org-6a4eed90",
+  "programme_id": "scholarships-found-www-hesaa-org-6a4eed90",
+  "programme_name": "NJBEST Scholarship",
+  "organizer": "New Jersey Higher Education Student Assistance Authority",
+  "official_url": "https://www.hesaa.org/Pages/njbestscholarship.aspx",
+  "allowed_path_hints": [
+   "Pages/njbestscholarship.aspx"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-hesaa-org-cf8c58b9",
+  "programme_id": "scholarships-found-www-hesaa-org-cf8c58b9",
+  "programme_name": "Garden State Guarantee",
+  "organizer": "New Jersey Higher Education Student Assistance Authority",
+  "official_url": "https://www.hesaa.org/Pages/gsg.aspx",
+  "allowed_path_hints": [
+   "Pages/gsg.aspx"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-hesaa-org-fea72803",
+  "programme_id": "scholarships-found-www-hesaa-org-fea72803",
+  "programme_name": "New Jersey Community College Opportunity Grant",
+  "organizer": "New Jersey Higher Education Student Assistance Authority",
+  "official_url": "https://www.hesaa.org/Pages/CCOG.aspx",
+  "allowed_path_hints": [
+   "Pages/CCOG.aspx"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-www-highered-texas-gov-77d68e95",
   "programme_id": "scholarships-found-www-highered-texas-gov-77d68e95",
   "programme_name": "TX Leadership Scholars Program",
@@ -1305,6 +1725,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-www-informs-org-663e8daf",
+  "programme_id": "scholarships-found-www-informs-org-663e8daf",
+  "programme_name": "Seth Bonder Scholarship for Applied Operations Research in Health Services",
+  "organizer": "INFORMS",
+  "official_url": "https://www.informs.org/Recognizing-Excellence/Community-Prizes/Health-Applications-Society/Seth-Bonder-Scholarship-for-Applied-Operations-Research-in-Health-Services",
+  "allowed_path_hints": [
+   "Recognizing-Excellence/Community-Prizes/Health-Applications-Society/Seth-Bonder-Scholarship-for-Applied-Operations-Research-in-Health-Services"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-www-informs-org-a9d73e79",
   "programme_id": "scholarships-found-www-informs-org-a9d73e79",
   "programme_name": "Seth Bonder Scholarship for Applied Operations Research in Military and Security Applications",
@@ -1345,6 +1780,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-legion-org-13bcd669",
+  "programme_id": "scholarships-found-www-legion-org-13bcd669",
+  "programme_name": "The American Legion Baseball Scholarship",
+  "organizer": "The American Legion",
+  "official_url": "https://www.legion.org/get-involved/youth-programs/scholarships/the-american-legion-baseball-scholarship",
+  "allowed_path_hints": [
+   "get-involved/youth-programs/scholarships/the-american-legion-baseball-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-legion-org-1506b9f4",
+  "programme_id": "scholarships-found-www-legion-org-1506b9f4",
+  "programme_name": "Samsung American Legion Scholarship",
+  "organizer": "The American Legion",
+  "official_url": "https://www.legion.org/get-involved/youth-programs/scholarships/samsung-american-legion-scholarship",
+  "allowed_path_hints": [
+   "get-involved/youth-programs/scholarships/samsung-american-legion-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1395,6 +1860,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-www-lilapoonawallafoundation-com-9eaab5ae",
+  "programme_id": "scholarships-found-www-lilapoonawallafoundation-com-9eaab5ae",
+  "programme_name": "Lila Poonawalla Foundation Scholarship",
+  "organizer": "Lila Poonawalla Foundation",
+  "official_url": "https://www.lilapoonawallafoundation.com/scholarship/",
+  "allowed_path_hints": [
+   "scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-www-mainecf-org-7955cd37",
   "programme_id": "scholarships-found-www-mainecf-org-7955cd37",
   "programme_name": "Guy P. Gannett Scholarship Fund",
@@ -1440,6 +1920,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-www-nacme-org-574b5074",
+  "programme_id": "scholarships-found-www-nacme-org-574b5074",
+  "programme_name": "NACME Bridge Scholarship",
+  "organizer": "National Action Council for Minorities in Engineering",
+  "official_url": "https://www.nacme.org/bridge-scholar",
+  "allowed_path_hints": [
+   "bridge-scholar"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-www-neha-org-423fa1b5",
   "programme_id": "scholarships-found-www-neha-org-423fa1b5",
   "programme_name": "NEHA Scholarships",
@@ -1447,6 +1942,36 @@
   "official_url": "https://www.neha.org/scholarships",
   "allowed_path_hints": [
    "scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-nhcf-org-8a85699c",
+  "programme_id": "scholarships-found-www-nhcf-org-8a85699c",
+  "programme_name": "New Hampshire Charitable Foundation Scholarships",
+  "organizer": "New Hampshire Charitable Foundation",
+  "official_url": "https://www.nhcf.org/how-can-we-help-you/apply-for-a-scholarship/",
+  "allowed_path_hints": [
+   "how-can-we-help-you/apply-for-a-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-niaf-org-e3abbac9",
+  "programme_id": "scholarships-found-www-niaf-org-e3abbac9",
+  "programme_name": "NIAF Scholarship Program",
+  "organizer": "National Italian American Foundation",
+  "official_url": "https://www.niaf.org/programs/scholarships/",
+  "allowed_path_hints": [
+   "programs/scholarships"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1545,6 +2070,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-www-ptk-org-dbb7de04",
+  "programme_id": "scholarships-found-www-ptk-org-dbb7de04",
+  "programme_name": "New Century Transfer Pathway Scholarship",
+  "organizer": "Phi Theta Kappa",
+  "official_url": "https://www.ptk.org/scholarships/new-century-transfer-pathway-scholarship/",
+  "allowed_path_hints": [
+   "scholarships/new-century-transfer-pathway-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-ptk-org-e13ffc7b",
+  "programme_id": "scholarships-found-www-ptk-org-e13ffc7b",
+  "programme_name": "Guistwhite Scholarship",
+  "organizer": "Phi Theta Kappa",
+  "official_url": "https://www.ptk.org/scholarships/guistwhite-scholarship/",
+  "allowed_path_hints": [
+   "scholarships/guistwhite-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-ptk-org-ffee11ae",
+  "programme_id": "scholarships-found-www-ptk-org-ffee11ae",
+  "programme_name": "Hites Transfer Scholarship",
+  "organizer": "Phi Theta Kappa",
+  "official_url": "https://www.ptk.org/scholarships/hites-transfer-scholarship/",
+  "allowed_path_hints": [
+   "scholarships/hites-transfer-scholarship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-www-rotary-yoneyama-or-jp-36a43133",
   "programme_id": "scholarships-found-www-rotary-yoneyama-or-jp-36a43133",
   "programme_name": "Rotary Yoneyama Memorial Scholarship (Overseas candidates)",
@@ -1600,6 +2170,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-vsac-org-06f660d8",
+  "programme_id": "scholarships-found-www-vsac-org-06f660d8",
+  "programme_name": "VSAC-Assisted Scholarships",
+  "organizer": "Vermont Student Assistance Corporation",
+  "official_url": "https://www.vsac.org/pay/student-aid-options/scholarships/vsac-assisted-scholarships",
+  "allowed_path_hints": [
+   "pay/student-aid-options/scholarships/vsac-assisted-scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

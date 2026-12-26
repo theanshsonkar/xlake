@@ -30,6 +30,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-entsoc-org-1d6a4099",
+  "programme_id": "fellowships-found-entsoc-org-1d6a4099",
+  "programme_name": "ESA Science Policy Fellows",
+  "organizer": "Entomological Society of America",
+  "official_url": "https://entsoc.org/advocacy/science-policy/fellows",
+  "allowed_path_hints": [
+   "advocacy/science-policy/fellows"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-gcsaa-org-d5367575",
   "programme_id": "fellowships-found-gcsaa-org-d5367575",
   "programme_name": "Watson Fellowship Program",
@@ -120,6 +135,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-nmfonline-org-2839256c",
+  "programme_id": "fellowships-found-nmfonline-org-2839256c",
+  "programme_name": "NMF Doctors in Clinical Trials Research Program",
+  "organizer": "National Medical Fellowships",
+  "official_url": "https://nmfonline.org/scholarships-programs/clinical-trials-research/",
+  "allowed_path_hints": [
+   "scholarships-programs/clinical-trials-research"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_name": "MOFA Taiwan Fellowship",
@@ -165,6 +195,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-allwomeninmedia-org-4333a804",
+  "programme_id": "fellowships-found-www-allwomeninmedia-org-4333a804",
+  "programme_name": "AWM Foundation Student Fellowships",
+  "organizer": "Alliance for Women in Media Foundation",
+  "official_url": "https://www.allwomeninmedia.org/foundation/awm-foundation-student-fellowships/",
+  "allowed_path_hints": [
+   "foundation/awm-foundation-student-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-avmf-org-613860ab",
   "programme_id": "fellowships-found-www-avmf-org-613860ab",
   "programme_name": "VPRF/AVMF Veterinary Pharmacology Fellowship",
@@ -202,6 +247,21 @@
   "official_url": "https://www.iisc.ac.in/careers/post-doctoral-fellowship/",
   "allowed_path_hints": [
    "careers/post-doctoral-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-microsoft-com-3ec61734",
+  "programme_id": "fellowships-found-www-microsoft-com-3ec61734",
+  "programme_name": "MSR India PhD Award",
+  "organizer": "Microsoft Research India",
+  "official_url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-india-phd-award/",
+  "allowed_path_hints": [
+   "en-us/research/academic-program/microsoft-research-india-phd-award"
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
