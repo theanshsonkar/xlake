@@ -885,6 +885,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-mtts-org-in-31feba53",
+  "programme_id": "research-found-mtts-org-in-31feba53",
+  "programme_name": "Mathematics Training and Talent Search (MTTS) Programme",
+  "organizer": "MTTS Trust",
+  "official_url": "https://mtts.org.in/training-programmes/mtts/eligibility-for-participating",
+  "allowed_path_hints": [
+   "training-programmes/mtts/eligibility-for-participating"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-mtts-org-in-6b128ef4",
+  "programme_id": "research-found-mtts-org-in-6b128ef4",
+  "programme_name": "Initiation into Mathematics (InitMath)",
+  "organizer": "MTTS Trust",
+  "official_url": "https://mtts.org.in/training-programmes/initmath/participate",
+  "allowed_path_hints": [
+   "training-programmes/initmath/participate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-ngp-usc-edu-538a8711",
   "programme_id": "research-found-ngp-usc-edu-538a8711",
   "programme_name": "Neuroscience Graduate Program Undergraduate Summer Research Program",

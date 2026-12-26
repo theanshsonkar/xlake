@@ -135,6 +135,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-nd-jpf-go-jp-aca6359f",
+  "programme_id": "fellowships-found-nd-jpf-go-jp-aca6359f",
+  "programme_name": "Japan Foundation Japanese Studies Fellowship",
+  "organizer": "The Japan Foundation, New Delhi",
+  "official_url": "https://nd.jpf.go.jp/three-fields/japanese-studies-global-partnerships/the-japan-foundation-fellowship/",
+  "allowed_path_hints": [
+   "three-fields/japanese-studies-global-partnerships/the-japan-foundation-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-nticva-org-2329ca66",
+  "programme_id": "fellowships-found-nticva-org-2329ca66",
+  "programme_name": "NTICVA UK Visiting Fellowship",
+  "organizer": "Nehru Trust for the Indian Collections at the Victoria and Albert Museum (NTICVA)",
+  "official_url": "https://nticva.org/uk-visiting-fellowship/",
+  "allowed_path_hints": [
+   "uk-visiting-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_name": "MOFA Taiwan Fellowship",
@@ -295,6 +325,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-pranavainstitute-com-25843573",
+  "programme_id": "fellowships-found-www-pranavainstitute-com-25843573",
+  "programme_name": "TPI Fellowship 2027",
+  "organizer": "The Pranava Institute",
+  "official_url": "https://www.pranavainstitute.com/fellowships",
+  "allowed_path_hints": [
+   "fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-primeministerfellowshipscheme-in-9da23f40",
+  "programme_id": "fellowships-found-www-primeministerfellowshipscheme-in-9da23f40",
+  "programme_name": "Prime Minister’s Fellowship Scheme for Doctoral Research",
+  "organizer": "ANRF and Confederation of Indian Industry (CII)",
+  "official_url": "https://www.primeministerfellowshipscheme.in/about-the-scheme",
+  "allowed_path_hints": [
+   "about-the-scheme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

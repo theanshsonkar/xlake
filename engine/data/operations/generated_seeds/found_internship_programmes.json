@@ -268,5 +268,50 @@
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
+ },
+ {
+  "source_id": "internships-found-nfi-org-in-f3405231",
+  "programme_id": "internships-found-nfi-org-in-f3405231",
+  "programme_name": "Abhijit Sen Rural Internship (ASRI)",
+  "organizer": "National Foundation for India",
+  "official_url": "https://nfi.org.in/internship",
+  "allowed_path_hints": [
+   "internship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "internships-found-www-csds-in-fd0c5a23",
+  "programme_id": "internships-found-www-csds-in-fd0c5a23",
+  "programme_name": "CSDS Internships",
+  "organizer": "Centre for the Study of Developing Societies",
+  "official_url": "https://www.csds.in/internships",
+  "allowed_path_hints": [
+   "internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "internships-found-www-cseindia-org-b379e3a2",
+  "programme_id": "internships-found-www-cseindia-org-b379e3a2",
+  "programme_name": "Internship at CSE",
+  "organizer": "Centre for Science and Environment",
+  "official_url": "https://www.cseindia.org/internship-at-cse-1392",
+  "allowed_path_hints": [
+   "internship-at-cse-1392"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
  }
 ]

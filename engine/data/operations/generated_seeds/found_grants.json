@@ -1,5 +1,35 @@
 [
  {
+  "source_id": "grants-found-ichr-ac-in-2070a147",
+  "programme_id": "grants-found-ichr-ac-in-2070a147",
+  "programme_name": "ICHR Contingency (Study-cum-Travel) Grant",
+  "organizer": "Indian Council of Historical Research",
+  "official_url": "https://ichr.ac.in/contingency-study.php",
+  "allowed_path_hints": [
+   "contingency-study.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-ichr-ac-in-9f4fe211",
+  "programme_id": "grants-found-ichr-ac-in-9f4fe211",
+  "programme_name": "ICHR Foreign Travel Grant",
+  "organizer": "Indian Council of Historical Research",
+  "official_url": "https://ichr.ac.in/foreign-travel-fellowship.php",
+  "allowed_path_hints": [
+   "foreign-travel-fellowship.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-inlaksfoundation-org-6eac593c",
   "programme_id": "grants-found-inlaksfoundation-org-6eac593c",
   "programme_name": "AAA Inlaks Art Grant",
@@ -25,6 +55,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-nticva-org-03d78276",
+  "programme_id": "grants-found-nticva-org-03d78276",
+  "programme_name": "NTICVA Small Study and Research Grant (India)",
+  "organizer": "Nehru Trust for the Indian Collections at the Victoria and Albert Museum (NTICVA)",
+  "official_url": "https://nticva.org/small-study-and-research-grant-india/",
+  "allowed_path_hints": [
+   "small-study-and-research-grant-india"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-nticva-org-5f4a99b8",
+  "programme_id": "grants-found-nticva-org-5f4a99b8",
+  "programme_name": "NTICVA UK Travel Award",
+  "organizer": "Nehru Trust for the Indian Collections at the Victoria and Albert Museum (NTICVA)",
+  "official_url": "https://nticva.org/uk-travel-awards/",
+  "allowed_path_hints": [
+   "uk-travel-awards"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -130,6 +190,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-charleswallaceindiatrust-com-49c779c0",
+  "programme_id": "grants-found-www-charleswallaceindiatrust-com-49c779c0",
+  "programme_name": "CWIT Research Grants",
+  "organizer": "Charles Wallace India Trust",
+  "official_url": "https://www.charleswallaceindiatrust.com/research",
+  "allowed_path_hints": [
+   "research"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -250,6 +325,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-thehabitatstrust-org-a5815a33",
+  "programme_id": "grants-found-www-thehabitatstrust-org-a5815a33",
+  "programme_name": "The Habitats Trust Action Grant for Individuals (Service Project)",
+  "organizer": "The Habitats Trust",
+  "official_url": "https://www.thehabitatstrust.org/grants/action-grant",
+  "allowed_path_hints": [
+   "grants/action-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

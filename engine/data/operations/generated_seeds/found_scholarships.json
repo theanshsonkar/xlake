@@ -900,6 +900,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "scholarships-found-scholarship-jih-org-in-bcecfe53",
+  "programme_id": "scholarships-found-scholarship-jih-org-in-bcecfe53",
+  "programme_name": "JIH Scholarship Program",
+  "organizer": "Jamaat-e-Islami Hind (JIH)",
+  "official_url": "https://scholarship.jih.org.in/",
+  "allowed_path_hints": [
+   "/"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "scholarships-found-scholarships-theietevents-com-a6a7bd2a",
   "programme_id": "scholarships-found-scholarships-theietevents-com-a6a7bd2a",
   "programme_name": "IET India Scholarship Award",
@@ -1465,6 +1480,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-charleswallaceindiatrust-com-02590c08",
+  "programme_id": "scholarships-found-www-charleswallaceindiatrust-com-02590c08",
+  "programme_name": "CWIT Scholarship Grants (Arts and Heritage Conservation)",
+  "organizer": "Charles Wallace India Trust",
+  "official_url": "https://www.charleswallaceindiatrust.com/scholarships",
+  "allowed_path_hints": [
+   "scholarships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2170,6 +2200,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "scholarships-found-www-vahanischolarship-com-21191418",
+  "programme_id": "scholarships-found-www-vahanischolarship-com-21191418",
+  "programme_name": "Vahani Scholarship",
+  "organizer": "Vahani Scholarship Trust",
+  "official_url": "https://www.vahanischolarship.com/admission",
+  "allowed_path_hints": [
+   "admission"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IN",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
