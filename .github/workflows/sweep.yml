@@ -93,10 +93,10 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     # 'other' reads the employers' Phenom/Eightfold career sites completely (up to 150 search pages a country each)
-    timeout-minutes: ${{ (matrix.platform == 'workable' || matrix.platform == 'workday' || matrix.platform == 'other') && 60 || ((matrix.platform == 'careersite' || matrix.platform == 'greenhouse' || matrix.platform == 'ashby') && 45 || 30) }}
+    timeout-minutes: ${{ matrix.platform == 'other' && 80 || (matrix.platform == 'workable' || matrix.platform == 'workday') && 60 || ((matrix.platform == 'careersite' || matrix.platform == 'greenhouse' || matrix.platform == 'ashby') && 45 || 30) }}
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 6
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     concurrency:
       group: xlake-jobs-${{ matrix.platform }}
@@ -166,7 +166,9 @@ jobs:
       - name: Sweep this platform's registry boards
         env:
           # careersite: one worker per site, each site read for at most LAKE_SITE_SECONDS (15 min).
-          LAKE_WORKERS: ${{ matrix.platform == 'careersite' && '16' || '8' }}
+          # other: about 450 employers, nearly all on hosts of their own, so more are read side by side;
+          # each host is still asked one request at a time, at least a second apart.
+          LAKE_WORKERS: ${{ (matrix.platform == 'careersite' || matrix.platform == 'other') && '16' || '8' }}
           # Employers' own careers sites (these two legs): at least a second between requests.
           LAKE_HOST_DELAY: ${{ (matrix.platform == 'other' || matrix.platform == 'careersite') && '1.0' || '0.3' }}
           LAKE_LIMIT: ${{ github.event.inputs.limit || '0' }}
@@ -184,10 +186,10 @@ jobs:
           # Job: ~1 min setup + 30 budget + <=5 grace (a board in flight) + finalize/S3
           # ~1 min < 60. The D1/Turso sync runs in the sync job (its own 30 min cap).
           LAKE_MAX_BOARDS: ${{ matrix.platform == 'workable' && '400' || '0' }}
-          LAKE_SWEEP_BUDGET_MIN: ${{ (matrix.platform == 'workday' || matrix.platform == 'other') && '30' || '0' }}
-          # Detail pages (Oracle, SuccessFactors, Phenom) of the "other" leg: at most 12 minutes a run in all.
+          LAKE_SWEEP_BUDGET_MIN: ${{ matrix.platform == 'other' && '45' || (matrix.platform == 'workday' && '30' || '0') }}
+          # Detail pages (Oracle, SuccessFactors, Phenom) of the "other" leg: at most 20 minutes a run in all.
           # Without it about 80 Oracle boards x 15 pages x 2 s took the leg over its timeout (2026-12-22).
-          LAKE_DETAIL_BUDGET_MIN: ${{ matrix.platform == 'other' && '12' || '0' }}
+          LAKE_DETAIL_BUDGET_MIN: ${{ matrix.platform == 'other' && '20' || '0' }}
           # Phenom career sites (other leg) are read once per country, in this order; each
           # country is its own read scope (engine core/read_scope.py), so a country that
           # was not read completely never closes its jobs.
@@ -296,7 +298,7 @@ jobs:
     needs: [plan, sweep]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       max-parallel: 1
