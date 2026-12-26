@@ -1202,6 +1202,26 @@
   "retry_after": "2027-01-09",
   "method": 2
  },
+ "grants-found-kscste-kerala-gov-in-dc2fa1d2": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "fail_count": 1
+ },
+ "grants-found-kscste-kerala-gov-in-ed7bfce0": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "fail_count": 1
+ },
+ "grants-found-ladytatatrust-tatatrusts-org-6b48f108": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "grants-found-nticva-org-03d78276": {
   "outcome": "not_found",
   "checked_on": "2026-12-26",
@@ -1209,6 +1229,12 @@
   "method": 2
  },
  "grants-found-nticva-org-5f4a99b8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "grants-found-schemes-dhr-gov-in-e03c1af3": {
   "outcome": "not_found",
   "checked_on": "2026-12-26",
   "retry_after": "2027-01-09",
