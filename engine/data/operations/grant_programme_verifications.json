@@ -701,5 +701,63 @@
         "url": "https://kcp-conduit.org/apply/kcp/"
       }
     }
+  },
+  {
+    "programme_id": "grants-found-inlaksfoundation-org-6eac593c",
+    "programme_name": "AAA Inlaks Art Grant",
+    "organizer": "Inlaks Shivdasani Foundation",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "eligibility": "Indian citizens residing in India, born between 1 January 1991 and 1 January 2001",
+    "official_url": "https://inlaksfoundation.org/opportunities/grants/aaa-inlaks-art-grant/",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications Closed",
+        "url": "https://inlaksfoundation.org/opportunities/grants/aaa-inlaks-art-grant/"
+      },
+      "eligibility": {
+        "quote": "The applicant must be an Indian citizen residing in India.",
+        "url": "https://inlaksfoundation.org/opportunities/grants/aaa-inlaks-art-grant/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-inlaksfoundation-org-f3b904d5",
+    "programme_name": "Inlaks Attakalari Dance Studentship",
+    "organizer": "Inlaks Shivdasani Foundation",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "official_url": "https://inlaksfoundation.org/opportunities/grants/inlaks-attakalari-dance-studentship/",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications Closed",
+        "url": "https://inlaksfoundation.org/opportunities/grants/inlaks-attakalari-dance-studentship/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-www-optica-org-939f69b5",
+    "programme_name": "Hilbert Memorial Student Travel Grant",
+    "organizer": "Optica Foundation",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "deadline": "2026-05-26",
+    "funding": "USD 1,000 travel grant (three awarded each year)",
+    "official_url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/",
+    "official_evidence": {
+      "deadline": {
+        "quote": "Paper Submission Deadline: 26 May 2026",
+        "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+      },
+      "funding": {
+        "quote": "Three grants of USD 1,000 can be awarded annually",
+        "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+      }
+    }
   }
 ]

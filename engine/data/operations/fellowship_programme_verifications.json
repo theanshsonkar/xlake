@@ -1366,5 +1366,71 @@
     "mode": "in-person",
     "application_url": "https://my.americorps.gov/",
     "verification_note": "No national deadline: host organisations post VISTA positions on MyAmeriCorps and applicants apply to individual openings (webinars listed for Nov-Dec 2026). Rolling is our reading of that process; the page does not use the word."
+  },
+  {
+    "programme_id": "fellowships-found-entsoc-org-1d6a4099",
+    "programme_name": "ESA Science Policy Fellows",
+    "organizer": "Entomological Society of America",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "upcoming",
+    "deadline": null,
+    "opening_date": null,
+    "official_url": "https://entsoc.org/advocacy/science-policy/fellows",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications will open in April for the next cohort of Fellows.",
+        "url": "https://entsoc.org/advocacy/science-policy/fellows"
+      }
+    }
+  },
+  {
+    "programme_id": "fellowships-found-nmfonline-org-2839256c",
+    "programme_name": "NMF Doctors in Clinical Trials Research Program",
+    "organizer": "National Medical Fellowships",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "eligibility": "Physicians or pharmacists (M.D., D.O. or Pharm.D.) with an active U.S. licence who are U.S. citizens or lawful permanent residents",
+    "official_url": "https://nmfonline.org/scholarships-programs/clinical-trials-research/",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Hold the degree of M.D., M.D./Ph. D., D.O., D.O./Ph. D., or Pharm.D.",
+        "url": "https://nmfonline.org/scholarships-programs/clinical-trials-research/"
+      }
+    }
+  },
+  {
+    "programme_id": "fellowships-found-www-allwomeninmedia-org-4333a804",
+    "programme_name": "AWM Foundation Student Fellowships",
+    "organizer": "Alliance for Women in Media Foundation",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "official_url": "https://www.allwomeninmedia.org/foundation/awm-foundation-student-fellowships/",
+    "official_evidence": {
+      "status": {
+        "quote": "The deadline to apply for the 2026 AWM Foundation Student Fellowship program has passed.",
+        "url": "https://www.allwomeninmedia.org/foundation/awm-foundation-student-fellowships/"
+      }
+    }
+  },
+  {
+    "programme_id": "fellowships-found-www-microsoft-com-3ec61734",
+    "programme_name": "MSR India PhD Award",
+    "organizer": "Microsoft Research India",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "official_url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-india-phd-award/",
+    "official_evidence": {
+      "status": {
+        "quote": "Nominations currently closed",
+        "url": "https://www.microsoft.com/en-us/research/academic-program/microsoft-research-india-phd-award/"
+      }
+    }
   }
 ]
