@@ -2336,5 +2336,341 @@
   "company": "loenbro",
   "count": 403,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "ashby",
+  "token": "allarahealth",
+  "company": "allarahealth",
+  "count": 416,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "ashby",
+  "token": "inbeat-agency",
+  "company": "inbeat-agency",
+  "count": 14,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "eightfold",
+  "token": "fortive|fortive.com",
+  "company": "fortive|fortive.com",
+  "count": 309,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "mercadolibre|mercadolibre.com",
+  "company": "mercadolibre|mercadolibre.com",
+  "count": 654,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "lamresearch|lamresearch.com",
+  "company": "lamresearch|lamresearch.com",
+  "count": 1390,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "stmicroelectronics|stmicroelectronics.com",
+  "company": "stmicroelectronics|stmicroelectronics.com",
+  "count": 629,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "libertymutual|libertymutual.com",
+  "company": "libertymutual|libertymutual.com",
+  "count": 212,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "coca-colafemsa|coca-colafemsa.com",
+  "company": "coca-colafemsa|coca-colafemsa.com",
+  "count": 853,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "telekom-growthhub|telekom-growthhub.com",
+  "company": "telekom-growthhub|telekom-growthhub.com",
+  "count": 370,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "ericsson|ericsson.com",
+  "company": "ericsson|ericsson.com",
+  "count": 437,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "ford|ford.com",
+  "company": "ford|ford.com",
+  "count": 507,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "kdrp|kdrp.com",
+  "company": "kdrp|kdrp.com",
+  "count": 727,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "bostonscientific|bostonscientific.com",
+  "company": "bostonscientific|bostonscientific.com",
+  "count": 528,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "eaton|eaton.com",
+  "company": "eaton|eaton.com",
+  "count": 2234,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "costar|costar.com",
+  "company": "costar|costar.com",
+  "count": 421,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "astrazeneca|astrazeneca.com",
+  "company": "astrazeneca|astrazeneca.com",
+  "count": 801,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "faurecia|faurecia.com",
+  "company": "faurecia|faurecia.com",
+  "count": 271,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "ukg|ukg.com",
+  "company": "ukg|ukg.com",
+  "count": 221,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "vodafone|vodafone.com",
+  "company": "vodafone|vodafone.com",
+  "count": 1110,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "eightfold",
+  "token": "johndeere|johndeere.com",
+  "company": "johndeere|johndeere.com",
+  "count": 292,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "tegnainc",
+  "company": "tegnainc",
+  "count": 263,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "coupang",
+  "company": "coupang",
+  "count": 667,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "coupanginternal",
+  "company": "coupanginternal",
+  "count": 425,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "coreweave",
+  "company": "coreweave",
+  "count": 332,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "toast",
+  "company": "toast",
+  "count": 307,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "curaleaf",
+  "company": "curaleaf",
+  "count": 215,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "speechify",
+  "company": "speechify",
+  "count": 246,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "tripactions",
+  "company": "tripactions",
+  "count": 232,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "okx",
+  "company": "okx",
+  "count": 423,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "elastic",
+  "company": "elastic",
+  "count": 316,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "greenthumbindustries",
+  "company": "greenthumbindustries",
+  "count": 226,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "nebius",
+  "company": "nebius",
+  "count": 316,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "hcbt.fa.em2.oraclecloud.com|CX",
+  "company": "hcbt.fa.em2.oraclecloud.com|CX",
+  "count": 10000,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com|StaplesInc",
+  "company": "fa-exhh-saasfaprod1.fa.ocs.oraclecloud.com|StaplesInc",
+  "count": 1014,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "ekaw.fa.us2.oraclecloud.com|CX",
+  "company": "ekaw.fa.us2.oraclecloud.com|CX",
+  "count": 1197,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "egug.fa.us2.oraclecloud.com|CX",
+  "company": "egug.fa.us2.oraclecloud.com|CX",
+  "count": 304,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "eppr.fa.us2.oraclecloud.com|CX_2",
+  "company": "eppr.fa.us2.oraclecloud.com|CX_2",
+  "count": 1279,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "eofe.fa.us2.oraclecloud.com|BNY",
+  "company": "eofe.fa.us2.oraclecloud.com|BNY",
+  "count": 1092,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "count": 202,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "epyz.fa.us2.oraclecloud.com|CX_1",
+  "company": "epyz.fa.us2.oraclecloud.com|CX_1",
+  "count": 486,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "wd1.myworkdaysite.com|upenn|careers-at-penn",
+  "company": "wd1.myworkdaysite.com|upenn|careers-at-penn",
+  "count": 492,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "accendra.wd504.myworkdayjobs.com|accendra|AccendraCareers",
+  "company": "accendra.wd504.myworkdayjobs.com|accendra|AccendraCareers",
+  "count": 250,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "wd1.myworkdaysite.com|imeg|Imeg_Careers",
+  "company": "wd1.myworkdaysite.com|imeg|Imeg_Careers",
+  "count": 245,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "wd1.myworkdaysite.com|wf|WellsFargoJobs",
+  "company": "wd1.myworkdaysite.com|wf|WellsFargoJobs",
+  "count": 1335,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "eplane.zohorecruit.in",
+  "company": "eplane.zohorecruit.in",
+  "count": 90,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "nucleussoftware.zohorecruit.in",
+  "company": "nucleussoftware.zohorecruit.in",
+  "count": 20,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "sorensenstaffing",
+  "company": "sorensenstaffing",
+  "count": 9,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "zohorecruit",
+  "token": "be-consultancy-group",
+  "company": "be-consultancy-group",
+  "count": 40,
+  "reason": "agency_pattern"
  }
 ]
