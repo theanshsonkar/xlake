@@ -150,6 +150,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-newporthistory-org-543fcfd0",
+  "programme_id": "fellowships-found-newporthistory-org-543fcfd0",
+  "programme_name": "Buchanan Burnham Summer Scholars in Public History",
+  "organizer": "Newport Historical Society",
+  "official_url": "https://newporthistory.org/resource-center/academic-opportunities/fellowship-program/",
+  "allowed_path_hints": [
+   "resource-center/academic-opportunities/fellowship-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-nticva-org-2329ca66",
   "programme_id": "fellowships-found-nticva-org-2329ca66",
   "programme_name": "NTICVA UK Visiting Fellowship",
@@ -285,6 +300,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-governor-virginia-gov-0a6f8f9b",
+  "programme_id": "fellowships-found-www-governor-virginia-gov-0a6f8f9b",
+  "programme_name": "Virginia Governor's Fellows Program",
+  "organizer": "Office of the Governor of Virginia",
+  "official_url": "https://www.governor.virginia.gov/fellows/",
+  "allowed_path_hints": [
+   "fellows"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-highered-texas-gov-8964c172",
   "programme_id": "fellowships-found-www-highered-texas-gov-8964c172",
   "programme_name": "TX Leadership Research Scholars Program",
@@ -325,6 +355,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-in-gov-0186949e",
+  "programme_id": "fellowships-found-www-in-gov-0186949e",
+  "programme_name": "Indiana Governor's Fellowship Program",
+  "organizer": "Office of the Governor of Indiana",
+  "official_url": "https://www.in.gov/gov/governors-office/governors-fellowship-program/",
+  "allowed_path_hints": [
+   "gov/governors-office/governors-fellowship-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -390,6 +435,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-nyc-gov-0d905179",
+  "programme_id": "fellowships-found-www-nyc-gov-0d905179",
+  "programme_name": "SBS Excelerator Fellowship",
+  "organizer": "NYC Department of Small Business Services",
+  "official_url": "https://www.nyc.gov/site/sbs/about/excelerator.page",
+  "allowed_path_hints": [
+   "site/sbs/about/excelerator.page"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-nyc-gov-4feb32cc",
+  "programme_id": "fellowships-found-www-nyc-gov-4feb32cc",
+  "programme_name": "John D. Solomon Fellowship for Public Service",
+  "organizer": "NYC Emergency Management",
+  "official_url": "https://www.nyc.gov/site/em/about/john-d-solomon-fellowship-public-service.page",
+  "allowed_path_hints": [
+   "site/em/about/john-d-solomon-fellowship-public-service.page"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-paragonfellowship-org-c52a8ba9",
   "programme_id": "fellowships-found-www-paragonfellowship-org-c52a8ba9",
   "programme_name": "Paragon Policy Fellowship",
@@ -442,6 +517,21 @@
   "official_url": "https://www.thecollegefix.com/apply-now-summer-2027-college-fix-journalism-fellowships/",
   "allowed_path_hints": [
    "apply-now-summer-2027-college-fix-journalism-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-uis-edu-6b06ddf3",
+  "programme_id": "fellowships-found-www-uis-edu-6b06ddf3",
+  "programme_name": "Illinois Legislative Staff Internship Program",
+  "organizer": "University of Illinois Springfield",
+  "official_url": "https://www.uis.edu/gradinterns/illinois-legislative-staff-internship",
+  "allowed_path_hints": [
+   "gradinterns/illinois-legislative-staff-internship"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

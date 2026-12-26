@@ -120,6 +120,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-cancer-wisc-edu-771b3367",
+  "programme_id": "research-found-cancer-wisc-edu-771b3367",
+  "programme_name": "Science Careers in Oncology REsearch (SCORE)",
+  "organizer": "UW Carbone Cancer Center",
+  "official_url": "https://cancer.wisc.edu/education/score/",
+  "allowed_path_hints": [
+   "education/score"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-cancerbiologyprogram-med-wayne-edu-dc27e1cf",
   "programme_id": "research-found-cancerbiologyprogram-med-wayne-edu-dc27e1cf",
   "programme_name": "NextGen Oncology Scholars Program",
@@ -172,6 +187,21 @@
   "official_url": "https://case.edu/cancer/training-education/yes",
   "allowed_path_hints": [
    "cancer/training-education/yes"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-case-edu-a668e481",
+  "programme_id": "research-found-case-edu-a668e481",
+  "programme_name": "Research Institute for Children's Health Summer Undergraduate Research Program",
+  "organizer": "Case Western Reserve University School of Medicine",
+  "official_url": "https://case.edu/medicine/childrenshealth/student-programs",
+  "allowed_path_hints": [
+   "medicine/childrenshealth/student-programs"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -505,6 +535,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-hi-umn-edu-43fe33ff",
+  "programme_id": "research-found-hi-umn-edu-43fe33ff",
+  "programme_name": "High School Summer Research Scholars Program",
+  "organizer": "The Hormel Institute, University of Minnesota",
+  "official_url": "https://hi.umn.edu/summer-scholar",
+  "allowed_path_hints": [
+   "summer-scholar"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1365,6 +1410,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-umc-edu-1536a015",
+  "programme_id": "research-found-umc-edu-1536a015",
+  "programme_name": "UMMC Summer Undergraduate Research Experience (SURE)",
+  "organizer": "University of Mississippi Medical Center",
+  "official_url": "https://umc.edu/graduateschool/SURE/SURE_Overview.html",
+  "allowed_path_hints": [
+   "graduateschool/SURE/SURE_Overview.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-unclineberger-org-033d7258",
   "programme_id": "research-found-unclineberger-org-033d7258",
   "programme_name": "Cancer Undergraduate Research Education Program (CUREP)",
@@ -1402,6 +1462,36 @@
   "official_url": "https://uofuhealth.utah.edu/haumana-o-pasifika-program",
   "allowed_path_hints": [
    "haumana-o-pasifika-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-uscnorriscancer-usc-edu-afdf2f4a",
+  "programme_id": "research-found-uscnorriscancer-usc-edu-afdf2f4a",
+  "programme_name": "USC Norris ACS Cancer Research Summer Internship",
+  "organizer": "USC Norris Comprehensive Cancer Center",
+  "official_url": "https://uscnorriscancer.usc.edu/acs-undergrad/",
+  "allowed_path_hints": [
+   "acs-undergrad"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-usna-usda-gov-3de2f2db",
+  "programme_id": "research-found-usna-usda-gov-3de2f2db",
+  "programme_name": "Floral and Nursery Plants Research Unit Internships at the US National Arboretum",
+  "organizer": "U.S. National Arboretum",
+  "official_url": "https://usna.usda.gov/about/jobs-and-internships/research-internships/",
+  "allowed_path_hints": [
+   "about/jobs-and-internships/research-internships"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1770,6 +1860,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-www-janelia-org-c8966d9c",
+  "programme_id": "research-found-www-janelia-org-c8966d9c",
+  "programme_name": "Janelia-Loudoun County High School Summer Internship",
+  "organizer": "HHMI Janelia Research Campus",
+  "official_url": "https://www.janelia.org/you-janelia/students-and-postdocs-0",
+  "allowed_path_hints": [
+   "you-janelia/students-and-postdocs-0"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-www-jax-org-881a4f7d",
   "programme_id": "research-found-www-jax-org-881a4f7d",
   "programme_name": "JAX Summer Student Program",
@@ -1995,6 +2100,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-www-mskcc-org-aac5e57d",
+  "programme_id": "research-found-www-mskcc-org-aac5e57d",
+  "programme_name": "Quantitative Sciences Undergraduate Research Experience (QSURE)",
+  "organizer": "Memorial Sloan Kettering Cancer Center",
+  "official_url": "https://www.mskcc.org/departments/epidemiology-biostatistics/educational-opportunities/quantitative-sciences-summer-undergraduate-research-experience-qsure",
+  "allowed_path_hints": [
+   "departments/epidemiology-biostatistics/educational-opportunities/quantitative-sciences-summer-undergraduate-research-experience-qsure"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-www-ohsu-edu-9946d4ae",
   "programme_id": "research-found-www-ohsu-edu-9946d4ae",
   "programme_name": "School of Dentistry Student Research Program",
@@ -2130,6 +2250,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-www-salk-edu-5acb8595",
+  "programme_id": "research-found-www-salk-edu-5acb8595",
+  "programme_name": "Heithoff-Brody High School Summer Scholars Program",
+  "organizer": "Salk Institute for Biological Studies",
+  "official_url": "https://www.salk.edu/about/education-outreach/programs/high-school-scholars/",
+  "allowed_path_hints": [
+   "about/education-outreach/programs/high-school-scholars"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-www-seattlechildrens-org-acd6637b",
   "programme_id": "research-found-www-seattlechildrens-org-acd6637b",
   "programme_name": "SPARQ Program",
@@ -2257,6 +2392,21 @@
   "official_url": "https://www.unmc.edu/cancercenter/education/surp.html",
   "allowed_path_hints": [
    "cancercenter/education/surp.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-urmc-rochester-edu-b2b62453",
+  "programme_id": "research-found-www-urmc-rochester-edu-b2b62453",
+  "programme_name": "MSTP Summer Scholars Program",
+  "organizer": "University of Rochester Medical Center Medical Scientist Training Program",
+  "official_url": "https://www.urmc.rochester.edu/education/md-phd/summer-scholars",
+  "allowed_path_hints": [
+   "education/md-phd/summer-scholars"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

@@ -4268,5 +4268,1205 @@
     "seed_origin": "research_found",
     "source_kind": "official",
     "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-comptroller-nyc-gov-7b29a5f6",
+    "programme_id": "internship-found-comptroller-nyc-gov-7b29a5f6",
+    "programme_name": "New York City Comptroller Summer Internship Program",
+    "organizer": "Office of the New York City Comptroller",
+    "official_url": "https://comptroller.nyc.gov/jobs/summer-internship-program/",
+    "allowed_path_hints": [
+      "jobs/summer-internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-comptroller-texas-gov-04eda274",
+    "programme_id": "internship-found-comptroller-texas-gov-04eda274",
+    "programme_name": "Texas Comptroller Internship Program",
+    "organizer": "Texas Comptroller of Public Accounts",
+    "official_url": "https://comptroller.texas.gov/about/careers/internship.php",
+    "allowed_path_hints": [
+      "about/careers/internship.php"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-delcopa-gov-4fe31b19",
+    "programme_id": "internship-found-delcopa-gov-4fe31b19",
+    "programme_name": "Delaware County Summer Internship Program",
+    "organizer": "County of Delaware, Pennsylvania",
+    "official_url": "https://delcopa.gov/employment/internprogram",
+    "allowed_path_hints": [
+      "employment/internprogram"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-denverzoo-org-ed9268d9",
+    "programme_id": "internship-found-denverzoo-org-ed9268d9",
+    "programme_name": "Animal Care Internship Program",
+    "organizer": "Denver Zoo Conservation Alliance",
+    "official_url": "https://denverzoo.org/internships/",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-dnrec-delaware-gov-df77a6ac",
+    "programme_id": "internship-found-dnrec-delaware-gov-df77a6ac",
+    "programme_name": "DNREC Internship Program",
+    "organizer": "Delaware Department of Natural Resources and Environmental Control",
+    "official_url": "https://dnrec.delaware.gov/internships/",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-doh-wa-gov-bc2298a0",
+    "programme_id": "internship-found-doh-wa-gov-bc2298a0",
+    "programme_name": "Washington State DOH Workforce Pathways Paid Summer Internship",
+    "organizer": "Washington State Department of Health",
+    "official_url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships",
+    "allowed_path_hints": [
+      "about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-extension-umd-edu-64ad2db1",
+    "programme_id": "internship-found-extension-umd-edu-64ad2db1",
+    "programme_name": "University of Maryland Extension Summer Internship",
+    "organizer": "University of Maryland Extension",
+    "official_url": "https://extension.umd.edu/resource/extension-internships",
+    "allowed_path_hints": [
+      "resource/extension-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-gardens-duke-edu-89ef3c7d",
+    "programme_id": "internship-found-gardens-duke-edu-89ef3c7d",
+    "programme_name": "Duke Gardens Summer Internship Program",
+    "organizer": "Sarah P. Duke Gardens",
+    "official_url": "https://gardens.duke.edu/about/employment/summer-internships/",
+    "allowed_path_hints": [
+      "about/employment/summer-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-governor-alabama-gov-5c5ab39a",
+    "programme_id": "internship-found-governor-alabama-gov-5c5ab39a",
+    "programme_name": "Alabama Governor's Office Internship Program",
+    "organizer": "Office of the Governor of Alabama",
+    "official_url": "https://governor.alabama.gov/administration/internship-program/",
+    "allowed_path_hints": [
+      "administration/internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-governor-arkansas-gov-fcabe533",
+    "programme_id": "internship-found-governor-arkansas-gov-fcabe533",
+    "programme_name": "Arkansas Governor's Office Internship",
+    "organizer": "Office of the Governor of Arkansas",
+    "official_url": "https://governor.arkansas.gov/interact/internship-application/",
+    "allowed_path_hints": [
+      "interact/internship-application"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-hidot-hawaii-gov-c458cd0e",
+    "programme_id": "internship-found-hidot-hawaii-gov-c458cd0e",
+    "programme_name": "Hawaii DOT Student Employment and Summer Internship Program",
+    "organizer": "Hawaii Department of Transportation",
+    "official_url": "https://hidot.hawaii.gov/student_intern_forms/",
+    "allowed_path_hints": [
+      "student_intern_forms"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-itd-acgov-org-1c3d0578",
+    "programme_id": "internship-found-itd-acgov-org-1c3d0578",
+    "programme_name": "Alameda County ITD Student Intern Program",
+    "organizer": "Alameda County Information Technology Department",
+    "official_url": "https://itd.acgov.org/student-intern-program/",
+    "allowed_path_hints": [
+      "student-intern-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-jcra-ncsu-edu-85f4d1bd",
+    "programme_id": "internship-found-jcra-ncsu-edu-85f4d1bd",
+    "programme_name": "JC Raulston Arboretum Summer Internship",
+    "organizer": "JC Raulston Arboretum at NC State University",
+    "official_url": "https://jcra.ncsu.edu/footer/employment/index.php",
+    "allowed_path_hints": [
+      "footer/employment/index.php"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-le-utah-gov-1e6d2296",
+    "programme_id": "internship-found-le-utah-gov-1e6d2296",
+    "programme_name": "Utah Legislature Intern Program",
+    "organizer": "Utah Legislature Office of Legislative Services",
+    "official_url": "https://le.utah.gov/legservices/intern.html",
+    "allowed_path_hints": [
+      "legservices/intern.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-leg-wa-gov-62434c46",
+    "programme_id": "internship-found-leg-wa-gov-62434c46",
+    "programme_name": "Washington State Legislative Internship Program",
+    "organizer": "Washington State Legislature",
+    "official_url": "https://leg.wa.gov/learn-and-participate/civic-education-programs/internship-program/",
+    "allowed_path_hints": [
+      "learn-and-participate/civic-education-programs/internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-mn-gov-686ea031",
+    "programme_id": "internship-found-mn-gov-686ea031",
+    "programme_name": "Minnesota Governor's Office Internship Program",
+    "organizer": "Office of the Governor of Minnesota",
+    "official_url": "https://mn.gov/governor/connect/careers-internships/",
+    "allowed_path_hints": [
+      "governor/connect/careers-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-mnopera-org-977437ec",
+    "programme_id": "internship-found-mnopera-org-977437ec",
+    "programme_name": "NEXT STAGE: Pathways to Creative Careers Program",
+    "organizer": "Minnesota Opera",
+    "official_url": "https://mnopera.org/civic-engagement/next-stage/",
+    "allowed_path_hints": [
+      "civic-engagement/next-stage"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-multco-us-6d8d6a36",
+    "programme_id": "internship-found-multco-us-6d8d6a36",
+    "programme_name": "College to County Mentorship Program",
+    "organizer": "Multnomah County",
+    "official_url": "https://multco.us/info/college-county-application-2027",
+    "allowed_path_hints": [
+      "info/college-county-application-2027"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-nj-gov-621ec49b",
+    "programme_id": "internship-found-nj-gov-621ec49b",
+    "programme_name": "New Jersey Governor's Office Internship Program",
+    "organizer": "Office of the Governor of New Jersey",
+    "official_url": "https://nj.gov/governor/contact/intern/",
+    "allowed_path_hints": [
+      "governor/contact/intern"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-ohioattorneygeneral-gov-059ac88f",
+    "programme_id": "internship-found-ohioattorneygeneral-gov-059ac88f",
+    "programme_name": "Ohio Attorney General College Internship Program",
+    "organizer": "Ohio Attorney General's Office",
+    "official_url": "https://ohioattorneygeneral.gov/Careers/Internship-Opportunities",
+    "allowed_path_hints": [
+      "Careers/Internship-Opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-personnel-ky-gov-084785ce",
+    "programme_id": "internship-found-personnel-ky-gov-084785ce",
+    "programme_name": "Team Kentucky Internship Program",
+    "organizer": "Kentucky Personnel Cabinet",
+    "official_url": "https://personnel.ky.gov/tkip",
+    "allowed_path_hints": [
+      "tkip"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-portal-ct-gov-516217ed",
+    "programme_id": "internship-found-portal-ct-gov-516217ed",
+    "programme_name": "Connecticut DPH Student Internship Program",
+    "organizer": "Connecticut Department of Public Health",
+    "official_url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships",
+    "allowed_path_hints": [
+      "dph/public-health-workforce-development/ct-dph-student-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-reason-org-abdf02a0",
+    "programme_id": "internship-found-reason-org-abdf02a0",
+    "programme_name": "Reason Foundation Internships",
+    "organizer": "Reason Foundation",
+    "official_url": "https://reason.org/internships/",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-roads-maryland-gov-4d909aad",
+    "programme_id": "internship-found-roads-maryland-gov-4d909aad",
+    "programme_name": "MDOT State Highway Administration Internship Programs",
+    "organizer": "Maryland Department of Transportation State Highway Administration",
+    "official_url": "https://roads.maryland.gov/mdotsha/Pages/internship-aspx.aspx",
+    "allowed_path_hints": [
+      "mdotsha/Pages/internship-aspx.aspx"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-santacruzshakespeare-org-32f46ada",
+    "programme_id": "internship-found-santacruzshakespeare-org-32f46ada",
+    "programme_name": "Santa Cruz Shakespeare Apprentice Program",
+    "organizer": "Santa Cruz Shakespeare",
+    "official_url": "https://santacruzshakespeare.org/education/apprentice/",
+    "allowed_path_hints": [
+      "education/apprentice"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-senate-michigan-gov-525efa86",
+    "programme_id": "internship-found-senate-michigan-gov-525efa86",
+    "programme_name": "Michigan Senate Internship Program",
+    "organizer": "Michigan Senate",
+    "official_url": "https://senate.michigan.gov/employment/internships/",
+    "allowed_path_hints": [
+      "employment/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-sfdistrictattorney-org-420c2a6e",
+    "programme_id": "internship-found-sfdistrictattorney-org-420c2a6e",
+    "programme_name": "San Francisco District Attorney Summer Undergraduate Internship",
+    "organizer": "San Francisco District Attorney’s Office",
+    "official_url": "https://sfdistrictattorney.org/home/careers/college-internships/",
+    "allowed_path_hints": [
+      "home/careers/college-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-statetreasurer-wi-gov-869c38c9",
+    "programme_id": "internship-found-statetreasurer-wi-gov-869c38c9",
+    "programme_name": "Wisconsin State Treasurer Internship and Fellowship Program",
+    "organizer": "Office of the Wisconsin State Treasurer",
+    "official_url": "https://statetreasurer.wi.gov/Pages/Intern.aspx",
+    "allowed_path_hints": [
+      "Pages/Intern.aspx"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-aei-org-a1569b5f",
+    "programme_id": "internship-found-www-aei-org-a1569b5f",
+    "programme_name": "AEI Internships",
+    "organizer": "American Enterprise Institute",
+    "official_url": "https://www.aei.org/internships/",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-amrevmuseum-org-604166cf",
+    "programme_id": "internship-found-www-amrevmuseum-org-604166cf",
+    "programme_name": "Museum of the American Revolution Internship Program",
+    "organizer": "Museum of the American Revolution",
+    "official_url": "https://www.amrevmuseum.org/about/careers/internships",
+    "allowed_path_hints": [
+      "about/careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-artic-edu-11332da3",
+    "programme_id": "internship-found-www-artic-edu-11332da3",
+    "programme_name": "Art Institute of Chicago Internships",
+    "organizer": "Art Institute of Chicago",
+    "official_url": "https://www.artic.edu/careers/internships",
+    "allowed_path_hints": [
+      "careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-atlanticcouncil-org-751586fe",
+    "programme_id": "internship-found-www-atlanticcouncil-org-751586fe",
+    "programme_name": "Atlantic Council Internships",
+    "organizer": "Atlantic Council",
+    "official_url": "https://www.atlanticcouncil.org/careers/internships/",
+    "allowed_path_hints": [
+      "careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-auditor-ky-gov-29219e8f",
+    "programme_id": "internship-found-www-auditor-ky-gov-29219e8f",
+    "programme_name": "Kentucky Auditor of Public Accounts Summer Intern Program",
+    "organizer": "Kentucky Auditor of Public Accounts",
+    "official_url": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx",
+    "allowed_path_hints": [
+      "cpatools/Pages/Interns.aspx"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-auditor-nc-gov-96c7df51",
+    "programme_id": "internship-found-www-auditor-nc-gov-96c7df51",
+    "programme_name": "North Carolina Office of the State Auditor Internship Program",
+    "organizer": "North Carolina Office of the State Auditor",
+    "official_url": "https://www.auditor.nc.gov/internships",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-azleg-gov-e7c984e8",
+    "programme_id": "internship-found-www-azleg-gov-e7c984e8",
+    "programme_name": "Arizona Legislative Internship",
+    "organizer": "Arizona State Legislature",
+    "official_url": "https://www.azleg.gov/AZLegInternships/",
+    "allowed_path_hints": [
+      "AZLegInternships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-baltimorecity-gov-2b53dd13",
+    "programme_id": "internship-found-www-baltimorecity-gov-2b53dd13",
+    "programme_name": "Baltimore Mayor's Office of Immigrant Affairs Internship",
+    "organizer": "Baltimore Mayor's Office of Immigrant Affairs",
+    "official_url": "https://www.baltimorecity.gov/mima/work-with-us/internships",
+    "allowed_path_hints": [
+      "mima/work-with-us/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-boston-gov-362b664e",
+    "programme_id": "internship-found-www-boston-gov-362b664e",
+    "programme_name": "City of Boston Summer Internship Program",
+    "organizer": "City of Boston",
+    "official_url": "https://www.boston.gov/departments/human-resources/city-boston-internship-application",
+    "allowed_path_hints": [
+      "departments/human-resources/city-boston-internship-application"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-bostonfed-org-10d43cb9",
+    "programme_id": "internship-found-www-bostonfed-org-10d43cb9",
+    "programme_name": "Today's Interns, Tomorrow's Professionals (TIP) High School Internship",
+    "organizer": "Federal Reserve Bank of Boston",
+    "official_url": "https://www.bostonfed.org/careers/early-career-internships",
+    "allowed_path_hints": [
+      "careers/early-career-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-brookings-edu-a184054f",
+    "programme_id": "internship-found-www-brookings-edu-a184054f",
+    "programme_name": "Brookings Internship Program",
+    "organizer": "Brookings Institution",
+    "official_url": "https://www.brookings.edu/careers/internships/",
+    "allowed_path_hints": [
+      "careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-calacademy-org-91bfd389",
+    "programme_id": "internship-found-www-calacademy-org-91bfd389",
+    "programme_name": "Biological Illustration Internship",
+    "organizer": "California Academy of Sciences",
+    "official_url": "https://www.calacademy.org/internships",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-cambridgema-gov-caaa4c5a",
+    "programme_id": "internship-found-www-cambridgema-gov-caaa4c5a",
+    "programme_name": "Cambridge Mayor's Summer Youth Employment Program",
+    "organizer": "City of Cambridge",
+    "official_url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram",
+    "allowed_path_hints": [
+      "services/mayorssummeryouthemploymentprogram"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-cincinnatichildrens-org-fae7954c",
+    "programme_id": "internship-found-www-cincinnatichildrens-org-fae7954c",
+    "programme_name": "Summer High School Career Exploration Program",
+    "organizer": "Cincinnati Children's",
+    "official_url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship",
+    "allowed_path_hints": [
+      "education/research/high-school/summer-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-cmnh-org-508e4568",
+    "programme_id": "internship-found-www-cmnh-org-508e4568",
+    "programme_name": "Science for Success Teen Internship",
+    "organizer": "Cleveland Museum of Natural History",
+    "official_url": "https://www.cmnh.org/learn/teen-programs",
+    "allowed_path_hints": [
+      "learn/teen-programs"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-colorado-gov-2793e5a6",
+    "programme_id": "internship-found-www-colorado-gov-2793e5a6",
+    "programme_name": "Colorado Governor's Executive Internship",
+    "organizer": "Office of the Governor of Colorado",
+    "official_url": "https://www.colorado.gov/governor/internships",
+    "allowed_path_hints": [
+      "governor/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-dcr-virginia-gov-4e352c2f",
+    "programme_id": "internship-found-www-dcr-virginia-gov-4e352c2f",
+    "programme_name": "Virginia State Parks Ranger Conservation Corps Internship",
+    "organizer": "Virginia Department of Conservation and Recreation",
+    "official_url": "https://www.dcr.virginia.gov/state-parks/ranger-conservation-corps",
+    "allowed_path_hints": [
+      "state-parks/ranger-conservation-corps"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-dnr-state-mn-us-9ad71797",
+    "programme_id": "internship-found-www-dnr-state-mn-us-9ad71797",
+    "programme_name": "Minnesota DNR Internship Program",
+    "organizer": "Minnesota Department of Natural Resources",
+    "official_url": "https://www.dnr.state.mn.us/careers/internships/index.html",
+    "allowed_path_hints": [
+      "careers/internships/index.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-dot-state-mn-us-beebda09",
+    "programme_id": "internship-found-www-dot-state-mn-us-beebda09",
+    "programme_name": "MnDOT Phoenix Student Worker Program",
+    "organizer": "Minnesota Department of Transportation",
+    "official_url": "https://www.dot.state.mn.us/careers/phoenix-positions.html",
+    "allowed_path_hints": [
+      "careers/phoenix-positions.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-georgiaaquarium-org-72b7ee1c",
+    "programme_id": "internship-found-www-georgiaaquarium-org-72b7ee1c",
+    "programme_name": "Georgia Aquarium Internship Program",
+    "organizer": "Georgia Aquarium",
+    "official_url": "https://www.georgiaaquarium.org/internships/",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-governor-state-nm-us-e6631e77",
+    "programme_id": "internship-found-www-governor-state-nm-us-e6631e77",
+    "programme_name": "State of New Mexico Student Internship Program",
+    "organizer": "Office of the Governor of New Mexico",
+    "official_url": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/",
+    "allowed_path_hints": [
+      "student-internship-program/internship-program-overview"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-indianahouserepublicans-com-2ce4f6f4",
+    "programme_id": "internship-found-www-indianahouserepublicans-com-2ce4f6f4",
+    "programme_name": "Indiana House Republican Internship Program",
+    "organizer": "Indiana House Republican Caucus",
+    "official_url": "https://www.indianahouserepublicans.com/house/internship",
+    "allowed_path_hints": [
+      "house/internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-indianasenaterepublicans-com-7d639282",
+    "programme_id": "internship-found-www-indianasenaterepublicans-com-7d639282",
+    "programme_name": "Indiana Senate Republican Internship Program",
+    "organizer": "Indiana Senate Republican Caucus",
+    "official_url": "https://www.indianasenaterepublicans.com/intern-program",
+    "allowed_path_hints": [
+      "intern-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-lpzoo-org-5289c79d",
+    "programme_id": "internship-found-www-lpzoo-org-5289c79d",
+    "programme_name": "Lincoln Park Zoo Student Internships",
+    "organizer": "Lincoln Park Zoo",
+    "official_url": "https://www.lpzoo.org/about-the-zoo/join-our-team/student-internships-2/",
+    "allowed_path_hints": [
+      "about-the-zoo/join-our-team/student-internships-2"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-maine-gov-45eb2444",
+    "programme_id": "internship-found-www-maine-gov-45eb2444",
+    "programme_name": "Maine Attorney General Summer Law Internship",
+    "organizer": "Maine Office of the Attorney General",
+    "official_url": "https://www.maine.gov/ag/about-us/join-our-team/internships",
+    "allowed_path_hints": [
+      "ag/about-us/join-our-team/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mariamitchell-org-70efa5b6",
+    "programme_id": "internship-found-www-mariamitchell-org-70efa5b6",
+    "programme_name": "Maria Mitchell Association Natural Science Museum Internship",
+    "organizer": "Maria Mitchell Association",
+    "official_url": "https://www.mariamitchell.org/natural-science-internship",
+    "allowed_path_hints": [
+      "natural-science-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mariamitchell-org-8b03b56d",
+    "programme_id": "internship-found-www-mariamitchell-org-8b03b56d",
+    "programme_name": "Maria Mitchell Association Aquarium Internship",
+    "organizer": "Maria Mitchell Association",
+    "official_url": "https://www.mariamitchell.org/aquarium-internship",
+    "allowed_path_hints": [
+      "aquarium-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mass-gov-53d26942",
+    "programme_id": "internship-found-www-mass-gov-53d26942",
+    "programme_name": "Massachusetts Local Health Internship Program (LHIP)",
+    "organizer": "Massachusetts Department of Public Health",
+    "official_url": "https://www.mass.gov/info-details/local-health-internship-program-lhip",
+    "allowed_path_hints": [
+      "info-details/local-health-internship-program-lhip"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mass-gov-b461aaf8",
+    "programme_id": "internship-found-www-mass-gov-b461aaf8",
+    "programme_name": "Massachusetts Appeals Court Judicial Internships",
+    "organizer": "Massachusetts Appeals Court",
+    "official_url": "https://www.mass.gov/info-details/appeals-court-judicial-internships",
+    "allowed_path_hints": [
+      "info-details/appeals-court-judicial-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mercermuseum-org-c14fa71c",
+    "programme_id": "internship-found-www-mercermuseum-org-c14fa71c",
+    "programme_name": "BLBB Charitable Internship Program at the Mercer Museum & Fonthill Castle",
+    "organizer": "Bucks County Historical Society",
+    "official_url": "https://www.mercermuseum.org/internships/",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mfa-org-71d62040",
+    "programme_id": "internship-found-www-mfa-org-71d62040",
+    "programme_name": "MFA Pathways Internship Program",
+    "organizer": "Museum of Fine Arts, Boston",
+    "official_url": "https://www.mfa.org/working-at-the-mfa/internships",
+    "allowed_path_hints": [
+      "working-at-the-mfa/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mohonkpreserve-org-571cae71",
+    "programme_id": "internship-found-www-mohonkpreserve-org-571cae71",
+    "programme_name": "Scheuer Visitor Experience Internship",
+    "organizer": "Mohonk Preserve",
+    "official_url": "https://www.mohonkpreserve.org/who-we-are/jobs-fellowships-and-internships/",
+    "allowed_path_hints": [
+      "who-we-are/jobs-fellowships-and-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mos-org-8daadf38",
+    "programme_id": "internship-found-www-mos-org-8daadf38",
+    "programme_name": "Museum of Science Internship Program",
+    "organizer": "Museum of Science, Boston",
+    "official_url": "https://www.mos.org/careers/internships",
+    "allowed_path_hints": [
+      "careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-nashville-gov-a5498b85",
+    "programme_id": "internship-found-www-nashville-gov-a5498b85",
+    "programme_name": "Nashville Mayor's Office Internship Program",
+    "organizer": "Office of the Mayor of Nashville and Davidson County",
+    "official_url": "https://www.nashville.gov/departments/mayor/internship-program",
+    "allowed_path_hints": [
+      "departments/mayor/internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-nczoo-org-18245678",
+    "programme_id": "internship-found-www-nczoo-org-18245678",
+    "programme_name": "North Carolina Zoo Internship Program",
+    "organizer": "North Carolina Zoo",
+    "official_url": "https://www.nczoo.org/internship-opportunities",
+    "allowed_path_hints": [
+      "internship-opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-niskanencenter-org-c8c7c6d4",
+    "programme_id": "internship-found-www-niskanencenter-org-c8c7c6d4",
+    "programme_name": "Niskanen Center Internship Program",
+    "organizer": "Niskanen Center",
+    "official_url": "https://www.niskanencenter.org/jobs/the-niskanen-center-internship-program/",
+    "allowed_path_hints": [
+      "jobs/the-niskanen-center-internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-nyc-gov-7c73ddbc",
+    "programme_id": "internship-found-www-nyc-gov-7c73ddbc",
+    "programme_name": "NYC Summer Internship Program",
+    "organizer": "New York City Department of Citywide Administrative Services",
+    "official_url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page",
+    "allowed_path_hints": [
+      "site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-olneytheatre-org-78bb9749",
+    "programme_id": "internship-found-www-olneytheatre-org-78bb9749",
+    "programme_name": "Olney Theatre Center Apprenticeship Program",
+    "organizer": "Olney Theatre Center",
+    "official_url": "https://www.olneytheatre.org/education/apprenticeships/apply",
+    "allowed_path_hints": [
+      "education/apprenticeships/apply"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-pa-gov-94a5cde1",
+    "programme_id": "internship-found-www-pa-gov-94a5cde1",
+    "programme_name": "PHMC Keystone Summer Internship Program",
+    "organizer": "Pennsylvania Historical and Museum Commission",
+    "official_url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program",
+    "allowed_path_hints": [
+      "agencies/phmc/about-phmc/join/phmc-keystone-internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-pa-gov-a8d2ece6",
+    "programme_id": "internship-found-www-pa-gov-a8d2ece6",
+    "programme_name": "Pennsylvania Game Commission Internship Program",
+    "organizer": "Pennsylvania Game Commission",
+    "official_url": "https://www.pa.gov/agencies/pgc/employment-opportunities/internships",
+    "allowed_path_hints": [
+      "agencies/pgc/employment-opportunities/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-pgpf-org-23f4accc",
+    "programme_id": "internship-found-www-pgpf-org-23f4accc",
+    "programme_name": "PGPF Fiscal Internship Program",
+    "organizer": "Peter G. Peterson Foundation",
+    "official_url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/",
+    "allowed_path_hints": [
+      "programs-and-projects/engaging-young-americans/fiscal-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-phila-gov-fe34c253",
+    "programme_id": "internship-found-www-phila-gov-fe34c253",
+    "programme_name": "Philadelphia Mayor's Internship Program",
+    "organizer": "City of Philadelphia",
+    "official_url": "https://www.phila.gov/programs/mayors-internship-program/",
+    "allowed_path_hints": [
+      "programs/mayors-internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-prattlibrary-org-ddb68b7c",
+    "programme_id": "internship-found-www-prattlibrary-org-ddb68b7c",
+    "programme_name": "Enoch Pratt Free Library YouthWorks Program",
+    "organizer": "Enoch Pratt Free Library",
+    "official_url": "https://www.prattlibrary.org/youthworks",
+    "allowed_path_hints": [
+      "youthworks"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-rff-org-d8e3ed87",
+    "programme_id": "internship-found-www-rff-org-d8e3ed87",
+    "programme_name": "RFF Summer Research Internship Program",
+    "organizer": "Resources for the Future",
+    "official_url": "https://www.rff.org/careers/summer-research-internships/",
+    "allowed_path_hints": [
+      "careers/summer-research-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-sdcda-org-b54316fb",
+    "programme_id": "internship-found-www-sdcda-org-b54316fb",
+    "programme_name": "San Diego District Attorney Certified Legal Internship",
+    "organizer": "San Diego County District Attorney",
+    "official_url": "https://www.sdcda.org/office/legal-internship",
+    "allowed_path_hints": [
+      "office/legal-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-somervillema-gov-0ea73efd",
+    "programme_id": "internship-found-www-somervillema-gov-0ea73efd",
+    "programme_name": "Somerville Summer Jobs Program",
+    "organizer": "City of Somerville",
+    "official_url": "https://www.somervillema.gov/departments/programs/mayors-jobs-program",
+    "allowed_path_hints": [
+      "departments/programs/mayors-jobs-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-suffolkdistrictattorney-com-2f623705",
+    "programme_id": "internship-found-www-suffolkdistrictattorney-com-2f623705",
+    "programme_name": "Suffolk County District Attorney Summer Internship Program",
+    "organizer": "Suffolk County District Attorney's Office",
+    "official_url": "https://www.suffolkdistrictattorney.com/open-positions-internship-1",
+    "allowed_path_hints": [
+      "open-positions-internship-1"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-supremecourt-ohio-gov-b674d1ad",
+    "programme_id": "internship-found-www-supremecourt-ohio-gov-b674d1ad",
+    "programme_name": "Supreme Court of Ohio Internship Program",
+    "organizer": "Supreme Court of Ohio",
+    "official_url": "https://www.supremecourt.ohio.gov/intern-extern/",
+    "allowed_path_hints": [
+      "intern-extern"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-tn-gov-9fbb1c92",
+    "programme_id": "internship-found-www-tn-gov-9fbb1c92",
+    "programme_name": "Tennessee Department of Agriculture Internship Program",
+    "organizer": "Tennessee Department of Agriculture",
+    "official_url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html",
+    "allowed_path_hints": [
+      "agriculture/department/careers/tda-internship-program.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-traviscountytx-gov-ee597a6c",
+    "programme_id": "internship-found-www-traviscountytx-gov-ee597a6c",
+    "programme_name": "Travis County Summer Youth Employment Program",
+    "organizer": "Travis County, Texas",
+    "official_url": "https://www.traviscountytx.gov/health-human-services/children-and-youth/syep",
+    "allowed_path_hints": [
+      "health-human-services/children-and-youth/syep"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-vdh-virginia-gov-eab81747",
+    "programme_id": "internship-found-www-vdh-virginia-gov-eab81747",
+    "programme_name": "VDH Internship Academy",
+    "organizer": "Virginia Department of Health",
+    "official_url": "https://www.vdh.virginia.gov/human-resources/internships/vdh-internship-academy/",
+    "allowed_path_hints": [
+      "human-resources/internships/vdh-internship-academy"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-zooknoxville-org-2cb0edfe",
+    "programme_id": "internship-found-www-zooknoxville-org-2cb0edfe",
+    "programme_name": "Zoo Knoxville Undergraduate and Early Professional Internships",
+    "organizer": "Zoo Knoxville",
+    "official_url": "https://www.zooknoxville.org/careers/internships/",
+    "allowed_path_hints": [
+      "careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
   }
 ]
