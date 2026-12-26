@@ -817,6 +817,21 @@
    "state": "named",
    "url": "https://www.cisa.gov/"
   },
+  "cmeri.res.in": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 90,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://cmeri.res.in/sites/all/themes/cmerinew/favicon.ico"
+   },
+   "name": "CSIR-Central Mechanical Engineering Research Institute",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://cmeri.res.in/"
+  },
   "cmnh.org": {
    "checked_at": "2026-12-26",
    "logo": {
@@ -1296,6 +1311,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.drw.com/"
+  },
+  "dslsa.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://dslsa.org/wp-content/uploads/2022/05/cropped-WhatsApp-Image-2022-05-05-at-12.18.12-PM-180x180.jpeg"
+   },
+   "name": "Delhi State Legal Services Authority",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dslsa.org/"
   },
   "ebrd.com": {
    "checked_at": "2026-12-18",
@@ -2018,6 +2048,21 @@
    "state": "fetch_failed",
    "url": "https://intelligencecareers.gov/"
   },
+  "internship.aicte-india.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://internship.aicte-india.org/images/favicon/apple-touch-icon.png": "http_404",
+     "https://internship.aicte-india.org/images/favicon/favicon.svg": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://internship.aicte-india.org/"
+  },
   "internship.eforest.delhi.gov.in": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2045,6 +2090,22 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://internship.mea.gov.in/"
+  },
+  "internshipkerala.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://internshipkerala.org/apple-touch-icon.png": "http_404",
+     "https://internshipkerala.org/assets/logo.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Internship Kerala",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://internshipkerala.org/"
   },
   "internships.shopify.com": {
    "checked_at": "2026-12-20",
@@ -2089,6 +2150,13 @@
    "source": "home_title",
    "state": "named",
    "url": "https://iquist.illinois.edu/"
+  },
+  "isec.ac.in": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://isec.ac.in/"
   },
   "isgc.aerospace.illinois.edu": {
    "checked_at": "2026-12-18",
@@ -2620,6 +2688,22 @@
    "state": "no_name",
    "url": "https://mn.gov/"
   },
+  "mnopera.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://mnopera.org/apple-touch-icon.png": "unreadable",
+     "https://mnopera.org/civic-engagement/next-stage/#local-main-organization-logo": "type",
+     "https://mnopera.org/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mnopera.org/"
+  },
   "mnspacegrant.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2635,6 +2719,36 @@
    "state": "named",
    "url": "https://www.mnspacegrant.org/"
   },
+  "mohonkpreserve.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 304,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.mohonkpreserve.org/wp-content/uploads/2022/07/mp_logo_v_cmyk_tagline.png"
+   },
+   "name": "Mohonk Preserve",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mohonkpreserve.org/"
+  },
+  "mos.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 440,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.mos.org/sites/default/files/mos-logo_0_2.png"
+   },
+   "name": "Museum of Science",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mos.org/"
+  },
   "msgc.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2649,6 +2763,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://msgc.org/"
+  },
+  "multco.us": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://multco.us/themes/custom/multnomah_gov_theme/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://multco.us/"
   },
   "nasa.asu.edu": {
    "checked_at": "2026-12-20",
@@ -2675,6 +2803,22 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.nasa.gov/"
+  },
+  "nashville.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.nashville.gov/themes/custom/nashville/favicon.ico": "small_48",
+     "https://www.nashville.gov/themes/custom/nashville/images/metro-seal-blue-bg.png": "small_56"
+    },
+    "state": "none"
+   },
+   "name": "Metro Nashville and Davidson County",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nashville.gov/"
   },
   "ncartmuseum.org": {
    "checked_at": "2026-12-26",
@@ -2708,6 +2852,35 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://nccr.gov.in/"
+  },
+  "ncgg.org.in": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 2970,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ncgg.org.in/sites/default/files/NCGG_logo_5_0_0.jpg"
+   },
+   "name": "National Centre for Good Governance",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://ncgg.org.in/"
+  },
+  "nczoo.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nczoo.org/sites/default/files/2024-12/nczoo-logo-bgbyline_0.svg"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.nczoo.org/"
   },
   "ndspacegrant.und.edu": {
    "checked_at": "2026-12-18",
@@ -2848,6 +3021,21 @@
    "state": "named",
    "url": "https://niscpr.res.in/"
   },
+  "niskanencenter.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.niskanencenter.org/favicon.svg"
+   },
+   "name": "Niskanen Center",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.niskanencenter.org/"
+  },
   "nist.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2967,6 +3155,24 @@
    "state": "no_name",
    "url": "https://www.ocanational.org/"
   },
+  "ohioattorneygeneral.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 360,
+    "rejected": {
+     "https://ohioattorneygeneral.gov/Images/House-icon": "small_24"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ohioattorneygeneral.gov/images/logo.aspx"
+   },
+   "name": "Ohio Attorney General",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ohioattorneygeneral.gov/"
+  },
   "okta.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2981,6 +3187,22 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.okta.com/"
+  },
+  "olneytheatre.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://olneytheatre.org/themes/pippip/favicon.ico": "small_32",
+     "https://www.olneytheatre.org/themes/pippip/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Olney Theatre Center",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://olneytheatre.org/"
   },
   "opportunities.rbi.org.in": {
    "checked_at": "2026-12-21",
@@ -3060,6 +3282,66 @@
    "state": "no_name",
    "url": "https://www.pa.gov/"
   },
+  "personnel.ky.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://personnel.ky.gov/favicon.ico": "http_404"
+    },
+    "state": "failed"
+   },
+   "name": "Personnel Cabinet",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://personnel.ky.gov/"
+  },
+  "pgpf.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.pgpf.org/wp-content/uploads/2024/04/Logomark-1.svg"
+   },
+   "name": "Peter G. Peterson Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.pgpf.org/"
+  },
+  "phila.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.phila.gov/assets/images/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "City of Philadelphia",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.phila.gov/"
+  },
+  "philamuseum.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.philamuseum.org/icon0.svg?c83eb643d7531491"
+   },
+   "name": "Philadelphia Museum of Art",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.philamuseum.org/"
+  },
   "pinterestcareers.com": {
    "checked_at": "2026-12-21",
    "logo": {
@@ -3108,6 +3390,39 @@
    "state": "named",
    "url": "https://point72.com/"
   },
+  "portal.ct.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://portal.ct.gov/Assets/Images/CT Gov Logo.svg"
+   },
+   "name": "CT.GOV-Connecticut's Official State",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://portal.ct.gov/"
+  },
+  "prattlibrary.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "rejected": {
+     "https://www.prattlibrary.org/favicon-32x32.png": "small_32"
+    },
+    "source": "apple_touch_default",
+    "state": "crisp",
+    "url": "https://www.prattlibrary.org/apple-touch-icon.png"
+   },
+   "name": "Enoch Pratt Free Library",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.prattlibrary.org/"
+  },
   "preferred.jp": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3138,6 +3453,36 @@
    "state": "named",
    "url": "https://rbcborealis.com/"
   },
+  "reason.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 800,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://reason.org/wp-content/uploads/2018/04/placeholder.png"
+   },
+   "name": "Reason Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://reason.org/"
+  },
+  "reef.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.reef.org/sites/default/files/favicons/apple-touch-icon.png"
+   },
+   "name": "Reef Environmental Education Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.reef.org/"
+  },
   "research.adobe.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3153,6 +3498,51 @@
    "state": "named",
    "url": "https://research.adobe.com/"
   },
+  "rff.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.rff.org/static/images/favicon/apple-touch-icon.77ffb21d0713.png"
+   },
+   "name": "Resources for the Future",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.rff.org/"
+  },
+  "rilegislature.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://rilegislature.gov/Style%20Library/Branding/Images/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "State of Rhode Island General Assembly",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://rilegislature.gov/Pages/Default.aspx"
+  },
+  "roads.maryland.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 150,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://roads.maryland.gov/SiteAssets/egov/dist/img/apple-touch-icon-150x150.png"
+   },
+   "name": "Maryland.gov Enterprise Agency Template",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://roads.maryland.gov/pages/home.aspx"
+  },
   "rocketlabcorp.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3167,6 +3557,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://rocketlabcorp.com/"
+  },
+  "roundhousetheatre.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://roundhousetheatre.org/favicon/apple-touch-icon.png"
+   },
+   "name": "Round House Theatre",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://roundhousetheatre.org/"
   },
   "sac.gov.in": {
    "fail_count": 3,
@@ -3204,6 +3609,24 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.samsung.com/us/"
+  },
+  "santacruzshakespeare.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 1249,
+    "rejected": {
+     "https://santacruzshakespeare.org/": "too_large"
+    },
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://santacruzshakespeare.org/wp-content/uploads/2019/09/scs-logo-vertical.png"
+   },
+   "name": "Santa Cruz Shakespeare",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://santacruzshakespeare.org/"
   },
   "science.si.edu": {
    "checked_at": "2026-12-21",
