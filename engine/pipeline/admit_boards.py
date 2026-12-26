@@ -277,9 +277,25 @@ _RESTRICTED_BOARD = re.compile(
     r"internal(?:s|jobs|careers|only)?$|(?:^|[-_.])(?:internal|private|sandbox|demo|test)(?:[-_.]|$)", re.I)
 
 
+_RESTRICTED_NAME = re.compile(r"\binternal (?:job|career)", re.I)
+# A copy of the employer's board kept for a job site ("Acme - Indeed", "acme-linkedin"): the same jobs again.
+_FEED_BOARD = re.compile(r"(?:linkedin|glassdoor|ziprecruiter)|\bindeed$", re.I)
+
+
 def is_restricted_board(token):
     """True when a part of the board's token (a site name after "|" included) says it is not public."""
     return any(_RESTRICTED_BOARD.search(part) for part in (token or "").split("|"))
+
+
+# Name kinds of a board whose own title says it is not the employer's public board.
+INTERNAL_BOARD, FEED_BOARD = "internal-board", "feed-board"
+
+
+def side_board_kind(title):
+    """INTERNAL_BOARD, FEED_BOARD or None, from the title a board states for itself or its token."""
+    if _RESTRICTED_NAME.search(title or ""):
+        return INTERNAL_BOARD
+    return FEED_BOARD if _FEED_BOARD.search(title or "") else None
 
 
 def is_agency(token, company):
@@ -364,6 +380,7 @@ class _Run:
     max_consecutive_failures: int
     max_seconds_per_platform: Optional[float]
     memory: Optional[dict]
+    name_fn: object
     today: datetime.date
 
 
@@ -534,15 +551,18 @@ def _check_platform(run, out, tokens, cap):
             # The name the board states for its employer, else the token.
             stated = jobmeta.real_company(
                 (getattr(res, "extra", None) or {}).get("company_display_name"))
-            company = stated or getattr(res, "token", None) or t
+            name, name_kind = run.name_fn(platform, t) if run.name_fn else (None, "unresolved")
+            company = name or stated or getattr(res, "token", None) or t
             location = getattr(postings[0], "location", "") if postings else ""
             reasons = []
             if count >= run.outlier:
                 reasons.append("outlier_count>={}".format(run.outlier))
             if is_agency(t, company):
                 reasons.append("agency_pattern")
-            if is_restricted_board(t):
+            if is_restricted_board(t) or name_kind == INTERNAL_BOARD:
                 reasons.append("restricted_board_pattern")
+            if FEED_BOARD in (name_kind, side_board_kind(t)):
+                reasons.append("feed_board_pattern")
             if reasons:
                 r["flagged"] += 1
                 out.checks[board] = board_checks.FLAGGED
@@ -559,6 +579,8 @@ def _check_platform(run, out, tokens, cap):
             admitted_ci.add(_ci_key(platform, t))
             entry = build_entry(platform, t, company, count,
                                 hint=hints.get((platform, t)), fronts=fronts)
+            if name and entry["company"] == name:
+                entry.update(name_source=name_kind, name_checked=run.today.isoformat())
             out.entries.append(entry)
             out.rows.append({
                 "platform": platform, "token": t, "company": entry["company"],
@@ -587,7 +609,8 @@ def run_admission(caches, registry, list_board_fn=list_board,
                   max_checks=None, refused_fn=platform_refusal,
                   max_consecutive_failures=MAX_CONSECUTIVE_FAILURES, hints=None,
                   max_seconds_per_platform=None, clock=time.monotonic,
-                  access=None, fronts_fn=None, workers=1, memory=None, today=None):
+                  access=None, fronts_fn=None, workers=1, memory=None, today=None,
+                  name_fn=None):
     """`hints` maps (platform, token) to company-list facts. Hinted candidates
     were found on the company's own careers page, so they are checked first,
     before the bulk Common Crawl leads (with ``memory``: first among the
@@ -605,7 +628,9 @@ def run_admission(caches, registry, list_board_fn=list_board,
     ``workers`` platforms are checked at the same time (1: one after another); the boards of
     one platform are always checked in turn, so each service is asked no faster.
     ``memory`` (core.board_checks records) orders the candidates and skips those whose
-    recheck is not due; it is not changed here: ``checks`` in the result holds the events."""
+    recheck is not due; it is not changed here: ``checks`` in the result holds the events.
+    ``name_fn(platform, token)`` -> (name, kind) reads the name a board that passed states for
+    itself (one more request), so it is admitted under its real name."""
     from core import board_access
     registry_by_key = {board_access.board_key(e.get("platform"), e.get("token")): e
                        for e in registry}
@@ -623,7 +648,7 @@ def run_admission(caches, registry, list_board_fn=list_board,
         refused_fn=refused_fn, clock=clock, policy=policy, outlier=outlier,
         require_tech_posting=require_tech_posting, max_checks=max_checks,
         max_consecutive_failures=max_consecutive_failures,
-        max_seconds_per_platform=max_seconds_per_platform, memory=memory,
+        max_seconds_per_platform=max_seconds_per_platform, memory=memory, name_fn=name_fn,
         today=today or datetime.datetime.now(datetime.timezone.utc).date())
     platforms = [p for p in sorted(caches) if policy.get(p) is not None]
     result = {"report": {}, "admit_entries": [], "admit_rows": [], "review_rows": [],
@@ -827,7 +852,8 @@ def _fetch_greenhouse_name(token, request_fn):
     status, body, _error = request_fn(url)
     if status == 200 and isinstance(body, dict) and body.get("name"):
         name = jobmeta.real_company(body["name"].strip(), labels=(token,))
-        return (name, "greenhouse-api") if name else (None, "unresolved")
+        kind = side_board_kind(body["name"]) or "greenhouse-api"
+        return (name, kind) if name or kind != "greenhouse-api" else (None, "unresolved")
     return None, "unresolved"
 
 
@@ -1013,6 +1039,8 @@ AUTHORITATIVE_NAME_KINDS = frozenset({"greenhouse-api", "keka-title", "keka-og-t
                                       "workable-widget", "workable-accounts", "workday-hiring-org",
                                       "workday-site-title", "oracle-site-name", "eightfold-site-name",
                                       "eightfold-title", *board_names.NAME_KINDS})
+# A name a person set when the board was reviewed: never replaced by what the board calls itself.
+REVIEWED_NAME = "reviewed"
 # A confirmed name is re-read monthly; a token-derived fallback weekly.
 NAME_RECHECK_DAYS = 30
 FALLBACK_RECHECK_DAYS = 7
@@ -1047,7 +1075,7 @@ def refresh_display_names(registry, resolve_fn=resolve_display_name, today=None,
     rows = []
     due = []
     for entry in registry:
-        if entry.get("source") != "discovery":
+        if entry.get("source") != "discovery" or entry.get("name_source") == REVIEWED_NAME:
             continue
         platform = entry.get("platform")
         if platform not in NAME_PLATFORMS:
@@ -1324,7 +1352,7 @@ def main(argv=None):
                            rejected=rejected_keys, max_admit=args.max_admit,
                            require_tech_posting=True,
                            max_checks=args.max_checks, workers=args.workers,
-                           memory=memory, today=today,
+                           memory=memory, today=today, name_fn=resolve_display_name,
                            max_seconds_per_platform=args.max_seconds_per_platform,
                            hints=hints)
 

@@ -669,6 +669,33 @@ class SameBoardInAnotherCase(unittest.TestCase):
         self.assertEqual(v.calls, [("ashby", "Beta"), ("ashby", "gamma")])
 
 
+class NamesAndFeeds(unittest.TestCase):
+    def _run(self, names):
+        ok = {"count": 1, "postings": _posts("Software Intern")}
+        v = FakeVerifier({("greenhouse", t): ok for t in names})
+        return admit_boards.run_admission(
+            {"greenhouse": list(names)}, [], list_board_fn=v, require_tech_posting=True,
+            name_fn=lambda p, t: admit_boards.resolve_display_name(
+                p, t, lambda _url: (200, {"name": names[t]}, None) if names[t] else (404, None, "http_404")))
+
+    def test_admitted_under_the_name_the_board_states(self):
+        res = self._run({"acme": "Acme Robotics", "beta": None})
+        self.assertEqual([(e["company"], e.get("name_source")) for e in res["admit_entries"]],
+                         [("Acme Robotics", "greenhouse-api"), ("beta", None)])
+
+    def test_feed_and_internal_boards_go_to_review(self):
+        res = self._run({"acme-linkedin": "Acme", "acmesocial": "Acme - Indeed", "x1": "CO Internal Job Board"})
+        self.assertEqual(res["admit_entries"], [])
+        self.assertEqual([r["reason"] for r in res["review_rows"]],
+                         ["feed_board_pattern", "feed_board_pattern", "restricted_board_pattern"])
+
+    def test_a_reviewed_name_is_never_replaced(self):
+        entry = {"platform": "oracle", "token": "h|CX_1", "company": "Mayo Clinic", "source": "discovery",
+                 "name_source": admit_boards.REVIEWED_NAME}
+        admit_boards.refresh_display_names([entry], resolve_fn=lambda *_: ("Mayo Career Site US", "oracle-site-name"))
+        self.assertEqual(entry["company"], "Mayo Clinic")
+
+
 class RestrictedBoards(unittest.TestCase):
     def test_boards_named_for_staff_or_trials(self):
         for token in ("acmeinternal", "acme-private", "acme_sandbox", "test-acme",

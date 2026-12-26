@@ -660,6 +660,33 @@ _BOARD_ONLY = re.compile(r"^(?:(?:early|campus|student|graduate|university)\s+)?
 _BOARD_JOINER_END = re.compile(r"(?:\b(?:of|and|for|the|at|in)|&)$", re.I)
 
 
+# What an applicant system or a syndicated copy of a board adds around the employer's name: "Mapei Candidate
+# Experience Site", "UL Solutions External", "Linamar Career Site - New", "Stone - Indeed", "Rithum LinkedIn
+# Board", "Teneo external feed for LinkedIn". Dropped from the end, one after another.
+_FEED = r"(?:linkedin|indeed|glassdoor|ziprecruiter)"
+_BOARD_TAILS = tuple(re.compile(p, re.I) for p in (
+    r"\s*(?:[-|–—]\s*)?(?:external\s+)?(?:job\s+)?(?:feed\s+|board\s+|jobs\s+)?(?:for\s+)?" + _FEED + r"(?:\s+(?:board|jobs|feed))?$",
+    r"\s+(?:[-|–—]\s*)?candidate\s+experience(?:\s+external)?(?:\s+site)?$",
+    r"\s+(?:[-|–—]\s*)?career(?:s)?\s+(?:section|opportunities|site)(?:\s+[-–—]\s+new|\s+us)?$",
+    r"\s+(?:[-|–—]\s*)?(?:minimal\s+(?:template\s+)?)?external(?:\s+(?:web)?site)?$",
+))
+_BOARD_LEAD = re.compile(r"^(?:careers?|jobs?)\s*[@|]\s*(\S.*)$", re.I)
+
+
+def _strip_board_tails(name: str) -> str:
+    """``name`` without the words a board adds to it (``_BOARD_TAILS``, "Careers @ X"); '' when nothing else is left."""
+    lead = _BOARD_LEAD.match(name)
+    name = lead.group(1).strip() if lead else name
+    changed = True
+    while changed and name:
+        changed = False
+        for tail in _BOARD_TAILS:
+            m = tail.search(" " + name)
+            if m:
+                name, changed = (" " + name)[:m.start()].strip(), True
+    return name
+
+
 def _label_key(value) -> str:
     return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
 
@@ -675,6 +702,9 @@ def board_title_name(name, labels=()) -> str:
         return ""
     if _label_key(text) in {_label_key(label) for label in labels if label}:
         return text
+    text = _strip_board_tails(text)
+    if not text:
+        return ""
     if _BOARD_ONLY.match(text):
         return ""  # "Careers", "Job Board": a board's page title with no name in it
     parts = _BOARD_SEPARATOR.split(text)

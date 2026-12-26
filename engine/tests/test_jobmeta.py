@@ -4,6 +4,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from core.jobmeta import real_company  # noqa: E402
 from core import jobmeta as jm  # noqa: E402
 
 
@@ -139,6 +140,22 @@ class JsonLdTest(unittest.TestCase):
     def test_no_jsonld(self):
         self.assertEqual(jm.parse_jsonld_job("<html></html>"), {})
         self.assertEqual(jm.parse_jsonld_job('<script type="application/ld+json">{bad</script>'), {})
+
+
+class BoardTails(unittest.TestCase):
+    """Words an applicant system or a syndicated copy of a board adds are not part of the employer's name."""
+
+    def test_dropped(self):
+        for raw, want in (("Mapei Candidate Experience Site", "Mapei"), ("UL Solutions External", "UL Solutions"),
+                          ("Linamar Career Site - New", "Linamar"), ("Stone - Indeed", "Stone"),
+                          ("Rithum LinkedIn Board", "Rithum"), ("Teneo external feed for LinkedIn", "Teneo"),
+                          ("Careers | BXP", "BXP"), ("Backblaze External Website", "Backblaze"),
+                          ("Candidate Experience site", "")):
+            self.assertEqual(real_company(raw), want, raw)
+
+    def test_kept(self):
+        for name in ("Career Team", "Acme Indeed Holdings", "External Affairs Ltd", "Bayut | dubizzle"):
+            self.assertEqual(real_company(name), name)
 
 
 if __name__ == "__main__":
