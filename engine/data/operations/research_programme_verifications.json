@@ -4961,5 +4961,33 @@
         "url": "https://schemes.dhr.gov.in/staticweb/pdf/DHR/Downloads/HRD/HRD-SCHEME-AMENDED-GUIDELINES-01-01-2026.pdf"
       }
     }
+  },
+  {
+    "programme_id": "research-hub-www-cmi-ac-in-admissions-internships-php-3c84a4",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "official_url": "https://www.cmi.ac.in/admissions/internships.php",
+    "official_evidence": {
+      "status": {
+        "quote": "Chennai Mathematical Institute accepts undergraduate and graduate students as interns.",
+        "url": "https://www.cmi.ac.in/admissions/internships.php"
+      },
+      "eligibility": {
+        "quote": "Students should have a background in programming, and preferrably some exposure to algorithms and/or automata theory.",
+        "url": "https://www.cmi.ac.in/admissions/internships.php"
+      }
+    },
+    "title": "CMI Internships",
+    "organizer": "Chennai Mathematical Institute",
+    "programme_status": "needs_confirmation",
+    "summary": "Internships at Chennai Mathematical Institute in mathematics (May to July) and computer science for undergraduate and graduate students; interns are paid a fellowship. The two subjects have different ways to apply.",
+    "eligibility": "Undergraduate and graduate students; computer science asks for a background in programming.",
+    "levels": [
+      "bachelors",
+      "masters"
+    ],
+    "mode": "in-person",
+    "region": "India"
   }
 ]

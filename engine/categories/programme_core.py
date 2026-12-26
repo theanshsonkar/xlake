@@ -1517,6 +1517,12 @@ def verification_source_urls(verifications: Iterable[Dict]) -> List[str]:
             if isinstance(rec, dict) and rec.get("official_url") and validate_verification(rec)[0]]
 
 
+def verification_ids(verifications: Iterable[Dict]) -> List[str]:
+    """programme_id of every valid hand verification record."""
+    return [rec["programme_id"] for rec in verifications or ()
+            if isinstance(rec, dict) and validate_verification(rec)[0]]
+
+
 def validate_verification(rec: Dict) -> Tuple[bool, str]:
     """Require official quote and URL evidence for every asserted status/date."""
     if not isinstance(rec, dict):
@@ -2306,12 +2312,26 @@ def _undo_withdrawal(row: Dict, now: str) -> None:
     lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
 
 
+def _superseded_rows(category_rows: List[Dict], current_ids: set) -> set:
+    """``id()`` of each row whose official page now belongs to another entry: its own programme_id is no current
+    source's, and a row of a current source, not itself hidden as a copy, has the same official page. Without this
+    an entry that was renamed or rejected would stay served for as long as its page has a current source."""
+    owned = {_normalise_programme_url(row.get("official_url")) for row in category_rows
+             if row.get("programme_id") in current_ids
+             and not str(row.get("hidden_reason") or "").startswith("duplicate")}
+    owned.discard("")
+    return {id(row) for row in category_rows if row.get("programme_id") not in current_ids
+            and _normalise_programme_url(row.get("official_url")) in owned}
+
+
 def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: List[Dict], now: str,
                    current_seed_ids: Iterable[str] = ()) -> List[Dict]:
     """Hide retained programme rows whose source seed no longer exists.
 
     A row whose programme_id is a current seed's is never an orphan, even when its stored link differs
     from the seed's (the seed moved to a new page whose read failed this run): a failed read never retires.
+    Any other row is kept by its links, unless its page is another current source's (``_superseded_rows``).
+    ``current_seed_ids``: programme_ids of the seeds and of the hand-verified records.
     """
     seed_ids = {str(i) for i in current_seed_ids or () if i}
     current_urls = set()
@@ -2333,15 +2353,17 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
         print("retire_orphans {}: skipped guard".format(category), flush=True)
         return lake_rows
 
-    candidates = []
-    for row in category_rows:
-        row_urls = {
-            normalized for value in _programme_row_urls(row)
-            if (normalized := _normalise_programme_url(value))
-        }
-        if not row_urls.intersection(current_urls) and row.get("programme_id") not in seed_ids \
-                and row.get("hidden_reason") != "source_removed" and not _already_closed(row):
-            candidates.append(row)
+    superseded = _superseded_rows(category_rows, seed_ids)
+
+    def is_current(row: Dict) -> bool:
+        if row.get("programme_id") in seed_ids:
+            return True
+        return id(row) not in superseded and any(
+            _normalise_programme_url(value) in current_urls for value in _programme_row_urls(row))
+
+    current = {id(row) for row in category_rows if is_current(row)}
+    candidates = [row for row in category_rows if id(row) not in current
+                  and row.get("hidden_reason") != "source_removed" and not _already_closed(row)]
     for row in candidates[:60]:
         title = row.get("programme_name") or row.get("title") or row.get("name") or row.get("programme_id") or ""
         url = row.get("official_url") or row.get("url") or ""
@@ -2364,11 +2386,7 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
 
     retired = 0
     for row in category_rows:
-        row_urls = {
-            normalized for value in _programme_row_urls(row)
-            if (normalized := _normalise_programme_url(value))
-        }
-        if row_urls.intersection(current_urls) or row.get("programme_id") in seed_ids:
+        if id(row) in current:
             if row.get("hidden_reason") == "source_removed":
                 row["hidden_reason"] = None
                 _undo_withdrawal(row, now)
@@ -3869,7 +3887,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
     current_seed_ids = [
         seed.get("programme_id") for seed in config.source_registry
         if seed.get("official_url") not in rejected_seed_urls
-    ]
+    ] + verification_ids(verifications)
     merged = retire_orphans(config.category, current_seed_urls, merged, now, current_seed_ids)
     retire_closed(config.category, merged, checked_at.date(), now)
     _atomic_json(lake_path, merged)

@@ -317,6 +317,29 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
         self.assertEqual(row["hidden_reason"], "source_removed")
         self.assertIsNotNone(PS.unserved_reason(row))
 
+    def _same_page(self, **new):
+        old = self._orphan(programme_id="old", hidden_reason=None, is_live=True, programme_status="open")
+        return old, self._orphan(**dict(dict(programme_id="new", official_url="http://www.r.test", hidden_reason=None,
+                                             is_live=True, programme_status="open"), **new))
+
+    def test_row_whose_page_now_has_another_entry_is_withdrawn_and_stays_so(self):
+        old, new = self._same_page()
+        others = [self._orphan(programme_id="o%d" % i, official_url="https://o%d.test/" % i, hidden_reason=None) for i in range(2)]
+        for _ in range(2):  # the next run must not bring it back
+            P.retire_orphans("grant", ["https://r.test/"], [old, new] + others, NOW, ["new", "o0", "o1"])
+            self.assertEqual(old["hidden_reason"], "source_removed")
+            self.assertIsNone(new["hidden_reason"])
+
+    def test_two_current_entries_of_one_page_both_stay(self):
+        old, new = self._same_page()
+        P.retire_orphans("grant", ["https://r.test/"], [old, new], NOW, ["old", "new"])
+        self.assertEqual((old["hidden_reason"], new["hidden_reason"]), (None, None))
+
+    def test_row_is_kept_while_the_other_entry_is_hidden_as_its_copy(self):
+        old, new = self._same_page(hidden_reason="duplicate_same_category")
+        P.retire_orphans("grant", ["https://r.test/"], [old, new], NOW, ["new"])
+        self.assertIsNone(old["hidden_reason"])
+
     def test_merge_programmes_reread_live_row_clears_stale_flag(self):
         old = {"record_type": "programme", "programme_id": "p1", "official_url": "https://p.test/",
                "is_live": True, "needs_confirmation": True, "programme_status": "open"}
