@@ -274,9 +274,9 @@
    "url": "https://acousticalsociety.org/"
   },
   "acpe.alaska.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://acpe.alaska.gov/"
   },
@@ -793,9 +793,9 @@
    "url": "https://www.amazonfutureengineer.com/"
   },
   "amazonfutureengineer.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://amazonfutureengineer.in/"
   },
@@ -1556,9 +1556,9 @@
    "url": "https://www.britain-australia.org.uk/"
   },
   "bryancameroneducationfoundation.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://bryancameroneducationfoundation.org/"
   },
@@ -1756,8 +1756,8 @@
    "url": "https://www.canterbury.ac.nz/"
   },
   "card.nih.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 0,
@@ -1765,7 +1765,7 @@
     "state": "crisp",
     "url": "https://card.nih.gov/images/CARD-logo.svg"
    },
-   "retry_after": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://card.nih.gov/"
   },
@@ -1909,6 +1909,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://cfgreateratlanta.org/"
+  },
+  "cftexas.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cftexas.org/wp-content/uploads/2024/01/cropped-fav-icon-180x180.png"
+   },
+   "name": "Communities Foundation of Texas",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cftexas.org/"
+  },
+  "cfwnc.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://nmd.nyc3.cdn.digitaloceanspaces.com/wnc/images/wnc/images/transforms/design/_600x600_fit_center-center_82_none/cfwnc-logo.png?mtime=1783960432"
+   },
+   "name": "The Community Foundation of Western North Carolina",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cfwnc.org/"
   },
   "cfwv.com": {
    "checked_at": "2026-12-20",
@@ -2135,6 +2165,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://cnycf.org/"
+  },
+  "coastalcommunityfoundation.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 423,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://coastalcommunityfoundation.org/app/uploads/2020/02/ccflogoforsocial.png"
+   },
+   "name": "Coastal Community Foundation of South Carolina",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://coastalcommunityfoundation.org/"
   },
   "coasthazar.eu": {
    "checked_at": "2026-12-19",
@@ -2488,9 +2533,9 @@
    "url": "https://cspri.engineering.gwu.edu/"
   },
   "csuchico.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://csuchico.edu/"
   },
@@ -2927,6 +2972,21 @@
    "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://densys.univ-lorraine.fr/"
+  },
+  "denverfoundation.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://denverfoundation.org/wp-content/themes/denverfoundation2024/favicon.svg"
+   },
+   "name": "The Denver Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://denverfoundation.org/"
   },
   "deps.org": {
    "checked_at": "2026-12-19",
@@ -5203,6 +5263,21 @@
    "state": "no_name",
    "url": "https://www.groundwatermaster.eu/"
   },
+  "gscf.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://gscf.org/favicons/3006/apple-touch-icon.png"
+   },
+   "name": "GSCF",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://gscf.org/"
+  },
   "haaga-helia.fi": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -5232,6 +5307,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://hacu.net/"
+  },
+  "hamiltoncountycf.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 442,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://hamiltoncountycf.org/wp-content/uploads/2025/05/HCCF-logo.png"
+   },
+   "name": "Hamilton County Community Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://hamiltoncountycf.org/"
   },
   "harchhatravratti.highereduhry.ac.in": {
    "checked_at": "2026-12-22",
@@ -5342,9 +5432,9 @@
    "url": "https://www.hedenielsensfond.dk/"
   },
   "highered.ohio.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-26",
+   "fail_count": 2,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://highered.ohio.gov/home/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_Q3MXA2dnQ0MPZzdDQ0C3cJM_M0NXSy9nA31C7IdFQFrUrLd/"
   },
@@ -5424,9 +5514,9 @@
    "url": "https://home.norwich.edu/"
   },
   "hsf.net": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://hsf.net/"
   },
@@ -5722,9 +5812,9 @@
    "url": "https://www.ifturquie.org/"
   },
   "illinois.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-20",
-   "retry_after": "2026-12-22",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://www.illinois.edu/"
   },
@@ -6316,9 +6406,9 @@
    "url": "https://www.janestreet.com:443/"
   },
   "jasso.go.jp": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-26",
+   "fail_count": 2,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://jasso.go.jp/"
   },
@@ -6345,9 +6435,9 @@
    "url": "https://jcfmontreal.org/"
   },
   "jcu.edu.au": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://jcu.edu.au/"
   },
@@ -6699,6 +6789,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.kuleuven.be/kuleuven/"
+  },
+  "kzcf.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 696,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://kzcf.org/wp-content/uploads/2025/03/KZCF_Logo_Yoast_v1.jpg"
+   },
+   "name": "Kalamazoo Community Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://kzcf.org/"
   },
   "lafayette.villa-albertine.org": {
    "checked_at": "2026-12-21",
@@ -7850,9 +7955,9 @@
    "url": "https://www.mcgill.ca/"
   },
   "mcleanfamilysf1935.wixsite.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://mcleanfamilysf1935.wixsite.com/"
   },
@@ -7931,6 +8036,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://mespom.eu/"
+  },
+  "metp.olemiss.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/7b9bbc_a0252822f5bb45beac9fdc94fb073577%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/7b9bbc_a0252822f5bb45beac9fdc94fb073577%7Emv2.png"
+   },
+   "name": "METP",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.metp.olemiss.edu/"
   },
   "mfat.govt.nz": {
    "checked_at": "2026-12-22",
@@ -8540,9 +8660,9 @@
    "url": "https://www.napier.ac.uk/"
   },
   "napnapfoundation.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://napnapfoundation.org/"
   },
@@ -8763,6 +8883,21 @@
    "state": "no_name",
    "url": "https://nmfonline.org/"
   },
+  "nocofoundation.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nocofoundation.org/wp-content/uploads/cropped-NoCoFoundation-BrandMark-WEB.png"
+   },
+   "name": "NoCo Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://nocofoundation.org/"
+  },
   "nohanet.org": {
    "checked_at": "2026-12-23",
    "logo": {
@@ -8854,8 +8989,8 @@
    "url": "https://www.nsf.gov/"
   },
   "nsfgrfp.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
    "logo": {
     "checked_at": "2026-12-18",
     "rejected": {
@@ -8864,7 +8999,7 @@
     },
     "state": "none"
    },
-   "retry_after": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://nsfgrfp.org/"
   },
@@ -9292,9 +9427,9 @@
    "url": "https://apply.ccc.edu"
   },
   "parivartanecss.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://parivartanecss.com/"
   },
@@ -9655,9 +9790,9 @@
    "url": "https://www.possefoundation.org/"
   },
   "postmatric-scholarship.cg.nic.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://postmatric-scholarship.cg.nic.in/"
   },
@@ -9705,6 +9840,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.gob.pe/pronabec"
+  },
+  "prsafoundation.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 130,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.prsafoundation.org/wp-content/uploads/2018/04/PRSA-Foundation-LogoWhite.png"
+   },
+   "name": "PRSA Foundation",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.prsafoundation.org/"
   },
   "psl.eu": {
    "checked_at": "2026-12-19",
@@ -9868,8 +10018,8 @@
    "url": "https://www.ramapo.edu/"
   },
   "rangelprogram.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
    "logo": {
     "checked_at": "2026-12-18",
     "px": 180,
@@ -9877,7 +10027,7 @@
     "state": "crisp",
     "url": "https://i0.wp.com/rangelprogram.org/wp-content/uploads/2020/08/cropped-Rangel-sitcon.png?fit=180%2C180&ssl=1"
    },
-   "retry_after": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://rangelprogram.org/"
   },
@@ -9911,6 +10061,21 @@
    "state": "named",
    "url": "https://www.rcu.gov.sa/"
   },
+  "reachhigherok.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 1822,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://reachhigherok.org/wp-content/uploads/2021/03/Reconnect_logo_nodate.jpg"
+   },
+   "name": "Reach Higher Oklahoma",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://reachhigherok.org/"
+  },
   "reaganfoundation.org": {
    "checked_at": "2026-12-23",
    "logo": {
@@ -9928,9 +10093,9 @@
    "url": "https://www.reaganfoundation.org/"
   },
   "reanima.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://reanima.eu/"
   },
@@ -10254,9 +10419,9 @@
    "url": "https://rose-hulman.edu/"
   },
   "rotary-yoneyama.or.jp": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-26",
+   "fail_count": 2,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://rotary-yoneyama.or.jp/"
   },
@@ -11414,9 +11579,9 @@
    "url": "https://www.stir.ac.uk/"
   },
   "strath.ac.uk": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://strath.ac.uk/"
   },
@@ -12655,9 +12820,9 @@
    "url": "https://unic.eu/en"
   },
   "unilim.fr": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-26",
+   "fail_count": 2,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://www.unilim.fr/"
   },
@@ -12679,9 +12844,9 @@
    "url": "https://www.unipd.it/"
   },
   "uniroma1.it": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://uniroma1.it/"
   },
@@ -13202,6 +13367,22 @@
    "state": "no_name",
    "url": "https://www.vliruos.be/"
   },
+  "vsac.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.vsac.org/themes/custom/vsac/favicon.ico": "small_32",
+     "https://www.vsac.org/themes/vsac/logo.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Vermont Student Assistance Corporation (VSAC)",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.vsac.org/"
+  },
   "vsgc.odu.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -13568,9 +13749,9 @@
    "url": "https://xim.edu.in/"
   },
   "yifapplication.ashoka.edu.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-26",
+   "fail_count": 2,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://yifapplication.ashoka.edu.in/"
   },
