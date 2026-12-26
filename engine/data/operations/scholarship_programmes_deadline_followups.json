@@ -261,8 +261,8 @@
  },
  "scholarship-asia-jds": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://jds-scholarship.org/country/laos/index.html"
  },
@@ -1493,6 +1493,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "scholarship-emjm-ediss": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "scholarship-emjm-eesic": {
   "outcome": "found",
   "checked_on": "2026-12-22",
@@ -1841,6 +1847,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "scholarship-emjm-membiomed": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "scholarship-emjm-mespom": {
@@ -2997,6 +3009,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "scholarship-indiana-earline-s-rogers-student-teaching-scholarship-for-minorities": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "scholarship-indiana-frank-o-bannon-grant": {
   "outcome": "not_found",
   "checked_on": "2026-12-25",
@@ -3819,8 +3837,8 @@
  },
  "scholarship-nebraska-career-scholarship-at-community-colleges": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://ccpe.nebraska.gov/sites/default/files/NCS_Guidelines_Comm.Colleges.pdf"
  },
@@ -4661,8 +4679,8 @@
  },
  "scholarship-stipendium-hungaricum": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://apply.stipendiumhungaricum.hu"
  },
@@ -7262,8 +7280,8 @@
  },
  "scholarships-hub-www-sbfi-admin-ch-en-swiss-government-excellence-scholarship-bee670": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
@@ -9755,10 +9773,10 @@
  },
  "scholarships-list-award-swinburne-care-leaver-bursary-3e680cfa": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-swinburne-freemasons-foundation-victoria-scholarsh-f98d450e": {
   "outcome": "not_found",
@@ -9768,17 +9786,17 @@
  },
  "scholarships-list-award-swinburne-indigenous-athlete-scholarship-cb154696": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-swinburne-indigenous-commonwealth-scholarships-ice-a2d81d60": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-swinburne-indigenous-relocation-scholarship-higher-11ec6886": {
   "outcome": "not_found",
@@ -9788,17 +9806,17 @@
  },
  "scholarships-list-award-swinburne-indigenous-relocation-scholarship-vet-20-17bb7ffd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-swinburne-indigenous-rise-scholarship-915241cf": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-swinburne-indigenous-transition-scholarship-vet-9c2e7a16": {
   "outcome": "not_found",
