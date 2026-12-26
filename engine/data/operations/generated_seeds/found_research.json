@@ -390,21 +390,6 @@
   "fact_policy": "strong"
  },
  {
-  "source_id": "research-found-globalwash-ncsu-edu-08d5db6c",
-  "programme_id": "research-found-globalwash-ncsu-edu-08d5db6c",
-  "programme_name": "IRES 2026: Global Water, Sanitation, and Hygiene (Malawi)",
-  "organizer": "North Carolina State University",
-  "official_url": "https://globalwash.ncsu.edu/ires-2026/",
-  "allowed_path_hints": [
-   "ires-2026"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
   "source_id": "research-found-hajim-rochester-edu-f3eab506",
   "programme_id": "research-found-hajim-rochester-edu-f3eab506",
   "programme_name": "Nanophotonics, Quantum Photonics, and Vision/Biomedical Optics REU",
@@ -502,21 +487,6 @@
   "official_url": "https://isi-buds.ics.uci.edu/",
   "allowed_path_hints": [
    "/"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
-  "source_id": "research-found-kevinorner-faculty-wvu-edu-2a7f8671",
-  "programme_id": "research-found-kevinorner-faculty-wvu-edu-2a7f8671",
-  "programme_name": "NSF IRES Costa Rica",
-  "organizer": "West Virginia University",
-  "official_url": "https://kevinorner.faculty.wvu.edu/costa-rica",
-  "allowed_path_hints": [
-   "costa-rica"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -915,21 +885,6 @@
   "fact_policy": "strong"
  },
  {
-  "source_id": "research-found-neurosurgery-uw-edu-1e1d0826",
-  "programme_id": "research-found-neurosurgery-uw-edu-1e1d0826",
-  "programme_name": "Summer Research Experience in Translational Neuroscience and Neurological Surgery",
-  "organizer": "University of Washington",
-  "official_url": "https://neurosurgery.uw.edu/research/grants-and-funding/summer-research-experience-translational-neuroscience-and-neurological",
-  "allowed_path_hints": [
-   "research/grants-and-funding/summer-research-experience-translational-neuroscience-and-neurological"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
   "source_id": "research-found-ngp-usc-edu-538a8711",
   "programme_id": "research-found-ngp-usc-edu-538a8711",
   "programme_name": "Neuroscience Graduate Program Undergraduate Summer Research Program",
@@ -952,21 +907,6 @@
   "official_url": "https://nmfonline.org/scholarships-programs/service-learning-programs/alliant-health-solutions-nmf-research-program/",
   "allowed_path_hints": [
    "scholarships-programs/service-learning-programs/alliant-health-solutions-nmf-research-program"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
-  "source_id": "research-found-odonatainghana-myportfolio-com-d0947b07",
-  "programme_id": "research-found-odonatainghana-myportfolio-com-d0947b07",
-  "programme_name": "NSF IRES Odonata in Ghana",
-  "organizer": "Penn State",
-  "official_url": "https://odonatainghana.myportfolio.com/application",
-  "allowed_path_hints": [
-   "application"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1417,21 +1357,6 @@
   "official_url": "https://www.bumc.bu.edu/care/education-and-training-programs/training-programs/care-summer-addiction-research-training-programs/curate/",
   "allowed_path_hints": [
    "care/education-and-training-programs/training-programs/care-summer-addiction-research-training-programs/curate"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
-  "source_id": "research-found-www-bumc-bu-edu-7bedcc75",
-  "programme_id": "research-found-www-bumc-bu-edu-7bedcc75",
-  "programme_name": "Kidney Technology Research (R25)",
-  "organizer": "Boston University",
-  "official_url": "https://www.bumc.bu.edu/nephrology/research/kidney-technology-research/",
-  "allowed_path_hints": [
-   "nephrology/research/kidney-technology-research"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

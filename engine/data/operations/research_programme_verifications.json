@@ -2150,7 +2150,7 @@
     "programme_status": "open",
     "opening_date": "2026-11-01",
     "deadline": "2027-02-01",
-    "eligibility": "Rising sophomores and juniors at Burke, Charleston Charter for Math and Science, North Charleston or St. John's High School, Claflin University or South Carolina State University",
+    "eligibility": "Rising sophomores and juniors at Burke, Charleston Charter School for Math and Science, North Charleston or St. John's High School, or at Claflin, South Carolina State or Voorhees University; minimum GPA 2.5 (high school) or 3.0 (undergraduate)",
     "official_url": "https://hollingscancercenter.musc.edu/outreach/sc-cheer-yes",
     "official_evidence": {
       "status": {
@@ -2166,7 +2166,7 @@
         "url": "https://hollingscancercenter.musc.edu/outreach/sc-cheer-yes"
       },
       "eligibility": {
-        "quote": "Eligible applicants are rising sophomores and juniors at the following schools who have an interest in biomedical or cancer research.",
+        "quote": "Burke High School Charleston Charter School for Math and Science North Charleston High School St. John’s High School Claflin University South Carolina State University Voorhees University",
         "url": "https://hollingscancercenter.musc.edu/outreach/sc-cheer-yes"
       }
     }
@@ -2182,10 +2182,15 @@
     "deadline": null,
     "opening_date": null,
     "verification_note": "February 15 is the yearly priority date, March 15 the last date.",
+    "eligibility": "Full-time undergraduates (sophomore to senior) enrolled in Montana at a participating INBRE Network institution other than MSU Bozeman; US citizens or people authorised to work in the US",
     "official_url": "https://inbre.montana.edu/student-research-programs/statewide_scholar.html",
     "official_evidence": {
       "status": {
         "quote": "Priority review for Montana INBRE Scholars Statewide applications begins on February 15 each year; however, applications may be submitted up until March 15",
+        "url": "https://inbre.montana.edu/student-research-programs/statewide_scholar.html"
+      },
+      "eligibility": {
+        "quote": "be enrolled in Montana as an undergraduate student during the spring semester directly preceding the upcoming summer term at a non-MSU-Bozeman institution within the Montana INBRE Network",
         "url": "https://inbre.montana.edu/student-research-programs/statewide_scholar.html"
       }
     }
@@ -2243,7 +2248,7 @@
     "recheck_after": "2027-01-15",
     "programme_status": "open",
     "deadline": "2027-01-14",
-    "eligibility": "Current undergraduate students (not graduating this spring) in the New York City area; minimum GPA of 3.30",
+    "eligibility": "Current undergraduates (not graduating this spring) in the New York City area with a 3.30 GPA or higher. S Jay Levy Fellows have an earlier deadline, December 27, 2026",
     "verification_note": "S Jay Levy Fellows have an earlier date (December 27, 2026).",
     "official_url": "https://med.nyu.edu/departments-institutes/neurology/education/premedical-student-program",
     "official_evidence": {
@@ -2256,7 +2261,7 @@
         "url": "https://med.nyu.edu/departments-institutes/neurology/education/premedical-student-program"
       },
       "eligibility": {
-        "quote": "we require applicants to be a current undergraduate student (please do not apply if you are graduating this spring) and to have a minimum GPA of 3.30.",
+        "quote": "The application deadline for S Jay Levy Fellows is December 27, 2026. The application deadline for all other students is January 14, 2027.",
         "url": "https://med.nyu.edu/departments-institutes/neurology/education/premedical-student-program"
       }
     }
@@ -2270,7 +2275,7 @@
     "recheck_after": "2027-02-09",
     "programme_status": "open",
     "opening_date": "2026-11-16",
-    "eligibility": "Full-time undergraduates at a US college who reside in the New York metropolitan area and do not graduate before the programme starts",
+    "eligibility": "Full-time sophomores and juniors at a US college who live in the New York City area (New York, New Jersey or Connecticut) and can commute to NYU Langone; the summer-and-fall option needs a New York City college",
     "official_url": "https://med.nyu.edu/departments-institutes/neuroscience/education/undergraduate-research-training",
     "official_evidence": {
       "status": {
@@ -2282,7 +2287,7 @@
         "url": "https://med.nyu.edu/departments-institutes/neuroscience/education/undergraduate-research-training"
       },
       "eligibility": {
-        "quote": "Applicants must be undergraduate students who are enrolled full-time at a United States college or university and reside in the New York metropolitan area.",
+        "quote": "We accept applications from students currently in their sophomore or junior year of undergraduate study who reside in New York City or the surrounding area",
         "url": "https://med.nyu.edu/departments-institutes/neuroscience/education/undergraduate-research-training"
       }
     }
@@ -2311,7 +2316,7 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
-    "programme_status": "upcoming",
+    "programme_status": "open",
     "deadline": null,
     "opening_date": null,
     "official_url": "https://med.uc.edu/education/neurosciencesgrad/program-activities/surf-fellowship",
@@ -2328,13 +2333,13 @@
     "organizer": "UTHealth Houston",
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
-    "recheck_after": "2027-01-16",
-    "eligibility": "U.S. citizens enrolled at an accredited U.S. undergraduate institution, not graduated before the programme begins, at least 18 by its start",
+    "recheck_after": "2027-02-09",
+    "eligibility": "U.S. citizens or permanent residents (with a Social Security number) studying at an accredited U.S. undergraduate institution, not graduated before the programme begins, and at least 18 by its start",
     "funding": "$7,200 stipend for the 10-week programme",
     "official_url": "https://med.uth.edu/oep/gradsurp/",
     "official_evidence": {
       "eligibility": {
-        "quote": "To qualify for this program, applicants must be a United States citizen enrolled at an accredited undergraduate institution in the U.S.",
+        "quote": "permanent residents are eligible to participate in this program but must meet the requirements for a Social Security card",
         "url": "https://med.uth.edu/oep/gradsurp/"
       },
       "funding": {
@@ -2418,14 +2423,23 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-16",
-    "programme_status": "upcoming",
-    "deadline": null,
+    "programme_status": "open",
+    "deadline": "2027-01-15",
     "opening_date": null,
+    "eligibility": "Undergraduate sophomores and juniors in a STEM major",
     "official_url": "https://medphysics.wisc.edu/assure/",
     "official_evidence": {
       "status": {
         "quote": "The ASSURE program applications are open November 1- January 15.",
         "url": "https://medphysics.wisc.edu/assure/"
+      },
+      "deadline": {
+        "quote": "The ASSURE program applications are open November 1- January 15.",
+        "url": "https://medphysics.wisc.edu/assure/"
+      },
+      "eligibility": {
+        "quote": "Applicants must be a current undergraduate sophomore or junior student in a STEM major",
+        "url": "https://studentjobs.hr.wisc.edu/en-us/job/512257/assure-undergraduate-research-intern"
       }
     }
   },
@@ -2493,9 +2507,9 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "programme_status": "upcoming",
-    "deadline": null,
+    "deadline": "2026-08-24",
     "opening_date": null,
-    "eligibility": "U.S. citizens enrolled as undergraduates at an Arizona Space Grant affiliated school and residing in Arizona for the programme year; minimum 2.5 GPA",
+    "eligibility": "US citizens living in Arizona, GPA 2.5+, undergraduates at ASU, Embry-Riddle Prescott, Northern Arizona, University of Arizona, Arizona Western, Central Arizona, Dine, Glendale Community, Phoenix, Pima Community or Tohono O'odham Community College",
     "verification_note": "Timeline is for the 2026-27 programme year; no 2027-28 dates stated.",
     "official_url": "https://spacegrant.arizona.edu/industry-internships/internship-overview",
     "official_evidence": {
@@ -2504,7 +2518,11 @@
         "url": "https://spacegrant.arizona.edu/industry-internships/internship-overview"
       },
       "eligibility": {
-        "quote": "Must be a U.S. Citizen or U.S. Naturalized Citizen per NASA (federal) funding requirements.",
+        "quote": "Enrolled in 9 units or more as an undergraduate student for the duration of the Fall 2026 and Spring 2027 semester at an Arizona Space Grant affiliated school.",
+        "url": "https://spacegrant.arizona.edu/industry-internships/internship-overview"
+      },
+      "deadline": {
+        "quote": "August 17-24 : Intern applications are submitted.",
         "url": "https://spacegrant.arizona.edu/industry-internships/internship-overview"
       }
     }
@@ -2609,8 +2627,9 @@
     "recheck_after": "2027-02-08",
     "programme_status": "open",
     "deadline": "2027-02-07",
-    "official_url": "https://www.cuanschutz.edu/graduate-programs/neuroscience/about-us/n-core",
     "application_url": "https://www.cu-srtp.com/apply",
+    "eligibility": "Undergraduates in or from the state of Colorado interested in biomedical research who have had little or no prior research experience",
+    "official_url": "https://www.cuanschutz.edu/graduate-programs/neuroscience/about-us/n-core",
     "official_evidence": {
       "status": {
         "quote": "PLEASE APPLY HERE for CORE 2027 !",
@@ -2619,6 +2638,10 @@
       "deadline": {
         "quote": "The application will close on February 7th at 11:59pm MST.",
         "url": "https://www.cu-srtp.com/apply"
+      },
+      "eligibility": {
+        "quote": "This program focuses on undergraduate students in or from the state of Colorado who are interested in pursuing studies or careers in biomedical research and who have had little or no prior research experience.",
+        "url": "https://www.cuanschutz.edu/graduate-programs/neuroscience/about-us/n-core"
       }
     }
   },
@@ -2631,7 +2654,8 @@
     "recheck_after": "2027-03-06",
     "programme_status": "open",
     "deadline": "2027-03-05",
-    "eligibility": "U.S. citizens who are students at one of the eligible institutions listed on the page",
+    "eligibility": "US citizens at Boise State, BYU-Idaho, College of Eastern Idaho, College of Southern Idaho, College of Western Idaho, Idaho State, Lewis-Clark State, North Idaho College, Northwest Nazarene, The College of Idaho or University of Idaho",
+    "funding": "Up to $8,200 per student for a full-time 400-hour internship",
     "official_url": "https://www.idahospacegrant.org/industryinternships",
     "official_evidence": {
       "status": {
@@ -2643,7 +2667,11 @@
         "url": "https://www.idahospacegrant.org/industryinternships"
       },
       "eligibility": {
-        "quote": "You must be a US Citizen to apply.",
+        "quote": "Students at the following institutions are eligible to apply:",
+        "url": "https://www.idahospacegrant.org/industryinternships"
+      },
+      "funding": {
+        "quote": "The maximum amount of funding per student is $8,200 for a full-time internship equivalent to 400 hours.",
         "url": "https://www.idahospacegrant.org/industryinternships"
       }
     }
@@ -2804,10 +2832,16 @@
     "programme_status": "upcoming",
     "deadline": null,
     "opening_date": null,
+    "eligibility": "US citizens or permanent residents with a year of introductory biology; mainly Sacred Heart students and others within about two hours of it (e.g. CT, NY, MA, NJ, RI)",
+    "verification_note": "Will not run in summer 2027; resumes in summer 2028.",
     "official_url": "https://www.sacredheart.edu/academics/colleges--schools/college-of-arts--sciences/departments--schools/biology/bee-health-and-ecology-research-objective-bee-hero/index.php",
     "official_evidence": {
       "status": {
         "quote": "Bee-HERO will not run in summer 2027 and will resume in summer 2028.",
+        "url": "https://www.sacredheart.edu/academics/colleges--schools/college-of-arts--sciences/departments--schools/biology/bee-health-and-ecology-research-objective-bee-hero/index.php"
+      },
+      "eligibility": {
+        "quote": "Therefore, the program is primarily recruiting participants from SHU’s student body and candidates within an approximate two-hour geographic radius of SHU (e.g., Connecticut, New York, Massachusetts, New Jersey and Rhode Island).",
         "url": "https://www.sacredheart.edu/academics/colleges--schools/college-of-arts--sciences/departments--schools/biology/bee-health-and-ecology-research-objective-bee-hero/index.php"
       }
     }
@@ -3145,6 +3179,529 @@
       "status": {
         "quote": "Deadline: Next program opens in 2027",
         "url": "https://www.ashfoundation.org/apply/student-research-grant-in-audiology/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-alcoholhealthsummertraining-syracuse-edu-5aa8cdac",
+    "programme_name": "Syracuse Training in Alcohol and Health Research - Undergraduate (STAHR-U)",
+    "organizer": "Syracuse University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "upcoming",
+    "deadline": "2026-03-01",
+    "official_url": "https://alcoholhealthsummertraining.syracuse.edu/",
+    "official_evidence": {
+      "status": {
+        "quote": "The online application for the 2026 STAHR Program closed for Summer 2026 on March 1st 2026.",
+        "url": "https://alcoholhealthsummertraining.syracuse.edu/"
+      },
+      "deadline": {
+        "quote": "The online application for the 2026 STAHR Program closed for Summer 2026 on March 1st 2026.",
+        "url": "https://alcoholhealthsummertraining.syracuse.edu/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-carney-brown-edu-95d85d23",
+    "programme_name": "Carney Summer Scholars",
+    "organizer": "Brown University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-04",
+    "programme_status": "open",
+    "opening_date": "2026-11-01",
+    "deadline": "2027-02-03",
+    "official_url": "https://carney.brown.edu/education-training/undergraduate/carney-summer-scholars",
+    "official_evidence": {
+      "status": {
+        "quote": "Summer 2027: Open November 1, 2026 and close on February 3, 2027",
+        "url": "https://carney.brown.edu/education-training/undergraduate/carney-summer-scholars"
+      },
+      "opening_date": {
+        "quote": "Summer 2027: Open November 1, 2026 and close on February 3, 2027",
+        "url": "https://carney.brown.edu/education-training/undergraduate/carney-summer-scholars"
+      },
+      "deadline": {
+        "quote": "Summer 2027: Open November 1, 2026 and close on February 3, 2027",
+        "url": "https://carney.brown.edu/education-training/undergraduate/carney-summer-scholars"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-gladstone-org-a1beee6c",
+    "programme_name": "PUMAS Summer Internship Program",
+    "organizer": "Gladstone Institutes",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-01-02",
+    "programme_status": "upcoming",
+    "eligibility": "US citizens or permanent residents aged 18 or over who are community college students planning to transfer to a STEM bachelor's degree, with two semesters of college lab science and a 2.50 GPA",
+    "official_url": "https://gladstone.org/pumas-summer-internship-program/",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications will open in January 2027.",
+        "url": "https://gladstone.org/pumas-summer-internship-program/"
+      },
+      "eligibility": {
+        "quote": "Be currently enrolled at the time of application and at the time of the program as a community college student",
+        "url": "https://gladstone.org/pumas-summer-internship-program/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-environment-fiu-edu-a67256c0",
+    "programme_name": "IRES Wildlife Conservation Training Program in the Caribbean",
+    "organizer": "Florida International University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "deadline": "2026-11-13",
+    "official_url": "https://environment.fiu.edu/get-involved/ires-wildlife-conservation-training-program-in-the-caribbean/",
+    "official_evidence": {
+      "status": {
+        "quote": "Application deadline November 13th, 2026 at 11:59pm.",
+        "url": "https://environment.fiu.edu/get-involved/ires-wildlife-conservation-training-program-in-the-caribbean/"
+      },
+      "deadline": {
+        "quote": "Application deadline November 13th, 2026 at 11:59pm.",
+        "url": "https://environment.fiu.edu/get-involved/ires-wildlife-conservation-training-program-in-the-caribbean/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-med-stanford-edu-2a3f1325",
+    "programme_name": "Stanford Cancer Research and Careers Program",
+    "organizer": "Stanford University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "eligibility": "Non-Stanford undergraduates (rising sophomores to seniors, or final-year community college students) in STEM with a 3.0 GPA; separate funded places for students at eligible colleges inside and outside the Bay Area",
+    "official_url": "https://med.stanford.edu/cancer/education/high-school-undergrad/stanford-acs-scrc.html",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "The Stanford Cancer Research and Careers Program is a 10-week, in-person summer research experience for non-Stanford undergraduate students",
+        "url": "https://med.stanford.edu/cancer/education/high-school-undergrad/stanford-acs-scrc.html"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-med-stanford-edu-6a3fed2a",
+    "programme_name": "Stanford Cardiovascular Institute (CV) Summer Research Program",
+    "organizer": "Stanford University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "upcoming",
+    "deadline": "2026-12-18",
+    "official_url": "https://med.stanford.edu/cvi/education/cvi-summer-research-program.html",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications due December 18, 2026 11:59 PM UTC.",
+        "url": "https://med.stanford.edu/cvi/education/cvi-summer-research-program.html"
+      },
+      "deadline": {
+        "quote": "Applications due December 18, 2026 11:59 PM UTC.",
+        "url": "https://med.stanford.edu/cvi/education/cvi-summer-research-program.html"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-med-uth-edu-cfbc6b7c",
+    "programme_name": "High School Summer Research Program",
+    "organizer": "UTHealth Houston",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "eligibility": "High school students aged 16 or over by June 7, 2027, ideally juniors or seniors; the four-week programme charges a $4,000 fee",
+    "official_url": "https://med.uth.edu/bmb/high-school-summer-research-program/",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Applicants must be at least 16 years of age on or before June 7, 2027, the start of the program",
+        "url": "https://med.uth.edu/bmb/high-school-summer-research-program/summer-research-program-application/"
+      },
+      "funding": {
+        "quote": "The $4,000 fee includes registration and lab coats. Housing and parking are not provided.",
+        "url": "https://med.uth.edu/bmb/high-school-summer-research-program/summer-research-program-application/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-medschool-cuanschutz-edu-83e19749",
+    "programme_name": "Webb-Waring Center Summer Student Programs (CUSP)",
+    "organizer": "University of Colorado Anschutz",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "open",
+    "official_url": "https://medschool.cuanschutz.edu/webb-waring-center/programs/summer-student-programs",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications should be emailed beginning in November",
+        "url": "https://medschool.cuanschutz.edu/webb-waring-center/programs/summer-student-programs"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-metacomposites-uakron-edu-7b492d87",
+    "programme_name": "IRES Summer 2027, Japan (composites recycling)",
+    "organizer": "University of Akron",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "upcoming",
+    "deadline": "2026-12-20",
+    "official_url": "https://metacomposites.uakron.edu/ires-summer-2027/",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications are due on 20 December 2026",
+        "url": "https://metacomposites.uakron.edu/ires-summer-2027/"
+      },
+      "deadline": {
+        "quote": "Applications are due on 20 December 2026",
+        "url": "https://metacomposites.uakron.edu/ires-summer-2027/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-ngp-usc-edu-538a8711",
+    "programme_name": "Neuroscience Graduate Program Undergraduate Summer Research Program",
+    "organizer": "University of Southern California",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "eligibility": "Undergraduates finishing their sophomore or junior year at institutions outside USC who will be living in the Los Angeles area during the summer",
+    "funding": "Unpaid; no stipend or housing",
+    "official_url": "https://ngp.usc.edu/research-faculty/undergraduate-summer-research-program/",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Students completing their sophomore or junior year at outside institutions that will be local to the Los Angeles Area during the summer are encouraged to apply.",
+        "url": "https://ngp.usc.edu/research-faculty/undergraduate-summer-research-program/"
+      },
+      "funding": {
+        "quote": "USC-NEURAL is an unpaid summer research experience.",
+        "url": "https://ngp.usc.edu/research-faculty/undergraduate-summer-research-program/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-pa-as-uky-edu-d119dd5c",
+    "programme_name": "IRES at Nagoya University (NOPTREX)",
+    "organizer": "University of Kentucky",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "deadline": "2025-09-15",
+    "eligibility": "US citizens or permanent residents; students are recruited through the University of Kentucky, Indiana, Ohio University, Berea, Eastern Kentucky, Western Kentucky, Centre and Hendrix colleges",
+    "official_url": "https://pa.as.uky.edu/ires",
+    "official_evidence": {
+      "status": {
+        "quote": "The application is due Sep 15, 2025 at midnight, EDT",
+        "url": "https://pa.as.uky.edu/ires-apply-now"
+      },
+      "deadline": {
+        "quote": "The application is due Sep 15, 2025 at midnight, EDT",
+        "url": "https://pa.as.uky.edu/ires-apply-now"
+      },
+      "eligibility": {
+        "quote": "Recruitment, selection and training are carried out by the collaborating institutions: University of Kentucky, Indiana University, Ohio University, Berea College, Eastern Kentucky University, Western Kentucky University, Centre College, and Hendrix College.",
+        "url": "https://pa.as.uky.edu/ires"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-sites-google-com-9bc1d668",
+    "programme_name": "NSF IRES: Soft Matter",
+    "organizer": "University of San Diego",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "upcoming",
+    "deadline": "2026-01-19",
+    "eligibility": "US citizens or permanent residents who are undergraduates at the University of San Diego or other primarily undergraduate schools and community colleges in Southern California, ideally with intermediate Spanish",
+    "official_url": "https://sites.google.com/view/nsf-ires-softmatter",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications close January 19, 2026.",
+        "url": "https://sites.google.com/view/nsf-ires-softmatter"
+      },
+      "deadline": {
+        "quote": "Applications close January 19, 2026.",
+        "url": "https://sites.google.com/view/nsf-ires-softmatter"
+      },
+      "eligibility": {
+        "quote": "Current undergraduates from the University of San Diego and other primarily undergraduate schools and community colleges in the Southern California region are eligible.",
+        "url": "https://sites.google.com/view/nsf-ires-softmatter/faq"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-transect-of-the-americas-wsu-edu-67bd7d93",
+    "programme_name": "PATHWAYS: Partnerships Along the Headwaters of the Americas for Young Scientists",
+    "organizer": "Washington State University / University of New Mexico",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "eligibility": "Full-time master's or PhD students working towards a thesis or dissertation who are US citizens, nationals or permanent residents",
+    "official_url": "https://transect-of-the-americas.wsu.edu/pathways-program/",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Students must be full-time graduate students (working towards a thesis/dissertation and not yet graduated), and must be citizens, nationals, or permanent residents of the United States.",
+        "url": "https://transect-of-the-americas.wsu.edu/pathways-program/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-wp-nyu-edu-7aea4442",
+    "programme_name": "SHARE-CSD: Summer Health Academic Research Experience in Communicative Sciences and Disorders",
+    "organizer": "New York University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-01-12",
+    "programme_status": "opening_soon",
+    "opening_date": "2027-01-11",
+    "deadline": "2027-02-16",
+    "eligibility": "Current, non-graduating undergraduates who are US citizens or permanent residents",
+    "official_url": "https://wp.nyu.edu/share_csd/",
+    "official_evidence": {
+      "status": {
+        "quote": "The 2027 Application will open soon !",
+        "url": "https://wp.nyu.edu/share_csd/apply/"
+      },
+      "opening_date": {
+        "quote": "Application posted online: January 11, 2027",
+        "url": "https://wp.nyu.edu/share_csd/apply/"
+      },
+      "deadline": {
+        "quote": "Application due date: February 16, 2027",
+        "url": "https://wp.nyu.edu/share_csd/apply/"
+      },
+      "eligibility": {
+        "quote": "US citizens or non-citizen permanent residents",
+        "url": "https://wp.nyu.edu/share_csd/apply/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-chapman-edu-281f8d62",
+    "programme_name": "NSF IRES: Stockholm Research Experience",
+    "organizer": "Chapman University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "deadline": "2026-12-11",
+    "official_url": "https://www.chapman.edu/scst/undergraduate/nsf-ires/index.aspx",
+    "official_evidence": {
+      "status": {
+        "quote": "Application Deadline: Friday, December 11, 2026, by 5 p.m.",
+        "url": "https://www.chapman.edu/scst/undergraduate/nsf-ires/index.aspx"
+      },
+      "deadline": {
+        "quote": "Application Deadline: Friday, December 11, 2026, by 5 p.m.",
+        "url": "https://www.chapman.edu/scst/undergraduate/nsf-ires/index.aspx"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-colorado-edu-668d2d59",
+    "programme_name": "IRES-Perovskites",
+    "organizer": "University of Colorado Boulder",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "deadline": "2026-10-31",
+    "official_url": "https://www.colorado.edu/rasei/ires-perovskites",
+    "official_evidence": {
+      "status": {
+        "quote": "Application Deadline: October 31, 2026",
+        "url": "https://www.colorado.edu/rasei/ires-perovskite-applications"
+      },
+      "deadline": {
+        "quote": "Application Deadline: October 31, 2026",
+        "url": "https://www.colorado.edu/rasei/ires-perovskite-applications"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-etsu-edu-b9c8a052",
+    "programme_name": "Summer Undergraduate Addiction Research Training Program in Central Appalachia",
+    "organizer": "East Tennessee State University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "deadline": "2026-03-20",
+    "official_url": "https://www.etsu.edu/cph/hsmp/emsur.php",
+    "official_evidence": {
+      "status": {
+        "quote": "Application Deadline: March 20, 2026",
+        "url": "https://www.etsu.edu/cph/hsmp/emsur.php"
+      },
+      "deadline": {
+        "quote": "Application Deadline: March 20, 2026",
+        "url": "https://www.etsu.edu/cph/hsmp/emsur.php"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-pnw-edu-3d583977",
+    "programme_name": "IRES anaerobic digestion",
+    "organizer": "Purdue University Northwest",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "deadline": "2026-02-15",
+    "eligibility": "Graduate and undergraduate students interested in anaerobic digestion research who are US citizens, nationals or permanent residents",
+    "official_url": "https://www.pnw.edu/water-institute/water-institute-programs/ires-international-research-experiences-for-students/",
+    "official_evidence": {
+      "status": {
+        "quote": "The application deadline is February 15, 2026.",
+        "url": "https://www.pnw.edu/water-institute/water-institute-programs/ires-international-research-experiences-for-students/"
+      },
+      "deadline": {
+        "quote": "The application deadline is February 15, 2026.",
+        "url": "https://www.pnw.edu/water-institute/water-institute-programs/ires-international-research-experiences-for-students/"
+      },
+      "eligibility": {
+        "quote": "Applicants must be U.S. Citizens, Nationals or Legal Permanent Residents.",
+        "url": "https://www.pnw.edu/water-institute/water-institute-programs/ires-international-research-experiences-for-students/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-roswellpark-org-b5bab9d7",
+    "programme_name": "College Summer Research Experience in Cancer (SURE-CAN) Program",
+    "organizer": "Roswell Park Comprehensive Cancer Center",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-01-02",
+    "eligibility": "US citizens or permanent residents who are college juniors (class of 2028), or sophomores in a SUNY C-STEP, LSAMP or McNair programme",
+    "official_url": "https://www.roswellpark.org/education/high-school-undergrad/college-summer-research-program",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Enrolled in their junior year of college at the time of application (graduating class of 2028) OR",
+        "url": "https://www.roswellpark.org/education/high-school-undergrad/college-summer-research-program"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-roswellpark-org-97b0c20d",
+    "programme_name": "High School Summer Research Experience in Cancer (SURE-CAN) Program",
+    "organizer": "Roswell Park Comprehensive Cancer Center",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-01-02",
+    "eligibility": "High school juniors (class of 2028), 15 or older, US citizens or permanent residents, who live and attend school in Erie, Niagara, Cattaraugus or Chautauqua County, New York; commuter only",
+    "official_url": "https://www.roswellpark.org/education/high-school-undergrad/high-school-summer-research-program",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Students must be resident (permanent address) of, and enrollment in school districts in, the following counties in Western New York: Erie, Niagara, Cattaraugus, Chautauqua.",
+        "url": "https://www.roswellpark.org/education/high-school-undergrad/high-school-summer-research-program"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-seattlechildrens-org-acd6637b",
+    "programme_name": "SPARQ Program",
+    "organizer": "Seattle Children's Research Institute",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-01-09",
+    "eligibility": "US citizens or permanent residents, 18+, who are rising second- to fourth-year students at a college or university in the greater Seattle area (students at schools elsewhere are not accepted)",
+    "official_url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/",
+    "official_evidence": {
+      "eligibility": {
+        "quote": "Students must be rising second-, third- or fourth-year students enrolled in a community college or university in the greater Seattle area.",
+        "url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-umt-edu-cc8212a0",
+    "programme_name": "Summer Undergraduate Research Internship Program (Translational Medicine)",
+    "organizer": "University of Montana",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "programme_status": "closed",
+    "deadline": "2026-04-03",
+    "official_url": "https://www.umt.edu/translational-medicine/internships.php",
+    "official_evidence": {
+      "status": {
+        "quote": "Friday, April 3, 2026 by 5:00 p.m.",
+        "url": "https://www.umt.edu/translational-medicine/internships.php"
+      },
+      "deadline": {
+        "quote": "Friday, April 3, 2026 by 5:00 p.m.",
+        "url": "https://www.umt.edu/translational-medicine/internships.php"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-www-unmc-edu-7db6eb80",
+    "programme_name": "Summer Undergraduate Research Program, Buffett Cancer Center",
+    "organizer": "University of Nebraska Medical Center",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-02",
+    "programme_status": "open",
+    "opening_date": "2026-11-01",
+    "deadline": "2027-02-01",
+    "eligibility": "US citizens or permanent residents going into their sophomore, junior or senior undergraduate year in the fall after the program",
+    "official_url": "https://www.unmc.edu/cancercenter/education/surp.html",
+    "official_evidence": {
+      "status": {
+        "quote": "The application opens Nov. 1, 2026, and closes Feb. 1, 2027.",
+        "url": "https://www.unmc.edu/student-success/pathway-programs/summer-undergraduate-research-program/apply.html"
+      },
+      "opening_date": {
+        "quote": "The application opens Nov. 1, 2026, and closes Feb. 1, 2027.",
+        "url": "https://www.unmc.edu/student-success/pathway-programs/summer-undergraduate-research-program/apply.html"
+      },
+      "deadline": {
+        "quote": "The application opens Nov. 1, 2026, and closes Feb. 1, 2027.",
+        "url": "https://www.unmc.edu/student-success/pathway-programs/summer-undergraduate-research-program/apply.html"
+      },
+      "eligibility": {
+        "quote": "Eligible applicants include any student who will be going into the sophomore, junior or senior year of undergraduate education in the fall semester after participating in SURP.",
+        "url": "https://www.unmc.edu/cancercenter/education/surp.html"
+      }
+    }
+  },
+  {
+    "programme_id": "research-found-ysph-yale-edu-cd02ef46",
+    "programme_name": "Big Data Summer Immersion at Yale",
+    "organizer": "Yale University",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-03-13",
+    "programme_status": "open",
+    "opening_date": "2026-12-15",
+    "deadline": "2027-03-12",
+    "eligibility": "March 12, 2027 is for US citizens and permanent residents; international applicants must apply by January 15, 2027",
+    "official_url": "https://ysph.yale.edu/school-of-public-health/special-programs/big-data-summer-immersion-at-yale/",
+    "official_evidence": {
+      "status": {
+        "quote": "We are now accepting applications for BDSY 2027!",
+        "url": "https://www.bdsy.org/apply"
+      },
+      "deadline": {
+        "quote": "Applications close: March 12, 2027 at 11:59 PM EST",
+        "url": "https://www.bdsy.org/apply"
+      },
+      "opening_date": {
+        "quote": "Applications open: December 15th, 2026",
+        "url": "https://www.bdsy.org/apply"
+      },
+      "eligibility": {
+        "quote": "Application deadline for International Applicants will be January 15, 2027.",
+        "url": "https://www.bdsy.org/apply"
       }
     }
   }

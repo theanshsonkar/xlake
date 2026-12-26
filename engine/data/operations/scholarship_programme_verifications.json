@@ -3274,10 +3274,15 @@
   "programme_status": "upcoming",
   "deadline": null,
   "opening_date": null,
+  "eligibility": "Alaska students; many of the scholarships are limited to particular Alaska schools, communities or fields of study",
   "official_url": "https://alaskacf.org/scholarships/",
   "official_evidence": {
    "status": {
     "quote": "The ACF post-secondary scholarship application opens January 15 and closes March 15",
+    "url": "https://alaskacf.org/scholarships/"
+   },
+   "eligibility": {
+    "quote": "Each year, more than 60 scholarships are available to Alaska students",
     "url": "https://alaskacf.org/scholarships/"
    }
   }
@@ -3306,11 +3311,16 @@
   "verified_by": "manual-ai",
   "recheck_after": "2027-02-09",
   "eligibility": "Sons, daughters or employees of Federated Car Care Centers attending an accredited college, certified technician programme or vocational school",
+  "programme_status": "open",
   "official_url": "https://automotivescholarships.com/scholarships/federated-car-care-scholarship",
   "official_evidence": {
    "eligibility": {
     "quote": "open to sons and daughters or employees of Federated Car Care Centers.",
     "url": "https://automotivescholarships.com/scholarships/federated-car-care-scholarship"
+   },
+   "status": {
+    "quote": "Applications must be completed by March 31.",
+    "url": "https://automotivescholarships.com/apply-online"
    }
   }
  },
@@ -3322,11 +3332,16 @@
   "verified_by": "manual-ai",
   "recheck_after": "2027-02-09",
   "eligibility": "Residents of NC, SC, TN, VA or NY nominated by an AAAMS member, with a high school diploma or GED, enrolling full-time as undergraduates",
+  "programme_status": "open",
   "official_url": "https://automotivescholarships.com/scholarships/aaams",
   "official_evidence": {
    "eligibility": {
     "quote": "Applicants must be nominated by an AAAMS member in good standing;",
     "url": "https://automotivescholarships.com/scholarships/aaams"
+   },
+   "status": {
+    "quote": "Applications must be completed by March 31.",
+    "url": "https://automotivescholarships.com/apply-online"
    }
   }
  },
@@ -3340,10 +3355,15 @@
   "programme_status": "upcoming",
   "deadline": null,
   "opening_date": null,
+  "eligibility": "Students from an underrepresented group (priority to Black or African American applicants) who are GCSAA members or want to become one and plan a career or study in golf course management",
   "official_url": "https://gcsaa.org/career/scholarships/larry-powell-scholarship",
   "official_evidence": {
    "status": {
     "quote": "Applications open in early April and close June 1",
+    "url": "https://gcsaa.org/career/scholarships/larry-powell-scholarship"
+   },
+   "eligibility": {
+    "quote": "Must from an underrepresented demographic such as: Black or African American, Hispanic/Latino, American Indian/ Alaska Native, Asian/Pacific Islander, etc.",
     "url": "https://gcsaa.org/career/scholarships/larry-powell-scholarship"
    }
   }
@@ -3401,6 +3421,7 @@
   "programme_status": "opening_soon",
   "opening_date": "2027-01-01",
   "deadline": "2027-03-31",
+  "eligibility": "Montana students; qualifications differ from scholarship to scholarship",
   "official_url": "https://mtcf.org/scholarships/about-scholarships",
   "official_evidence": {
    "status": {
@@ -3414,6 +3435,10 @@
    "deadline": {
     "quote": "The 2027 Scholarship Season opens January 1, 2027. All applications close March 31, 2027.",
     "url": "https://mtcf.org/scholarships/about-scholarships"
+   },
+   "eligibility": {
+    "quote": "the Montana Community Foundation awarded more than $1.2 million in scholarships to deserving Montana students",
+    "url": "https://mtcf.org/scholarships/about-scholarships"
    }
   }
  },
@@ -3425,13 +3450,22 @@
   "verified_by": "manual-ai",
   "recheck_after": "2027-02-09",
   "programme_status": "upcoming",
-  "deadline": null,
+  "deadline": "2026-09-22",
   "opening_date": null,
+  "eligibility": "Teams of three to four full-time sophomores, juniors or seniors at a US college or university; ask your school's NRF Advisor how teams are selected",
   "official_url": "https://nrffoundation.org/retail-scholarships/university-retail-challenge",
   "official_evidence": {
    "status": {
-    "quote": "The top team will be announced at NRF Foundation Honors in January 2027",
-    "url": "https://nrffoundation.org/retail-scholarships/university-retail-challenge"
+    "quote": "Pitch presentations and pitch videos must be submitted by 11:59 p.m. ET.",
+    "url": "https://nrffoundation.org/retail-scholarships/university-retail-challenge/apply"
+   },
+   "eligibility": {
+    "quote": "Team members must be sophomores, juniors or seniors enrolled full-time at a U.S. College or University at the time when the scholarship is presented in January 2027.",
+    "url": "https://nrffoundation.org/retail-scholarships/university-retail-challenge/apply"
+   },
+   "deadline": {
+    "quote": "September 22, 2026 Pitch presentations and pitch videos must be submitted by 11:59 p.m. ET.",
+    "url": "https://nrffoundation.org/retail-scholarships/university-retail-challenge/apply"
    }
   }
  },
@@ -3480,10 +3514,15 @@
   "verified_by": "manual-ai",
   "recheck_after": "2027-02-09",
   "funding": "$5,000 awarded to students twice a year through 2026",
+  "eligibility": "Master's and doctoral nursing students at AACN member institutions who want to become nurse faculty and are members of the Graduate Nursing Student Academy",
   "official_url": "https://www.aacnnursing.org/foundation/scholarships/nursethink-scholarship",
   "official_evidence": {
    "funding": {
     "quote": "The scholarship will provide $5,000 to students twice a year through 2026.",
+    "url": "https://www.aacnnursing.org/foundation/scholarships/nursethink-scholarship"
+   },
+   "eligibility": {
+    "quote": "The NurseThink® - AACN Scholarship supports students enrolled in master's and doctoral nursing programs at AACN member institutions who have a desire to become future nurse faculty.",
     "url": "https://www.aacnnursing.org/foundation/scholarships/nursethink-scholarship"
    }
   }
@@ -3494,14 +3533,19 @@
   "organizer": "American Association of Colleges of Nursing",
   "verified_at": "2026-12-26T00:00:00Z",
   "verified_by": "manual-ai",
-  "recheck_after": "2027-02-02",
+  "recheck_after": "2027-02-09",
   "programme_status": "upcoming",
   "deadline": null,
   "opening_date": null,
+  "eligibility": "Entry-level nursing students enrolled at an AACN member institution with a grade point average of at least 3.2",
   "official_url": "https://www.aacnnursing.org/students/scholarships-financial-aid/hurst-review-scholarship",
   "official_evidence": {
    "status": {
     "quote": "2nd funding cycle: The application opens on December 1 and closes on February 1.",
+    "url": "https://www.aacnnursing.org/students/scholarships-financial-aid/hurst-review-scholarship"
+   },
+   "eligibility": {
+    "quote": "All applicants must already be enrolled in an AACN member institution and maintain at least a 3.2 grade point average in their current program or last school attended.",
     "url": "https://www.aacnnursing.org/students/scholarships-financial-aid/hurst-review-scholarship"
    }
   }
@@ -3534,10 +3578,15 @@
   "programme_status": "upcoming",
   "deadline": null,
   "opening_date": null,
+  "eligibility": "Final-year PT or PTA students who are APTA members, nominated by faculty or students of a CAPTE-accredited program; no self-nominations; one PT and one PTA nominee per institution",
   "official_url": "https://www.apta.org/apta-and-you/honors-awards/mary-mcmillan-scholarship-award",
   "official_evidence": {
    "status": {
     "quote": "The nominations call for the Honors & Awards Program is open from Sept. 1 to Dec. 1.",
+    "url": "https://www.apta.org/apta-and-you/honors-awards/mary-mcmillan-scholarship-award"
+   },
+   "eligibility": {
+    "quote": "are enrolled in the final year of study in a CAPTE-accredited PT or mPTA program",
     "url": "https://www.apta.org/apta-and-you/honors-awards/mary-mcmillan-scholarship-award"
    }
   }
@@ -3637,10 +3686,25 @@
   "recheck_after": "2027-02-09",
   "deadline": "2026-12-18",
   "verification_note": "Deadlines are per term; the next college dates after December 2026 are not yet stated.",
+  "programme_status": "upcoming",
+  "eligibility": "Only Chugach Alaska Corporation Original Shareholders and their direct lineal descendants",
+  "funding": "Up to $12,100 per academic year (graduate), $7,250 (bachelor's), $5,750 (associate or vocational)",
   "official_url": "https://www.chugachheritagefoundation.org/scholarships/",
   "official_evidence": {
    "deadline": {
     "quote": "December 18 th (2027 Winter/Spring Term)",
+    "url": "https://www.chugachheritagefoundation.org/scholarships/"
+   },
+   "status": {
+    "quote": "December 18 th (2027 Winter/Spring Term)",
+    "url": "https://www.chugachheritagefoundation.org/scholarships/"
+   },
+   "eligibility": {
+    "quote": "CHF scholarship programs are only available to Chugach Alaska Corporation Original Shareholders & direct lineal descendants.",
+    "url": "https://www.chugachheritagefoundation.org/scholarships/"
+   },
+   "funding": {
+    "quote": "Students can receive a maximum of $12,100 per academic year under this program.",
     "url": "https://www.chugachheritagefoundation.org/scholarships/"
    }
   }
@@ -3655,6 +3719,7 @@
   "programme_status": "open",
   "deadline": "2027-09-15",
   "verification_note": "Date for new applicants for fall 2027. Returning Tuition Aid Grant recipients: April 15, 2027. Spring 2027 only: February 15, 2027.",
+  "eligibility": "New Jersey residents with financial need in undergraduate study at approved NJ institutions. Sept 15, 2027 is for new applicants; students who got a Tuition Aid Grant in 2026-27 must apply by April 15, 2027.",
   "official_url": "https://www.hesaa.org/Pages/TAG.aspx",
   "official_evidence": {
    "status": {
@@ -3664,6 +3729,10 @@
    "deadline": {
     "quote": "Sept 15 2027 Your FAFSA or New Jersey Alternative Financial Aid Application must be received by this date.",
     "url": "https://www.hesaa.org/Pages/StateDeadlinesNextAY.aspx"
+   },
+   "eligibility": {
+    "quote": "The Tuition Aid Grant (TAG) offers need-based assistance to New Jersey students enrolled at approved New Jersey higher education institutions",
+    "url": "https://www.hesaa.org/Pages/TAG.aspx"
    }
   }
  },
@@ -3675,10 +3744,20 @@
   "verified_by": "manual-ai",
   "recheck_after": "2027-02-09",
   "funding": "$2,000 to $6,000, by years the NJBEST account is open and contributions made",
+  "programme_status": "open",
+  "eligibility": "Beneficiaries of an NJBEST 529 account open 4+ years with $1,200+ paid in, enrolled at least half-time at an approved NJ college; apply by December 1 (fall semester) or May 1 (spring)",
   "official_url": "https://www.hesaa.org/Pages/njbestscholarship.aspx",
   "official_evidence": {
    "funding": {
     "quote": "up to a maximum scholarship amount of $6,000.",
+    "url": "https://www.hesaa.org/Pages/njbestscholarship.aspx"
+   },
+   "status": {
+    "quote": "The NJBEST Scholarship application is available after June 1 every year.",
+    "url": "https://www.hesaa.org/Pages/njbestscholarship.aspx"
+   },
+   "eligibility": {
+    "quote": "Student must be enrolled at least half-time in an eligible New Jersey higher education institution, for either the fall or spring semester.",
     "url": "https://www.hesaa.org/Pages/njbestscholarship.aspx"
    }
   }
@@ -3693,6 +3772,7 @@
   "programme_status": "open",
   "deadline": "2027-09-15",
   "verification_note": "Date for new applicants for fall 2027. Returning Tuition Aid Grant recipients: April 15, 2027. Spring 2027 only: February 15, 2027.",
+  "eligibility": "Full-time third- and fourth-year students at NJ public four-year institutions, income $0-$65,000. Sept 15, 2027 is for new applicants; students who got a Tuition Aid Grant in 2026-27 must apply by April 15, 2027.",
   "official_url": "https://www.hesaa.org/Pages/gsg.aspx",
   "official_evidence": {
    "status": {
@@ -3702,6 +3782,10 @@
    "deadline": {
     "quote": "Sept 15 2027 Your FAFSA or New Jersey Alternative Financial Aid Application must be received by this date.",
     "url": "https://www.hesaa.org/Pages/StateDeadlinesNextAY.aspx"
+   },
+   "eligibility": {
+    "quote": "GSG funding is available only to third- and fourth-year students at in-state, public, four-year institutions.",
+    "url": "https://www.hesaa.org/Pages/gsg.aspx"
    }
   }
  },
@@ -3715,6 +3799,7 @@
   "programme_status": "open",
   "deadline": "2027-09-15",
   "verification_note": "Date for new applicants for fall 2027. Returning Tuition Aid Grant recipients: April 15, 2027. Spring 2027 only: February 15, 2027.",
+  "eligibility": "New Jersey residents, income $0-$65,000, first associate degree, 6+ credits at a NJ community college. Sept 15, 2027 is for new applicants; students who got a Tuition Aid Grant in 2026-27 must apply by April 15, 2027.",
   "official_url": "https://www.hesaa.org/Pages/CCOG.aspx",
   "official_evidence": {
    "status": {
@@ -3724,6 +3809,10 @@
    "deadline": {
     "quote": "Sept 15 2027 Your FAFSA or New Jersey Alternative Financial Aid Application must be received by this date.",
     "url": "https://www.hesaa.org/Pages/StateDeadlinesNextAY.aspx"
+   },
+   "eligibility": {
+    "quote": "Based on income, eligible New Jersey residents can pursue their first associate degree tuition-free at a New Jersey community college.",
+    "url": "https://www.hesaa.org/Pages/CCOG.aspx"
    }
   }
  },
@@ -3735,10 +3824,20 @@
   "verified_by": "manual-ai",
   "recheck_after": "2027-02-09",
   "deadline": "2026-06-30",
+  "programme_status": "upcoming",
+  "eligibility": "Doctoral students working where operations research or operations management meets health care",
   "official_url": "https://www.informs.org/Recognizing-Excellence/Community-Prizes/Health-Applications-Society/Seth-Bonder-Scholarship-for-Applied-Operations-Research-in-Health-Services",
   "official_evidence": {
    "deadline": {
     "quote": "Applications are due by June 30, 2026.",
+    "url": "https://connect.informs.org/healthapplications/awards/bonder-scholarship"
+   },
+   "status": {
+    "quote": "Applications are due by June 30, 2026.",
+    "url": "https://connect.informs.org/healthapplications/awards/bonder-scholarship"
+   },
+   "eligibility": {
+    "quote": "Doctoral students building creative work with strong academic rigor and/or practical relevance at the crossroads of operations research/operations management and health care are all encouraged to apply.",
     "url": "https://connect.informs.org/healthapplications/awards/bonder-scholarship"
    }
   }
@@ -3753,10 +3852,15 @@
   "programme_status": "upcoming",
   "deadline": null,
   "opening_date": null,
+  "eligibility": "High school graduates on an American Legion Baseball team roster, nominated by their team manager or head coach",
   "official_url": "https://www.legion.org/get-involved/youth-programs/scholarships/the-american-legion-baseball-scholarship",
   "official_evidence": {
    "status": {
     "quote": "Application and testimonial letters must be postmarked to the department headquarters no later than July 15.",
+    "url": "https://www.legion.org/getmedia/eca846f2-9684-43f2-b7fb-6997b7d877b0/Baseball-Scholarship-Form.pdf"
+   },
+   "eligibility": {
+    "quote": "Any team manager or head coach of an American Legion (post–affiliated) team may nominate a player for consideration of this award.",
     "url": "https://www.legion.org/getmedia/eca846f2-9684-43f2-b7fb-6997b7d877b0/Baseball-Scholarship-Form.pdf"
    }
   }
@@ -3767,12 +3871,17 @@
   "organizer": "The American Legion",
   "verified_at": "2026-12-26T00:00:00Z",
   "verified_by": "manual-ai",
-  "recheck_after": "2027-02-09",
+  "recheck_after": "2027-01-02",
   "eligibility": "Students between junior and senior year who attend the current American Legion Boys State or Auxiliary Girls State and are direct descendants of eligible wartime veterans",
+  "programme_status": "opening_soon",
   "official_url": "https://www.legion.org/get-involved/youth-programs/scholarships/samsung-american-legion-scholarship",
   "official_evidence": {
    "eligibility": {
     "quote": "Scholarship applications are limited to students between their junior and senior years of high school who attend the current session of either an American Legion Boys State or American Legion Auxiliary Girls State program",
+    "url": "https://www.legion.org/get-involved/youth-programs/scholarships/samsung-american-legion-scholarship"
+   },
+   "status": {
+    "quote": "(PLEASE NOTE: Scholarship application opens annually on January 1.)",
     "url": "https://www.legion.org/get-involved/youth-programs/scholarships/samsung-american-legion-scholarship"
    }
   }
@@ -3786,10 +3895,20 @@
   "recheck_after": "2027-02-09",
   "deadline": "2026-08-25",
   "verification_note": "Last date shown is for the Science and Post Graduation scholarships.",
+  "programme_status": "upcoming",
+  "eligibility": "Girls aged 17-25 from low or lower-middle income families pursuing listed degrees in Pune, Wardha, Amravati, Nagpur, Hyderabad or Bengaluru (postgraduates in Pune district)",
   "official_url": "https://www.lilapoonawallafoundation.com/scholarship/",
   "official_evidence": {
    "deadline": {
     "quote": "Last Date: 25 Aug 2026",
+    "url": "https://www.lilapoonawallafoundation.com/scholarship/"
+   },
+   "status": {
+    "quote": "Last Date: 25 Aug 2026",
+    "url": "https://www.lilapoonawallafoundation.com/scholarship/"
+   },
+   "eligibility": {
+    "quote": "The target group is girls of age 17 to 25 years, who belong to poor households (annual family income less than Rs. 3,50,000/-) or lower-middle class homes.",
     "url": "https://www.lilapoonawallafoundation.com/scholarship/"
    }
   }
@@ -3822,6 +3941,7 @@
   "programme_status": "open",
   "deadline": "2027-04-16",
   "verification_note": "Date is for under-24 four-year and for graduate applicants; others have open enrolment through December 10, 2027.",
+  "eligibility": "New Hampshire students. April 16, 2027 is for under-24 four-year and for graduate applicants; certificate, two-year and most over-24 applicants have open enrollment through December 10, 2027",
   "official_url": "https://www.nhcf.org/how-can-we-help-you/apply-for-a-scholarship/",
   "official_evidence": {
    "status": {
@@ -3830,6 +3950,10 @@
    },
    "deadline": {
     "quote": "Friday, April 16, 2027, at 5:00 pm ET",
+    "url": "https://www.nhcf.org/how-can-we-help-you/apply-for-a-scholarship/"
+   },
+   "eligibility": {
+    "quote": "wanted to help New Hampshire students reach their full potential.",
     "url": "https://www.nhcf.org/how-can-we-help-you/apply-for-a-scholarship/"
    }
   }
@@ -3944,6 +4068,79 @@
    "eligibility": {
     "quote": "Be a Vermont resident, unless otherwise specified in the description.",
     "url": "https://www.vsac.org/pay/student-aid-options/scholarships/vsac-assisted-scholarships"
+   }
+  }
+ },
+ {
+  "programme_id": "scholarships-found-automotivescholarships-com-0afd987d",
+  "programme_name": "Automotive Communications Council Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "verified_at": "2026-12-26T00:00:00Z",
+  "verified_by": "manual-ai",
+  "recheck_after": "2027-02-09",
+  "programme_status": "open",
+  "funding": "$2,500 scholarship",
+  "eligibility": "High school seniors or graduates of the past two years (military or religious service excepted) enrolled in a 2 or 4-year college programme; graduate and part-time undergraduate programmes do not qualify",
+  "official_url": "http://automotivescholarships.com/scholarships/automotive-communication-council",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications must be completed by March 31.",
+    "url": "https://automotivescholarships.com/apply-online"
+   },
+   "eligibility": {
+    "quote": "Applicants should be enrolled in a 2 or 4-year college-level program.",
+    "url": "http://automotivescholarships.com/scholarships/automotive-communication-council"
+   },
+   "funding": {
+    "quote": "The scholarship amount will be $2500.00",
+    "url": "http://automotivescholarships.com/scholarships/automotive-communication-council"
+   }
+  }
+ },
+ {
+  "programme_id": "scholarships-found-automotivescholarships-com-884a2b3c",
+  "programme_name": "Garage Gurus Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "verified_at": "2026-12-26T00:00:00Z",
+  "verified_by": "manual-ai",
+  "recheck_after": "2027-02-09",
+  "programme_status": "open",
+  "eligibility": "Full-time US high school students, or students accepted or enrolled at an accredited US college, university or trade school, pursuing an automotive technician degree or certification",
+  "official_url": "https://automotivescholarships.com/garage-gurus-technician-scholarship",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications must be completed by March 31.",
+    "url": "https://automotivescholarships.com/apply-online"
+   },
+   "eligibility": {
+    "quote": "Accepted/enrolled (full-time or part-time) at an accredited college, university, or trade school within the U.S.",
+    "url": "https://automotivescholarships.com/garage-gurus-technician-scholarship"
+   }
+  }
+ },
+ {
+  "programme_id": "scholarships-found-automotivescholarships-com-0822eb32",
+  "programme_name": "Mitchell 1 Scholarship",
+  "organizer": "University of the Aftermarket Foundation",
+  "verified_at": "2026-12-26T00:00:00Z",
+  "verified_by": "manual-ai",
+  "recheck_after": "2027-02-09",
+  "programme_status": "open",
+  "funding": "$2,500 scholarship",
+  "eligibility": "US or Canadian citizens majoring in automotive technology, nominated by their NACAT instructor, with a 3.0 GPA, attending or planning to attend an accredited college or university",
+  "official_url": "https://automotivescholarships.com/scholarships/mitchell",
+  "official_evidence": {
+   "status": {
+    "quote": "Applications must be completed by March 31.",
+    "url": "https://automotivescholarships.com/apply-online"
+   },
+   "eligibility": {
+    "quote": "A U.S. or Canadian citizen",
+    "url": "https://automotivescholarships.com/scholarships/mitchell"
+   },
+   "funding": {
+    "quote": "The winning student receives a $2,500 scholarship",
+    "url": "https://automotivescholarships.com/scholarships/mitchell"
    }
   }
  }
