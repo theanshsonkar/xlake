@@ -3673,6 +3673,13 @@
    "state": "named",
    "url": "https://scspacegrant.charleston.edu/"
   },
+  "sdcda.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://sdcda.org/"
+  },
   "seagrant.oregonstate.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3762,6 +3769,52 @@
    "state": "named",
    "url": "https://www.sebi.gov.in/"
   },
+  "seci.co.in": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://seci.co.in/assets/images/favicon.ico": "small_48",
+     "https://www.seci.co.in/frontend/assets/images/seci-logo.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Solar Energy Corporation of India Limited (SECI)",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.seci.co.in/"
+  },
+  "senate.michigan.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 456,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://senate.michigan.gov/images/Brandmark - Red.png"
+   },
+   "name": "Michigan Senate",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://senate.michigan.gov/"
+  },
+  "sfdistrictattorney.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://sfdistrictattorney.org/wp-content/uploads/2020/05/cropped-DA-Logo-180x180.png"
+   },
+   "name": "San Francisco District Attorney",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://sfdistrictattorney.org/"
+  },
   "sig.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3818,6 +3871,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.smenet.org/"
+  },
+  "somervillema.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.somervillema.gov/themes/custom/some/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "City of Somerville",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.somervillema.gov/"
   },
   "spacegrant.alaska.edu": {
    "checked_at": "2026-12-20",
@@ -3892,6 +3960,20 @@
    "state": "no_name",
    "url": "https://standtogetherfellowships.org/"
   },
+  "statetreasurer.wi.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 200,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://statetreasurer.wi.gov/_catalogs/masterpage/AgencyTemplate1/img/ost-logo-final-bg.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://statetreasurer.wi.gov/Pages/Home.aspx"
+  },
   "stjude.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3922,6 +4004,65 @@
    "state": "named",
    "url": "https://stripe.com/"
   },
+  "suffolkdistrictattorney.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 150,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5c671e8e2727be4ad82ff1e9/26ff674e-23fa-4862-9ab1-79c3e9171cdb/favicon.ico?format=50w"
+   },
+   "name": "Suffolk County District Attorney",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.suffolkdistrictattorney.com/"
+  },
+  "supremecourt.ohio.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.supremecourt.ohio.gov/assets/img/logos/favicons/apple-touch-icon.png"
+   },
+   "name": "Supreme Court of Ohio",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.supremecourt.ohio.gov/"
+  },
+  "swibirds.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/55c0d7e5e4b05b835010c1f4/86020a48-16e0-483f-bf0d-bfdcf3263f6f/favicon.ico?format=100w"
+   },
+   "name": "Southern Wisconsin Bird Alliance",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://swibirds.org/"
+  },
+  "torres.house.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://torres.house.gov/themes/torres/images/logo-secondary.svg"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://torres.house.gov/"
+  },
   "tower-research.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3936,6 +4077,32 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://tower-research.com/"
+  },
+  "traviscountytx.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.traviscountytx.gov/images/Logo2025.svg"
+   },
+   "name": "Travis County",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.traviscountytx.gov/"
+  },
+  "treasury.tn.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://treasury.tn.gov/"
   },
   "tri.global": {
    "fail_count": 3,
@@ -3989,6 +4156,21 @@
    "state": "named",
    "url": "https://www.ubs.com/us/en.html"
   },
+  "umass.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.umass.edu/favicons/apple-touch-icon.png"
+   },
+   "name": "UMass Amherst",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.umass.edu/"
+  },
   "unesco.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4026,6 +4208,21 @@
    "state": "fetch_failed",
    "url": "https://ursc.gov.in/"
   },
+  "usasiainstitute.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5c6d6cc811f78431095c9ca9/1556295538160-9847YEFBTQKO1HVV0WVC/favicon.ico?format=100w"
+   },
+   "name": "US-Asia Institute",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.usasiainstitute.org/"
+  },
   "usgs.gov": {
    "fail_count": 1,
    "last_attempt": "2026-12-21",
@@ -4045,6 +4242,43 @@
    "retry_after": "2027-02-17",
    "state": "no_name",
    "url": "https://www.uvm.edu/"
+  },
+  "vanhollen.senate.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://vanhollen.senate.gov/"
+  },
+  "vdh.virginia.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 558,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.vdh.virginia.gov/content/themes/vdh-shared/assets/generated/vdh-logo.png"
+   },
+   "name": "Virginia Department of Health",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.vdh.virginia.gov/"
+  },
+  "victoryinstitute.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://victoryinstitute.org/wp-content/uploads/2024/11/Institute-logo-Navy-Green-1.svg"
+   },
+   "name": "LGBTQ+ Victory Institute",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://victoryinstitute.org/"
   },
   "vidhilegalpolicy.in": {
    "checked_at": "2026-12-19",
@@ -4075,6 +4309,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.vinu.edu/"
+  },
+  "virginiaaquarium.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://virginiaaquarium.com/_img/_icons/apple-icon-180x180.png"
+   },
+   "name": "Virginia Aquarium & Marine Science Center",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://virginiaaquarium.com/"
   },
   "weather.gov": {
    "checked_at": "2026-12-26",
@@ -4199,6 +4448,13 @@
    "state": "named",
    "url": "https://wyomingspacegrant.org/"
   },
+  "young.senate.gov": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://young.senate.gov/"
+  },
   "zohoschools.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -4213,6 +4469,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.zohoschools.com/"
+  },
+  "zooknoxville.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.zooknoxville.org/wp-content/uploads/2024/10/zoo_logo-300x300.png"
+   },
+   "name": "Zoo Knoxville",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.zooknoxville.org/"
   }
  },
  "version": 1

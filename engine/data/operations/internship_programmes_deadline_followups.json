@@ -1300,6 +1300,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "internship-ornl-undergraduate-student-opportunities": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "internship-paypal-intern-hub-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1825,11 +1831,10 @@
   "method": 2
  },
  "internship_programmes-list-hub-pnnl-internships-pnnl-national-security-internship-progra-1cee3b8f": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
-  "method": 2,
-  "fail_count": 3
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
  },
  "internship_programmes-list-hub-pnnl-internships-pnnl-safeguards-internship-program-c5dc37c3": {
   "outcome": "found",
