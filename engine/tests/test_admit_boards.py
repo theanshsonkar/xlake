@@ -657,6 +657,18 @@ class OnlyPlatformsTest(unittest.TestCase):
         self.assertEqual(admit_boards.only_platforms(self.CACHES, None), self.CACHES)
 
 
+class SameBoardInAnotherCase(unittest.TestCase):
+    def test_never_admitted_twice(self):
+        ok = {"count": 1, "postings": _posts("Software Intern")}
+        v = FakeVerifier({("ashby", t): ok for t in ("Acme", "acme", "Beta", "beta", "gamma")})
+        res = admit_boards.run_admission(
+            {"ashby": ["acme", "Beta", "beta", "gamma"]},
+            [{"platform": "ashby", "token": "Acme", "company": "Acme"}],
+            list_board_fn=v, require_tech_posting=True)
+        self.assertEqual([e["token"] for e in res["admit_entries"]], ["Beta", "gamma"])
+        self.assertEqual(v.calls, [("ashby", "Beta"), ("ashby", "gamma")])
+
+
 class RestrictedBoards(unittest.TestCase):
     def test_boards_named_for_staff_or_trials(self):
         for token in ("acmeinternal", "acme-private", "acme_sandbox", "test-acme",

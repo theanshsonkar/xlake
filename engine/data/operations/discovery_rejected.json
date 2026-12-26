@@ -152,5 +152,96 @@
   "company": "Pear VC",
   "count": 110,
   "reason": "an investor's board (it states pear.vc) posting for many companies, admitted as one of them"
+ },
+ {
+  "platform": "workable",
+  "token": "d2b-1",
+  "company": "d2b-1",
+  "count": 268,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workable",
+  "token": "digital-368",
+  "company": "digital-368",
+  "count": 212,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workable",
+  "token": "fuku",
+  "company": "fuku",
+  "count": 716,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workable",
+  "token": "gramian",
+  "company": "gramian",
+  "count": 200,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workable",
+  "token": "lago-1",
+  "company": "lago-1",
+  "count": 384,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "ashby",
+  "token": "clera",
+  "company": "clera",
+  "count": 254,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "lever",
+  "token": "jobgether",
+  "company": "jobgether",
+  "count": 3280,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workable",
+  "token": "weekday-1",
+  "company": "weekday-1",
+  "count": 1425,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "sonyplaystationworkdaysandbox",
+  "company": "Sony Playstation Workday Sandbox",
+  "count": 29,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "greenhouse",
+  "token": "mthreerecruitingportal",
+  "company": "mthree Recruiting Portal",
+  "count": 58,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "teamtailor",
+  "token": "valcetalentsolutions.na.teamtailor.com",
+  "company": "Valce Talent Solutions",
+  "count": 308,
+  "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-eumz-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
+  "company": "Quess",
+  "count": 1279,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "oracle",
+  "token": "emqk.fa.ca3.oraclecloud.com|CX_1001",
+  "company": "emqk.fa.ca3.oraclecloud.com|CX_1001",
+  "count": 2157,
+  "reason": "no_employer_name"
  }
 ]

@@ -245,7 +245,7 @@ def is_served_tech_posting(p):
 
 OUTLIER_COUNT = 200
 AGENCY_PATTERNS = (
-    "agency", "staffing", "recruit", "manpower",
+    "agency", "staffing", "recruit", "manpower", "talent",
     "consultanc", "hr-services", "outsourc",
 )
 DISCOVERY_SEGMENT = "unclassified"
@@ -348,7 +348,7 @@ def _read_clean(res):
 class _Run:
     """What every platform of one run shares. Read-only: platforms run side by side."""
     registry_by_key: dict
-    existing: set
+    existing_ci: set
     covered_ci: set
     rejected: set
     hints: dict
@@ -402,8 +402,9 @@ def _check_platform(run, out, tokens, cap):
     access = run.access
 
     uniq = list(dict.fromkeys(tokens))
+    # Compared case-folded: "Acme" and "acme" are one board, whose jobs must not be read twice.
     new_tokens = [t for t in uniq
-                  if (platform, t) not in run.existing and (platform, t) not in run.rejected]
+                  if _ci_key(platform, t) not in run.existing_ci and (platform, t) not in run.rejected]
     r["read"] = len(uniq)
     r["deduped"] = len(uniq) - len(new_tokens)
 
@@ -440,6 +441,7 @@ def _check_platform(run, out, tokens, cap):
     # wd1 or wd5, and must not stop the run from checking them.
     streaks = collections.Counter()
     limited = set()
+    admitted_ci = set()
     # Each platform gets its own wall-clock budget, so one slow platform
     # cannot use up the run and the job always ends with results written.
     started = run.clock()
@@ -454,7 +456,7 @@ def _check_platform(run, out, tokens, cap):
                 # Out of time: the rest are deferred to the next run, not failed.
                 r["deferred"] += len(new_tokens) - i
                 break
-            if _ci_key(platform, t) in run.covered_ci:
+            if _ci_key(platform, t) in run.covered_ci or _ci_key(platform, t) in admitted_ci:
                 r["covered"] += 1
                 continue
             svc = service_key(platform, t)
@@ -518,6 +520,7 @@ def _check_platform(run, out, tokens, cap):
                 r["admit"] += 1
                 r["replaces_blocked"] += 1
                 out.checks[board] = board_checks.ADMITTED
+                admitted_ci.add(_ci_key(platform, t))
                 out.entries.append(entry)
                 out.rows.append({"platform": platform, "token": t, "company": entry["company"],
                                  "count": count, "location": "",
@@ -553,6 +556,7 @@ def _check_platform(run, out, tokens, cap):
                 continue
             r["admit"] += 1
             out.checks[board] = board_checks.ADMITTED
+            admitted_ci.add(_ci_key(platform, t))
             entry = build_entry(platform, t, company, count,
                                 hint=hints.get((platform, t)), fronts=fronts)
             out.entries.append(entry)
@@ -605,10 +609,9 @@ def run_admission(caches, registry, list_board_fn=list_board,
     from core import board_access
     registry_by_key = {board_access.board_key(e.get("platform"), e.get("token")): e
                        for e in registry}
-    existing = {_key(e) for e in registry}
     run = _Run(
         registry_by_key=registry_by_key,
-        existing=existing,
+        existing_ci={_ci_key(p, t) for p, t in (_key(e) for e in registry)},
         # Boards a registered front covers: the same jobs must never be admitted
         # twice under two platforms.
         covered_ci=fronted_keys(registry),
