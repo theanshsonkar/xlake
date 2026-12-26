@@ -1,4 +1,8 @@
 {
+ "http://www.drupalcap.org/": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "http://www.sheplusplus.com/ambassadors": {
   "dead_strikes": 0,
   "last_confirmed": null
@@ -55,6 +59,10 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-25T11:47:13+00:00"
  },
+ "https://devmesh.intel.com/member-programs/intel-student-ambassador-program": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://discord.com/invite/google-dev-community": {
   "dead_strikes": 0,
   "last_confirmed": null
@@ -106,6 +114,10 @@
  "https://studentambassadors.microsoft.com/": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-25T11:47:13+00:00"
+ },
+ "https://wiki.hyperledger.org/community/ambassador": {
+  "dead_strikes": 1,
+  "last_confirmed": null
  },
  "https://www.browserstack.com/browserstack-champions": {
   "dead_strikes": 0,
