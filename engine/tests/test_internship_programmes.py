@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from categories import programme_core as core  # noqa: E402
 from categories.internship_programmes import programmes as ip  # noqa: E402
 from core import aggregators, shards  # noqa: E402
+from core.opportunity_text import quote_has_date  # noqa: E402
 from pipeline import export_d1 as ex, sync_d1  # noqa: E402
 from tests.test_sync_d1 import FakeClient  # noqa: E402
 
@@ -64,7 +65,9 @@ class InternshipProgrammeCategoryTest(unittest.TestCase):
                     self.assertLessEqual(len(entry["quote"]), 300)
                     self.assertEqual(urlparse(entry["url"]).hostname,
                                      urlparse(ip.SOURCE_BY_ID[rec["programme_id"]]["official_url"]).hostname)
-                self.assertNotIn("deadline", rec)  # no hand-asserted dates
+                for field in ("deadline", "opening_date"):  # a checked date stands in its own quote
+                    if rec.get(field):
+                        self.assertTrue(quote_has_date(rec["official_evidence"][field]["quote"], rec[field]))
 
     def test_facts_only_records_are_not_served_without_a_read(self):
         rows = ip.apply_verifications([], ip.load_verifications(), CHECKED_AT)

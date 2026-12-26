@@ -1213,17 +1213,22 @@ _PAST_TENSE_BEFORE = re.compile(
 
 
 # A number of months or years that is not the award's length: the kind of college ("a 2- or 4-year university"), a
-# look back ("lived in Texas for the past 12 months"), how long a letter is valid or a check takes.
+# look back ("lived in Texas for the past 12 months"), how long a letter is valid or a check takes, the least time to
+# give ("available for a minimum of 6 weeks"), the study one comes from ("graduating from a 2-year program").
 _SCHOOL_KIND_AFTER = re.compile(
     r"^s?[- ]*(?:\(?\w+\)?[- ]+){0,4}?(?:colleges?|universit(?:y|ies)|institutions?|schools?|degrees?)\b", re.I)
 _YEAR_PAIR = re.compile(r"\b(?:2|two)[- ]*(?:year)?s?[- ]*(?:or|and|/|to)[- ]*(?:a )?(?:4|four)[- ]*years?\b", re.I)
-_LOOK_BACK_BEFORE = re.compile(r"\b(?:past|last|previous|preceding|prior)\s*$", re.I)
+_OTHER_LENGTH_BEFORE = re.compile(
+    r"\b(?:(?:past|last|previous|preceding|prior)|(?:minimum(?: of)?|at least|no less than)|"
+    r"(?:graduat\w+ from|enrolled in|attend\w*|completed)\s+(?:an?|the|their))\s*$", re.I)
+_RANGE_IN_WORDS_AFTER = re.compile(r"^s?\s*(?:-|–|to)\s*(?:one|two|three|a)\s+(?:full\s+)?(?:year|month)s?\b", re.I)
 _OTHER_CLOCK = re.compile(r"\bvalid(?:ity)?\b|\bexpir\w+|\bverif\w+|\bprocess(?:ing|ed)?\s+(?:takes?|time)\b|"
-                          r"\breview\w*\s+(?:takes?|process|period)\b", re.I)
+                          r"\breview\w*\s+(?:takes?|process|period)\b|\b(?:can|may|might|could)\s+take\b", re.I)
 
 
 def _other_length(sentence: str, match: "re.Match", unit: str) -> bool:
-    if _LOOK_BACK_BEFORE.search(sentence[:match.start(1)]):
+    if (_OTHER_LENGTH_BEFORE.search(sentence[:match.start(1)])
+            or _RANGE_IN_WORDS_AFTER.search(sentence[match.end(2):])):
         return True
     if unit != "year":
         return False
