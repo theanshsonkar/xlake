@@ -11335,6 +11335,22 @@
    "state": "no_name",
    "url": "https://sc.edu/"
   },
+  "schemes.dhr.gov.in": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://schemes.dhr.gov.in/favicon.ico": "small_48",
+     "https://schemes.dhr.gov.in/staticweb/img/DHRHeader.jpg": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "DHR || ePMS",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://schemes.dhr.gov.in/"
+  },
   "schmalelab.spes.vt.edu": {
    "checked_at": "2026-12-26",
    "logo": {
@@ -13599,11 +13615,26 @@
    "url": "https://www.unsw.edu.au/"
   },
   "unwomen.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://unwomen.org/"
+  },
+  "uofuhealth.utah.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://uofuhealth.utah.edu/themes/custom/theme_uou_academic/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "University of Utah Health",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://uofuhealth.utah.edu/"
   },
   "urap.berkeley.edu": {
    "checked_at": "2026-12-23",
@@ -13619,6 +13650,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://research.berkeley.edu/urap/"
+  },
+  "urc.mtsu.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 407,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.mtsu.edu/wp-content/uploads/2023/07/MTSUshort_160.png"
+   },
+   "name": "Undergraduate Research Center",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://urc.mtsu.edu/"
   },
   "urmc.rochester.edu": {
    "checked_at": "2026-12-19",
@@ -13661,6 +13707,35 @@
    "source": "home_title",
    "state": "named",
    "url": "https://urop.mit.edu/"
+  },
+  "uscnorriscancer.usc.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://uscnorriscancer.usc.edu/wp-content/uploads/2020/09/NorrisComprehensiveCancerCenter-BlackonTrans.svg"
+   },
+   "name": "USC Norris Comprehensive Cancer Center",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://uscnorriscancer.usc.edu/"
+  },
+  "usf-crypto.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 256,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://usf-crypto.org/assets/images/logo-padlock.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://usf-crypto.org/"
   },
   "usf.edu": {
    "checked_at": "2026-12-19",
@@ -13712,6 +13787,21 @@
    "state": "named",
    "url": "https://usm.maine.edu/"
   },
+  "usna.usda.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 247,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://usna.usda.gov/assets/images/logo.png"
+   },
+   "name": "USDA",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://usna.usda.gov/"
+  },
   "utc.edu": {
    "checked_at": "2026-12-23",
    "logo": {
@@ -13726,6 +13816,22 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.utc.edu/"
+  },
+  "uthscsa.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://uthscsa.edu/biomedical-sciences/themes/custom/utshield/favicon.ico": "small_16",
+     "https://uthscsa.edu/themes/custom/utshield/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "The University of Texas at San Antonio",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://uthscsa.edu/"
   },
   "utmb.edu": {
    "checked_at": "2026-12-23",
@@ -13847,9 +13953,9 @@
    "url": "https://www.uwb.edu/"
   },
   "uwyo.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://uwyo.edu/"
   },
@@ -13882,6 +13988,24 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.vanderbilt.edu/"
+  },
+  "vetmed.illinois.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "rejected": {
+     "https://vetmed.illinois.edu/wp-content/uploads/2021/06/favicon.ico": "small_16"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://vetmed.illinois.edu/wp-content/themes/vetmed-theme/src/images/uiuc-i-logo.svg"
+   },
+   "name": "Veterinary Medicine at Illinois",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://vetmed.illinois.edu/"
   },
   "vicc.org": {
    "checked_at": "2026-12-20",
@@ -13950,11 +14074,26 @@
    "url": "https://vsrp.ncra.tifr.res.in/"
   },
   "vssc.gov.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://vssc.gov.in/"
+  },
+  "vumc.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.vumc.org/main/themes/custom/main_vanderbilt_d8/dist/assets/images/vumcFINAL4_c.png"
+   },
+   "name": "Vanderbilt University Medical Center",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.vumc.org/main/home"
   },
   "warwick.ac.uk": {
    "fail_count": 1,
@@ -14009,11 +14148,26 @@
    "url": "https://water.wisc.edu/"
   },
   "web.bits-pilani.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://web.bits-pilani.ac.in/"
+  },
+  "web.njit.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://ist.njit.edu/themes/custom/njit2/favicon.ico": "small_16",
+     "https://web.njit.edu/~dmisra/reu/NSF_REU_Site/favicon.oe.ico?v=50491105200": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ist.njit.edu/"
   },
   "webguru.neu.edu": {
    "fail_count": 3,
@@ -14098,9 +14252,9 @@
    "url": "https://www.widsworldwide.org/"
   },
   "wihg.res.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://wihg.res.in/"
   },
@@ -14165,6 +14319,20 @@
    "state": "named",
    "url": "https://www.wistar.org/"
   },
+  "wp.nyu.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 120,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/c/1/files/2017/11/apple-icon-120x120.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://wp.nyu.edu/"
+  },
   "wpi.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -14199,9 +14367,9 @@
    "url": "https://www-math.umd.edu/"
   },
   "www7.nau.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://www7.nau.edu/"
   },
