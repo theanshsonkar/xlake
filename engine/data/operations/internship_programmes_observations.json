@@ -96111,5 +96111,3124 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "programme_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "official_url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-business-internships",
+  "programme_id": "internship-google-business-internships",
+  "official_url": "https://careers.google.com/students/business-internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-lanl-undergraduate-student-programs",
+  "programme_id": "internship-lanl-undergraduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-graduate-student-programs",
+  "programme_id": "internship-lanl-graduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/graduate",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-internships",
+  "programme_id": "internship-lanl-internships",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-lanl-summer-schools",
+  "programme_id": "internship-lanl-summer-schools",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "internship-mastercard-internships",
+  "programme_id": "internship-mastercard-internships",
+  "official_url": "https://careers.mastercard.com/us/en/students",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-europol-internships",
+  "programme_id": "internship-europol-internships",
+  "official_url": "https://www.europol.europa.eu/work-with-us/careers/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internship-isro-internship",
+  "programme_id": "internship-isro-internship",
+  "official_url": "https://www.isro.gov.in/Internship.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-adobe-university-programs",
+  "programme_id": "internship-adobe-university-programs",
+  "official_url": "https://careers.adobe.com/us/en/university",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-student-programs-india",
+  "programme_id": "internship-google-student-programs-india",
+  "official_url": "https://www.google.com/about/careers/applications/students/in/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-bytedance-early-careers-program",
+  "programme_id": "internship-bytedance-early-careers-program",
+  "official_url": "https://joinbytedance.com/earlycareers",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-in-cisco-apprenticeship-programme",
+  "programme_id": "internship-in-cisco-apprenticeship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/etr/apprenticeships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-cisco-women-internship-programme",
+  "programme_id": "internship-in-cisco-women-internship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/cwip",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-qualcomm-india-internships",
+  "programme_id": "internship-in-qualcomm-india-internships",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-vssc-apprenticeship-training",
+  "programme_id": "internship-in-vssc-apprenticeship-training",
+  "official_url": "https://www.vssc.gov.in/apprenticeshipTraining.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-cyberagent-internship-programs",
+  "programme_id": "internship-cyberagent-internship-programs",
+  "official_url": "https://www.cyberagent.co.jp/careers/students/event/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-mastercard-internship-program",
+  "programme_id": "internship-mastercard-internship-program",
+  "official_url": "https://careers.mastercard.com/us/en/early-careers/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-uber-university-internship-program",
+  "programme_id": "internship-uber-university-internship-program",
+  "official_url": "https://www.uber.com/us/en/careers/teams/university/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internship-uber-she-program",
+  "programme_id": "internship-uber-she-program",
+  "official_url": "https://www.uber.com/us/en/careers/sheplusplus/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internship-found-comptroller-nyc-gov-7b29a5f6",
+  "programme_id": "internship-found-comptroller-nyc-gov-7b29a5f6",
+  "official_url": "https://comptroller.nyc.gov/jobs/summer-internship-program/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications will open on January 4th, 2027.",
+    "url": "https://comptroller.nyc.gov/jobs/summer-internship-program/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Applicants must be enrolled in an accredited undergraduate or graduate degree program for the Fall 2027 semester",
+    "url": "https://comptroller.nyc.gov/jobs/summer-internship-program/",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Applicants must be enrolled in an accredited undergraduate or graduate degree program for the Fall 2027 semester",
+    "url": "https://comptroller.nyc.gov/jobs/summer-internship-program/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-comptroller-texas-gov-04eda274",
+  "programme_id": "internship-found-comptroller-texas-gov-04eda274",
+  "official_url": "https://comptroller.texas.gov/about/careers/internship.php",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Texas Comptroller of Public Accounts offers students both paid and unpaid internship opportunities for fall, spring and summer semesters.",
+    "url": "https://comptroller.texas.gov/about/careers/internship.php"
+   },
+   "programme_name": {
+    "quote": "Texas Comptroller Internship Program",
+    "url": "https://comptroller.texas.gov/about/careers/internship.php"
+   },
+   "organizer": {
+    "quote": "Texas Comptroller of Public Accounts",
+    "url": "https://comptroller.texas.gov/about/careers/internship.php"
+   },
+   "official_url": {
+    "quote": "https://comptroller.texas.gov/about/careers/internship.php",
+    "url": "https://comptroller.texas.gov/about/careers/internship.php"
+   },
+   "level": {
+    "quote": "Undergraduate and graduate applicants must be a currently enrolled or recently graduated from an accredited college/university within the past year.",
+    "url": "https://comptroller.texas.gov/about/careers/internship.php"
+   },
+   "eligibility": {
+    "quote": "Undergraduate and graduate applicants must be a currently enrolled or recently graduated from an accredited college/university within the past year.",
+    "url": "https://comptroller.texas.gov/about/careers/internship.php"
+   },
+   "application_url": {
+    "quote": "Comptroller Unpaid Internship Application (PDF)",
+    "url": "https://comptroller.texas.gov/forms/70-339.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-delcopa-gov-4fe31b19",
+  "programme_id": "internship-found-delcopa-gov-4fe31b19",
+  "official_url": "https://delcopa.gov/employment/internprogram",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Delaware County\u2019s Summer Internship Program.",
+    "url": "https://delcopa.gov/employment/internprogram"
+   },
+   "programme_name": {
+    "quote": "Delaware County Summer Internship Program",
+    "url": "https://delcopa.gov/employment/internprogram"
+   },
+   "organizer": {
+    "quote": "County of Delaware, Pennsylvania",
+    "url": "https://delcopa.gov/employment/internprogram"
+   },
+   "official_url": {
+    "quote": "https://delcopa.gov/employment/internprogram",
+    "url": "https://delcopa.gov/employment/internprogram"
+   },
+   "eligibility": {
+    "quote": "Full-time students, 18+ years of age, with at least a 2.5 GPA, enrolled in a local high school, two-year or four-year university, trade school or other accredited institution, are eligible to apply in January for our 2027 summer internship program.",
+    "url": "https://delcopa.gov/employment/internprogram"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-denverzoo-org-ed9268d9",
+  "programme_id": "internship-found-denverzoo-org-ed9268d9",
+  "official_url": "https://denverzoo.org/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Denver Zoo Conservation Alliance offers paid Animal Care Internships annually as budget allows.",
+    "url": "https://denverzoo.org/internships/"
+   },
+   "programme_name": {
+    "quote": "Animal Care Internship Program",
+    "url": "https://denverzoo.org/internships/"
+   },
+   "organizer": {
+    "quote": "Denver Zoo Conservation Alliance",
+    "url": "https://denverzoo.org/internships/"
+   },
+   "official_url": {
+    "quote": "https://denverzoo.org/internships/",
+    "url": "https://denverzoo.org/internships/"
+   },
+   "eligibility": {
+    "quote": "Applicants must be at least 18 years old.",
+    "url": "https://denverzoo.org/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-dnrec-delaware-gov-df77a6ac",
+  "programme_id": "internship-found-dnrec-delaware-gov-df77a6ac",
+  "official_url": "https://dnrec.delaware.gov/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for the 2027 summer internship cohort are now open.",
+    "url": "https://dnrec.delaware.gov/internships/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Candidates should be interested in working alongside professionals who share that passion for the environment and are committed to making a difference.",
+    "url": "https://dnrec.delaware.gov/internships/"
+   },
+   "duration": {
+    "quote": "Most positions are part of a 12-week summer program, which will employ up to 20 interns in various roles throughout the Department.",
+    "url": "https://dnrec.delaware.gov/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-doh-wa-gov-bc2298a0",
+  "programme_id": "internship-found-doh-wa-gov-bc2298a0",
+  "official_url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Workforce Pathways Program has offered summer internships since 2024.",
+    "url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships"
+   },
+   "programme_name": {
+    "quote": "Washington State DOH Workforce Pathways Paid Summer Internship",
+    "url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships"
+   },
+   "organizer": {
+    "quote": "Washington State Department of Health",
+    "url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships"
+   },
+   "official_url": {
+    "quote": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships",
+    "url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships"
+   },
+   "level": {
+    "quote": "Working to complete an associate, undergraduate, or graduate degree",
+    "url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships",
+    "basis": "list"
+   },
+   "duration": {
+    "quote": "About 10 weeks long (June - August).",
+    "url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships"
+   },
+   "eligibility": {
+    "quote": "Enrolled in a college in Washington at the time of internship; Working to complete an associate, undergraduate, or graduate degree",
+    "url": "https://doh.wa.gov/about-us/workhealth/workforce-pathways-program/pathway-paid-summer-internships",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-extension-umd-edu-64ad2db1",
+  "programme_id": "internship-found-extension-umd-edu-64ad2db1",
+  "official_url": "https://extension.umd.edu/resource/extension-internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for the Summer 2027 Internship will open in January!",
+    "url": "https://extension.umd.edu/resource/extension-internships"
+   },
+   "application": {
+    "quote": "How to apply",
+    "url": "https://extension.umd.edu/resource/creating-leadership-and-professional-development-through-extension-internships"
+   },
+   "application_url": {
+    "quote": "How to apply",
+    "url": "https://extension.umd.edu/resource/creating-leadership-and-professional-development-through-extension-internships"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "level": {
+    "quote": "The University of Maryland Extension (UME) is seeking undergraduate student applicants interested in careers in agriculture.",
+    "url": "https://extension.umd.edu/resource/extension-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-gardens-duke-edu-89ef3c7d",
+  "programme_id": "internship-found-gardens-duke-edu-89ef3c7d",
+  "official_url": "https://gardens.duke.edu/about/employment/summer-internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Duke Gardens at Duke University offers a 10-week summer internship program for students interested in gaining a hands-on experience in a public botanic garden.",
+    "url": "https://gardens.duke.edu/about/employment/summer-internships/"
+   },
+   "programme_name": {
+    "quote": "Duke Gardens Summer Internship Program",
+    "url": "https://gardens.duke.edu/about/employment/summer-internships/"
+   },
+   "organizer": {
+    "quote": "Sarah P. Duke Gardens",
+    "url": "https://gardens.duke.edu/about/employment/summer-internships/"
+   },
+   "official_url": {
+    "quote": "https://gardens.duke.edu/about/employment/summer-internships/",
+    "url": "https://gardens.duke.edu/about/employment/summer-internships/"
+   },
+   "eligibility": {
+    "quote": "This internship program is open to both traditional and non-traditional students, including those who are making a career change into the field of horticulture; Current enrollment not required; and more conditions on the page",
+    "url": "https://gardens.duke.edu/about/employment/summer-internships/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-governor-alabama-gov-5c5ab39a",
+  "programme_id": "internship-found-governor-alabama-gov-5c5ab39a",
+  "official_url": "https://governor.alabama.gov/administration/internship-program/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "2, 2026 and concluding July 31, 2026. Hours of the internship are from 8:00 a.m. to 5:00 p.m. Monday through Friday.. The application period for Summer 2026 is open. The deadline to apply is Friday, March 13, 2026, by close of business..",
+    "url": "https://governor.alabama.gov/administration/internship-program/"
+   },
+   "last_deadline": {
+    "quote": "2, 2026 and concluding July 31, 2026. Hours of the internship are from 8:00 a.m. to 5:00 p.m. Monday through Friday.. The application period for Summer 2026 is open. The deadline to apply is Friday, March 13, 2026, by close of business..",
+    "url": "https://governor.alabama.gov/administration/internship-program/"
+   },
+   "programme_name": {
+    "quote": "Alabama Governor's Office Internship Program",
+    "url": "https://governor.alabama.gov/administration/internship-program/"
+   },
+   "organizer": {
+    "quote": "Office of the Governor of Alabama",
+    "url": "https://governor.alabama.gov/administration/internship-program/"
+   },
+   "official_url": {
+    "quote": "https://governor.alabama.gov/administration/internship-program/",
+    "url": "https://governor.alabama.gov/administration/internship-program/"
+   },
+   "level": {
+    "quote": "Open to students in their freshman, sophomore, junior or senior year at a college or university.",
+    "url": "https://governor.alabama.gov/administration/internship-program/"
+   },
+   "eligibility": {
+    "quote": "Open to students in their freshman, sophomore, junior or senior year at a college or university.",
+    "url": "https://governor.alabama.gov/administration/internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-governor-arkansas-gov-fcabe533",
+  "programme_id": "internship-found-governor-arkansas-gov-fcabe533",
+  "official_url": "https://governor.arkansas.gov/interact/internship-application/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadline to Apply: April 20th at 11:59 PM.",
+    "url": "https://governor.arkansas.gov/interact/internship-application/"
+   },
+   "last_deadline": {
+    "quote": "Deadline to Apply: April 20th at 11:59 PM.",
+    "url": "https://governor.arkansas.gov/interact/internship-application/"
+   },
+   "programme_name": {
+    "quote": "Arkansas Governor's Office Internship",
+    "url": "https://governor.arkansas.gov/interact/internship-application/"
+   },
+   "organizer": {
+    "quote": "Office of the Governor of Arkansas",
+    "url": "https://governor.arkansas.gov/interact/internship-application/"
+   },
+   "official_url": {
+    "quote": "https://governor.arkansas.gov/interact/internship-application/",
+    "url": "https://governor.arkansas.gov/interact/internship-application/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-hidot-hawaii-gov-c458cd0e",
+  "programme_id": "internship-found-hidot-hawaii-gov-c458cd0e",
+  "official_url": "https://hidot.hawaii.gov/student_intern_forms/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "All participants must be enrolled in an accredited higher education program and be at least 16 years of age at the beginning of employment.",
+    "url": "https://hidot.hawaii.gov/student_intern_forms/"
+   },
+   "programme_name": {
+    "quote": "Hawaii DOT Student Employment and Summer Internship Program",
+    "url": "https://hidot.hawaii.gov/student_intern_forms/"
+   },
+   "organizer": {
+    "quote": "Hawaii Department of Transportation",
+    "url": "https://hidot.hawaii.gov/student_intern_forms/"
+   },
+   "official_url": {
+    "quote": "https://hidot.hawaii.gov/student_intern_forms/",
+    "url": "https://hidot.hawaii.gov/student_intern_forms/"
+   },
+   "eligibility": {
+    "quote": "All participants must be enrolled in an accredited higher education program and be at least 16 years of age at the beginning of employment.",
+    "url": "https://hidot.hawaii.gov/student_intern_forms/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-itd-acgov-org-1c3d0578",
+  "programme_id": "internship-found-itd-acgov-org-1c3d0578",
+  "official_url": "https://itd.acgov.org/student-intern-program/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application submission period for Cohort 2026 is officially closed.",
+    "url": "https://itd.acgov.org/student-intern-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-jcra-ncsu-edu-85f4d1bd",
+  "programme_id": "internship-found-jcra-ncsu-edu-85f4d1bd",
+  "official_url": "https://jcra.ncsu.edu/footer/employment/index.php",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications must be submitted by Sunday, January 31, 2027.",
+    "url": "https://jcra.ncsu.edu/footer/employment/index.php"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications must be submitted by Sunday, January 31, 2027.",
+    "url": "https://jcra.ncsu.edu/footer/employment/index.php"
+   },
+   "deadline": {
+    "quote": "Applications must be submitted by Sunday, January 31, 2027.",
+    "url": "https://jcra.ncsu.edu/footer/employment/index.php"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Applicants must be currently enrolled in or recently graduated from, a two-year or four-year (undergraduate) or a self-supported graduate student horticulture, landscape design, botany or other plant sciences related degree program",
+    "url": "https://jcra.ncsu.edu/footer/employment/index.php",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Applicants must be currently enrolled in or recently graduated from, a two-year or four-year (undergraduate) or a self-supported graduate student horticulture, landscape design, botany or other plant sciences related degree program",
+    "url": "https://jcra.ncsu.edu/footer/employment/index.php",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-le-utah-gov-1e6d2296",
+  "programme_id": "internship-found-le-utah-gov-1e6d2296",
+  "official_url": "https://le.utah.gov/legservices/intern.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Utah Legislative Intern Program is an opportunity for current undergraduate students attending universities in Utah to gain a front-row seat to the Utah policymaking process from start to finish.",
+    "url": "https://le.utah.gov/legservices/intern.html"
+   },
+   "programme_name": {
+    "quote": "Utah Legislature Intern Program",
+    "url": "https://le.utah.gov/legservices/intern.html"
+   },
+   "organizer": {
+    "quote": "Utah Legislature Office of Legislative Services",
+    "url": "https://le.utah.gov/legservices/intern.html"
+   },
+   "official_url": {
+    "quote": "https://le.utah.gov/legservices/intern.html",
+    "url": "https://le.utah.gov/legservices/intern.html"
+   },
+   "funding": {
+    "quote": "For the 2027 legislative session, interns receive a $4,150 stipend, subject to tax.",
+    "url": "https://le.utah.gov/legservices/intern.html"
+   },
+   "level": {
+    "quote": "The Utah Legislative Intern Program is an opportunity for current undergraduate students attending universities in Utah to gain a front-row seat to the Utah policymaking process from start to finish.",
+    "url": "https://le.utah.gov/legservices/intern.html"
+   },
+   "eligibility": {
+    "quote": "Through this experience, I realized that my education prepares me to be a citizen who can contribute to their state through a private career and also through public service.",
+    "url": "https://le.utah.gov/legservices/intern.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-leg-wa-gov-62434c46",
+  "programme_id": "internship-found-leg-wa-gov-62434c46",
+  "official_url": "https://leg.wa.gov/learn-and-participate/civic-education-programs/internship-program/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the 2027 Legislative Internship Cohort are now closed.",
+    "url": "https://leg.wa.gov/learn-and-participate/civic-education-programs/internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-mn-gov-686ea031",
+  "programme_id": "internship-found-mn-gov-686ea031",
+  "official_url": "https://mn.gov/governor/connect/careers-internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Minnesota Governor's Office Internship Program",
+    "url": "https://mn.gov/governor/connect/careers-internships/"
+   },
+   "organizer": {
+    "quote": "Office of the Governor of Minnesota",
+    "url": "https://mn.gov/governor/connect/careers-internships/"
+   },
+   "official_url": {
+    "quote": "https://mn.gov/governor/connect/careers-internships/",
+    "url": "https://mn.gov/governor/connect/careers-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-mnopera-org-977437ec",
+  "programme_id": "internship-found-mnopera-org-977437ec",
+  "official_url": "https://mnopera.org/civic-engagement/next-stage/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u201cNext Stage\u201d is a program designed for students ages 14-24 to explore high-demand careers in the arts.",
+    "url": "https://mnopera.org/civic-engagement/next-stage/"
+   },
+   "programme_name": {
+    "quote": "NEXT STAGE: Pathways to Creative Careers Program",
+    "url": "https://mnopera.org/civic-engagement/next-stage/"
+   },
+   "organizer": {
+    "quote": "Minnesota Opera",
+    "url": "https://mnopera.org/civic-engagement/next-stage/"
+   },
+   "official_url": {
+    "quote": "https://mnopera.org/civic-engagement/next-stage/",
+    "url": "https://mnopera.org/civic-engagement/next-stage/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-multco-us-6d8d6a36",
+  "programme_id": "internship-found-multco-us-6d8d6a36",
+  "official_url": "https://multco.us/info/college-county-application-2027",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "What you hope to get out of the internship.",
+    "url": "https://multco.us/info/college-county-application-2027"
+   },
+   "programme_name": {
+    "quote": "College to County Mentorship Program",
+    "url": "https://multco.us/info/college-county-application-2027"
+   },
+   "organizer": {
+    "quote": "Multnomah County",
+    "url": "https://multco.us/info/college-county-application-2027"
+   },
+   "official_url": {
+    "quote": "https://multco.us/info/college-county-application-2027",
+    "url": "https://multco.us/info/college-county-application-2027"
+   },
+   "eligibility": {
+    "quote": "Review the Eligibility and Recommendations.",
+    "url": "https://multco.us/info/college-county-application-2027"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-nj-gov-621ec49b",
+  "programme_id": "internship-found-nj-gov-621ec49b",
+  "official_url": "https://nj.gov/governor/contact/intern/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {},
+   "last_deadline": {},
+   "programme_name": {
+    "quote": "New Jersey Governor's Office Internship Program",
+    "url": "https://nj.gov/governor/contact/intern/"
+   },
+   "organizer": {
+    "quote": "Office of the Governor of New Jersey",
+    "url": "https://nj.gov/governor/contact/intern/"
+   },
+   "official_url": {
+    "quote": "https://nj.gov/governor/contact/intern/",
+    "url": "https://nj.gov/governor/contact/intern/"
+   },
+   "level": {
+    "quote": "Undergraduate students. Graduate students.",
+    "url": "https://nj.gov/governor/contact/intern/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-ohioattorneygeneral-gov-059ac88f",
+  "programme_id": "internship-found-ohioattorneygeneral-gov-059ac88f",
+  "official_url": "https://ohioattorneygeneral.gov/Careers/Internship-Opportunities",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application period for a Summer 2027 Law Clerk position is now closed, and we are no longer accepting additional materials.",
+    "url": "https://ohioattorneygeneral.gov/Careers/Internship-Opportunities"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-personnel-ky-gov-084785ce",
+  "programme_id": "internship-found-personnel-ky-gov-084785ce",
+  "official_url": "https://personnel.ky.gov/tkip",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Window Closes: January 29, 2027.",
+    "url": "https://personnel.ky.gov/tkip"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://personnel.ky.gov/tkip"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://personnel.ky.gov/tkip"
+   },
+   "opening_date": {
+    "quote": "Application Window Closes: January 29, 2027.",
+    "url": "https://personnel.ky.gov/tkip"
+   },
+   "deadline": {
+    "quote": "Application Window Closes: January 29, 2027.",
+    "url": "https://personnel.ky.gov/tkip"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "In order to receive intern interview preference, applicants must meet the requirements of 101 KAR 2:086 no later than the closing date on the job advertisement.",
+    "url": "https://personnel.ky.gov/tkip"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-portal-ct-gov-516217ed",
+  "programme_id": "internship-found-portal-ct-gov-516217ed",
+  "official_url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The Spring 2027 application period is now open, with priority deadline of November 2, 2026.",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships"
+   },
+   "last_deadline": {
+    "quote": "The Spring 2027 application period is now open, with priority deadline of November 2, 2026.",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships"
+   },
+   "programme_name": {
+    "quote": "Connecticut DPH Student Internship Program",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships"
+   },
+   "organizer": {
+    "quote": "Connecticut Department of Public Health",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships"
+   },
+   "official_url": {
+    "quote": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships"
+   },
+   "funding": {
+    "quote": "This opportunity awards $3,500 to students seeking public health internships.",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships"
+   },
+   "level": {
+    "quote": "Internships may be available to 3rd and 4th year undergraduate, and graduate students, enrolled at an accredited college or university",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships",
+    "basis": "list"
+   },
+   "eligibility": {
+    "quote": "First consideration will be given to those pursuing a degree in public health, allied health, medicine, or a related field, however all students with an interest in exploring public health as a career are eligible, regardless of their academic area of study; and more conditions on the page",
+    "url": "https://portal.ct.gov/dph/public-health-workforce-development/ct-dph-student-internships",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-reason-org-abdf02a0",
+  "programme_id": "internship-found-reason-org-abdf02a0",
+  "official_url": "https://reason.org/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline to Apply: November 20.",
+    "url": "https://reason.org/internships/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Deadline to Apply: November 20.",
+    "url": "https://reason.org/internships/"
+   },
+   "deadline": {
+    "quote": "Deadline to Apply: November 20.",
+    "url": "https://reason.org/internships/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-found-roads-maryland-gov-4d909aad",
+  "programme_id": "internship-found-roads-maryland-gov-4d909aad",
+  "official_url": "https://roads.maryland.gov/mdotsha/Pages/internship-aspx.aspx",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The BPPA applications will be accepted from Tuesday, September 1, 2026, until Thursday, October 1, 2026.",
+    "url": "https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693"
+   },
+   "last_deadline": {
+    "quote": "The BPPA applications will be accepted from Tuesday, September 1, 2026, until Thursday, October 1, 2026.",
+    "url": "https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693"
+   },
+   "programme_name": {
+    "quote": "MDOT State Highway Administration Internship Programs",
+    "url": "https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693"
+   },
+   "organizer": {
+    "quote": "Maryland Department of Transportation State Highway Administration",
+    "url": "https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693"
+   },
+   "official_url": {
+    "quote": "https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693",
+    "url": "https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693"
+   },
+   "eligibility": {
+    "quote": "The BPPA applicant must solicit participation from affected stakeholders and select participants for the BPPAP working group.",
+    "url": "https://roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=693"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-santacruzshakespeare-org-32f46ada",
+  "programme_id": "internship-found-santacruzshakespeare-org-32f46ada",
+  "official_url": "https://santacruzshakespeare.org/education/apprentice/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Rolling Deadline: Priority given to those who apply by ***Application deadline: Friday, January 29th by 11:59pm PST.",
+    "url": "https://santacruzshakespeare.org/education/apprentice/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Rolling Deadline: Priority given to those who apply by ***Application deadline: Friday, January 29th by 11:59pm PST.",
+    "url": "https://santacruzshakespeare.org/education/apprentice/"
+   },
+   "deadline": {
+    "quote": "Rolling Deadline: Priority given to those who apply by ***Application deadline: Friday, January 29th by 11:59pm PST.",
+    "url": "https://santacruzshakespeare.org/education/apprentice/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Complete the requirements as listed below depending on your area of interest: Acting Apprentice or Stage Management Apprentice.",
+    "url": "https://santacruzshakespeare.org/education/apprentice/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-senate-michigan-gov-525efa86",
+  "programme_id": "internship-found-senate-michigan-gov-525efa86",
+  "official_url": "https://senate.michigan.gov/employment/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "If you are interested in more information regarding the Michigan Senate Internship Program or submitting an application, click here to be taken to the Michigan Senate Internship Program Application Form.",
+    "url": "https://senate.michigan.gov/employment/internships/"
+   },
+   "programme_name": {
+    "quote": "Michigan Senate Internship Program",
+    "url": "https://senate.michigan.gov/employment/internships/"
+   },
+   "organizer": {
+    "quote": "Michigan Senate",
+    "url": "https://senate.michigan.gov/employment/internships/"
+   },
+   "official_url": {
+    "quote": "https://senate.michigan.gov/employment/internships/",
+    "url": "https://senate.michigan.gov/employment/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-sfdistrictattorney-org-420c2a6e",
+  "programme_id": "internship-found-sfdistrictattorney-org-420c2a6e",
+  "official_url": "https://sfdistrictattorney.org/home/careers/college-internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We begin accepting applications for the Summer Program on March 1, 2027 and the deadline is March 15, 2027 (5:00pm PT).",
+    "url": "https://sfdistrictattorney.org/home/careers/college-internships/"
+   },
+   "application": {
+    "quote": "General Intern Application",
+    "url": "https://sfdistrictattorney.org/home/careers/college-internships/"
+   },
+   "application_url": {
+    "quote": "General Intern Application",
+    "url": "https://sfdistrictattorney.org/home/careers/college-internships/"
+   },
+   "opening_date": {
+    "quote": "We begin accepting applications for the Summer Program on March 1, 2027 and the deadline is March 15, 2027 (5:00pm PT).",
+    "url": "https://sfdistrictattorney.org/home/careers/college-internships/"
+   },
+   "deadline": {
+    "quote": "We begin accepting applications for the Summer Program on March 1, 2027 and the deadline is March 15, 2027 (5:00pm PT).",
+    "url": "https://sfdistrictattorney.org/home/careers/college-internships/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Must be an incoming junior or senior for the Fall 2027 academic year, or a recent college graduate.",
+    "url": "https://sfdistrictattorney.org/home/careers/college-internships/"
+   },
+   "level": {
+    "quote": "Must be an incoming junior or senior for the Fall 2027 academic year, or a recent college graduate.",
+    "url": "https://sfdistrictattorney.org/home/careers/college-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-statetreasurer-wi-gov-869c38c9",
+  "programme_id": "internship-found-statetreasurer-wi-gov-869c38c9",
+  "official_url": "https://statetreasurer.wi.gov/Pages/Intern.aspx",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Office of the State Treasurer's Internship and Fellowship program allows students to participate in many aspects of public policy and to assist in some operational responsibilities.",
+    "url": "https://statetreasurer.wi.gov/Pages/Intern.aspx"
+   },
+   "programme_name": {
+    "quote": "Wisconsin State Treasurer Internship and Fellowship Program",
+    "url": "https://statetreasurer.wi.gov/Pages/Intern.aspx"
+   },
+   "organizer": {
+    "quote": "Office of the Wisconsin State Treasurer",
+    "url": "https://statetreasurer.wi.gov/Pages/Intern.aspx"
+   },
+   "official_url": {
+    "quote": "https://statetreasurer.wi.gov/Pages/Intern.aspx",
+    "url": "https://statetreasurer.wi.gov/Pages/Intern.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-aei-org-a1569b5f",
+  "programme_id": "internship-found-www-aei-org-a1569b5f",
+  "official_url": "https://www.aei.org/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-found-www-amrevmuseum-org-604166cf",
+  "programme_id": "internship-found-www-amrevmuseum-org-604166cf",
+  "official_url": "https://www.amrevmuseum.org/about/careers/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Museum of the American Revolution offers internships for undergraduate and graduate students who are seeking job experience and continued education.",
+    "url": "https://www.amrevmuseum.org/about/careers/internships"
+   },
+   "programme_name": {
+    "quote": "Museum of the American Revolution Internship Program",
+    "url": "https://www.amrevmuseum.org/about/careers/internships"
+   },
+   "organizer": {
+    "quote": "Museum of the American Revolution",
+    "url": "https://www.amrevmuseum.org/about/careers/internships"
+   },
+   "official_url": {
+    "quote": "https://www.amrevmuseum.org/about/careers/internships",
+    "url": "https://www.amrevmuseum.org/about/careers/internships"
+   },
+   "funding": {
+    "quote": "The Museum's internship positions are compensated with a stipend.",
+    "url": "https://www.amrevmuseum.org/about/careers/internships"
+   },
+   "level": {
+    "quote": "Applications are welcome from applicants who are currently enrolled junior or senior level undergraduate students, graduate students, or have recently graduated.",
+    "url": "https://www.amrevmuseum.org/about/careers/internships"
+   },
+   "eligibility": {
+    "quote": "Interns are welcome to apply to be considered for any available positions.",
+    "url": "https://www.amrevmuseum.org/about/careers/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-artic-edu-11332da3",
+  "programme_id": "internship-found-www-artic-edu-11332da3",
+  "official_url": "https://www.artic.edu/careers/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-found-www-atlanticcouncil-org-751586fe",
+  "programme_id": "internship-found-www-atlanticcouncil-org-751586fe",
+  "official_url": "https://www.atlanticcouncil.org/careers/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Opens: October 19, 2026. Deadline to Apply: November 8, 2026 at 11:59 PM ET.",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   },
+   "last_deadline": {
+    "quote": "Application Opens: October 19, 2026. Deadline to Apply: November 8, 2026 at 11:59 PM ET.",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   },
+   "programme_name": {
+    "quote": "Atlantic Council Internships",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   },
+   "organizer": {
+    "quote": "Atlantic Council",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.atlanticcouncil.org/careers/internships/",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   },
+   "last_opening_date": {
+    "quote": "Application Opens: October 19, 2026. Deadline to Apply: November 8, 2026 at 11:59 PM ET.",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   },
+   "funding": {
+    "quote": "Recognizing that this work cannot be done alone, we partner with a select group of Institutional Partners dedicated to fully funded summer internships for a select number of exceptional students.",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   },
+   "level": {
+    "quote": "Internships are open to juniors, seniors, graduate students, and recent graduates passionate about global affairs",
+    "url": "https://www.atlanticcouncil.org/careers/internships/",
+    "basis": "list"
+   },
+   "eligibility": {
+    "quote": "Internships are open to juniors, seniors, graduate students, and recent graduates passionate about global affairs",
+    "url": "https://www.atlanticcouncil.org/careers/internships/",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "International students may apply if they are authorized to work in the U.S. through CPT, OPT, or a visa sponsored by an external organization or funder.",
+    "url": "https://www.atlanticcouncil.org/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-auditor-ky-gov-29219e8f",
+  "programme_id": "internship-found-www-auditor-ky-gov-29219e8f",
+  "official_url": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "\u200bApplication Period Now Open Until February 28, 2026.",
+    "url": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx"
+   },
+   "last_deadline": {
+    "quote": "\u200bApplication Period Now Open Until February 28, 2026.",
+    "url": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx"
+   },
+   "programme_name": {
+    "quote": "Kentucky Auditor of Public Accounts Summer Intern Program",
+    "url": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx"
+   },
+   "organizer": {
+    "quote": "Kentucky Auditor of Public Accounts",
+    "url": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx"
+   },
+   "official_url": {
+    "quote": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx",
+    "url": "https://www.auditor.ky.gov/cpatools/Pages/Interns.aspx"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-auditor-nc-gov-96c7df51",
+  "programme_id": "internship-found-www-auditor-nc-gov-96c7df51",
+  "official_url": "https://www.auditor.nc.gov/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Auditor Beth Wood - Financial Audit Internship Program.",
+    "url": "https://www.auditor.nc.gov/internships"
+   },
+   "programme_name": {
+    "quote": "North Carolina Office of the State Auditor Internship Program",
+    "url": "https://www.auditor.nc.gov/internships"
+   },
+   "organizer": {
+    "quote": "North Carolina Office of the State Auditor",
+    "url": "https://www.auditor.nc.gov/internships"
+   },
+   "official_url": {
+    "quote": "https://www.auditor.nc.gov/internships",
+    "url": "https://www.auditor.nc.gov/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-azleg-gov-e7c984e8",
+  "programme_id": "internship-found-www-azleg-gov-e7c984e8",
+  "official_url": "https://www.azleg.gov/AZLegInternships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline:: September 18 by 5:00 p.m.",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline:: September 18 by 5:00 p.m.",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "programme_name": {
+    "quote": "Arizona Legislative Internship",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "organizer": {
+    "quote": "Arizona State Legislature",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "official_url": {
+    "quote": "https://www.azleg.gov/AZLegInternships/",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "funding": {
+    "quote": "Interns receive a stipend of $6,000, a tuition/fee waiver and earn 12 hours of undergraduate upper division credit or 9 hours of graduate credit upon successful completion of the internship.",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "level": {
+    "quote": "Applicants must be candidates for a Bachelor\u2019s or Master\u2019s degree at one of Arizona\u2019s participating universities and have a cumulative GPA of 3.0 or higher at the time of application.",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "duration": {
+    "quote": "The internship lasts for 18 weeks during the spring semester, beginning the first week of January.",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "eligibility": {
+    "quote": "Students from outside Maricopa County are eligible to apply for reimbursement of qualified relocation expenses up to $1,000, with receipts.",
+    "url": "https://www.azleg.gov/AZLegInternships/"
+   },
+   "application_url": {
+    "quote": "Application(Word)",
+    "url": "https://www.azleg.gov/internship/applications/ALIPInternApp.docx"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-baltimorecity-gov-2b53dd13",
+  "programme_id": "internship-found-www-baltimorecity-gov-2b53dd13",
+  "official_url": "https://www.baltimorecity.gov/mima/work-with-us/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application deadline: April 10, 2027.",
+    "url": "https://www.baltimorecity.gov/mima/work-with-us/internships"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Application deadline: April 10, 2027.",
+    "url": "https://www.baltimorecity.gov/mima/work-with-us/internships"
+   },
+   "deadline": {
+    "quote": "Application deadline: April 10, 2027.",
+    "url": "https://www.baltimorecity.gov/mima/work-with-us/internships"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Be 18 years of age or older; Currently enrolled in an accredited college or university",
+    "url": "https://www.baltimorecity.gov/mima/work-with-us/internships",
+    "basis": "list"
+   },
+   "duration": {
+    "quote": "Internships are 12 weeks in duration and unpaid.",
+    "url": "https://www.baltimorecity.gov/mima/work-with-us/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-boston-gov-362b664e",
+  "programme_id": "internship-found-www-boston-gov-362b664e",
+  "official_url": "https://www.boston.gov/departments/human-resources/city-boston-internship-application",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "We are not currently accepting applications.",
+    "url": "https://www.boston.gov/departments/human-resources/city-boston-internship-application"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-bostonfed-org-10d43cb9",
+  "programme_id": "internship-found-www-bostonfed-org-10d43cb9",
+  "official_url": "https://www.bostonfed.org/careers/early-career-internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Today\u2019s Interns, Tomorrow\u2019s Professionals (TIP) high school internship program.",
+    "url": "https://www.bostonfed.org/careers/early-career-internships"
+   },
+   "programme_name": {
+    "quote": "Today's Interns, Tomorrow's Professionals (TIP) High School Internship",
+    "url": "https://www.bostonfed.org/careers/early-career-internships"
+   },
+   "organizer": {
+    "quote": "Federal Reserve Bank of Boston",
+    "url": "https://www.bostonfed.org/careers/early-career-internships"
+   },
+   "official_url": {
+    "quote": "https://www.bostonfed.org/careers/early-career-internships",
+    "url": "https://www.bostonfed.org/careers/early-career-internships"
+   },
+   "level": {
+    "quote": "Through a partnership with the Boston Private Industry Council (PIC), the Today\u2019s Interns, Tomorrow\u2019s Professionals (TIP) internship program provides income-eligible high school students in Greater Boston with paid internship opportunities at the Bank.",
+    "url": "https://www.bostonfed.org/careers/early-career-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-brookings-edu-a184054f",
+  "programme_id": "internship-found-www-brookings-edu-a184054f",
+  "official_url": "https://www.brookings.edu/careers/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline: November 7, 2026.",
+    "url": "https://www.brookings.edu/careers/internships/"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline: November 7, 2026.",
+    "url": "https://www.brookings.edu/careers/internships/"
+   },
+   "programme_name": {
+    "quote": "Brookings Internship Program",
+    "url": "https://www.brookings.edu/careers/internships/"
+   },
+   "organizer": {
+    "quote": "Brookings Institution",
+    "url": "https://www.brookings.edu/careers/internships/"
+   },
+   "official_url": {
+    "quote": "https://www.brookings.edu/careers/internships/",
+    "url": "https://www.brookings.edu/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-calacademy-org-91bfd389",
+  "programme_id": "internship-found-www-calacademy-org-91bfd389",
+  "official_url": "https://www.calacademy.org/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Biological Illustration Internship offers an opportunity for an illustrator to contribute their expertise to research that helps tackle critical issues such as worldwide threats to biodiversity, and the origins and diversification of life.",
+    "url": "https://www.calacademy.org/internships"
+   },
+   "programme_name": {
+    "quote": "Biological Illustration Internship",
+    "url": "https://www.calacademy.org/internships"
+   },
+   "organizer": {
+    "quote": "California Academy of Sciences",
+    "url": "https://www.calacademy.org/internships"
+   },
+   "official_url": {
+    "quote": "https://www.calacademy.org/internships",
+    "url": "https://www.calacademy.org/internships"
+   },
+   "level": {
+    "quote": "The SSI is open to current undergraduate students only.",
+    "url": "https://www.calacademy.org/internships"
+   },
+   "eligibility": {
+    "quote": "The SSI is open to current undergraduate students only.",
+    "url": "https://www.calacademy.org/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-cambridgema-gov-caaa4c5a",
+  "programme_id": "internship-found-www-cambridgema-gov-caaa4c5a",
+  "official_url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Mayor's Summer Youth Employment Program (MSYEP).",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   },
+   "programme_name": {
+    "quote": "Cambridge Mayor's Summer Youth Employment Program",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   },
+   "organizer": {
+    "quote": "City of Cambridge",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   },
+   "official_url": {
+    "quote": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   },
+   "level": {
+    "quote": "Teens must be Cambridge residents.",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   },
+   "duration": {
+    "quote": "Do MSYEP students need to attend all 6 weeks of the program?",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   },
+   "eligibility": {
+    "quote": "The program is open to Cambridge residents ages 14 through the summer after completing high school.",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   },
+   "applicants": {
+    "quote": "US Citizens must bring:.",
+    "url": "https://www.cambridgema.gov/services/mayorssummeryouthemploymentprogram"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-cincinnatichildrens-org-fae7954c",
+  "programme_id": "internship-found-www-cincinnatichildrens-org-fae7954c",
+  "official_url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The required online application will be available on November 1 and close on February 1 at 5pm EST.",
+    "url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship"
+   },
+   "application": {
+    "quote": "Apply online for our program",
+    "url": "https://oaacdsummerprograms.smapply.io/"
+   },
+   "application_url": {
+    "quote": "Apply online for our program",
+    "url": "https://oaacdsummerprograms.smapply.io/"
+   },
+   "opening_date": {
+    "quote": "The required online application will be available on November 1 and close on February 1 at 5pm EST.",
+    "url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship"
+   },
+   "deadline": {
+    "quote": "The required online application will be available on November 1 and close on February 1 at 5pm EST.",
+    "url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship"
+   },
+   "funding": {
+    "quote": "Students who successfully complete the program will receive a $500 stipend.",
+    "url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "At least 17 years of age to apply; A US citizen or hold a green card; Graduating from a Cincinnati area high school in spring 2027; Live within one hour driving distance of Cincinnati; Planning to attend an undergraduate school in fall 2027; Be interested in a career in biomedical sciences",
+    "url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Summer High School Career Exploration Program",
+    "url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship"
+   },
+   "applicants": {
+    "quote": "A US citizen or hold a green card.",
+    "url": "https://www.cincinnatichildrens.org/education/research/high-school/summer-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-cmnh-org-508e4568",
+  "programme_id": "internship-found-www-cmnh-org-508e4568",
+  "official_url": "https://www.cmnh.org/learn/teen-programs",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Science for Success Teen Internship invites students from Cleveland-area high schools to engage in a variety of project- and mission-based opportunities at the Museum and in the community.",
+    "url": "https://www.cmnh.org/learn/teen-programs"
+   },
+   "programme_name": {
+    "quote": "Science for Success Teen Internship",
+    "url": "https://www.cmnh.org/learn/teen-programs"
+   },
+   "organizer": {
+    "quote": "Cleveland Museum of Natural History",
+    "url": "https://www.cmnh.org/learn/teen-programs"
+   },
+   "official_url": {
+    "quote": "https://www.cmnh.org/learn/teen-programs",
+    "url": "https://www.cmnh.org/learn/teen-programs"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-colorado-gov-2793e5a6",
+  "programme_id": "internship-found-www-colorado-gov-2793e5a6",
+  "official_url": "https://www.colorado.gov/governor/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The Internship Application for our Fall 2026 session is now open and will close on August 7th: Fall 2026 Internship Application (Google Form)",
+    "url": "https://www.colorado.gov/governor/internships"
+   },
+   "last_deadline": {
+    "quote": "The Internship Application for our Fall 2026 session is now open and will close on August 7th: Fall 2026 Internship Application (Google Form)",
+    "url": "https://www.colorado.gov/governor/internships"
+   },
+   "programme_name": {
+    "quote": "Colorado Governor's Executive Internship",
+    "url": "https://www.colorado.gov/governor/internships"
+   },
+   "organizer": {
+    "quote": "Office of the Governor of Colorado",
+    "url": "https://www.colorado.gov/governor/internships"
+   },
+   "official_url": {
+    "quote": "https://www.colorado.gov/governor/internships",
+    "url": "https://www.colorado.gov/governor/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-dcr-virginia-gov-4e352c2f",
+  "programme_id": "internship-found-www-dcr-virginia-gov-4e352c2f",
+  "official_url": "https://www.dcr.virginia.gov/state-parks/ranger-conservation-corps",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for State Park Operations are now open until Jan 3 2027.",
+    "url": "https://www.dcr.virginia.gov/state-parks/ranger-conservation-corps"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications for State Park Operations are now open until Jan 3 2027.",
+    "url": "https://www.dcr.virginia.gov/state-parks/ranger-conservation-corps"
+   },
+   "deadline": {
+    "quote": "Applications for State Park Operations are now open until Jan 3 2027.",
+    "url": "https://www.dcr.virginia.gov/state-parks/ranger-conservation-corps"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "A: RCC is open to individuals 18 years or older with a valid driver's license who are interested in careers in conservation, outdoor recreation, environmental education or park management.",
+    "url": "https://www.dcr.virginia.gov/state-parks/ranger-conservation-corps"
+   },
+   "level": {
+    "quote": "RCC warmly welcomes college students, recent graduates, young professionals and anyone eager to gain hands-on experience in the great outdoors.",
+    "url": "https://www.dcr.virginia.gov/state-parks/ranger-conservation-corps"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-dnr-state-mn-us-9ad71797",
+  "programme_id": "internship-found-www-dnr-state-mn-us-9ad71797",
+  "official_url": "https://www.dnr.state.mn.us/careers/internships/index.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The DNR, one of Minnesota\u2019s largest state agencies, offers a broad range of paid internships for college students.",
+    "url": "https://www.dnr.state.mn.us/careers/internships/index.html"
+   },
+   "programme_name": {
+    "quote": "Minnesota DNR Internship Program",
+    "url": "https://www.dnr.state.mn.us/careers/internships/index.html"
+   },
+   "organizer": {
+    "quote": "Minnesota Department of Natural Resources",
+    "url": "https://www.dnr.state.mn.us/careers/internships/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.dnr.state.mn.us/careers/internships/index.html",
+    "url": "https://www.dnr.state.mn.us/careers/internships/index.html"
+   },
+   "eligibility": {
+    "quote": "Must receive academic credit from school or fulfill an academic requirement.",
+    "url": "https://www.dnr.state.mn.us/careers/internships/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-dot-state-mn-us-beebda09",
+  "programme_id": "internship-found-www-dot-state-mn-us-beebda09",
+  "official_url": "https://www.dot.state.mn.us/careers/phoenix-positions.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The Phoenix Student Worker Program is no longer accepting applications for summer 2026 positions.",
+    "url": "https://www.dot.state.mn.us/careers/phoenix-positions.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-georgiaaquarium-org-72b7ee1c",
+  "programme_id": "internship-found-www-georgiaaquarium-org-72b7ee1c",
+  "official_url": "https://www.georgiaaquarium.org/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for Spring 2027 will open late October 2026.",
+    "url": "https://www.georgiaaquarium.org/internships/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.georgiaaquarium.org/internships/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.georgiaaquarium.org/internships/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "International candidates are welcome to apply, but Georgia Aquarium is unable to fund or sponsor.",
+    "url": "https://www.georgiaaquarium.org/internships/"
+   },
+   "eligibility": {
+    "quote": "Age 18 years or older; High school diploma or GED; Proof of US citizenship, valid Green Card or student/work visa; International candidates are welcome to apply, but Georgia Aquarium is unable to fund or sponsor; Schedule varies by department; and more conditions on the page",
+    "url": "https://www.georgiaaquarium.org/internships/",
+    "basis": "list"
+   },
+   "duration": {
+    "quote": "Apply Now Zoological Operations Event Services Dive Operations Animal Training Internship Information Internship Information Internship Information Interns commit to a regular schedule (20-40 hours per week) in a specific department for a short period of time (8-12 weeks).",
+    "url": "https://www.georgiaaquarium.org/internships/"
+   },
+   "applicants": {
+    "quote": "International candidates are welcome to apply, but Georgia Aquarium is unable to fund or sponsor.",
+    "url": "https://www.georgiaaquarium.org/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-governor-state-nm-us-e6631e77",
+  "programme_id": "internship-found-www-governor-state-nm-us-e6631e77",
+  "official_url": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The purpose of the State Personnel Office Internship Program is to introduce interns to public service and to generate interest in a possible career in state government.",
+    "url": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/"
+   },
+   "programme_name": {
+    "quote": "State of New Mexico Student Internship Program",
+    "url": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/"
+   },
+   "organizer": {
+    "quote": "Office of the Governor of New Mexico",
+    "url": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/"
+   },
+   "official_url": {
+    "quote": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/",
+    "url": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/"
+   },
+   "level": {
+    "quote": "Enhance and broaden opportunities available to current college and high school students and recent graduates.",
+    "url": "https://www.governor.state.nm.us/student-internship-program/internship-program-overview/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-indianahouserepublicans-com-2ce4f6f4",
+  "programme_id": "internship-found-www-indianahouserepublicans-com-2ce4f6f4",
+  "official_url": "https://www.indianahouserepublicans.com/house/internship",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Indiana House of Representatives Republican Internship Program offers paid, spring semester internships at the Indiana Statehouse in downtown Indianapolis.",
+    "url": "https://www.indianahouserepublicans.com/house/internship"
+   },
+   "programme_name": {
+    "quote": "Indiana House Republican Internship Program",
+    "url": "https://www.indianahouserepublicans.com/house/internship"
+   },
+   "organizer": {
+    "quote": "Indiana House Republican Caucus",
+    "url": "https://www.indianahouserepublicans.com/house/internship"
+   },
+   "official_url": {
+    "quote": "https://www.indianahouserepublicans.com/house/internship",
+    "url": "https://www.indianahouserepublicans.com/house/internship"
+   },
+   "level": {
+    "quote": "Undergraduate sophomores, juniors, and seniors; recent college graduates; graduate and law school students are eligible to apply for internships.",
+    "url": "https://www.indianahouserepublicans.com/house/internship"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://www.indianahouserepublicans.com/house/forms/2027-session-house-republican-internship-application/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-indianasenaterepublicans-com-7d639282",
+  "programme_id": "internship-found-www-indianasenaterepublicans-com-7d639282",
+  "official_url": "https://www.indianasenaterepublicans.com/intern-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for the 2027 legislative session internship are now open!",
+    "url": "https://www.indianasenaterepublicans.com/intern-program"
+   },
+   "application": {
+    "quote": "Application Open",
+    "url": "https://www.indianasenaterepublicans.com/legislative-intern-application"
+   },
+   "application_url": {
+    "quote": "Application Open",
+    "url": "https://www.indianasenaterepublicans.com/legislative-intern-application"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Interns earn a $900 biweekly stipend.",
+    "url": "https://www.indianasenaterepublicans.com/intern-program"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Senate Republican internships are open to undergraduate sophomores, juniors, and seniors; recent college graduates, graduate and law school students are also encouraged to apply; and more conditions on the page",
+    "url": "https://www.indianasenaterepublicans.com/intern-program",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Senate Republican internships are open to undergraduate sophomores, juniors, and seniors; recent college graduates, graduate and law school students are also encouraged to apply",
+    "url": "https://www.indianasenaterepublicans.com/intern-program",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-lpzoo-org-5289c79d",
+  "programme_id": "internship-found-www-lpzoo-org-5289c79d",
+  "official_url": "https://www.lpzoo.org/about-the-zoo/join-our-team/student-internships-2/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Lincoln Park Zoo offers a variety of internships year-round, the majority of which occur during the summer.",
+    "url": "https://www.lpzoo.org/about-the-zoo/join-our-team/student-internships-2/"
+   },
+   "programme_name": {
+    "quote": "Lincoln Park Zoo Student Internships",
+    "url": "https://www.lpzoo.org/about-the-zoo/join-our-team/student-internships-2/"
+   },
+   "organizer": {
+    "quote": "Lincoln Park Zoo",
+    "url": "https://www.lpzoo.org/about-the-zoo/join-our-team/student-internships-2/"
+   },
+   "official_url": {
+    "quote": "https://www.lpzoo.org/about-the-zoo/join-our-team/student-internships-2/",
+    "url": "https://www.lpzoo.org/about-the-zoo/join-our-team/student-internships-2/"
+   },
+   "application_url": {
+    "quote": "APPLY FOR OPEN INTERNSHIPS",
+    "url": "https://www.lpzoo.org/about-the-zoo/join-our-team/employment-opportunities/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-maine-gov-45eb2444",
+  "programme_id": "internship-found-www-maine-gov-45eb2444",
+  "official_url": "https://www.maine.gov/ag/about-us/join-our-team/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "\" Applications should be received no later than January 28.",
+    "url": "https://www.maine.gov/ag/about-us/join-our-team/internships"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "\" Applications should be received no later than January 28.",
+    "url": "https://www.maine.gov/ag/about-us/join-our-team/internships"
+   },
+   "deadline": {
+    "quote": "\" Applications should be received no later than January 28.",
+    "url": "https://www.maine.gov/ag/about-us/join-our-team/internships"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-found-www-mariamitchell-org-70efa5b6",
+  "programme_id": "internship-found-www-mariamitchell-org-70efa5b6",
+  "official_url": "https://www.mariamitchell.org/natural-science-internship",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Natural Science Museum Internship applications are due February 1, 2027, at 11pm EST.",
+    "url": "https://www.mariamitchell.org/natural-science-internship"
+   },
+   "application": {
+    "quote": "Internship application",
+    "url": "https://www.mariamitchell.org/natural-science-internship"
+   },
+   "application_url": {
+    "quote": "Internship application",
+    "url": "https://www.mariamitchell.org/natural-science-internship"
+   },
+   "opening_date": {
+    "quote": "Natural Science Museum Internship applications are due February 1, 2027, at 11pm EST.",
+    "url": "https://www.mariamitchell.org/natural-science-internship"
+   },
+   "deadline": {
+    "quote": "Natural Science Museum Internship applications are due February 1, 2027, at 11pm EST.",
+    "url": "https://www.mariamitchell.org/natural-science-internship"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "The ideal candidate should have an interest in biology, ecology, and/or environmental education.",
+    "url": "https://www.mariamitchell.org/natural-science-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-mariamitchell-org-8b03b56d",
+  "programme_id": "internship-found-www-mariamitchell-org-8b03b56d",
+  "official_url": "https://www.mariamitchell.org/aquarium-internship",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Aquarium Marine Science Internship applications are due February 1, 2027, at 11pm EST.",
+    "url": "https://www.mariamitchell.org/aquarium-internship"
+   },
+   "application": {
+    "quote": "Internship application",
+    "url": "https://www.mariamitchell.org/aquarium-internship"
+   },
+   "application_url": {
+    "quote": "Internship application",
+    "url": "https://www.mariamitchell.org/aquarium-internship"
+   },
+   "opening_date": {
+    "quote": "Aquarium Marine Science Internship applications are due February 1, 2027, at 11pm EST.",
+    "url": "https://www.mariamitchell.org/aquarium-internship"
+   },
+   "deadline": {
+    "quote": "Aquarium Marine Science Internship applications are due February 1, 2027, at 11pm EST.",
+    "url": "https://www.mariamitchell.org/aquarium-internship"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "level": {
+    "quote": "This immersive internship offers an exceptional opportunity for undergraduate students and recent graduates interested in marine biology, environmental education, conservation, or pursuing a career in aquarium management and operations.",
+    "url": "https://www.mariamitchell.org/aquarium-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-mass-gov-53d26942",
+  "programme_id": "internship-found-www-mass-gov-53d26942",
+  "official_url": "https://www.mass.gov/info-details/local-health-internship-program-lhip",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This page, Local Health Internship Program (LHIP), is offered by.",
+    "url": "https://www.mass.gov/info-details/local-health-internship-program-lhip"
+   },
+   "programme_name": {
+    "quote": "Massachusetts Local Health Internship Program (LHIP)",
+    "url": "https://www.mass.gov/info-details/local-health-internship-program-lhip"
+   },
+   "organizer": {
+    "quote": "Massachusetts Department of Public Health",
+    "url": "https://www.mass.gov/info-details/local-health-internship-program-lhip"
+   },
+   "official_url": {
+    "quote": "https://www.mass.gov/info-details/local-health-internship-program-lhip",
+    "url": "https://www.mass.gov/info-details/local-health-internship-program-lhip"
+   },
+   "level": {
+    "quote": "Undergraduate students are paid $20 an hour for up to 160 hours of work.",
+    "url": "https://www.mass.gov/info-details/local-health-internship-program-lhip"
+   },
+   "eligibility": {
+    "quote": "At least the minimum age required by federal, state or local laws and employment standards; A U.S. citizen, or appropriate employment authorization documentation; Able to produce a letter of verification from your educational institution showing proof of enrollment; and more conditions on the page",
+    "url": "https://www.mass.gov/info-details/local-health-internship-program-lhip",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "A U.S. citizen, or appropriate employment authorization documentation.",
+    "url": "https://www.mass.gov/info-details/local-health-internship-program-lhip"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-mass-gov-b461aaf8",
+  "programme_id": "internship-found-www-mass-gov-b461aaf8",
+  "official_url": "https://www.mass.gov/info-details/appeals-court-judicial-internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This page, Appeals Court Judicial Internships, is offered by.",
+    "url": "https://www.mass.gov/info-details/appeals-court-judicial-internships"
+   },
+   "programme_name": {
+    "quote": "Massachusetts Appeals Court Judicial Internships",
+    "url": "https://www.mass.gov/info-details/appeals-court-judicial-internships"
+   },
+   "organizer": {
+    "quote": "Massachusetts Appeals Court",
+    "url": "https://www.mass.gov/info-details/appeals-court-judicial-internships"
+   },
+   "official_url": {
+    "quote": "https://www.mass.gov/info-details/appeals-court-judicial-internships",
+    "url": "https://www.mass.gov/info-details/appeals-court-judicial-internships"
+   },
+   "eligibility": {
+    "quote": "Opportunities for unpaid judicial internships are available to law school students who have completed one or two years of coursework.",
+    "url": "https://www.mass.gov/info-details/appeals-court-judicial-internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-mercermuseum-org-c14fa71c",
+  "programme_id": "internship-found-www-mercermuseum-org-c14fa71c",
+  "official_url": "https://www.mercermuseum.org/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: Friday, January 22, 2027 at 5 P.",
+    "url": "https://www.mercermuseum.org/internships/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Deadline: Friday, January 22, 2027 at 5 P.",
+    "url": "https://www.mercermuseum.org/internships/"
+   },
+   "deadline": {
+    "quote": "Deadline: Friday, January 22, 2027 at 5 P.",
+    "url": "https://www.mercermuseum.org/internships/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-found-www-mfa-org-71d62040",
+  "programme_id": "internship-found-www-mfa-org-71d62040",
+  "official_url": "https://www.mfa.org/working-at-the-mfa/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are reviewed\u2014and hiring decisions made\u2014on a rolling basis for each period.",
+    "url": "https://www.mfa.org/working-at-the-mfa/internships"
+   },
+   "application": {
+    "quote": "Who may apply for an internship?",
+    "url": "https://www.mfa.org/working-at-the-mfa/internships#eligibility"
+   },
+   "application_url": {
+    "quote": "Who may apply for an internship?",
+    "url": "https://www.mfa.org/working-at-the-mfa/internships#eligibility"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Yes, international students who are eligible and approved for CPT/OPT work for pay in the United States are eligible for the MFA Pathways internships.",
+    "url": "https://www.mfa.org/working-at-the-mfa/internships"
+   },
+   "level": {
+    "quote": "MFA Pathways internships are available for both undergraduate and graduate students who have completed their first year of college, including community college, and will be enrolled in a corresponding degree program during the internship period.",
+    "url": "https://www.mfa.org/working-at-the-mfa/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-mohonkpreserve-org-571cae71",
+  "programme_id": "internship-found-www-mohonkpreserve-org-571cae71",
+  "official_url": "https://www.mohonkpreserve.org/who-we-are/jobs-fellowships-and-internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The application window for the 2026 Schaefer Research Internship has closed.",
+    "url": "https://www.mohonkpreserve.org/who-we-are/jobs-fellowships-and-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-mos-org-8daadf38",
+  "programme_id": "internship-found-www-mos-org-8daadf38",
+  "official_url": "https://www.mos.org/careers/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our Museum Internship Program offers dynamic opportunities for collegiate and youth participants, fostering engagement, learning, and skill development within the community.",
+    "url": "https://www.mos.org/careers/internships"
+   },
+   "programme_name": {
+    "quote": "Museum of Science Internship Program",
+    "url": "https://www.mos.org/careers/internships"
+   },
+   "organizer": {
+    "quote": "Museum of Science, Boston",
+    "url": "https://www.mos.org/careers/internships"
+   },
+   "official_url": {
+    "quote": "https://www.mos.org/careers/internships",
+    "url": "https://www.mos.org/careers/internships"
+   },
+   "level": {
+    "quote": "Collegiate Interns: Actively enrolled undergraduate or graduate students, or recent graduates within a year of graduation.",
+    "url": "https://www.mos.org/careers/internships"
+   },
+   "eligibility": {
+    "quote": "Students in high school or enrolled in a similar program must be between the ages of 14-19 to apply to our youth internship positions.",
+    "url": "https://www.mos.org/careers/internships"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-nashville-gov-a5498b85",
+  "programme_id": "internship-found-www-nashville-gov-a5498b85",
+  "official_url": "https://www.nashville.gov/departments/mayor/internship-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The application deadline for the Summer 2027 cohort is February 19, 2027.",
+    "url": "https://www.nashville.gov/departments/mayor/internship-program"
+   },
+   "application": {
+    "quote": "Internship Application",
+    "url": "https://www.nashville.gov/departments/mayor/webform/summer-internship-application"
+   },
+   "application_url": {
+    "quote": "Internship Application",
+    "url": "https://www.nashville.gov/departments/mayor/webform/summer-internship-application"
+   },
+   "opening_date": {
+    "quote": "The application deadline for the Summer 2027 cohort is February 19, 2027.",
+    "url": "https://www.nashville.gov/departments/mayor/internship-program"
+   },
+   "deadline": {
+    "quote": "The application deadline for the Summer 2027 cohort is February 19, 2027.",
+    "url": "https://www.nashville.gov/departments/mayor/internship-program"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "You will assist in organizing community outreach activities, helping to increase civic participation, and strengthen connections between the mayor's office and all residents.",
+    "url": "https://www.nashville.gov/departments/mayor/internship-program"
+   },
+   "level": {
+    "quote": "Currently enrolled as an undergraduate college junior, senior, or graduate student with a focus in Public Administration, Economics, Communications, Environmental Studies, Urban Planning, Youth Development, Political Science or other related fields.",
+    "url": "https://www.nashville.gov/departments/mayor/internship-program"
+   },
+   "duration": {
+    "quote": "Duration: Spring 2027: January 25 \u2013 April 16 (~12 weeks).",
+    "url": "https://www.nashville.gov/departments/mayor/internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-nczoo-org-18245678",
+  "programme_id": "internship-found-www-nczoo-org-18245678",
+  "official_url": "https://www.nczoo.org/internship-opportunities",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "North Carolina Zoo Internship Program.",
+    "url": "https://www.nczoo.org/internship-opportunities"
+   },
+   "programme_name": {
+    "quote": "North Carolina Zoo Internship Program",
+    "url": "https://www.nczoo.org/internship-opportunities"
+   },
+   "organizer": {
+    "quote": "North Carolina Zoo",
+    "url": "https://www.nczoo.org/internship-opportunities"
+   },
+   "official_url": {
+    "quote": "https://www.nczoo.org/internship-opportunities",
+    "url": "https://www.nczoo.org/internship-opportunities"
+   },
+   "funding": {
+    "quote": "Stipends - Summer interns receive a modest stipend to help offset basic living expenses.",
+    "url": "https://www.nczoo.org/internship-opportunities"
+   },
+   "level": {
+    "quote": "These internship opportunities are for college and graduate-level students only.",
+    "url": "https://www.nczoo.org/internship-opportunities"
+   },
+   "eligibility": {
+    "quote": "Applicants must be at least 18 years old by January of the application year.",
+    "url": "https://www.nczoo.org/internship-opportunities"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-niskanencenter-org-c8c7c6d4",
+  "programme_id": "internship-found-www-niskanencenter-org-c8c7c6d4",
+  "official_url": "https://www.niskanencenter.org/jobs/the-niskanen-center-internship-program/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {},
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "All Niskanen Center interns receive up to a $1,000 monthly stipend.",
+    "url": "https://www.niskanencenter.org/jobs/the-niskanen-center-internship-program/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {
+    "quote": "Applicants living abroad/\u200binternational applicants are encouraged to apply but will need to be authorized to work in the United States and must be able to work in the United States during the internship to participate.",
+    "url": "https://www.niskanencenter.org/jobs/the-niskanen-center-internship-program/"
+   },
+   "eligibility": {},
+   "level": {
+    "quote": "One is enrolled in a Master\u2019s of Public Policy program at UC Irvine.",
+    "url": "https://www.niskanencenter.org/jobs/the-niskanen-center-internship-program/"
+   },
+   "applicants": {
+    "quote": "Applicants living abroad/\u200binternational applicants are encouraged to apply but will need to be authorized to work in the United States and must be able to work in the United States during the internship to participate.",
+    "url": "https://www.niskanencenter.org/jobs/the-niskanen-center-internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-nyc-gov-7c73ddbc",
+  "programme_id": "internship-found-www-nyc-gov-7c73ddbc",
+  "official_url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The NYC Summer Internship Program (SIP) is designed to provide graduate and undergraduate students with valuable experience working for New York City government.",
+    "url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+   },
+   "programme_name": {
+    "quote": "NYC Summer Internship Program",
+    "url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+   },
+   "organizer": {
+    "quote": "New York City Department of Citywide Administrative Services",
+    "url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+   },
+   "official_url": {
+    "quote": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page",
+    "url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+   },
+   "level": {
+    "quote": "The NYC Summer Internship Program (SIP) is designed to provide graduate and undergraduate students with valuable experience working for New York City government.",
+    "url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+   },
+   "duration": {
+    "quote": "Agencies will have the opportunity to hire interns to serve in various roles in the Summer Graduate Intern (for graduate students) or Summer College Interne (for undergraduate students) civil service titles, for a maximum duration of 13 weeks.",
+    "url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+   },
+   "eligibility": {
+    "quote": "Undergraduate interns in SIP must be currently enrolled in a college or university or have graduated within one (1) year of the current program year.",
+    "url": "https://www.nyc.gov/site/dcas/employment/internship-and-fellowships-summer-internship-program.page"
+   },
+   "application_url": {
+    "quote": "Apply for a City Job",
+    "url": "https://www.nyc.gov/site/dcas/employment/apply-for-a-city-job.page"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-olneytheatre-org-78bb9749",
+  "programme_id": "internship-found-www-olneytheatre-org-78bb9749",
+  "official_url": "https://www.olneytheatre.org/education/apprenticeships/apply",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for 2027-2028 Apprenticeships will be open from January 11, 2027 - march 17, 2027.",
+    "url": "https://www.olneytheatre.org/education/apprenticeships/apply"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications for 2027-2028 Apprenticeships will be open from January 11, 2027 - march 17, 2027.",
+    "url": "https://www.olneytheatre.org/education/apprenticeships/apply"
+   },
+   "deadline": {
+    "quote": "Applications for 2027-2028 Apprenticeships will be open from January 11, 2027 - march 17, 2027.",
+    "url": "https://www.olneytheatre.org/education/apprenticeships/apply"
+   },
+   "funding": {
+    "quote": "Earn a $290 weekly stipend.",
+    "url": "https://www.olneytheatre.org/education/apprenticeships/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Benefit from working directly with the resident staff, in addition to over 300 visiting professional artists.",
+    "url": "https://www.olneytheatre.org/education/apprenticeships/apply"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-pa-gov-94a5cde1",
+  "programme_id": "internship-found-www-pa-gov-94a5cde1",
+  "official_url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u200bPHMC's Summer Keystone Internship Program.",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program"
+   },
+   "programme_name": {
+    "quote": "PHMC Keystone Summer Internship Program",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program"
+   },
+   "organizer": {
+    "quote": "Pennsylvania Historical and Museum Commission",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program"
+   },
+   "official_url": {
+    "quote": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program"
+   },
+   "level": {
+    "quote": "All applicants must be enrolled at a college or university in an undergraduate or graduate program at the time of their internship",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program",
+    "basis": "list"
+   },
+   "duration": {
+    "quote": "Dates and Internship Hours The Keystone Summer Internship Program will take place during a 10-week program period during the summer of 2027.",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program"
+   },
+   "eligibility": {
+    "quote": "All applicants must be enrolled at a college or university in an undergraduate or graduate program at the time of their internship; Additional requirements, such as a required field of study, may be applicable to some internships; Selected interns must pass all required background checks",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program",
+    "basis": "list"
+   },
+   "application_url": {
+    "quote": "To Apply",
+    "url": "https://www.pa.gov/agencies/phmc/about-phmc/join/phmc-keystone-internship-program#To-Apply"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-pa-gov-a8d2ece6",
+  "programme_id": "internship-found-www-pa-gov-a8d2ece6",
+  "official_url": "https://www.pa.gov/agencies/pgc/employment-opportunities/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/employment/internships/27_combined_sw-internship-announcement.pdf",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications must be received by midnight, 16 February 2027.",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/employment/internships/27_combined_sw-internship-announcement.pdf"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications must be received by midnight, 16 February 2027.",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/employment/internships/27_combined_sw-internship-announcement.pdf"
+   },
+   "deadline": {
+    "quote": "Applications must be received by midnight, 16 February 2027.",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/employment/internships/27_combined_sw-internship-announcement.pdf"
+   },
+   "location": {},
+   "remote": {}
+  }
+ },
+ {
+  "source_id": "internship-found-www-pgpf-org-23f4accc",
+  "programme_id": "internship-found-www-pgpf-org-23f4accc",
+  "official_url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for the 2027 PGPF Fiscal Internship Program are open from December 9, 2026 to January 24, 2027.",
+    "url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/"
+   },
+   "application": {
+    "quote": "Apply Here",
+    "url": "https://pgpf.submittable.com/submit%20"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://pgpf.submittable.com/submit%20"
+   },
+   "opening_date": {
+    "quote": "Applications for the 2027 PGPF Fiscal Internship Program are open from December 9, 2026 to January 24, 2027.",
+    "url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/"
+   },
+   "deadline": {
+    "quote": "Applications for the 2027 PGPF Fiscal Internship Program are open from December 9, 2026 to January 24, 2027.",
+    "url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/"
+   },
+   "funding": {
+    "quote": "Receive a $7,700 stipend for the duration of the summer.",
+    "url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Rising juniors, rising seniors, and current graduate students are eligible to apply; PhD candidates and graduate students in medical school are not eligible to apply; and more conditions on the page",
+    "url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Rising juniors, rising seniors, and current graduate students are eligible to apply",
+    "url": "https://www.pgpf.org/programs-and-projects/engaging-young-americans/fiscal-internship/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-phila-gov-fe34c253",
+  "programme_id": "internship-found-www-phila-gov-fe34c253",
+  "official_url": "https://www.phila.gov/programs/mayors-internship-program/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We aren't currently accepting applications.",
+    "url": "https://www.phila.gov/programs/mayors-internship-program/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Undergraduate students who will have completed their sophomore year before June 2026; Community college students who will have completed their second year before June 2026",
+    "url": "https://www.phila.gov/programs/mayors-internship-program/",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Undergraduate students who will have completed their sophomore year before June 2026",
+    "url": "https://www.phila.gov/programs/mayors-internship-program/",
+    "basis": "list"
+   },
+   "duration": {
+    "quote": "Mayor\u2019s Internship Program | Programs and initiatives | City of Philadelphia Skip to main content About The Mayor\u2019s Internship Program (MIP) is a 10-week paid summer internship from June to August.",
+    "url": "https://www.phila.gov/programs/mayors-internship-program/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-prattlibrary-org-ddb68b7c",
+  "programme_id": "internship-found-www-prattlibrary-org-ddb68b7c",
+  "official_url": "https://www.prattlibrary.org/youthworks",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "YouthWorks applications and the Enoch Pratt YouthWorker interest form will be open from January 4, 2027 to February 27, 2027.",
+    "url": "https://www.prattlibrary.org/youthworks"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "YouthWorks applications and the Enoch Pratt YouthWorker interest form will be open from January 4, 2027 to February 27, 2027.",
+    "url": "https://www.prattlibrary.org/youthworks"
+   },
+   "deadline": {
+    "quote": "YouthWorks applications and the Enoch Pratt YouthWorker interest form will be open from January 4, 2027 to February 27, 2027.",
+    "url": "https://www.prattlibrary.org/youthworks"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-found-www-rff-org-d8e3ed87",
+  "programme_id": "internship-found-www-rff-org-d8e3ed87",
+  "official_url": "https://www.rff.org/careers/summer-research-internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "RFF Summer Research Internship Program.",
+    "url": "https://www.rff.org/careers/summer-research-internships/"
+   },
+   "programme_name": {
+    "quote": "RFF Summer Research Internship Program",
+    "url": "https://www.rff.org/careers/summer-research-internships/"
+   },
+   "organizer": {
+    "quote": "Resources for the Future",
+    "url": "https://www.rff.org/careers/summer-research-internships/"
+   },
+   "official_url": {
+    "quote": "https://www.rff.org/careers/summer-research-internships/",
+    "url": "https://www.rff.org/careers/summer-research-internships/"
+   },
+   "level": {
+    "quote": "Open to both undergraduate and graduate students.",
+    "url": "https://www.rff.org/careers/summer-research-internships/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-sdcda-org-b54316fb",
+  "programme_id": "internship-found-www-sdcda-org-b54316fb",
+  "official_url": "https://www.sdcda.org/office/legal-internship",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "2027 Application Deadlines. Spring & Summer 2027 Application Period: Closed.. Fall 2027 Application Period: Opens Tuesday, December 1st, 2026. Applications due Monday, January 18th, 2027, by 11:59",
+    "url": "https://www.sdcda.org/office/legal-internship"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Fall 2027 Application Period: Opens Tuesday, December 1st, 2026.",
+    "url": "https://www.sdcda.org/office/legal-internship"
+   },
+   "deadline": {
+    "quote": "2027 Application Deadlines. Spring & Summer 2027 Application Period: Closed.. Fall 2027 Application Period: Opens Tuesday, December 1st, 2026. Applications due Monday, January 18th, 2027, by 11:59",
+    "url": "https://www.sdcda.org/office/legal-internship"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-found-www-somervillema-gov-0ea73efd",
+  "programme_id": "internship-found-www-somervillema-gov-0ea73efd",
+  "official_url": "https://www.somervillema.gov/departments/programs/mayors-jobs-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The School Year Jobs Program 2027 application is now closed.",
+    "url": "https://www.somervillema.gov/departments/programs/mayors-jobs-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-suffolkdistrictattorney-com-2f623705",
+  "programme_id": "internship-found-www-suffolkdistrictattorney-com-2f623705",
+  "official_url": "https://www.suffolkdistrictattorney.com/open-positions-internship-1",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The deadline to apply for the Summer 2027 Internship Program is February 5, 2027, Placements fill up quickly so apply soon!",
+    "url": "https://www.suffolkdistrictattorney.com/open-positions-internship-1"
+   },
+   "application": {
+    "quote": "Internship Application",
+    "url": "https://www.suffolkdistrictattorney.com/s/Internship-Application-2024.pdf"
+   },
+   "application_url": {
+    "quote": "Internship Application",
+    "url": "https://www.suffolkdistrictattorney.com/s/Internship-Application-2024.pdf"
+   },
+   "opening_date": {
+    "quote": "The deadline to apply for the Summer 2027 Internship Program is February 5, 2027, Placements fill up quickly so apply soon!",
+    "url": "https://www.suffolkdistrictattorney.com/open-positions-internship-1"
+   },
+   "deadline": {
+    "quote": "The deadline to apply for the Summer 2027 Internship Program is February 5, 2027, Placements fill up quickly so apply soon!",
+    "url": "https://www.suffolkdistrictattorney.com/open-positions-internship-1"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "internship-found-www-supremecourt-ohio-gov-b674d1ad",
+  "programme_id": "internship-found-www-supremecourt-ohio-gov-b674d1ad",
+  "official_url": "https://www.supremecourt.ohio.gov/intern-extern/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Beginning with the 2025\u20132026 academic year, the Supreme Court of Ohio became a business partner with Cristo Rey Columbus High School through the school\u2019s Professional Work Study Program.",
+    "url": "https://www.supremecourt.ohio.gov/intern-extern/"
+   },
+   "programme_name": {
+    "quote": "Supreme Court of Ohio Internship Program",
+    "url": "https://www.supremecourt.ohio.gov/intern-extern/"
+   },
+   "organizer": {
+    "quote": "Supreme Court of Ohio",
+    "url": "https://www.supremecourt.ohio.gov/intern-extern/"
+   },
+   "official_url": {
+    "quote": "https://www.supremecourt.ohio.gov/intern-extern/",
+    "url": "https://www.supremecourt.ohio.gov/intern-extern/"
+   },
+   "level": {
+    "quote": "Internships are open to undergraduate and non-legal graduate students and are hosted within the administrative offices of the Court.",
+    "url": "https://www.supremecourt.ohio.gov/intern-extern/"
+   },
+   "eligibility": {
+    "quote": "Internships are open to undergraduate and non-legal graduate students and are hosted within the administrative offices of the Court.",
+    "url": "https://www.supremecourt.ohio.gov/intern-extern/"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-tn-gov-9fbb1c92",
+  "programme_id": "internship-found-www-tn-gov-9fbb1c92",
+  "official_url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Nashville, TN. May 17, 2027. Aug 13, 2027. Fall. Coming soon.. Past Internship Opportunities. 2027. Application period is closed for the following:. Business Development Internship.",
+    "url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html"
+   },
+   "application": {
+    "quote": "Apply for Spring 27 Internships",
+    "url": "https://stateoftennessee.formstack.com/forms/2027_internship_evergreens"
+   },
+   "application_url": {
+    "quote": "Apply for Spring 27 Internships",
+    "url": "https://stateoftennessee.formstack.com/forms/2027_internship_evergreens"
+   },
+   "opening_date": {
+    "quote": "Nashville, TN. May 17, 2027. Aug 13, 2027. Fall. Coming soon.. Past Internship Opportunities. 2027. Application period is closed for the following:. Business Development Internship.",
+    "url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html"
+   },
+   "deadline": {
+    "quote": "Nashville, TN. May 17, 2027. Aug 13, 2027. Fall. Coming soon.. Past Internship Opportunities. 2027. Application period is closed for the following:. Business Development Internship.",
+    "url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "To be considered for an internship with the Tennessee Department of Agriculture students must be enrolled in an undergraduate, graduate, doctoral or advanced degree program and be at minimum 18 years old.",
+    "url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html"
+   },
+   "level": {
+    "quote": "To be considered for an internship with the Tennessee Department of Agriculture students must be enrolled in an undergraduate, graduate, doctoral or advanced degree program and be at minimum 18 years old.",
+    "url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html"
+   },
+   "duration": {
+    "quote": "12-week program.",
+    "url": "https://www.tn.gov/agriculture/department/careers/tda-internship-program.html"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-traviscountytx-gov-ee597a6c",
+  "programme_id": "internship-found-www-traviscountytx-gov-ee597a6c",
+  "official_url": "https://www.traviscountytx.gov/health-human-services/children-and-youth/syep",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Although applications for Summer 2026 are closed, you can complete the 2027 interest form below to be notified when applications open.",
+    "url": "https://www.traviscountytx.gov/health-human-services/children-and-youth/syep"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-vdh-virginia-gov-eab81747",
+  "programme_id": "internship-found-www-vdh-virginia-gov-eab81747",
+  "official_url": "https://www.vdh.virginia.gov/human-resources/internships/vdh-internship-academy/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are now open through January 31, 2027, at 11:59 p.m.",
+    "url": "https://www.vdh.virginia.gov/human-resources/internships/vdh-internship-academy/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://redcap.vdh.virginia.gov/redcap/surveys/?s=PEM784PCYLFC89D8"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://redcap.vdh.virginia.gov/redcap/surveys/?s=PEM784PCYLFC89D8"
+   },
+   "opening_date": {
+    "quote": "Applications are now open through January 31, 2027, at 11:59 p.m.",
+    "url": "https://www.vdh.virginia.gov/human-resources/internships/vdh-internship-academy/"
+   },
+   "deadline": {
+    "quote": "Applications are now open through January 31, 2027, at 11:59 p.m.",
+    "url": "https://www.vdh.virginia.gov/human-resources/internships/vdh-internship-academy/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Must be at least 18 years of age; Legally eligible for employment in the United States in compliance with the Immigration Reform and Control Act; Applicants cannot be a current VDH full-time or wage employee, or a current contractor with VDH; and more conditions on the page",
+    "url": "https://www.vdh.virginia.gov/human-resources/internships/vdh-internship-academy/",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Be enrolled in an undergraduate, master\u2019s or terminal degree program at a college or university (in state or out of state) or, graduated with a bachelor\u2019s, master\u2019s or terminal degree program from a college or university (in state or out of state) within the last 12 months",
+    "url": "https://www.vdh.virginia.gov/human-resources/internships/vdh-internship-academy/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship-found-www-zooknoxville-org-2cb0edfe",
+  "programme_id": "internship-found-www-zooknoxville-org-2cb0edfe",
+  "official_url": "https://www.zooknoxville.org/careers/internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "At this time, 2026 semester applications are closed.",
+    "url": "https://www.zooknoxville.org/careers/internships/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-internship_programmes-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "programme_id": "internship_programmes-hub-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "official_url": "https://www.bdi.ox.ac.uk/study/bdi-summer-studentship-programme",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-gist-ac-kr-en-html-d00cb5",
+  "programme_id": "internship_programmes-hub-www-gist-ac-kr-en-html-d00cb5",
+  "official_url": "https://www.gist.ac.kr/en/html/sub07/0702.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-oecd-org-careers-internship-programme-7b1d78",
+  "programme_id": "internship_programmes-hub-www-oecd-org-careers-internship-programme-7b1d78",
+  "official_url": "https://www.oecd.org/careers/internship-programme",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-pasteur-fr-en-education-df5403",
+  "programme_id": "internship_programmes-hub-www-pasteur-fr-en-education-df5403",
+  "official_url": "https://www.pasteur.fr/en/education/robert-cantarini-internship-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-internship_programmes-training-curie-fr-article502-html-b74203",
+  "programme_id": "internship_programmes-hub-training-curie-fr-article502-html-b74203",
+  "official_url": "https://training.curie.fr/article502.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-26T05:21:06+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
  }
 ]

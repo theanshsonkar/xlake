@@ -33,6 +33,13 @@
    "state": "named",
    "url": "https://aaas.stanford.edu/"
   },
+  "aei.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://www.aei.org/"
+  },
   "ai.sony": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -133,6 +140,21 @@
    "state": "fetch_failed",
    "url": "https://ameslab.gov/"
   },
+  "amrevmuseum.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.amrevmuseum.org/dist/images/favicons/favicon-152.png"
+   },
+   "name": "Museum of the American Revolution",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.amrevmuseum.org/"
+  },
   "amstat.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -207,6 +229,13 @@
    "state": "named",
    "url": "https://aqua.org/"
   },
+  "artic.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://www.artic.edu/"
+  },
   "asc-csa.gc.ca": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -267,6 +296,21 @@
    "state": "named",
    "url": "https://www.atfestival.org/"
   },
+  "atlanticcouncil.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 799,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.atlanticcouncil.org/wp-content/uploads/2024/05/AC_Logo_Headshot-e1715182079594.jpg"
+   },
+   "name": "Atlantic Council",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.atlanticcouncil.org/"
+  },
   "atoz.amazon": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -283,6 +327,62 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://atoz.amazon/"
+  },
+  "auditor.ky.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.auditor.ky.gov/style library/favicons/apple-touch-icon.png"
+   },
+   "name": "Auditor of Public Accounts",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.auditor.ky.gov/Pages/index.aspx"
+  },
+  "auditor.nc.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://files.nc.gov/nc-auditor/nc-favicon-32x32_0.png?VersionId=Kr8gj2O3SwE8nmo4czponVh0fgm_A06U": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "State Auditor Dave Boliek",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.auditor.nc.gov"
+  },
+  "azleg.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.azleg.gov/"
+  },
+  "baltimorecity.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.baltimorecity.gov/icon.svg"
+   },
+   "name": "Baltimore City",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.baltimorecity.gov/"
   },
   "bamfunds.com": {
    "checked_at": "2026-12-20",
@@ -343,6 +443,36 @@
    "state": "named",
    "url": "https://www.bosch.in/"
   },
+  "boston.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 972,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://patterns.boston.gov/images/global/icons/b-logo-large.png"
+   },
+   "name": "City of Boston, MA",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.boston.gov/"
+  },
+  "bostonfed.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.bostonfed.org/-/media/FRB/FavIcons/apple-icon-180x180_png"
+   },
+   "name": "Federal Reserve Bank of Boston",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.bostonfed.org/"
+  },
   "botanicgardens.org": {
    "checked_at": "2026-12-26",
    "logo": {
@@ -384,6 +514,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://calteach.berkeley.edu/"
+  },
+  "cambridgema.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cambridgema.gov/apple-icon-180x180.png"
+   },
+   "name": "City of Cambridge",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cambridgema.gov/"
   },
   "capitalonecareers.com": {
    "checked_at": "2026-12-20",
@@ -672,6 +817,21 @@
    "state": "named",
    "url": "https://www.cisa.gov/"
   },
+  "cmnh.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.cmnh.org/images/logo.svg"
+   },
+   "name": "Cleveland Museum of Natural History",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.cmnh.org/"
+  },
   "coinbase.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -689,6 +849,35 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.coinbase.com/"
+  },
+  "colorado.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.colorado.gov/sites/g/files/lrnvjt4716/themes/site/co_tailwind/logo.svg"
+   },
+   "name": "State of Colorado",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.colorado.gov:443/"
+  },
+  "comptroller.nyc.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 393,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://comptroller.nyc.gov/wp-content/uploads/2026/11/Comment-Letter-on-Rule-14a-8-300x393.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://comptroller.nyc.gov/"
   },
   "computing.llnl.gov": {
    "checked_at": "2026-12-20",
@@ -884,6 +1073,22 @@
    "state": "no_name",
    "url": "https://datascience.unm.edu/"
   },
+  "dcr.virginia.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.dcr.virginia.gov/image/facebook-light.png": "small_36",
+     "https://www.dcr.virginia.gov/image/youtube-light.png": "small_36"
+    },
+    "state": "none"
+   },
+   "name": "Virginia IT Agency",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.dcr.virginia.gov/"
+  },
   "dcspacegrant.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -900,6 +1105,21 @@
    "state": "named",
    "url": "https://dcspacegrant.org/"
   },
+  "delcopa.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://delcopa.gov/sites/default/files/images/A-Z.png": "small_56",
+     "https://delcopa.gov/themes/custom/delco/favicon.ico": "too_large"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://delcopa.gov/"
+  },
   "deloitte.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -914,6 +1134,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.deloitte.com/us/en.html"
+  },
+  "denverzoo.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 386,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://denverzoo.org/wp-content/uploads/2024/05/denver-zoo-logo-circle.png"
+   },
+   "name": "Denver Zoo Conservation Alliance",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://denverzoo.org/"
   },
   "dhs.gov": {
    "checked_at": "2026-12-20",
@@ -959,6 +1194,36 @@
    "state": "named",
    "url": "https://WWW.DLR.DE/de"
   },
+  "dnr.state.mn.us": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 380,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.dnr.state.mn.us/themes/mndnr/images/mndnr_logo.png"
+   },
+   "name": "Minnesota DNR",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.dnr.state.mn.us/"
+  },
+  "dnrec.delaware.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://dnrec.delaware.gov/wp-content/themes/dosgic_DNREC_T_theme/img/apple-icon-180x180.png"
+   },
+   "name": "DNREC",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://dnrec.delaware.gov/"
+  },
   "doa.nc.gov": {
    "checked_at": "2026-12-26",
    "logo": {
@@ -973,6 +1238,34 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.doa.nc.gov/"
+  },
+  "doh.wa.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://doh.wa.gov/themes/drupalbase_custom/assets/images/doh_logo_horizontal.svg"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://doh.wa.gov/"
+  },
+  "dot.state.mn.us": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.dot.state.mn.us/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.dot.state.mn.us/"
   },
   "draper.com": {
    "checked_at": "2026-12-18",
@@ -1125,6 +1418,21 @@
    "state": "named",
    "url": "https://www.evercore.com/"
   },
+  "extension.umd.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://extension.umd.edu/themes/ume/favicons/apple-touch-icon-152x152.png"
+   },
+   "name": "University of Maryland Extension",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://extension.umd.edu/"
+  },
   "fbijobs.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1259,6 +1567,36 @@
    "state": "named",
    "url": "https://fristartmuseum.org/"
   },
+  "gardens.duke.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://gardens.duke.edu/wp-content/uploads/cropped-EPS-dukegardens-v-logo-navy-T2-no-text-180x180.png"
+   },
+   "name": "Duke Gardens",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://gardens.duke.edu/"
+  },
+  "georgiaaquarium.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.georgiaaquarium.org/apple-touch-icon.png"
+   },
+   "name": "Georgia Aquarium",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.georgiaaquarium.org/"
+  },
   "getty.edu": {
    "checked_at": "2026-12-26",
    "logo": {
@@ -1318,6 +1656,54 @@
    "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://gov.texas.gov/"
+  },
+  "governor.alabama.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "rejected": {
+     "https://governor.alabama.gov/img/meta/apple-touch-icon-precomposed.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://governor.alabama.gov/wp-content/uploads/2020/07/cropped-gov-favicon-180x180.png"
+   },
+   "name": "Office of the Governor of Alabama",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://governor.alabama.gov/"
+  },
+  "governor.arkansas.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 241,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://governor.arkansas.gov/wp-content/uploads/Governor-SHS-Full-color-sm.jpg"
+   },
+   "name": "Arkansas Governor",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://governor.arkansas.gov/"
+  },
+  "governor.state.nm.us": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://governor.state.nm.us/icon.svg?icon.0gxb3ub1-f27y.svg"
+   },
+   "name": "Office of the Governor",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://governor.state.nm.us/"
   },
   "governor.vermont.gov": {
    "checked_at": "2026-12-26",
@@ -1396,6 +1782,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://hayes.house.gov/"
+  },
+  "hidot.hawaii.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 71,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://hidot.hawaii.gov/wp-content/themes/hic_state_template_parent/img/defaults/logo.png"
+   },
+   "name": "State of Hawaii",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hidot.hawaii.gov/"
   },
   "iaspacegrant.org": {
    "checked_at": "2026-12-18",
@@ -1547,6 +1948,39 @@
    "state": "named",
    "url": "https://www.imc.com:443/us/"
   },
+  "indianahouserepublicans.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.indianahouserepublicans.com/house/graphics/images/76px.png": "http_404"
+    },
+    "state": "failed"
+   },
+   "name": "Indiana House Republicans",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.indianahouserepublicans.com/"
+  },
+  "indianasenaterepublicans.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 250,
+    "rejected": {
+     "https://cdn.zephyrcms.com/028e20c5-5f82-45f1-8ad2-1c2e2fa99adb/favicon.ico": "small_16"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://cdn.zephyrcms.com/293d066a-439a-4330-8bfe-82d9a10339d2/-/progressive/yes/fb-logo.png"
+   },
+   "name": "Indiana Senate Republicans",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.indianasenaterepublicans.com/"
+  },
   "inhf.org": {
    "checked_at": "2026-12-26",
    "logo": {
@@ -1686,6 +2120,22 @@
    "state": "named",
    "url": "https://isid.org.in/"
   },
+  "itd.acgov.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://itd.alamedacountyca.gov/apple-touch-icon.png": "unreadable",
+     "https://itd.alamedacountyca.gov/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "name": "Information Technology Department",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://itd.alamedacountyca.gov/"
+  },
   "itlos.org": {
    "checked_at": "2026-12-25",
    "logo": {
@@ -1737,6 +2187,21 @@
    "retry_after": "2026-12-19",
    "state": "fetch_failed",
    "url": "https://jax.org/"
+  },
+  "jcra.ncsu.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://jcra.ncsu.edu/photographs/website_media/756484-favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "JC Raulston Arboretum",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://jcra.ncsu.edu/"
   },
   "jobs.boeing.com": {
    "checked_at": "2026-12-20",
@@ -1873,6 +2338,36 @@
    "state": "no_name",
    "url": "https://lcls.slac.stanford.edu/"
   },
+  "le.utah.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 114,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://le.utah.gov/images/apple-touch-icon.png"
+   },
+   "name": "Utah Legislature",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://le.utah.gov/"
+  },
+  "leg.wa.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://app.leg.wa.gov/assets/images/WSLicon180.png": "http_404",
+     "https://app.leg.wa.gov/assets/images/WSLicon192.png": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://leg.wa.gov/"
+  },
   "library.si.edu": {
    "fail_count": 4,
    "last_attempt": "2026-12-25",
@@ -1932,6 +2427,20 @@
    "state": "fetch_failed",
    "url": "https://lpsc.gov.in/"
   },
+  "lpzoo.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.lpzoo.org/wp-content/uploads/2023/02/favicon.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.lpzoo.org/"
+  },
   "lyft.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1946,6 +2455,20 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.lyft.com/"
+  },
+  "maine.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 228,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.maine.gov/portal/228x228.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.maine.gov/portal/index.html"
   },
   "mass.gov": {
    "checked_at": "2026-12-26",
@@ -2018,6 +2541,37 @@
    "state": "no_name",
    "url": "https://www.mdsg.umd.edu/"
   },
+  "mercermuseum.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.mercermuseum.org/apple-touch-icon.png": "http_404",
+     "https://www.mercermuseum.org/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Mercer Museum & Fonthill Castle",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.mercermuseum.org/"
+  },
+  "mfa.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.mfa.org/themes/custom/mfabootstrap5/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Museum of Fine Arts Boston",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.mfa.org/"
+  },
   "micron.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2047,6 +2601,24 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://mission.cmaquarium.org/"
+  },
+  "mn.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 512,
+    "rejected": {
+     "https://mn.gov/apple-touch-icon.png": "http_404",
+     "https://mn.gov/favicon.svg": "http_404"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://mn.gov/governor/assets/layout.favicon_tcm1055-1028.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mn.gov/"
   },
   "mnspacegrant.org": {
    "checked_at": "2026-12-18",
@@ -2473,6 +3045,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.ornl.gov/"
+  },
+  "pa.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.pa.gov/etc.clientlibs/copapwp/clientlibs/clientlib-site/resources/images/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.pa.gov/"
   },
   "pinterestcareers.com": {
    "checked_at": "2026-12-21",
