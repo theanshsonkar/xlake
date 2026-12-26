@@ -607,6 +607,22 @@
  },
  {
   "allowed_path_hints": [
+   "chemistry/nsf-reu-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447861",
+  "fact_policy": "strong",
+  "official_url": "https://cos.unt.edu/chemistry/nsf-reu-program/",
+  "organizer": "University of North Texas",
+  "programme_id": "research-reu-2447861-cos-unt-edu",
+  "programme_name": "REU Site: Chemistry Research Experiences for Early-Stage Undergraduates through Collaborative HSI Partnerships",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447861",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    ""
   ],
   "check_cadence": "monthly",
@@ -980,6 +996,22 @@
  },
  {
   "allowed_path_hints": [
+   "research-and-innovation/undergraduate-research/research-experiences-for-undergraduates"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548167",
+  "fact_policy": "strong",
+  "official_url": "https://erau.edu/research-and-innovation/undergraduate-research/research-experiences-for-undergraduates",
+  "organizer": "Embry-Riddle Aeronautical University",
+  "programme_id": "research-reu-2548167-erau-edu",
+  "programme_name": "REU Site: Agile AI Research for Safety Critical Systems",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548167",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "opportunities/astrophysics-and-planetary-science-research-cornell-university"
   ],
   "check_cadence": "monthly",
@@ -1070,6 +1102,22 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2348764",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "optics/undergraduate/reu.html"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244031",
+  "fact_policy": "strong",
+  "official_url": "https://hajim.rochester.edu/optics/undergraduate/reu.html",
+  "organizer": "University of Rochester",
+  "programme_id": "research-reu-2244031-hajim-rochester-edu",
+  "programme_name": "REU Site: Nanophotonics, Quantum Photonics, and Vision/Biomedical Optics at the University of Rochester.",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244031",
   "source_kind": "official"
  },
  {
@@ -1165,6 +1213,22 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447758",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "about-reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:1852002",
+  "fact_policy": "strong",
+  "official_url": "https://iotreu.cs.ucf.edu/about-reu/",
+  "organizer": "University of Central Florida",
+  "programme_id": "research-reu-1852002-iotreu-cs-ucf-edu",
+  "programme_name": "REU Site: Research Experiences for Undergraduates Site on Internet of Things (IoT)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-1852002",
   "source_kind": "official"
  },
  {
@@ -2597,6 +2661,38 @@
  },
  {
   "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2547823",
+  "fact_policy": "strong",
+  "official_url": "https://suroc.web.unc.edu/",
+  "organizer": "University of North Carolina at Chapel Hill",
+  "programme_id": "research-reu-2547823-suroc-web-unc-edu",
+  "programme_name": "REU Site: Summer Undergraduate Research Opportunity in Chemistry (SUROC) at UNC Chapel Hill",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2547823",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "education/undergraduate-education/synbreu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2447498",
+  "fact_policy": "strong",
+  "official_url": "https://syntheticbiology.northwestern.edu/education/undergraduate-education/synbreu/",
+  "organizer": "Northwestern University at Chicago",
+  "programme_id": "research-reu-2447498-syntheticbiology-northwestern-edu",
+  "programme_name": "REU Site: Synthetic Biology at Northwestern: Data at all scales (SynBREU3.0)",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2447498",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "education/undergraduates-graduates/reu"
   ],
   "check_cadence": "monthly",
@@ -2986,12 +3082,12 @@
    "index%2ephp/academics/research/research-experience-undergraduate-students/aset-research-experience-undergrads-reu"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2548196",
+  "discovered_from": "nsf_award:2244180",
   "fact_policy": "strong",
   "official_url": "https://www.clarkson.edu/index%2ephp/academics/research/research-experience-undergraduate-students/aset-research-experience-undergrads-reu",
   "organizer": "Clarkson University",
   "programme_id": "research-reu-2548196-www-clarkson-edu",
-  "programme_name": "REU Site: Aquatic Sciences, Engineering, and Technology Research Experiences for Undergraduates",
+  "programme_name": "REU Site: Aquatic Sciences, Engineering, and Technology (ASET) REU at Clarkson University",
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2548196",
@@ -3586,6 +3682,22 @@
  },
  {
   "allowed_path_hints": [
+   "research/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244297",
+  "fact_policy": "strong",
+  "official_url": "https://www.physics.purdue.edu/research/reu/",
+  "organizer": "Purdue University",
+  "programme_id": "research-reu-2244297-www-physics-purdue-edu",
+  "programme_name": "REU Site: Multidisciplinary Physics at Purdue University",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244297",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "reu-opportunities"
   ],
   "check_cadence": "monthly",
@@ -3804,6 +3916,22 @@
  },
  {
   "allowed_path_hints": [
+   "polymer/outreach/reu"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2548233",
+  "fact_policy": "strong",
+  "official_url": "https://www.uakron.edu/polymer/outreach/reu/",
+  "organizer": "University of Akron",
+  "programme_id": "research-reu-2548233-www-uakron-edu",
+  "programme_name": "REU Site: Polymer Research & Innovation Summer Mentorship",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2548233",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "academics/colleges/ceoe/research/marine-sciences-summer-program"
   ],
   "check_cadence": "monthly",
@@ -4007,7 +4135,7 @@
    "engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu"
   ],
   "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2149956",
+  "discovered_from": "nsf_award:2548016",
   "official_url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu",
   "organizer": "University of Tennessee Chattanooga",
   "programme_id": "research-reu-2149956-www-utc-edu",
@@ -4152,6 +4280,22 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2447096",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "academics/departments/data-science/students/reu-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "nsf_award:2244306",
+  "fact_policy": "strong",
+  "official_url": "https://www.wpi.edu/academics/departments/data-science/students/reu-program",
+  "organizer": "Worcester Polytechnic Institute",
+  "programme_id": "research-reu-2244306-www-wpi-edu",
+  "programme_name": "REU Site: Research Experiences for Undergraduates in Industrial Mathematics and Statistics",
+  "region_hint": "US",
+  "seed_origin": "nsf_reu_lead",
+  "source_id": "reu-2244306",
   "source_kind": "official"
  },
  {
