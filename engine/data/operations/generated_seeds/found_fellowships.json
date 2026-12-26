@@ -240,6 +240,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-buckinstitute-org-567e211d",
+  "programme_id": "fellowships-found-www-buckinstitute-org-567e211d",
+  "programme_name": "Buck SPARC Postbaccalaureate Program",
+  "organizer": "Buck Institute for Research on Aging",
+  "official_url": "https://www.buckinstitute.org/education-training/undergraduate-postbacc/",
+  "allowed_path_hints": [
+   "education-training/undergraduate-postbacc"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-clintonlibrary-gov-d744f7be",
   "programme_id": "fellowships-found-www-clintonlibrary-gov-d744f7be",
   "programme_name": "Student Fellowship Program (Summer)",

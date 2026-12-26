@@ -48,6 +48,7 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": null,
     "funding": "~$17.00 per hour",
     "eligibility": "Undergraduates enrolled at a U.S. institution for the 2027 academic year (spring 2027 graduates eligible, graduate students not). Reside in Pennsylvania; valid driver's license. U.S. citizens, permanent residents, or authorized to work in the U.S. without restriction.",
     "official_url": "https://seagrant.psu.edu/summer-internship/",
@@ -78,11 +79,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-13",
     "funding": "$17 per hour, full-time",
     "eligibility": "Currently enrolled (at least part-time) undergraduate at UMass Amherst or any Community College in MA. A four-year student must NOT graduate before Fall 2027; recent graduates are not eligible.",
     "official_url": "https://www.umass.edu/agriculture-food-environment/cafe/research/research-extension-experiences-for-undergraduates-reeu-program",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "The 2027 REEU Application Portal is Now Open!",
+        "url": "https://www.umass.edu/agriculture-food-environment/cafe/research/research-extension-experiences-for-undergraduates-reeu-program"
+      },
+      "deadline": {
+        "quote": "APPLICATION PORTAL CLOSES: February 13, 2027",
+        "url": "https://www.umass.edu/agriculture-food-environment/cafe/research/research-extension-experiences-for-undergraduates-reeu-program"
+      },
       "funding": {
         "quote": "full-time paid internships, with a salary of $17 per hour",
         "url": "https://www.umass.edu/agriculture-food-environment/cafe/research/research-extension-experiences-for-undergraduates-reeu-program"
@@ -104,10 +114,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-26",
+    "deadline": "2027-01-25",
     "eligibility": "U.S. Citizens pursuing a degree in meteorology or a related science; full-time undergraduate or graduate students enrolled in related classes in both Spring 2027 and Fall 2027. Graduating seniors only if already accepted to graduate school in meteorology or a related field. Unpaid.",
     "official_url": "https://www.weather.gov/lwx/student",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "The application period for the Student Summer 2027 program is Now Open",
+        "url": "https://www.weather.gov/lwx/student"
+      },
+      "deadline": {
+        "quote": "Applications will be accepted through Monday January 25th, 2027.",
+        "url": "https://www.weather.gov/lwx/student"
+      },
       "eligibility": {
         "quote": "U.S. Citizens pursuing a degree in meteorology or a related science (such as climatology, hydrology, geoscience, atmospheric science, etc.)",
         "url": "https://www.weather.gov/lwx/student"
@@ -133,10 +152,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-12",
     "eligibility": "U.S. citizen; enrolled throughout the volunteer period in an undergraduate or graduate degree in meteorology, atmospheric science, hydrology, or a related physical science or engineering field; completed at least sophomore year by program start, or in a graduate program. Unpaid.",
     "official_url": "https://www.weather.gov/gsp/students",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications are being accepted through Friday, February 12, 2027.",
+        "url": "https://www.weather.gov/gsp/students"
+      },
+      "deadline": {
+        "quote": "Application Deadline: Friday, February 12, 2027",
+        "url": "https://www.weather.gov/gsp/students"
+      },
       "eligibility": {
         "quote": "Citizenship: Be a U.S. citizen.",
         "url": "https://www.weather.gov/gsp/students"
@@ -156,18 +184,67 @@
     }
   },
   {
+    "programme_id": "internship-found-ncartmuseum-org-4f026f91",
+    "programme_name": "North Carolina Museum of Art Summer Internships",
+    "organizer": "North Carolina Museum of Art",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-08",
+    "opening_date": null,
+    "deadline": "2027-02-07",
+    "funding": "Paid",
+    "eligibility": "College students, recent graduates, graduate students, and nontraditional students; 2.8 average or above on a 4.0 scale. Eligibility varies by position.",
+    "official_url": "https://ncartmuseum.org/get-involved/internships/",
+    "region": "US",
+    "official_evidence": {
+      "status": {
+        "quote": "We are accepting applications for summer internships (May 26–August 4, 2027) from now until Sunday, February 7, at 11:59 pm.",
+        "url": "https://ncartmuseum.org/get-involved/internships/"
+      },
+      "deadline": {
+        "quote": "We are accepting applications for summer internships (May 26–August 4, 2027) from now until Sunday, February 7, at 11:59 pm.",
+        "url": "https://ncartmuseum.org/get-involved/internships/"
+      },
+      "funding": {
+        "quote": "All summer 2027 internship positions are paid.",
+        "url": "https://ncartmuseum.org/get-involved/internships/"
+      },
+      "eligibility": {
+        "quote": "College students, recent graduates, graduate students, and nontraditional students are encouraged to apply.",
+        "url": "https://ncartmuseum.org/get-involved/internships/"
+      },
+      "eligibility_2": {
+        "quote": "Applicants must have an 2.8 average or above on a 4.0 scale.",
+        "url": "https://ncartmuseum.org/get-involved/internships/"
+      },
+      "eligibility_3": {
+        "quote": "Eligibility varies for each internship term.",
+        "url": "https://ncartmuseum.org/get-involved/internships/"
+      }
+    }
+  },
+  {
     "programme_id": "internship-found-www-ilfnational-org-28c93bc6",
     "programme_name": "ILF Civic Fellowship Program",
     "organizer": "International Leadership Foundation",
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-05",
+    "deadline": "2027-01-04",
     "funding": "Stipend upon successful completion of the program",
     "eligibility": "Undergraduate college students; U.S. citizenship; minimum 3.0 GPA.",
     "official_url": "https://www.ilfnational.org/international-leadership-foundation-2027-civic-fellow-application/",
     "application_url": "https://www.ilfnational.org/fellowship",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications are open now and must be submitted by Monday, January 4, 2027 at 5pm ET .",
+        "url": "https://www.ilfnational.org/international-leadership-foundation-2027-civic-fellow-application/"
+      },
+      "deadline": {
+        "quote": "Applications are open now and must be submitted by Monday, January 4, 2027 at 5pm ET .",
+        "url": "https://www.ilfnational.org/international-leadership-foundation-2027-civic-fellow-application/"
+      },
       "funding": {
         "quote": "a stipend upon successful completion of the program",
         "url": "https://www.ilfnational.org/international-leadership-foundation-2027-civic-fellow-application/"
@@ -194,6 +271,14 @@
     "official_url": "https://nondoc.com/2026/11/24/apply-for-nondocs-2027-internship-program-by-feb-21/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "NonDoc's 2027 summer internship applications are due Sunday, Feb.",
+        "url": "https://nondoc.com/2026/11/24/apply-for-nondocs-2027-internship-program-by-feb-21/"
+      },
+      "deadline": {
+        "quote": "NonDoc's 2027 summer internship applications are due Sunday, Feb. 21, 2027.",
+        "url": "https://nondoc.com/2026/11/24/apply-for-nondocs-2027-internship-program-by-feb-21/"
+      },
       "funding": {
         "quote": "Internship stipends are paid in monthly installments.",
         "url": "https://nondoc.com/2026/11/24/apply-for-nondocs-2027-internship-program-by-feb-21/"
@@ -211,10 +296,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-01",
     "eligibility": "Undergraduates, recent graduates, and graduate students with a strong interest in US-Asia relations. Foreign applicants may apply and arrange their own visas. Unpaid.",
     "official_url": "https://www.usasiainstitute.org/workwithus",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications for the Summer 2027 term will be reviewed on a rolling basis and must be submitted no later than March 1, 2027 .",
+        "url": "https://www.usasiainstitute.org/workwithus"
+      },
+      "deadline": {
+        "quote": "Applications for the Summer 2027 term will be reviewed on a rolling basis and must be submitted no later than March 1, 2027 .",
+        "url": "https://www.usasiainstitute.org/workwithus"
+      },
       "eligibility": {
         "quote": "USAI seeks highly motivated undergraduates, recent graduates, and graduate students with a strong interest in US-Asia relations.",
         "url": "https://www.usasiainstitute.org/workwithus"
@@ -236,10 +330,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-18",
+    "deadline": "2027-01-17",
     "funding": "Paid",
     "official_url": "https://www.nps.gov/subjects/science/scientists-in-parks.htm",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications for the Summer 2027 Season (start dates May - September 2027) are now open!",
+        "url": "https://www.nps.gov/subjects/science/scientists-in-parks.htm"
+      },
+      "deadline": {
+        "quote": "Application deadline: Sunday, January 17, 2027",
+        "url": "https://www.nps.gov/subjects/science/scientists-in-parks.htm"
+      },
       "funding": {
         "quote": "Explore over 200 paid opportunities",
         "url": "https://www.nps.gov/subjects/science/scientists-in-parks.htm"
@@ -254,10 +357,14 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "funding": "Undergraduate $9,000 for 10 weeks, plus $500 relocation allowance",
-    "eligibility": "Undergraduate or graduate students at an accredited institution pursuing a STEM degree; cumulative GPA of 3.0 or higher on a 4.00 scale; citizenship is a requirement.",
+    "eligibility": "Undergraduate or graduate students at an accredited institution pursuing a STEM degree; cumulative GPA of 3.0 or higher on a 4.00 scale; U.S. citizens only.",
     "official_url": "https://orise.orau.gov/afrl/index.html",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "SUMMER 2027 APPLICATION NOW OPEN",
+        "url": "https://orise.orau.gov/afrl/index.html"
+      },
       "funding": {
         "quote": "Undergraduate Student: $9,000",
         "url": "https://orise.orau.gov/afrl/index.html"
@@ -283,11 +390,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-30",
+    "deadline": "2027-01-29",
     "funding": "$15 per hour, 40 hours a week for 10 weeks",
     "eligibility": "North Carolina residents attending a college, university, technical institute, or community college.",
     "official_url": "https://www.doa.nc.gov/news/press-releases/2026/12/07/annual-state-nc-internship-program-now-accepting-applications-summer-2027",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications will be accepted through January 29, 2027.",
+        "url": "https://www.doa.nc.gov/news/press-releases/2026/12/07/annual-state-nc-internship-program-now-accepting-applications-summer-2027"
+      },
+      "deadline": {
+        "quote": "Applications will be accepted through January 29, 2027.",
+        "url": "https://www.doa.nc.gov/news/press-releases/2026/12/07/annual-state-nc-internship-program-now-accepting-applications-summer-2027"
+      },
       "funding": {
         "quote": "earning a stipend of $15 per hour",
         "url": "https://www.doa.nc.gov/news/press-releases/2026/12/07/annual-state-nc-internship-program-now-accepting-applications-summer-2027"
@@ -305,10 +421,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-04-09",
     "eligibility": "Students and recent graduates interested in Vermont government, politics, and public service.",
     "official_url": "https://governor.vermont.gov/contact-us/internship_program",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "The Governor’s Office encourages all who are interested to apply.",
+        "url": "https://governor.vermont.gov/contact-us/internship_program"
+      },
+      "deadline": {
+        "quote": "For the Summer internship, please submit your application by April 9th, 2027.",
+        "url": "https://governor.vermont.gov/contact-us/internship_program"
+      },
       "eligibility": {
         "quote": "The Governor's Office internship program is designed for students and recent graduates who are interested in Vermont government, politics, and public service.",
         "url": "https://governor.vermont.gov/contact-us/internship_program"
@@ -322,11 +447,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-02",
+    "deadline": "2027-02-01",
     "funding": "$4,000 stipend",
     "eligibility": "Undergraduate and graduate students.",
     "official_url": "https://www.philamuseum.org/internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "To be considered for the internship, submit your online application and PDFs of all required materials by Monday, February 1, 2027.",
+        "url": "https://www.philamuseum.org/internships"
+      },
+      "deadline": {
+        "quote": "To be considered for the internship, submit your online application and PDFs of all required materials by Monday, February 1, 2027.",
+        "url": "https://www.philamuseum.org/internships"
+      },
       "funding": {
         "quote": "Interns receive a stipend of $4,000 for living expenses.",
         "url": "https://www.philamuseum.org/internships"
@@ -344,11 +478,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-02",
+    "deadline": "2027-02-01",
     "funding": "$8,500 stipend for ten weeks",
     "eligibility": "Current undergraduate students.",
     "official_url": "https://isi.org/students/collegiate-network/journalism-internships-and-fellowships/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Deadline to apply: February 1, 202 7",
+        "url": "https://isi.org/students/collegiate-network/journalism-internships-and-fellowships/"
+      },
+      "deadline": {
+        "quote": "Deadline to apply: February 1, 202 7",
+        "url": "https://isi.org/students/collegiate-network/journalism-internships-and-fellowships/"
+      },
       "funding": {
         "quote": "Ten-week internship with $8,500 stipend",
         "url": "https://isi.org/students/collegiate-network/journalism-internships-and-fellowships/"
@@ -366,13 +509,45 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": null,
     "eligibility": "New Mexico high school students: senior status at the time of the internship, 16 years of age, attend a New Mexico high school, pass a new employment drug test.",
     "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/high-school",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "You will want to apply during the spring semester of your junior year.",
+        "url": "https://www.lanl.gov/engage/collaboration/student-programs/high-school"
+      },
       "eligibility": {
         "quote": "Senior status at the time of internships 16 years of age Attend a New Mexico High School Pass a new employment drug test",
         "url": "https://www.lanl.gov/engage/collaboration/student-programs/high-school"
+      }
+    }
+  },
+  {
+    "programme_id": "internship-found-americanart-si-edu-bb12757a",
+    "programme_name": "SAAM Summer Internship Program",
+    "organizer": "Smithsonian American Art Museum",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "deadline": null,
+    "funding": "$2,800 stipend for eight weeks",
+    "eligibility": "Undergraduate juniors and seniors (including students completing sophomore year at the time of application) and students with a four-year degree; graduate students considered individually. Primarily undergraduates with little or no previous museum experience.",
+    "official_url": "https://americanart.si.edu/research/internships",
+    "region": "US",
+    "official_evidence": {
+      "funding": {
+        "quote": "Stipend: $2,800",
+        "url": "https://americanart.si.edu/research/internships"
+      },
+      "eligibility": {
+        "quote": "Students with a four-year college degree and undergraduate college juniors and seniors (students completing their sophomore year at the time of application) may apply.",
+        "url": "https://americanart.si.edu/research/internships"
+      },
+      "eligibility_2": {
+        "quote": "Graduate students will be considered for this program on an individual basis.",
+        "url": "https://americanart.si.edu/research/internships"
       }
     }
   },
@@ -383,10 +558,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-04-14",
     "eligibility": "College students, recent graduates, and veterans. Unpaid.",
     "official_url": "https://gov.texas.gov/organization/human-resources/internship_program",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "The Office of the Governor is currently accepting summer intern applications until April 14, 2027.",
+        "url": "https://gov.texas.gov/organization/human-resources/internship_program"
+      },
+      "deadline": {
+        "quote": "The Office of the Governor is currently accepting summer intern applications until April 14, 2027.",
+        "url": "https://gov.texas.gov/organization/human-resources/internship_program"
+      },
       "eligibility": {
         "quote": "offers internships for college students, recent graduates, and veterans.",
         "url": "https://gov.texas.gov/organization/human-resources/internship_program"
@@ -405,13 +589,22 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "opening_date": "2027-02-01",
+    "deadline": "2027-03-01",
     "funding": "Funded; space is limited",
     "eligibility": "Current undergraduate and graduate students.",
     "official_url": "https://www.mass.gov/info-details/internships-at-the-attorney-generals-office-ago",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Application Opens: February 1, 2027",
+        "url": "https://www.mass.gov/info-details/internships-at-the-attorney-generals-office-ago"
+      },
       "opening_date": {
         "quote": "Application Opens: February 1, 2027",
+        "url": "https://www.mass.gov/info-details/internships-at-the-attorney-generals-office-ago"
+      },
+      "deadline": {
+        "quote": "Application Opens: February 1, 2027 Deadline: March 1, 2027",
         "url": "https://www.mass.gov/info-details/internships-at-the-attorney-generals-office-ago"
       },
       "funding": {
@@ -462,10 +655,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-02",
+    "deadline": "2027-02-01",
     "eligibility": "Current full-time or part-time college students, or recent graduates within 12 months of course completion; 40 hours per week. International applicants welcome. Unpaid. At least 18.",
     "official_url": "https://mission.cmaquarium.org/get-involved/careers/internships/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications deadline: February 1, 2027.",
+        "url": "https://mission.cmaquarium.org/get-involved/careers/internships/"
+      },
+      "deadline": {
+        "quote": "Applications deadline: February 1, 2027.",
+        "url": "https://mission.cmaquarium.org/get-involved/careers/internships/"
+      },
       "eligibility": {
         "quote": "current full-time or part-time college students (or recent graduates within 12 months of course completion)",
         "url": "https://mission.cmaquarium.org/get-involved/careers/internships/"
@@ -495,9 +697,47 @@
     "official_url": "https://www.botanicgardens.org/join-give/internship-opportunities",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications will be accepted through Jan. 29, 2027.",
+        "url": "https://www.botanicgardens.org/join-give/internship-opportunities"
+      },
+      "deadline": {
+        "quote": "Applications will be accepted through Jan. 29, 2027.",
+        "url": "https://www.botanicgardens.org/join-give/internship-opportunities"
+      },
       "funding": {
         "quote": "six paid, full-time summer internships",
         "url": "https://www.botanicgardens.org/join-give/internship-opportunities"
+      }
+    }
+  },
+  {
+    "programme_id": "internship-found-www-rilegislature-gov-62ed7e33",
+    "programme_name": "Legislative Internship Program",
+    "organizer": "Rhode Island General Assembly",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "deadline": "2027-03-13",
+    "eligibility": "18 or older; currently enrolled in college, graduate or law school; minimum GPA 2.5; RI residents attending an accredited institution in or out of state, or non-residents attending an RI accredited institution.",
+    "official_url": "https://www.rilegislature.gov/internship/pages/intern-home.aspx",
+    "region": "US",
+    "official_evidence": {
+      "status": {
+        "quote": "applications are accepted throughout the year",
+        "url": "https://www.rilegislature.gov/internship/pages/intern-home.aspx"
+      },
+      "deadline": {
+        "quote": "Fall 2027 Internship Session September 13, 2027 - December 3, 2027 Apply by: March 13, 2027",
+        "url": "https://www.rilegislature.gov/internship/pages/intern-home.aspx"
+      },
+      "eligibility": {
+        "quote": "Must Be 18 Years or older Must be currently enrolled in college, graduate or law school Must have a minimum GPA of 2.5",
+        "url": "https://www.rilegislature.gov/internship/pages/intern-home.aspx"
+      },
+      "eligibility_2": {
+        "quote": "The program accepts students who are RI residents attending an accredited in-state or out-of-state institution or a non resident who is attending an RI accredited institution",
+        "url": "https://www.rilegislature.gov/internship/pages/intern-home.aspx"
       }
     }
   },
@@ -508,11 +748,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-01",
     "funding": "Paid, 8 weeks",
     "eligibility": "Undergraduates.",
     "official_url": "https://www.amphilsoc.org/grants/fellowships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Mellon Foundation Native American Scholars Initiative (NASI) Summer Undergraduate Internships Due March 1, 2027",
+        "url": "https://www.amphilsoc.org/grants/fellowships"
+      },
+      "deadline": {
+        "quote": "Mellon Foundation Native American Scholars Initiative (NASI) Summer Undergraduate Internships Due March 1, 2027",
+        "url": "https://www.amphilsoc.org/grants/fellowships"
+      },
       "funding": {
         "quote": "8-week paid summer internships",
         "url": "https://www.amphilsoc.org/grants/fellowships"
@@ -530,10 +779,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-02",
+    "deadline": "2027-02-01",
     "eligibility": "U.S. Citizenship; undergraduate (going into junior or senior year) or graduate student; overall GPA of 3.0 or higher; completed an Introductory Meteorology course; pass a background security investigation. Unpaid.",
     "official_url": "https://www.weather.gov/oax/StudentOpportunities",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer 2027: February 1st, 2027",
+        "url": "https://www.weather.gov/oax/StudentOpportunities"
+      },
+      "deadline": {
+        "quote": "Summer 2027: February 1st, 2027",
+        "url": "https://www.weather.gov/oax/StudentOpportunities"
+      },
       "eligibility": {
         "quote": "U.S. Citizenship Undergraduate (going into junior or senior year) or graduate college student Students should have an overall GPA of 3.0 or higher Completed an Introductory Meteorology course Be able to provide fingerprints and pass a background security investigation",
         "url": "https://www.weather.gov/oax/StudentOpportunities"
@@ -551,10 +809,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-26",
     "eligibility": "US citizens currently enrolled in a formal education program with a minimum GPA of 3.0; on-site only.",
     "official_url": "https://www.giss.nasa.gov/edu/intern/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer 2027 Application Deadline: February 26, 2027",
+        "url": "https://www.giss.nasa.gov/edu/intern/"
+      },
+      "deadline": {
+        "quote": "Summer 2027 Application Deadline: February 26, 2027 (11:59 p.m.",
+        "url": "https://www.giss.nasa.gov/edu/intern/"
+      },
       "eligibility": {
         "quote": "NASA OSTEM internship applicants must be US citizens and currently enrolled in a formal education program of study with a minimum grade point average of 3.0.",
         "url": "https://www.giss.nasa.gov/edu/intern/"
@@ -572,11 +839,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-02",
+    "deadline": "2027-02-01",
     "funding": "Housing and a $400 monthly stipend",
     "eligibility": "Designed to best fit those who have completed at least 2 years of undergraduate studies or recently graduated. International applicants welcome; REEF cannot assist with work visas.",
     "official_url": "https://www.reef.org/internship",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Application for Summer 2027 is now open.",
+        "url": "https://www.reef.org/internship"
+      },
+      "deadline": {
+        "quote": "Summer 2027: May 25 - August 21 - Application Deadline: February 1, 2027",
+        "url": "https://www.reef.org/internship"
+      },
       "funding": {
         "quote": "provides housing for Interns in addition to a $400 monthly stipend.",
         "url": "https://www.reef.org/internship"
@@ -592,6 +868,32 @@
     }
   },
   {
+    "programme_id": "internship-found-swibirds-org-1e5b00c9",
+    "programme_name": "Ecological Restoration Internship",
+    "organizer": "Southern Wisconsin Bird Alliance",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "deadline": "2027-02-08",
+    "funding": "Paid",
+    "official_url": "https://swibirds.org/employment",
+    "region": "US",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications are now open for our summer 2027 internship program!",
+        "url": "https://swibirds.org/employment"
+      },
+      "deadline": {
+        "quote": "Applications Due by February 8, 2027.",
+        "url": "https://swibirds.org/employment"
+      },
+      "funding": {
+        "quote": "this paid internship",
+        "url": "https://swibirds.org/employment"
+      }
+    }
+  },
+  {
     "programme_id": "internship-found-www-emeraldcoastwildliferefuge-org-5ecd9560",
     "programme_name": "Education Team Internship",
     "organizer": "Emerald Coast Wildlife Refuge",
@@ -602,6 +904,10 @@
     "official_url": "https://www.emeraldcoastwildliferefuge.org/education-team-internship",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications are currently being accepted for the Spring and Summer 2027 intern sessions.",
+        "url": "https://www.emeraldcoastwildliferefuge.org/education-team-internship"
+      },
       "eligibility": {
         "quote": "18 years or older Must be pursuing a relevant degree or have a strong passion to work in this field",
         "url": "https://www.emeraldcoastwildliferefuge.org/education-team-internship"
@@ -615,11 +921,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-05",
+    "deadline": "2027-01-04",
     "funding": "Free housing in DC, stipend equal to $15 per hour, and travel to and from Washington, DC",
     "eligibility": "U.S. citizen, legal permanent resident or permit to work in the U.S. (F-1 students not eligible); 18 before arrival; full-time undergraduates with at least one year completed (spring graduates may join the summer program).",
     "official_url": "https://victoryinstitute.org/programs/victory-congressional-internship/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications for the Summer 2027 program are now open.",
+        "url": "https://victoryinstitute.org/programs/victory-congressional-internship/"
+      },
+      "deadline": {
+        "quote": "Applications are due Monday, January 4, 2027",
+        "url": "https://victoryinstitute.org/programs/victory-congressional-internship/"
+      },
       "funding": {
         "quote": "Living wage stipend to cover other living expenses in DC equal to $15 per hour",
         "url": "https://victoryinstitute.org/programs/victory-congressional-internship/"
@@ -645,11 +960,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-05",
     "funding": "Paid, eight or ten weeks",
     "eligibility": "Undergraduate students.",
     "official_url": "https://www.apaics.org/congressional-internship",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Application Deadline (application opens mid-January 2027; check back for exact date): March 5, 2027 at 11:59 PM ET",
+        "url": "https://www.apaics.org/congressional-internship"
+      },
+      "deadline": {
+        "quote": "Application Deadline (application opens mid-January 2027; check back for exact date): March 5, 2027 at 11:59 PM ET",
+        "url": "https://www.apaics.org/congressional-internship"
+      },
       "funding": {
         "quote": "This paid, eight or ten week-long program",
         "url": "https://www.apaics.org/congressional-internship"
@@ -667,11 +991,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-26",
     "funding": "Stipend",
     "eligibility": "College students in any disciplinary field.",
     "official_url": "https://www.young.senate.gov/help/internships/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "The Summer 2027 internship application is open and will close on February 26, 2027.",
+        "url": "https://www.young.senate.gov/help/internships/"
+      },
+      "deadline": {
+        "quote": "The Summer 2027 internship application is open and will close on February 26, 2027.",
+        "url": "https://www.young.senate.gov/help/internships/"
+      },
       "funding": {
         "quote": "All interns are eligible to receive a stipend.",
         "url": "https://www.young.senate.gov/help/internships/"
@@ -683,6 +1016,41 @@
     }
   },
   {
+    "programme_id": "internship-found-fristartmuseum-org-eb063e87",
+    "programme_name": "College Internship",
+    "organizer": "Frist Art Museum",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "deadline": "2027-03-22",
+    "funding": "$16 per hour",
+    "eligibility": "Students currently enrolled in an academic institution, or 2026-2027 graduates.",
+    "official_url": "https://fristartmuseum.org/college-internships/",
+    "region": "US",
+    "official_evidence": {
+      "status": {
+        "quote": "Applications for the summer 2027 semester will be accepted until 11:59 p.m. March 22, 2027 .",
+        "url": "https://fristartmuseum.org/college-internships/"
+      },
+      "deadline": {
+        "quote": "Applications for the summer 2027 semester will be accepted until 11:59 p.m. March 22, 2027 .",
+        "url": "https://fristartmuseum.org/college-internships/"
+      },
+      "funding": {
+        "quote": "Interns will be paid $16 per hour on a weekly basis.",
+        "url": "https://fristartmuseum.org/college-internships/"
+      },
+      "eligibility": {
+        "quote": "Internships are offered to students currently enrolled in an academic institution during the school year, or recent graduates",
+        "url": "https://fristartmuseum.org/college-internships/"
+      },
+      "eligibility_2": {
+        "quote": "Any student or 2026–2027 graduate may apply.",
+        "url": "https://fristartmuseum.org/college-internships/"
+      }
+    }
+  },
+  {
     "programme_id": "internship-found-alaskaconservation-org-70ea93ed",
     "programme_name": "Ted Smith Conservation Internship",
     "organizer": "Alaska Conservation Foundation",
@@ -690,12 +1058,21 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "opening_date": "2027-01-04",
+    "deadline": "2027-02-21",
     "funding": "$7,000 stipend; travel to and from Alaska reimbursed up to $1,200",
     "eligibility": "Currently enrolled in an accredited college (US or abroad) or technical program, or a recent college graduate; preference to juniors, seniors, recent graduates and graduate students. International students only if enrolled in the United States and eligible to work in the US.",
     "official_url": "https://alaskaconservation.org/community-resources/internships/application-eligibility/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications for 2027 internships will be accepted beginning January 4, 2027, and will be due February 21, 2027.",
+        "url": "https://alaskaconservation.org/community-resources/internships/"
+      },
       "opening_date": {
+        "quote": "ACF is accepting intern applications January 4 – February 21, 2027.",
+        "url": "https://alaskaconservation.org/community-resources/internships/application-eligibility/"
+      },
+      "deadline": {
         "quote": "ACF is accepting intern applications January 4 – February 21, 2027.",
         "url": "https://alaskaconservation.org/community-resources/internships/application-eligibility/"
       },
@@ -720,11 +1097,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-08",
     "funding": "$15 per hour",
     "eligibility": "College students of any age, including freshmen and graduate students. Except for Loess Hills positions, must have an Iowa connection (family, Iowa school or originally from Iowa); working vehicle or a ride.",
     "official_url": "https://www.inhf.org/about-us/internships/land-stewardship-internship",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications for the summer 2027 positions are now open.",
+        "url": "https://www.inhf.org/about-us/internships/land-stewardship-internship"
+      },
+      "deadline": {
+        "quote": "The deadline to apply is February 8, 2027.",
+        "url": "https://www.inhf.org/about-us/internships/land-stewardship-internship"
+      },
       "funding": {
         "quote": "Compensation is $15/hr.",
         "url": "https://www.inhf.org/about-us/internships/land-stewardship-internship"
@@ -750,11 +1136,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-08",
     "funding": "$15 per hour",
     "eligibility": "Undergraduate and graduate students attending an Iowa school or originally from Iowa.",
     "official_url": "https://www.inhf.org/about-us/internships/conservation-grants",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications for the summer 2027 position are now open.",
+        "url": "https://www.inhf.org/about-us/internships/conservation-grants"
+      },
+      "deadline": {
+        "quote": "The deadline to apply is February 8, 2027.",
+        "url": "https://www.inhf.org/about-us/internships/conservation-grants"
+      },
       "funding": {
         "quote": "This is a paid position at a rate of $15/hour.",
         "url": "https://www.inhf.org/about-us/internships/conservation-grants"
@@ -772,11 +1167,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-30",
+    "deadline": "2027-01-29",
     "funding": "Paid, 10 weeks",
     "eligibility": "Enrolled in an undergraduate or graduate program at an accredited college or university; recent graduates can also apply.",
     "official_url": "https://treasury.tn.gov/Internship-Program",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Final deadline: January 29, 2027",
+        "url": "https://treasury.tn.gov/Internship-Program"
+      },
+      "deadline": {
+        "quote": "Final deadline: January 29, 2027",
+        "url": "https://treasury.tn.gov/Internship-Program"
+      },
       "funding": {
         "quote": "10-week paid educational and experiential learning opportunity",
         "url": "https://treasury.tn.gov/Internship-Program"
@@ -799,6 +1203,10 @@
     "official_url": "https://oakparkfestival.com/apprenticeship-internship-program/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Our 2027 Apprenticeship Application is open!",
+        "url": "https://oakparkfestival.com/apprenticeship-internship-program/"
+      },
       "funding": {
         "quote": "are paid a weekly stipend.",
         "url": "https://oakparkfestival.com/apprenticeship-internship-program/"
@@ -822,6 +1230,10 @@
     "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSeFsmBsa4yCzrwAJMy1LmpKqyldaieuwYgvbBlH9sVavVQZbw/viewform",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "INTERNSHIP APPLICATIONS ARE NOW BEING ACCEPTED FOR THE 2027 SUMMER CAMPS.",
+        "url": "https://www.roundhousetheatre.org/about/opportunities/"
+      },
       "funding": {
         "quote": "A stipend of $250 a week is provided.",
         "url": "https://www.roundhousetheatre.org/about/opportunities/"
@@ -844,13 +1256,22 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "opening_date": "2027-01-18",
+    "deadline": "2027-03-12",
     "funding": "Paid at city of San Diego minimum wage",
     "eligibility": "Developing artists and professionals age 18 and over.",
     "official_url": "https://lajollaplayhouse.org/who-we-are/get-involved/internships/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications will open January 18!",
+        "url": "https://lajollaplayhouse.org/who-we-are/get-involved/internships/"
+      },
       "opening_date": {
         "quote": "APPLICATION WINDOW: Monday January 18, 2027 – Friday March 12, 2027",
+        "url": "https://lajollaplayhouse.org/who-we-are/get-involved/internships/"
+      },
+      "deadline": {
+        "quote": "APPLICATION WINDOW: Monday January 18, 2027 – Friday March 12, 2027 ALL APPLICATIONS DUE: Friday March 12, 2027",
         "url": "https://lajollaplayhouse.org/who-we-are/get-involved/internships/"
       },
       "funding": {
@@ -860,33 +1281,6 @@
       "eligibility": {
         "quote": "The La Jolla Playhouse Internship Program is open to developing artists and professionals age 18 and over .",
         "url": "https://lajollaplayhouse.org/who-we-are/get-involved/internships/"
-      }
-    }
-  },
-  {
-    "programme_id": "internship-found-taproottheatre-org-2821eb7e",
-    "programme_name": "Acting Studio Summer Internship",
-    "organizer": "Taproot Theatre Company",
-    "verified_at": "2026-12-26T00:00:00Z",
-    "verified_by": "manual-ai",
-    "recheck_after": "2027-02-09",
-    "opening_date": "2027-01-01",
-    "funding": "$22.14 per hour",
-    "eligibility": "Generally undergraduate and graduate students, or recent college graduates.",
-    "official_url": "https://taproottheatre.org/internships/",
-    "region": "US",
-    "official_evidence": {
-      "opening_date": {
-        "quote": "Summer 2027 internship applications will open January 1, 2027.",
-        "url": "https://taproottheatre.org/internships/"
-      },
-      "funding": {
-        "quote": "Pay Rate: $22.14/hour",
-        "url": "https://taproottheatre.org/internships/"
-      },
-      "eligibility": {
-        "quote": "Internships are generally held by undergraduate and graduate students, or recent college graduates.",
-        "url": "https://taproottheatre.org/internships/"
       }
     }
   },
@@ -925,6 +1319,10 @@
     "official_url": "https://glimmerglass.org/apprenticeship/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "2027 Applications Open 1/5/2027",
+        "url": "https://glimmerglass.org/apprenticeship/"
+      },
       "opening_date": {
         "quote": "How to Apply- 2027 Applications Open 1/5/2027",
         "url": "https://glimmerglass.org/apprenticeship/"
@@ -947,11 +1345,20 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-01",
     "opening_date": null,
+    "deadline": "2027-01-31",
     "funding": "Course credit or a weekly stipend of about $200; limited no-cost housing",
     "eligibility": "18 years of age or older by the time the internship begins.",
     "official_url": "https://www.atfestival.org/summer-internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "now being accepted up to January 31, 2027",
+        "url": "https://www.atfestival.org/summer-internships"
+      },
+      "deadline": {
+        "quote": "2027 Application Deadline: January 31, 2027",
+        "url": "https://www.atfestival.org/summer-internships"
+      },
       "funding": {
         "quote": "Interns may opt to receive either college course credit or a weekly stipend of approximately $200.",
         "url": "https://www.atfestival.org/summer-internships"
@@ -969,10 +1376,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-31",
     "funding": "Paid",
     "official_url": "https://www.pa.gov/agencies/osig/what-we-do/employment/internship-program",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications are now OPEN and will close March 31, 2027 .",
+        "url": "https://www.pa.gov/agencies/osig/what-we-do/employment/internship-program"
+      },
+      "deadline": {
+        "quote": "Applications are now OPEN and will close March 31, 2027 .",
+        "url": "https://www.pa.gov/agencies/osig/what-we-do/employment/internship-program"
+      },
       "funding": {
         "quote": "This is a paid opportunity.",
         "url": "https://www.pa.gov/agencies/osig/what-we-do/employment/internship-program"
@@ -991,6 +1407,10 @@
     "official_url": "https://www.fpri.org/about/internships/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer Duration: June – August Application period opens February 8, 2027",
+        "url": "https://www.fpri.org/about/internships/"
+      },
       "opening_date": {
         "quote": "Summer Duration: June – August Application period opens February 8, 2027",
         "url": "https://www.fpri.org/about/internships/"
@@ -1016,10 +1436,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-15",
     "eligibility": "Rising college juniors and seniors seeking academic credit. Unpaid, no housing. At least 18.",
     "official_url": "https://virginiaaquarium.com/work-with-us",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "now accepting applications for Summer 2027 internships with our Stranding Response Program.",
+        "url": "https://virginiaaquarium.com/work-with-us"
+      },
+      "deadline": {
+        "quote": "The application deadline is February 15, 2027 .",
+        "url": "https://virginiaaquarium.com/work-with-us"
+      },
       "eligibility": {
         "quote": "rising college juniors and seniors seeking academic credit",
         "url": "https://virginiaaquarium.com/work-with-us"
@@ -1038,13 +1467,22 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-02",
     "opening_date": "2026-12-20",
+    "deadline": "2027-02-01",
     "funding": "Paid",
     "eligibility": "Adults 18 and older; education requirements vary by position.",
     "official_url": "https://aqua.org/about/join-our-team",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer 2027 applications are due February 1, 2027.",
+        "url": "https://aqua.org/about/join-our-team"
+      },
       "opening_date": {
         "quote": "Summer 2027 applications open December 20, 2026.",
+        "url": "https://aqua.org/about/join-our-team"
+      },
+      "deadline": {
+        "quote": "Summer 2027 applications are due February 1, 2027.",
         "url": "https://aqua.org/about/join-our-team"
       },
       "funding": {
@@ -1065,12 +1503,21 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "opening_date": "2027-01-04",
+    "deadline": "2027-02-15",
     "funding": "$3,000 living stipend per 14-week term",
     "eligibility": "18 or over; proof of current medical insurance; pass a pre-start drug & nicotine screen. Individual roles add their own requirements.",
     "official_url": "https://cincinnatizoo.org/about-us/job-opportunities/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer Internship Session: mid-May through mid-August. Applications are accepted from January 4, 2027 – February 15, 2027.",
+        "url": "https://cincinnatizoo.org/about-us/job-opportunities/"
+      },
       "opening_date": {
+        "quote": "Applications are accepted from January 4, 2027 – February 15, 2027.",
+        "url": "https://cincinnatizoo.org/about-us/job-opportunities/"
+      },
+      "deadline": {
         "quote": "Applications are accepted from January 4, 2027 – February 15, 2027.",
         "url": "https://cincinnatizoo.org/about-us/job-opportunities/"
       },
@@ -1099,10 +1546,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-16",
+    "deadline": "2027-01-15",
     "eligibility": "Current students in associate or bachelor's degree programs and recent graduates of them; valid driver's license; legally able to work in the United States.",
     "official_url": "https://longwoodgardens.org/education/college-university-programs/internships-for-us-students",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications for the College and University Internship Program are Open",
+        "url": "https://longwoodgardens.org/education/college-university-programs/internships-for-us-students"
+      },
+      "deadline": {
+        "quote": "Applications Close: January 15, 2027",
+        "url": "https://longwoodgardens.org/education/college-university-programs/internships-for-us-students"
+      },
       "eligibility": {
         "quote": "Internships are open to current students enrolled in associate or bachelor’s degree programs, as well as individuals who have recently graduated from those programs.",
         "url": "https://longwoodgardens.org/education/college-university-programs/internships-for-us-students"
@@ -1120,11 +1576,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-15",
     "funding": "$4,000 stipend, $500 travel allowance, room and board",
     "eligibility": "Undergraduates (junior, senior) or recent graduates interested in environmental education and marine science; background check and drug testing.",
     "official_url": "https://www.disl.edu/about/internships/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "The application period for Summer 2027 will close on February 15, 2027.",
+        "url": "https://www.disl.edu/about/internships/"
+      },
+      "deadline": {
+        "quote": "The application period for Summer 2027 will close on February 15, 2027.",
+        "url": "https://www.disl.edu/about/internships/"
+      },
       "funding": {
         "quote": "The internship includes a $4,000 stipend and a $500 travel allowance as well as full room and board in DISL dorms.",
         "url": "https://www.disl.edu/about/internships/"
@@ -1146,11 +1611,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-09",
     "funding": "Stipend (about $23 per hour in 2026)",
     "eligibility": "At least 18 at program start; undergraduate or graduate students (graduates only if continuing to graduate school) and educators at all levels. International applicants must secure a work visa.",
     "official_url": "https://www.mbari.org/about/careers/internships/how-to-apply/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications are NOW being accepted for 2027.",
+        "url": "https://www.mbari.org/about/careers/internships/how-to-apply/"
+      },
+      "deadline": {
+        "quote": "on February 9, 2027 to be considered.",
+        "url": "https://www.mbari.org/about/careers/internships/how-to-apply/"
+      },
       "funding": {
         "quote": "Interns are paid a stipend (~$23/hour in 2026)",
         "url": "https://www.mbari.org/about/careers/internships/how-to-apply/"
@@ -1177,11 +1651,20 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-04",
     "opening_date": "2026-11-02",
+    "deadline": "2027-01-03",
     "eligibility": "16 at the start of the internship; enrolled at a local high school and living within commuting distance of a participating Lockheed Martin facility; seniors graduating in May are not eligible.",
     "official_url": "https://www.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer 2027 High School Internship Applications will be open November 2, 2026 to January 3, 2027.",
+        "url": "https://www.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html"
+      },
       "opening_date": {
+        "quote": "Summer 2027 High School Internship Applications will be open November 2, 2026 to January 3, 2027.",
+        "url": "https://www.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html"
+      },
+      "deadline": {
         "quote": "Summer 2027 High School Internship Applications will be open November 2, 2026 to January 3, 2027.",
         "url": "https://www.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html"
       },
@@ -1207,12 +1690,21 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-01-09",
     "opening_date": "2026-11-16",
+    "deadline": "2027-01-08",
     "eligibility": "Students with a permanent residence in Northern California. High school program: ages 16-19 by June 1, 2027. College program: ages 18-24, after one full year of full-time college. Dependents of Kaiser Permanente employees and physicians are not eligible.",
     "official_url": "https://kplaunch.kaiserpermanente.org/apply-now/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Close: 5pm PST 1/8/27",
+        "url": "https://kplaunch.kaiserpermanente.org/apply-now/"
+      },
       "opening_date": {
         "quote": "Summer 2027 Applications will OPEN on 11/16/26",
+        "url": "https://kplaunch.kaiserpermanente.org/apply-now/"
+      },
+      "deadline": {
+        "quote": "Close: 5pm PST 1/8/27",
         "url": "https://kplaunch.kaiserpermanente.org/apply-now/"
       },
       "eligibility": {
@@ -1245,13 +1737,22 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "opening_date": "2026-12-01",
+    "deadline": "2027-02-12",
     "funding": "Monthly stipend",
     "eligibility": "Degree-seeking students or recent graduates with a strong academic record.",
     "official_url": "https://flood.house.gov/services/internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Below are the dates for upcoming internship sessions with open applications:",
+        "url": "https://flood.house.gov/services/internships"
+      },
       "opening_date": {
         "quote": "Applications open: December 1, 2026",
+        "url": "https://flood.house.gov/services/internships"
+      },
+      "deadline": {
+        "quote": "Application deadline: February 12, 2027",
         "url": "https://flood.house.gov/services/internships"
       },
       "funding": {
@@ -1271,11 +1772,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-21",
     "funding": "Stipend",
     "eligibility": "Undergraduate and graduate students, or recent graduates.",
     "official_url": "https://mcbath.house.gov/services/internships/",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Application Deadline for the Summer 2027 Session (Memorial Day through Labor Day) is Sunday, March 21st, 2027.",
+        "url": "https://mcbath.house.gov/services/internships/"
+      },
+      "deadline": {
+        "quote": "Application Deadline for the Summer 2027 Session (Memorial Day through Labor Day) is Sunday, March 21st, 2027.",
+        "url": "https://mcbath.house.gov/services/internships/"
+      },
       "funding": {
         "quote": "Interns will be given a stipend for the session.",
         "url": "https://mcbath.house.gov/services/internships/"
@@ -1293,11 +1803,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-12",
     "funding": "Paid",
     "eligibility": "Rising college sophomores or older, available for a full summer session. Priority to applicants who reside in Maryland.",
     "official_url": "https://www.vanhollen.senate.gov/constituent-services/internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Application Deadline: March 12th, 2027 at 11:59 p.m.",
+        "url": "https://www.vanhollen.senate.gov/constituent-services/internships"
+      },
+      "deadline": {
+        "quote": "Application Deadline: March 12th, 2027 at 11:59 p.m.",
+        "url": "https://www.vanhollen.senate.gov/constituent-services/internships"
+      },
       "funding": {
         "quote": "Interns will be paid.",
         "url": "https://www.vanhollen.senate.gov/constituent-services/internships"
@@ -1313,17 +1832,66 @@
     }
   },
   {
+    "programme_id": "internship-found-hayes-house-gov-9688feca",
+    "programme_name": "Congresswoman Jahana Hayes Summer Internship",
+    "organizer": "Office of U.S. Representative Jahana Hayes",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "opening_date": "2027-03-29",
+    "deadline": "2027-04-30",
+    "funding": "Paid",
+    "eligibility": "College students and recent graduates; available for the full program and at least 20 hours per week.",
+    "official_url": "https://hayes.house.gov/internships",
+    "region": "US",
+    "official_evidence": {
+      "status": {
+        "quote": "Application portal will open March 29, 2027",
+        "url": "https://hayes.house.gov/internships"
+      },
+      "opening_date": {
+        "quote": "Application portal will open March 29, 2027",
+        "url": "https://hayes.house.gov/internships"
+      },
+      "deadline": {
+        "quote": "Friday, April 30, 2027 AT 5:00PM",
+        "url": "https://hayes.house.gov/internships"
+      },
+      "funding": {
+        "quote": "paid legislative and press internship opportunities",
+        "url": "https://hayes.house.gov/internships"
+      },
+      "eligibility": {
+        "quote": "Internships are designed to offer college students and recent graduates opportunities for direct participation in public service",
+        "url": "https://hayes.house.gov/internships"
+      },
+      "eligibility_2": {
+        "quote": "be available for a minimum of 20 hours pers week.",
+        "url": "https://hayes.house.gov/internships"
+      }
+    }
+  },
+  {
     "programme_id": "internship-found-www-njpa-org-ded85fd2",
     "programme_name": "New Jersey Press Foundation Summer Internship Program",
     "organizer": "New Jersey Press Foundation",
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-02-26",
     "funding": "Minimum $5,000 before taxes for eight weeks",
     "eligibility": "Freshmen, sophomores and juniors: New Jersey residents attending college in or outside the state, or residents of another state attending college in New Jersey. U.S. citizen or permanent resident; valid driver's license.",
     "official_url": "https://www.njpa.org/NJPF/2027-Summer-Internship-Application-Form.pdf",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Applications must be emailed no later than February 26, 2027",
+        "url": "https://www.njpa.org/NJPF/2027-Summer-Internship-Application-Form.pdf"
+      },
+      "deadline": {
+        "quote": "Applications must be emailed no later than February 26, 2027",
+        "url": "https://www.njpa.org/NJPF/2027-Summer-Internship-Application-Form.pdf"
+      },
       "funding": {
         "quote": "Minimum salary of $5,000 ( before taxes) for eight weeks.",
         "url": "https://www.njpa.org/NJPF/2027-Summer-Internship-Application-Form.pdf"
@@ -1349,11 +1917,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-21",
     "funding": "Full-time interns receive a monthly stipend",
     "eligibility": "Paid interns must be United States citizens unless financially sponsored by an outside organization. Part-time interns receive no stipend.",
     "official_url": "https://torres.house.gov/services/internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer 2027 internship applications are now being accepted and close on March 21, 2027.",
+        "url": "https://torres.house.gov/services/internships"
+      },
+      "deadline": {
+        "quote": "Summer 2027 internship applications are now being accepted and close on March 21, 2027.",
+        "url": "https://torres.house.gov/services/internships"
+      },
       "funding": {
         "quote": "Payment is distributed as a monthly stipend at the end of each month.",
         "url": "https://torres.house.gov/services/internships"
@@ -1371,11 +1948,20 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-03-08",
     "funding": "Stipend",
     "eligibility": "U.S. citizen, or a permanent resident seeking citizenship, refugee or asylee who has declared intent to become a citizen, or non-citizen U.S. national (federal law for paid House positions); high school diploma; minimum 24 hours per week.",
     "official_url": "https://friedman.house.gov/services/internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "APPLICATION DEADLINES: Term Internship Duration Deadline to Apply Spring 2027 January 12 - May 22 November 6, 2026 Summer 2027 May 26 -August 7 March 8, 2027",
+        "url": "https://friedman.house.gov/services/internships"
+      },
+      "deadline": {
+        "quote": "APPLICATION DEADLINES: Term Internship Duration Deadline to Apply Spring 2027 January 12 - May 22 November 6, 2026 Summer 2027 May 26 -August 7 March 8, 2027",
+        "url": "https://friedman.house.gov/services/internships"
+      },
       "funding": {
         "quote": "Both DC Office and District Office interns will receive a stipend.",
         "url": "https://friedman.house.gov/services/internships"
@@ -1401,10 +1987,19 @@
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
+    "deadline": "2027-04-10",
     "eligibility": "Student-constituents (Pennsylvania's First Congressional District). District Office: High School Juniors and Above.",
     "official_url": "https://fitzpatrick.house.gov/internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Summer 2027 April 10, 2027",
+        "url": "https://fitzpatrick.house.gov/internships"
+      },
+      "deadline": {
+        "quote": "Summer 2027 April 10, 2027",
+        "url": "https://fitzpatrick.house.gov/internships"
+      },
       "eligibility": {
         "quote": "Congressional internships are a great opportunity for student-constituents",
         "url": "https://fitzpatrick.house.gov/internships"
@@ -1416,6 +2011,36 @@
     }
   },
   {
+    "programme_id": "internship-found-fedorchakforms-house-gov-1cbc7a8d",
+    "programme_name": "Fedorchak Congressional Internship",
+    "organizer": "Office of U.S. Representative Julie Fedorchak",
+    "verified_at": "2026-12-26T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-09",
+    "deadline": "2027-02-15",
+    "eligibility": "Preference to North Dakota residents or those enrolled in a North Dakota school; summer internships prioritize currently enrolled college students. Interns secure their own housing.",
+    "official_url": "https://fedorchakforms.house.gov/forms/internships/",
+    "region": "US",
+    "official_evidence": {
+      "status": {
+        "quote": "Application Deadlines Spring 2027 Internship: October 15 Summer 2027 Internship: February 15",
+        "url": "https://fedorchakforms.house.gov/forms/internships/"
+      },
+      "deadline": {
+        "quote": "Application Deadlines Spring 2027 Internship: October 15 Summer 2027 Internship: February 15",
+        "url": "https://fedorchakforms.house.gov/forms/internships/"
+      },
+      "eligibility": {
+        "quote": "Preference will be given to residents of North Dakota or individuals enrolled in a North Dakota school.",
+        "url": "https://fedorchakforms.house.gov/forms/internships/"
+      },
+      "eligibility_2": {
+        "quote": "Summer internships will prioritize currently enrolled college students",
+        "url": "https://fedorchakforms.house.gov/forms/internships/"
+      }
+    }
+  },
+  {
     "programme_id": "internship-found-www-nationalgeographic-org-47933164",
     "programme_name": "National Geographic Society Summer Internship",
     "organizer": "National Geographic Society",
@@ -1423,12 +2048,21 @@
     "verified_by": "manual-ai",
     "recheck_after": "2027-02-09",
     "opening_date": "2027-01-18",
+    "deadline": "2027-02-26",
     "funding": "Paid",
     "eligibility": "Enrolled at an accredited college or university, rising sophomore or above; authorized to work in the United States.",
     "official_url": "https://www.nationalgeographic.org/about/careers/internships",
     "region": "US",
     "official_evidence": {
+      "status": {
+        "quote": "Application period: January 18, 2027 – February 26, 2027",
+        "url": "https://www.nationalgeographic.org/about/careers/internships"
+      },
       "opening_date": {
+        "quote": "Application period: January 18, 2027 – February 26, 2027",
+        "url": "https://www.nationalgeographic.org/about/careers/internships"
+      },
+      "deadline": {
         "quote": "Application period: January 18, 2027 – February 26, 2027",
         "url": "https://www.nationalgeographic.org/about/careers/internships"
       },

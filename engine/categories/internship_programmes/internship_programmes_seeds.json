@@ -3311,6 +3311,21 @@
     "fact_policy": "strong"
   },
   {
+    "source_id": "internship-found-americanart-si-edu-bb12757a",
+    "programme_id": "internship-found-americanart-si-edu-bb12757a",
+    "programme_name": "SAAM Summer Internship Program",
+    "organizer": "Smithsonian American Art Museum",
+    "official_url": "https://americanart.si.edu/research/internships",
+    "allowed_path_hints": [
+      "research/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
     "source_id": "internship-found-aqua-org-91b9c900",
     "programme_id": "internship-found-aqua-org-91b9c900",
     "programme_name": "National Aquarium Summer Internship Program",
@@ -3333,6 +3348,21 @@
     "official_url": "https://cincinnatizoo.org/about-us/job-opportunities/",
     "allowed_path_hints": [
       "about-us/job-opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-fedorchakforms-house-gov-1cbc7a8d",
+    "programme_id": "internship-found-fedorchakforms-house-gov-1cbc7a8d",
+    "programme_name": "Fedorchak Congressional Internship",
+    "organizer": "Office of U.S. Representative Julie Fedorchak",
+    "official_url": "https://fedorchakforms.house.gov/forms/internships/",
+    "allowed_path_hints": [
+      "forms/internships"
     ],
     "check_cadence": "monthly",
     "region_hint": "US",
@@ -3386,6 +3416,21 @@
     "fact_policy": "strong"
   },
   {
+    "source_id": "internship-found-fristartmuseum-org-eb063e87",
+    "programme_id": "internship-found-fristartmuseum-org-eb063e87",
+    "programme_name": "College Internship",
+    "organizer": "Frist Art Museum",
+    "official_url": "https://fristartmuseum.org/college-internships/",
+    "allowed_path_hints": [
+      "college-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
     "source_id": "internship-found-glimmerglass-org-bb16c83d",
     "programme_id": "internship-found-glimmerglass-org-bb16c83d",
     "programme_name": "Apprenticeship Program",
@@ -3423,6 +3468,21 @@
     "official_url": "https://governor.vermont.gov/contact-us/internship_program",
     "allowed_path_hints": [
       "contact-us/internship_program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-hayes-house-gov-9688feca",
+    "programme_id": "internship-found-hayes-house-gov-9688feca",
+    "programme_name": "Congresswoman Jahana Hayes Summer Internship",
+    "organizer": "Office of U.S. Representative Jahana Hayes",
+    "official_url": "https://hayes.house.gov/internships",
+    "allowed_path_hints": [
+      "internships"
     ],
     "check_cadence": "monthly",
     "region_hint": "US",
@@ -3521,6 +3581,21 @@
     "fact_policy": "strong"
   },
   {
+    "source_id": "internship-found-ncartmuseum-org-4f026f91",
+    "programme_id": "internship-found-ncartmuseum-org-4f026f91",
+    "programme_name": "North Carolina Museum of Art Summer Internships",
+    "organizer": "North Carolina Museum of Art",
+    "official_url": "https://ncartmuseum.org/get-involved/internships/",
+    "allowed_path_hints": [
+      "get-involved/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
     "source_id": "internship-found-nondoc-com-00a4d030",
     "programme_id": "internship-found-nondoc-com-00a4d030",
     "programme_name": "NonDoc Summer Editorial Internship",
@@ -3596,13 +3671,13 @@
     "fact_policy": "strong"
   },
   {
-    "source_id": "internship-found-taproottheatre-org-2821eb7e",
-    "programme_id": "internship-found-taproottheatre-org-2821eb7e",
-    "programme_name": "Acting Studio Summer Internship",
-    "organizer": "Taproot Theatre Company",
-    "official_url": "https://taproottheatre.org/internships/",
+    "source_id": "internship-found-swibirds-org-1e5b00c9",
+    "programme_id": "internship-found-swibirds-org-1e5b00c9",
+    "programme_name": "Ecological Restoration Internship",
+    "organizer": "Southern Wisconsin Bird Alliance",
+    "official_url": "https://swibirds.org/employment",
     "allowed_path_hints": [
-      "internships"
+      "employment"
     ],
     "check_cadence": "monthly",
     "region_hint": "US",
@@ -4008,6 +4083,21 @@
     "official_url": "https://www.reef.org/internship",
     "allowed_path_hints": [
       "internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-rilegislature-gov-62ed7e33",
+    "programme_id": "internship-found-www-rilegislature-gov-62ed7e33",
+    "programme_name": "Legislative Internship Program",
+    "organizer": "Rhode Island General Assembly",
+    "official_url": "https://www.rilegislature.gov/internship/pages/intern-home.aspx",
+    "allowed_path_hints": [
+      "internship/pages/intern-home.aspx"
     ],
     "check_cadence": "monthly",
     "region_hint": "US",

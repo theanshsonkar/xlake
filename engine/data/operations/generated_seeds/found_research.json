@@ -1155,21 +1155,6 @@
   "fact_policy": "strong"
  },
  {
-  "source_id": "research-found-scripps-ucsd-edu-dff2f947",
-  "programme_id": "research-found-scripps-ucsd-edu-dff2f947",
-  "programme_name": "Marine Physical Laboratory (MPL) Summer Internship",
-  "organizer": "Scripps Institution of Oceanography",
-  "official_url": "https://scripps.ucsd.edu/education/research-internships",
-  "allowed_path_hints": [
-   "education/research-internships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
   "source_id": "research-found-sites-google-com-9bc1d668",
   "programme_id": "research-found-sites-google-com-9bc1d668",
   "programme_name": "NSF IRES: Soft Matter",
@@ -1560,13 +1545,13 @@
   "fact_policy": "strong"
  },
  {
-  "source_id": "research-found-www-buckinstitute-org-567e211d",
-  "programme_id": "research-found-www-buckinstitute-org-567e211d",
-  "programme_name": "Buck Summer Scholars Program",
-  "organizer": "Buck Institute for Research on Aging",
-  "official_url": "https://www.buckinstitute.org/education-training/undergraduate-postbacc/",
+  "source_id": "research-found-www-bumc-bu-edu-53009576",
+  "programme_id": "research-found-www-bumc-bu-edu-53009576",
+  "programme_name": "Clinical Undergraduate Research in Addictions (CURATE)",
+  "organizer": "Boston Medical Center / Boston University",
+  "official_url": "https://www.bumc.bu.edu/care/education-and-training-programs/training-programs/care-summer-addiction-research-training-programs/curate/",
   "allowed_path_hints": [
-   "education-training/undergraduate-postbacc"
+   "care/education-and-training-programs/training-programs/care-summer-addiction-research-training-programs/curate"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1575,13 +1560,13 @@
   "fact_policy": "strong"
  },
  {
-  "source_id": "research-found-www-bumc-bu-edu-53009576",
-  "programme_id": "research-found-www-bumc-bu-edu-53009576",
-  "programme_name": "Clinical Undergraduate Research in Addictions (CURATE)",
-  "organizer": "Boston Medical Center / Boston University",
-  "official_url": "https://www.bumc.bu.edu/care/education-and-training-programs/training-programs/care-summer-addiction-research-training-programs/curate/",
+  "source_id": "research-found-www-calstatela-edu-57bead66",
+  "programme_id": "research-found-www-calstatela-edu-57bead66",
+  "programme_name": "USDA REEU: Training Undergraduate Students in Natural Resources Management and Urban Agriculture",
+  "organizer": "California State University, Los Angeles",
+  "official_url": "https://www.calstatela.edu/centers/usda-reeu",
   "allowed_path_hints": [
-   "care/education-and-training-programs/training-programs/care-summer-addiction-research-training-programs/curate"
+   "centers/usda-reeu"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
