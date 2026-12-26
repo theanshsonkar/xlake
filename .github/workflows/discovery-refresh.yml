@@ -190,7 +190,7 @@ jobs:
           mkdir -p out data/lake/shards
           : > out/blocked-fronts.jsonl
           # Employer domains the Workday rows themselves carry (a shard read; the first source after the registry).
-          aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/jobs-workday.json" data/lake/shards/jobs-workday.json \
+          bash scripts/lake_s3.sh get lake/shards/jobs-workday.json data/lake/shards/jobs-workday.json \
             || echo "::warning::no jobs-workday shard to read employer domains from"
           LAKE=""
           [ -f data/lake/shards/jobs-workday.json ] && LAKE="--lake data/lake/shards/jobs-workday.json"

@@ -51,7 +51,7 @@ jobs:
         run: |
           mkdir -p coverage_shards
           for CAT in scholarships fellowships research grants hackathons open_source community startup internship_programmes; do
-            aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json" "coverage_shards/$CAT.json" \
+            bash scripts/lake_s3.sh get "lake/shards/$CAT.json" "coverage_shards/$CAT.json" \
               || echo "::warning::shard $CAT download failed"
           done
 

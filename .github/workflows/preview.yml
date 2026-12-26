@@ -115,7 +115,7 @@ jobs:
       - name: Fetch current shard from S3
         run: |
           mkdir -p data/lake/shards
-          if ! aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json" "data/lake/shards/$CAT.json"; then
+          if ! bash scripts/lake_s3.sh get "lake/shards/$CAT.json" "data/lake/shards/$CAT.json"; then
             if [ "$ALL" = true ]; then echo "shard $CAT missing in S3: skipped"; echo SKIP=1 >> "$GITHUB_ENV"; exit 0; fi
             exit 1
           fi

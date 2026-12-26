@@ -144,15 +144,15 @@ jobs:
         run: |
           mkdir -p data/lake/shards
           KEY="lake/shards/$CAT.json"
-          if aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "$KEY" >/dev/null 2>head.err; then
-            aws s3 cp "s3://$AWS_S3_BUCKET/$KEY" "data/lake/shards/$CAT.json"
+          rc=0; bash scripts/lake_s3.sh get "$KEY" "data/lake/shards/$CAT.json" || rc=$?
+          if [ "$rc" = 0 ]; then
             python3 -m pipeline.shard_run stage --category "$CAT"
-          elif grep -qE "404|Not Found" head.err; then
+          elif [ "$rc" = 44 ]; then  # no such object
             echo "::warning::shard $CAT missing in S3 - deriving once from the full lake (run migrate-shards to create all shards)"
-            aws s3 cp "s3://$AWS_S3_BUCKET/lake/opportunities.json" data/lake/opportunities.json
+            bash scripts/lake_s3.sh get lake/opportunities.json data/lake/opportunities.json
             python3 -m pipeline.shard_run stage --category "$CAT" --from-full
           else
-            cat head.err; exit 1
+            exit 1
           fi
           # Reference-site categories: the slug registry (programme page URLs) beside the shard.
           # Missing (404) means none yet; any other read error marks it, and the reference

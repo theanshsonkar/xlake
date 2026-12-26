@@ -49,8 +49,9 @@ jobs:
       - name: Restore main lake
         run: |
           mkdir -p data/lake
-          aws s3 cp "s3://$AWS_S3_BUCKET/lake/opportunities.json" data/lake/opportunities.json
-          aws s3 cp "s3://$AWS_S3_BUCKET/lake/hidden.json" data/lake/hidden.json || echo "no hidden.json"
+          bash scripts/lake_s3.sh get lake/opportunities.json data/lake/opportunities.json
+          rc=0; bash scripts/lake_s3.sh get lake/hidden.json data/lake/hidden.json || rc=$?
+          case "$rc" in 0) ;; 44) echo "no hidden.json" ;; *) exit 1 ;; esac
       - name: Dry-run split (counts)
         run: python3 -m pipeline.split_lake
       - name: Split into shards

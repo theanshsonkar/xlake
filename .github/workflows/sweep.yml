@@ -131,17 +131,21 @@ jobs:
         run: |
           mkdir -p data/lake/shards
           KEY="lake/shards/$SHARD.json"
-          if aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "$KEY" >/dev/null 2>head.err; then
-            aws s3 cp "s3://$AWS_S3_BUCKET/$KEY" "data/lake/shards/$SHARD.json"
-            aws s3 cp "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.hidden.json" "data/lake/shards/$SHARD.hidden.json" || echo "no hidden companion yet"
+          # Exit 44 = no such object. Any other failure stops the leg: a hidden companion that could not be
+          # read must never be taken as empty, or this run would save over it.
+          rc=0; bash scripts/lake_s3.sh get "$KEY" "data/lake/shards/$SHARD.json" || rc=$?
+          if [ "$rc" = 0 ]; then
+            rc=0; bash scripts/lake_s3.sh get "lake/shards/$SHARD.hidden.json" "data/lake/shards/$SHARD.hidden.json" || rc=$?
+            case "$rc" in 0) ;; 44) echo "no hidden companion yet" ;; *) exit 1 ;; esac
             python3 -m pipeline.shard_run stage --category "$SHARD"
-          elif grep -qE "404|Not Found" head.err; then
+          elif [ "$rc" = 44 ]; then
             echo "::warning::shard $SHARD missing in S3 - deriving once from the full lake"
-            aws s3 cp "s3://$AWS_S3_BUCKET/lake/opportunities.json" data/lake/opportunities.json
-            aws s3 cp "s3://$AWS_S3_BUCKET/lake/hidden.json" data/lake/hidden.json || echo "[]" > data/lake/hidden.json
+            bash scripts/lake_s3.sh get lake/opportunities.json data/lake/opportunities.json
+            rc=0; bash scripts/lake_s3.sh get lake/hidden.json data/lake/hidden.json || rc=$?
+            case "$rc" in 0) ;; 44) echo "[]" > data/lake/hidden.json ;; *) exit 1 ;; esac
             python3 -m pipeline.shard_run stage --category "$SHARD" --from-full
           else
-            cat head.err; exit 1
+            exit 1
           fi
           # Twin indexes of the other job shards (engine core/dedupe.twin_index): a stale copy of
           # a requisition served live on another platform is hidden. Missing = no twins known.
