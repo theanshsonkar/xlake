@@ -36706,38 +36706,6 @@
  },
  {
   "allowed_path_hints": [
-   "grants-and-scholarships/scholarships/merck-vet-tech"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:avmf-scholarships",
-  "fact_policy": "strong",
-  "official_url": "https://www.avmf.org/grants-and-scholarships/scholarships/merck-vet-tech/",
-  "organizer": "American Veterinary Medical Foundation",
-  "programme_id": "scholarships-list-hub-avmf-scholarships-merck-animal-health-avmf-veterinary-tech-4669b65b",
-  "programme_name": "Merck Animal Health/AVMF Veterinary Technician Student Scholarship",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "scholarships-list-hub-avmf-scholarships-merck-animal-health-avmf-veterinary-tech-4669b65b",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "grants-and-scholarships/scholarships/hidaya-navle-testing-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:avmf-scholarships",
-  "fact_policy": "strong",
-  "official_url": "https://www.avmf.org/grants-and-scholarships/scholarships/hidaya-navle-testing-scholarship/",
-  "organizer": "American Veterinary Medical Foundation",
-  "programme_id": "scholarships-list-hub-avmf-scholarships-the-dr-hidayah-martinez-jaka-navle-testi-a82c822b",
-  "programme_name": "The Dr. Hidayah Martinez-Jaka NAVLE Testing Scholarship",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "scholarships-list-hub-avmf-scholarships-the-dr-hidayah-martinez-jaka-navle-testi-a82c822b",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "grants-and-scholarships/scholarships/the-zoetis-foundation-avmf-veterinary-technician-student-scholarship"
   ],
   "check_cadence": "monthly",
@@ -44902,38 +44870,6 @@
  },
  {
   "allowed_path_hints": [
-   "scholarships/guistwhite-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:ptk-scholarships",
-  "fact_policy": "strong",
-  "official_url": "https://www.ptk.org/scholarships/guistwhite-scholarship/",
-  "organizer": "Phi Theta Kappa",
-  "programme_id": "scholarships-list-hub-ptk-scholarships-guistwhite-scholarship-96c72aec",
-  "programme_name": "Guistwhite Scholarship",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "scholarships-list-hub-ptk-scholarships-guistwhite-scholarship-96c72aec",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "scholarships/hites-transfer-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:ptk-scholarships",
-  "fact_policy": "strong",
-  "official_url": "https://www.ptk.org/scholarships/hites-transfer-scholarship/",
-  "organizer": "Phi Theta Kappa",
-  "programme_id": "scholarships-list-hub-ptk-scholarships-hites-transfer-scholarship-fdeb5e10",
-  "programme_name": "Hites Transfer Scholarship",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "scholarships-list-hub-ptk-scholarships-hites-transfer-scholarship-fdeb5e10",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "scholarships/kevin-and-rosa-byrne-family-scholarship"
   ],
   "check_cadence": "monthly",
@@ -44946,22 +44882,6 @@
   "region_hint": "US",
   "seed_origin": "programme_hub",
   "source_id": "scholarships-list-hub-ptk-scholarships-kevin-and-rosa-byrne-family-scholarship-2fbace34",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "scholarships/new-century-transfer-pathway-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:ptk-scholarships",
-  "fact_policy": "strong",
-  "official_url": "https://www.ptk.org/scholarships/new-century-transfer-pathway-scholarship/",
-  "organizer": "Phi Theta Kappa",
-  "programme_id": "scholarships-list-hub-ptk-scholarships-new-century-transfer-pathway-scholarship-1b8710c5",
-  "programme_name": "New Century Transfer Pathway Scholarship",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "scholarships-list-hub-ptk-scholarships-new-century-transfer-pathway-scholarship-1b8710c5",
   "source_kind": "official"
  },
  {
@@ -45089,22 +45009,6 @@
   "region_hint": "Europe",
   "seed_origin": "programme_hub",
   "source_id": "scholarships-list-hub-research-ireland-funding-research-ireland-government-of-ireland-p-a951f7e1",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "grants-scholarships/browse-scholarships/carterscholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:rhode-island-foundation-scholarships",
-  "fact_policy": "strong",
-  "official_url": "https://rifoundation.org/grants-scholarships/browse-scholarships/carterscholarship",
-  "organizer": "Rhode Island Foundation",
-  "programme_id": "scholarships-list-hub-rhode-island-foundation-scholarships-carter-roger-williams-scholarship-a3f375e8",
-  "programme_name": "Carter Roger Williams Scholarship",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "scholarships-list-hub-rhode-island-foundation-scholarships-carter-roger-williams-scholarship-a3f375e8",
   "source_kind": "official"
  },
  {
