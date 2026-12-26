@@ -1542,8 +1542,8 @@
  },
  "scholarship-emjm-emjm-emlex": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "http://www.emlex.eu.usc.gal/web/application"
  },
@@ -1604,8 +1604,8 @@
  },
  "scholarship-emjm-eph-plus": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://www.europubhealth.org/application-procedure/"
  },
@@ -5418,8 +5418,8 @@
  },
  "scholarship-us-noaa-epp-msi": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://www.noaa.gov/office-education/epp-msi/undergraduate-scholarship/prospective/faq"
  },
@@ -13848,10 +13848,10 @@
  },
  "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-f11b8246": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-28",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-unsw-agsm-alumni-community-leader-scholarship-2164805b": {
   "outcome": "fetch_failed",
@@ -13953,10 +13953,10 @@
  },
  "scholarships-list-award-unsw-scientia-scholarship-term-1-2027-6fa1cfad": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-28",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-unsw-sir-rupert-myers-scholarship-e1d7fb31": {
   "outcome": "not_found",
