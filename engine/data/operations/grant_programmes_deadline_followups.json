@@ -189,10 +189,10 @@
  },
  "grant-blender-development-fund-grants": {
   "outcome": "blocked",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-botanical-society-of-america-student-awards": {
   "outcome": "not_found",
@@ -502,10 +502,10 @@
  },
  "grant-gitcoin-grants": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-github-fund": {
   "outcome": "not_found",
@@ -515,10 +515,10 @@
  },
  "grant-gnome-travel-sponsorship": {
   "outcome": "blocked",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-google-cloud-research-credits": {
   "outcome": "not_found",
@@ -590,10 +590,10 @@
  },
  "grant-ida-documentary-grants": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-idfa-bertha-fund": {
   "outcome": "not_found",
@@ -1001,10 +1001,10 @@
  },
  "grant-ssrc-international-dissertation-research-fellowship": {
   "outcome": "blocked",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "grant-starknet-grants": {
   "outcome": "found",
@@ -1345,10 +1345,10 @@
  },
  "grants-hub-fapesp-br-sprint-chamada2026-b96e27": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "grants-hub-fellowship-mlh-com-f5df6d": {
   "outcome": "not_found",
