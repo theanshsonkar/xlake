@@ -773,6 +773,12 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-found-nmfonline-org-338f045f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-girls-who-code-programs": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -1622,10 +1628,10 @@
  },
  "research-hub-undergradresearch-missouri-edu-translational-biomedicine-sum-d5087e": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hub-ur-tencent-com-article-1523-368104": {
   "outcome": "not_found",
@@ -3877,10 +3883,28 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-reu-2244293-sites-google-com": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2244427-math-gatech-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2244488-usf-crypto-org": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2244490-www-arch-tamu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2244539-www-phys-k-state-edu": {
@@ -3889,10 +3913,22 @@
   "retry_after": "2027-01-03",
   "method": 2
  },
+ "research-reu-2348712-www-ccs-msstate-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2348724-www-rise-hs-iastate-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2348764-gwac-wvu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2348889-physics-wooster-edu": {
@@ -3921,16 +3957,60 @@
   "retry_after": "2027-01-06",
   "method": 2
  },
+ "research-reu-2349023-noirlab-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://noirlab.edu/science/resources/REU-PIA/REU-Chile/program-information-application"
+ },
  "research-reu-2349070-cse-umn-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-reu-2349085-sites-google-com": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://sites.google.com/view/functionalmaterialsreu/apply"
+ },
+ "research-reu-2349136-spmc-wwu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2349155-sites-google-com": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2349168-pr-climb-uprrp-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2349211-egr-vcu-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2349212-physics-unm-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2349213-www-kettering-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2349225-sites-rutgers-edu": {
@@ -3952,6 +4032,25 @@
   "retry_after": "2027-01-07",
   "method": 2
  },
+ "research-reu-2349256-tbi-montana-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://tbi.montana.edu/undergraduate-research-fellowship/how-to-apply/index.html"
+ },
+ "research-reu-2349261-pa-as-uky-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2349263-web-njit-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2349269-environment-umn-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -3968,6 +4067,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "research-reu-2349313-sites-google-com": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2349326-sc-edu": {
@@ -3989,6 +4094,12 @@
   "method": 2,
   "url": "https://www.hws.edu/academics/microplastic-reu/faq.aspx"
  },
+ "research-reu-2349425-www-cbe-iastate-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2349433-mathreu-uconn-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-23",
@@ -4006,6 +4117,13 @@
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
   "method": 2
+ },
+ "research-reu-2349451-btiscience-org": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://btiscience.org/education-and-outreach/research-experiences/undergraduate-research-experience/reu-application/"
  },
  "research-reu-2349507-www-vanderbilt-edu": {
   "outcome": "not_found",
@@ -4026,6 +4144,12 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "research-reu-2349567-sensip-engineering-asu-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2349585-www-utoledo-edu": {
   "outcome": "found",
   "checked_on": "2026-12-22",
@@ -4039,11 +4163,30 @@
   "retry_after": "2027-01-06",
   "method": 2
  },
+ "research-reu-2349631-cni-columbia-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2349663-cse-reu-secs-oakland-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2349722-www-utrgv-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
   "method": 2
+ },
+ "research-reu-2349768-scripps-ucsd-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://scripps.ucsd.edu/undergrad/surf/program-details"
  },
  "research-reu-2439984-www-math-kent-edu": {
   "outcome": "found",
@@ -4063,6 +4206,13 @@
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
   "method": 2
+ },
+ "research-reu-2446983-mae-ufl-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://mae.ufl.edu/research/research-opportunities/reu-program-information/reu-application-info/"
  },
  "research-reu-2447041-www-salisbury-edu": {
   "outcome": "not_found",
@@ -4088,6 +4238,12 @@
   "retry_after": "2027-01-05",
   "method": 2
  },
+ "research-reu-2447305-www-tamusa-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-reu-2447323-wisp-physics-wisc-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
@@ -4105,6 +4261,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-23",
   "retry_after": "2027-01-06",
+  "method": 2
+ },
+ "research-reu-2447421-pbcinternships-org": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2447444-engineering-csuohio-edu": {
@@ -4162,6 +4324,19 @@
   "retry_after": "2026-12-30",
   "method": 2
  },
+ "research-reu-2447896-www-soest-hawaii-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2547381-www-vims-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://www.vims.edu/engage/college/summer_intern/dates/index.php"
+ },
  "research-reu-2547402-www-ligo-caltech-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -4170,15 +4345,40 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
+ },
+ "research-reu-2547822-sites-tufts-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2547842-engineering-olemiss-edu": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "fail_count": 1
+ },
+ "research-reu-2547923-bowiestate-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
  },
  "research-reu-2547997-coastal-ecu-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
   "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-reu-2548054-sevlter-unm-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2548093-engineering-uga-edu": {
@@ -4193,10 +4393,43 @@
   "retry_after": "2026-12-29",
   "method": 2
  },
+ "research-reu-2548115-shorereu-engin-umich-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://shorereu.engin.umich.edu/how-to-apply/"
+ },
  "research-reu-2548175-bsc-ua-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
   "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "research-reu-2548196-www-clarkson-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://www.clarkson.edu/index%2ephp/academics/research/research-experience-undergraduate-students/aset-research-experience-undergrads-reu/aset-reu-how-apply"
+ },
+ "research-reu-2548211-www-ou-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "research-reu-2548270-sites-google-com": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://sites.google.com/simmons.edu/reu-simmons-edu/application"
+ },
+ "research-reu-2548272-education-scripps-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2548274-rlead-rice-edu": {
@@ -4213,10 +4446,23 @@
   "method": 2,
   "fail_count": 3
  },
+ "research-reu-2548398-sites-udel-edu": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://sites.udel.edu/cber-reu/how-to-apply/"
+ },
  "research-reu-2548403-www-phys-k-state-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "research-reu-2548467-e4e-ucsd-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-reu-2548510-www-colorado-edu": {
