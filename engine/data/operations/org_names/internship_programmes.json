@@ -660,6 +660,22 @@
    "state": "no_name",
    "url": "https://cs.lbl.gov/"
   },
+  "cseindia.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.cseindia.org/apple-touch-icon.png": "type",
+     "https://www.cseindia.org/favicon.ico": "small_16",
+     "https://www.cseindia.org/static/images/logo.png": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.cseindia.org/"
+  },
   "cshl.edu": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1628,6 +1644,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://netl.doe.gov/"
+  },
+  "nfi.org.in": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 300,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://nfi.org.in/sites/nfi/themes/professional_theme/images/ngos_ed_on_file_widget.png"
+   },
+   "name": "National Foundation For India",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nfi.org.in/"
   },
   "ngri.res.in": {
    "checked_at": "2026-12-25",

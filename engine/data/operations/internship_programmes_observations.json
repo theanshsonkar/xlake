@@ -91993,5 +91993,696 @@
     "url": "https://www.un.org/en/node/88847"
    }
   }
+ },
+ {
+  "source_id": "internship_programmes-list-hub-onr-education-onr-naval-research-enterprise-internship-86f40e08",
+  "programme_id": "internship_programmes-list-hub-onr-education-onr-naval-research-enterprise-internship-86f40e08",
+  "official_url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The online application period is now open through November 30th for the Summer 2027 internship program.",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "last_deadline": {
+    "quote": "The online application period is now open through November 30th for the Summer 2027 internship program.",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "programme_name": {
+    "quote": "ONR: Naval Research Enterprise Internship Program",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "organizer": {
+    "quote": "Office of Naval Research (ONR)",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "official_url": {
+    "quote": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   },
+   "level": {
+    "quote": "Sophomore, junior, senior or graduate students",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+    "basis": "list"
+   },
+   "eligibility": {
+    "quote": "U.S. citizen (Permanent resident alien status considered at some labs); Sophomore, junior, senior or graduate students; Enrolled at a participating university; All majors relevant to the research interests of the laboratories",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "U.S. citizen (Permanent resident alien status considered at some labs).",
+    "url": "https://www.onr.navy.mil/education-outreach/undergraduate-graduate/nreip-naval-internship"
+   }
+  }
+ },
+ {
+  "source_id": "internship-niti-aayog-internship-scheme",
+  "programme_id": "internship-niti-aayog-internship-scheme",
+  "official_url": "https://www.niti.gov.in/internship",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-pm-internship-scheme",
+  "programme_id": "internship-pm-internship-scheme",
+  "official_url": "https://pminternship.mca.gov.in/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "programme_id": "internship-goldman-sachs-india-engineering-campus-hiring",
+  "official_url": "https://www.goldmansachs.com/careers/students/programs/india/engineers-campus-hiring-program.html",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-google-step",
+  "programme_id": "internship-google-step",
+  "official_url": "https://buildyourfuture.withgoogle.com/programs/step",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-software-engineering-internship",
+  "programme_id": "internship-google-software-engineering-internship",
+  "official_url": "https://www.google.com/about/careers/applications/students/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "programme_id": "internship-qualcomm-internships-and-early-in-career-opportunities",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "programme_id": "internship-nih-office-of-communications-and-public-liaison-summer-internship-program",
+  "official_url": "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/nih-office-communications-public-liaison-summer-internship-program",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "programme_id": "internship-lanl-service-academies-and-rotc-research-associates-sarra",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/service-academies-and-rotc-research-associates",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-machinist-apprentice-program",
+  "programme_id": "internship-lanl-machinist-apprentice-program",
+  "official_url": "https://www.lanl.gov/engage/organizations/weapons-engineering/machinist-apprentice-program",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "programme_id": "internship-in-dos-isro-internship-and-student-project-trainee-schemes",
+  "official_url": "https://new1.isro.gov.in/ISRO_EN/InternshipAndProjects.html",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-business-internships",
+  "programme_id": "internship-google-business-internships",
+  "official_url": "https://careers.google.com/students/business-internships",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-lanl-undergraduate-student-programs",
+  "programme_id": "internship-lanl-undergraduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/undergrad",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-graduate-student-programs",
+  "programme_id": "internship-lanl-graduate-student-programs",
+  "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/graduate",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-internships",
+  "programme_id": "internship-lanl-internships",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-lanl-summer-schools",
+  "programme_id": "internship-lanl-summer-schools",
+  "official_url": "https://www.lanl.gov/engage/collaboration/internships/summer-schools",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-mastercard-internships",
+  "programme_id": "internship-mastercard-internships",
+  "official_url": "https://careers.mastercard.com/us/en/students",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-europol-internships",
+  "programme_id": "internship-europol-internships",
+  "official_url": "https://www.europol.europa.eu/work-with-us/careers/internships",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internship-isro-internship",
+  "programme_id": "internship-isro-internship",
+  "official_url": "https://www.isro.gov.in/Internship.html",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-adobe-university-programs",
+  "programme_id": "internship-adobe-university-programs",
+  "official_url": "https://careers.adobe.com/us/en/university",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-google-student-programs-india",
+  "programme_id": "internship-google-student-programs-india",
+  "official_url": "https://www.google.com/about/careers/applications/students/in/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-bytedance-early-careers-program",
+  "programme_id": "internship-bytedance-early-careers-program",
+  "official_url": "https://joinbytedance.com/earlycareers",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-in-cisco-apprenticeship-programme",
+  "programme_id": "internship-in-cisco-apprenticeship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/etr/apprenticeships",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-cisco-women-internship-programme",
+  "programme_id": "internship-in-cisco-women-internship-programme",
+  "official_url": "https://careers.cisco.com/global/en/india/cwip",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-qualcomm-india-internships",
+  "programme_id": "internship-in-qualcomm-india-internships",
+  "official_url": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/india",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-in-vssc-apprenticeship-training",
+  "programme_id": "internship-in-vssc-apprenticeship-training",
+  "official_url": "https://www.vssc.gov.in/apprenticeshipTraining.html",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-toyota-research-institute-internship-program",
+  "programme_id": "internship-toyota-research-institute-internship-program",
+  "official_url": "https://www.tri.global/tri-internship-program",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Summer interns will have organized activities to connect as a cohort and with TRI researchers.",
+    "url": "https://www.tri.global/tri-internship-program"
+   },
+   "programme_name": {
+    "quote": "Toyota Research Institute Internship Program",
+    "url": "https://www.tri.global/tri-internship-program"
+   },
+   "organizer": {
+    "quote": "Toyota Research Institute",
+    "url": "https://www.tri.global/tri-internship-program"
+   },
+   "official_url": {
+    "quote": "https://www.tri.global/tri-internship-program",
+    "url": "https://www.tri.global/tri-internship-program"
+   },
+   "funding": {
+    "quote": "Transportation allowance (weekly allowance of $100, which will be paid bi-weekly).",
+    "url": "https://www.tri.global/tri-internship-program"
+   }
+  }
+ },
+ {
+  "source_id": "internship-cyberagent-internship-programs",
+  "programme_id": "internship-cyberagent-internship-programs",
+  "official_url": "https://www.cyberagent.co.jp/careers/students/event/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "internship-mastercard-internship-program",
+  "programme_id": "internship-mastercard-internship-program",
+  "official_url": "https://careers.mastercard.com/us/en/early-careers/internships",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "internship-uber-university-internship-program",
+  "programme_id": "internship-uber-university-internship-program",
+  "official_url": "https://www.uber.com/us/en/careers/teams/university/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internship-uber-she-program",
+  "programme_id": "internship-uber-she-program",
+  "official_url": "https://www.uber.com/us/en/careers/sheplusplus/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "programme_id": "internship_programmes-hub-www-bdi-ox-ac-uk-study-bdi-summer-studentship-programme-33c8e1",
+  "official_url": "https://www.bdi.ox.ac.uk/study/bdi-summer-studentship-programme",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "bot_challenge"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-gist-ac-kr-en-html-d00cb5",
+  "programme_id": "internship_programmes-hub-www-gist-ac-kr-en-html-d00cb5",
+  "official_url": "https://www.gist.ac.kr/en/html/sub07/0702.html",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-oecd-org-careers-internship-programme-7b1d78",
+  "programme_id": "internship_programmes-hub-www-oecd-org-careers-internship-programme-7b1d78",
+  "official_url": "https://www.oecd.org/careers/internship-programme",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-internship_programmes-www-pasteur-fr-en-education-df5403",
+  "programme_id": "internship_programmes-hub-www-pasteur-fr-en-education-df5403",
+  "official_url": "https://www.pasteur.fr/en/education/robert-cantarini-internship-program",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-internship_programmes-training-curie-fr-article502-html-b74203",
+  "programme_id": "internship_programmes-hub-training-curie-fr-article502-html-b74203",
+  "official_url": "https://training.curie.fr/article502.html",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-state-gov-009d35",
+  "programme_id": "internship_programmes-bench-careers-state-gov-009d35",
+  "official_url": "https://careers.state.gov/intern-fellow/student-internships/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-careers-un-org-9ea43a",
+  "programme_id": "internship_programmes-bench-careers-un-org-9ea43a",
+  "official_url": "https://careers.un.org/internships",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "bench-internship_programmes-traineeships-ec-europa-eu-cfcd83",
+  "programme_id": "internship_programmes-bench-traineeships-ec-europa-eu-cfcd83",
+  "official_url": "https://traineeships.ec.europa.eu/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-adb-org-185bf7",
+  "programme_id": "internship_programmes-bench-www-adb-org-185bf7",
+  "official_url": "https://www.adb.org/work-with-us/careers/internship-program",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-bloomberg-com-cbe799",
+  "programme_id": "internship_programmes-bench-www-bloomberg-com-cbe799",
+  "official_url": "https://www.bloomberg.com/company/careers/early-careers/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-citadel-com-ddaf81",
+  "programme_id": "internship_programmes-bench-www-citadel-com-ddaf81",
+  "official_url": "https://www.citadel.com/careers/students/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-imf-org-1e07cf",
+  "programme_id": "internship_programmes-bench-www-imf-org-1e07cf",
+  "official_url": "https://www.imf.org/en/About/Recruitment/Internship-Program",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-metacareers-com-873d79",
+  "programme_id": "internship_programmes-bench-www-metacareers-com-873d79",
+  "official_url": "https://www.metacareers.com/careerprograms/students",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_4xx"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-morganstanley-com-192354",
+  "programme_id": "internship_programmes-bench-www-morganstanley-com-192354",
+  "official_url": "https://www.morganstanley.com/careers",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-oecd-org-4f8d4b",
+  "programme_id": "internship_programmes-bench-www-oecd-org-4f8d4b",
+  "official_url": "https://www.oecd.org/en/about/careers/internships.html",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-undp-org-62ed4d",
+  "programme_id": "internship_programmes-bench-www-undp-org-62ed4d",
+  "official_url": "https://www.undp.org/careers/internship",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "bench-internship_programmes-www-unesco-org-f46be9",
+  "programme_id": "internship_programmes-bench-www-unesco-org-f46be9",
+  "official_url": "https://www.unesco.org/en/careers",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "43 C/5 - UNESCO's Draft Programme and Budget for 2026-2029.",
+    "url": "https://www.unesco.org/en/careers"
+   },
+   "programme_name": {
+    "quote": "UNESCO Internships",
+    "url": "https://www.unesco.org/en/careers"
+   },
+   "organizer": {
+    "quote": "UNESCO",
+    "url": "https://www.unesco.org/en/careers"
+   },
+   "official_url": {
+    "quote": "https://www.unesco.org/en/careers",
+    "url": "https://www.unesco.org/en/careers"
+   }
+  }
+ },
+ {
+  "source_id": "internship_programmes-list-hub-aaja-scholarships-nbcu-summer-internships-4ddb57ed",
+  "programme_id": "internship_programmes-list-hub-aaja-scholarships-nbcu-summer-internships-4ddb57ed",
+  "official_url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply By December 6, 2024.",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/"
+   },
+   "last_deadline": {
+    "quote": "Apply By December 6, 2024.",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/"
+   },
+   "programme_name": {
+    "quote": "NBCU Summer Internships",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/"
+   },
+   "organizer": {
+    "quote": "Asian American Journalists Association",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/"
+   },
+   "official_url": {
+    "quote": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/"
+   },
+   "funding": {
+    "quote": "Receive a $2,000 travel stipend if they live over 50 miles from their internship location.",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/"
+   },
+   "level": {
+    "quote": "Current class standing of sophomore or above (30 credits)",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/",
+    "basis": "list"
+   },
+   "eligibility": {
+    "quote": "Must be a current AAJA member; Must be actively enrolled in a degree-granting program at an accredited institution during the length of the program; Must be authorized to work in the United States without visa sponsorship by NBCUniversal; and more conditions on the page",
+    "url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internship_programmes-list-hub-jpl-internships-jpl-nasa-science-mission-design-schools-534c0f8e",
+  "programme_id": "internship_programmes-list-hub-jpl-internships-jpl-nasa-science-mission-design-schools-534c0f8e",
+  "official_url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Update \u2013 December 2, 2026. The Astrophysics Mission Design School (AMDS) application period is now open. View the recording or transcript of the AMDS Program Overview and Informational Webinar held on December 1.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "last_deadline": {
+    "quote": "Update \u2013 December 2, 2026. The Astrophysics Mission Design School (AMDS) application period is now open. View the recording or transcript of the AMDS Program Overview and Informational Webinar held on December 1.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "programme_name": {
+    "quote": "JPL: NASA Science Mission Design Schools",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "organizer": {
+    "quote": "NASA Jet Propulsion Laboratory",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "official_url": {
+    "quote": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "level": {
+    "quote": "Early career recent Ph.Ds.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "application_cost": {
+    "quote": "There is no registration fee.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "eligibility": {
+    "quote": "Open to U.S. citizens and legal permanent residents (LPRs) living within the U.S. at the time of application and during the full session.",
+    "url": "https://www.jpl.nasa.gov/edu/internships/apply/nasa-science-mission-design-schools"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://psss.jpl.nasa.gov/"
+   }
+  }
+ },
+ {
+  "source_id": "internships-found-nfi-org-in-f3405231",
+  "programme_id": "internships-found-nfi-org-in-f3405231",
+  "official_url": "https://nfi.org.in/internship",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application deadline: 11:59 PM, 31 December 2026 (Thursday).",
+    "url": "https://nfi.org.in/internship"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://nfi.org.in/rural-intership-form-2026-27"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://nfi.org.in/rural-intership-form-2026-27"
+   },
+   "opening_date": {
+    "quote": "Application deadline: 11:59 PM, 31 December 2026 (Thursday).",
+    "url": "https://nfi.org.in/internship"
+   },
+   "deadline": {
+    "quote": "Application deadline: 11:59 PM, 31 December 2026 (Thursday).",
+    "url": "https://nfi.org.in/internship"
+   },
+   "funding": {
+    "quote": "A stipend of Rs. 20,000 will be paid to the intern upon completion and submission of the field study report.",
+    "url": "https://nfi.org.in/internship"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students pursuing undergraduate/post-graduate courses from any Indian university/college/technical educational institution",
+    "url": "https://nfi.org.in/internship",
+    "basis": "list"
+   },
+   "level": {
+    "quote": "Students pursuing undergraduate/post-graduate courses from any Indian university/college/technical educational institution",
+    "url": "https://nfi.org.in/internship",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "internships-found-www-csds-in-fd0c5a23",
+  "programme_id": "internships-found-www-csds-in-fd0c5a23",
+  "official_url": "https://www.csds.in/internships",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "internships-found-www-cseindia-org-b379e3a2",
+  "programme_id": "internships-found-www-cseindia-org-b379e3a2",
+  "official_url": "https://www.cseindia.org/internship-at-cse-1392",
+  "checked_at": "2026-12-26T01:54:37+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "CSE at times also announce special internship programmes, as internships are need based, time based and duration specific.",
+    "url": "https://www.cseindia.org/internship-at-cse-1392"
+   },
+   "programme_name": {
+    "quote": "Internship at CSE",
+    "url": "https://www.cseindia.org/internship-at-cse-1392"
+   },
+   "organizer": {
+    "quote": "Centre for Science and Environment",
+    "url": "https://www.cseindia.org/internship-at-cse-1392"
+   },
+   "official_url": {
+    "quote": "https://www.cseindia.org/internship-at-cse-1392",
+    "url": "https://www.cseindia.org/internship-at-cse-1392"
+   },
+   "eligibility": {
+    "quote": "CSE arranges for air port pickup for foreign candidates and also helps to arrange for accommodation as per requirement.",
+    "url": "https://www.cseindia.org/internship-at-cse-1392"
+   }
+  }
  }
 ]
