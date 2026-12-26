@@ -240,6 +240,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-clintonlibrary-gov-d744f7be",
+  "programme_id": "fellowships-found-www-clintonlibrary-gov-d744f7be",
+  "programme_name": "Student Fellowship Program (Summer)",
+  "organizer": "William J. Clinton Presidential Library",
+  "official_url": "https://www.clintonlibrary.gov/about-us/student-fellowship-program",
+  "allowed_path_hints": [
+   "about-us/student-fellowship-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-faspe-ethics-org-6174b990",
+  "programme_id": "fellowships-found-www-faspe-ethics-org-6174b990",
+  "programme_name": "FASPE Journalism Fellowship",
+  "organizer": "FASPE",
+  "official_url": "https://www.faspe-ethics.org/journalism/",
+  "allowed_path_hints": [
+   "journalism"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-highered-texas-gov-8964c172",
   "programme_id": "fellowships-found-www-highered-texas-gov-8964c172",
   "programme_name": "TX Leadership Research Scholars Program",
@@ -247,6 +277,21 @@
   "official_url": "https://www.highered.texas.gov/tx-leadership-research-scholars-program/",
   "allowed_path_hints": [
    "tx-leadership-research-scholars-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-hudson-org-a4da3306",
+  "programme_id": "fellowships-found-www-hudson-org-a4da3306",
+  "programme_name": "Hudson Institute Political Studies Summer Fellowship",
+  "organizer": "Hudson Institute",
+  "official_url": "https://www.hudson.org/about/careers-internships",
+  "allowed_path_hints": [
+   "about/careers-internships"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -265,6 +310,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-masstreasury-gov-3f8232b9",
+  "programme_id": "fellowships-found-www-masstreasury-gov-3f8232b9",
+  "programme_name": "Treasury Finance Fellowship",
+  "organizer": "Massachusetts State Treasury",
+  "official_url": "https://www.masstreasury.gov/internships-fellowships",
+  "allowed_path_hints": [
+   "internships-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -330,6 +390,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-paragonfellowship-org-c52a8ba9",
+  "programme_id": "fellowships-found-www-paragonfellowship-org-c52a8ba9",
+  "programme_name": "Paragon Policy Fellowship",
+  "organizer": "Paragon Policy Fellowship",
+  "official_url": "https://www.paragonfellowship.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-pranavainstitute-com-25843573",
   "programme_id": "fellowships-found-www-pranavainstitute-com-25843573",
   "programme_name": "TPI Fellowship 2027",
@@ -355,6 +430,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-thecollegefix-com-9d4d0185",
+  "programme_id": "fellowships-found-www-thecollegefix-com-9d4d0185",
+  "programme_name": "College Fix Journalism Fellowship",
+  "organizer": "Student Free Press Association",
+  "official_url": "https://www.thecollegefix.com/apply-now-summer-2027-college-fix-journalism-fellowships/",
+  "allowed_path_hints": [
+   "apply-now-summer-2027-college-fix-journalism-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

@@ -3294,5 +3294,845 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "UK"
+  },
+  {
+    "source_id": "internship-found-alaskaconservation-org-70ea93ed",
+    "programme_id": "internship-found-alaskaconservation-org-70ea93ed",
+    "programme_name": "Ted Smith Conservation Internship",
+    "organizer": "Alaska Conservation Foundation",
+    "official_url": "https://alaskaconservation.org/community-resources/internships/application-eligibility/",
+    "allowed_path_hints": [
+      "community-resources/internships/application-eligibility"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-aqua-org-91b9c900",
+    "programme_id": "internship-found-aqua-org-91b9c900",
+    "programme_name": "National Aquarium Summer Internship Program",
+    "organizer": "National Aquarium",
+    "official_url": "https://aqua.org/about/join-our-team",
+    "allowed_path_hints": [
+      "about/join-our-team"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-cincinnatizoo-org-6424a58b",
+    "programme_id": "internship-found-cincinnatizoo-org-6424a58b",
+    "programme_name": "Cincinnati Zoo & Botanical Garden Summer Internship",
+    "organizer": "Cincinnati Zoo & Botanical Garden",
+    "official_url": "https://cincinnatizoo.org/about-us/job-opportunities/",
+    "allowed_path_hints": [
+      "about-us/job-opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-fitzpatrick-house-gov-fa6d25c0",
+    "programme_id": "internship-found-fitzpatrick-house-gov-fa6d25c0",
+    "programme_name": "Congressman Brian Fitzpatrick Internship",
+    "organizer": "Office of U.S. Representative Brian Fitzpatrick",
+    "official_url": "https://fitzpatrick.house.gov/internships",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-flood-house-gov-f8940297",
+    "programme_id": "internship-found-flood-house-gov-f8940297",
+    "programme_name": "Congressman Mike Flood Congressional Internship",
+    "organizer": "Office of U.S. Representative Mike Flood",
+    "official_url": "https://flood.house.gov/services/internships",
+    "allowed_path_hints": [
+      "services/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-friedman-house-gov-f0a24463",
+    "programme_id": "internship-found-friedman-house-gov-f0a24463",
+    "programme_name": "Congresswoman Laura Friedman Internship",
+    "organizer": "Office of U.S. Representative Laura Friedman",
+    "official_url": "https://friedman.house.gov/services/internships",
+    "allowed_path_hints": [
+      "services/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-glimmerglass-org-bb16c83d",
+    "programme_id": "internship-found-glimmerglass-org-bb16c83d",
+    "programme_name": "Apprenticeship Program",
+    "organizer": "The Glimmerglass Festival",
+    "official_url": "https://glimmerglass.org/apprenticeship/",
+    "allowed_path_hints": [
+      "apprenticeship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-gov-texas-gov-9a69d38a",
+    "programme_id": "internship-found-gov-texas-gov-9a69d38a",
+    "programme_name": "Governor's Internship Program",
+    "organizer": "Office of the Texas Governor",
+    "official_url": "https://gov.texas.gov/organization/human-resources/internship_program",
+    "allowed_path_hints": [
+      "organization/human-resources/internship_program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-governor-vermont-gov-18f0a255",
+    "programme_id": "internship-found-governor-vermont-gov-18f0a255",
+    "programme_name": "The Governor's Internship Program",
+    "organizer": "Office of the Governor of Vermont",
+    "official_url": "https://governor.vermont.gov/contact-us/internship_program",
+    "allowed_path_hints": [
+      "contact-us/internship_program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-isi-org-f8ebcf37",
+    "programme_id": "internship-found-isi-org-f8ebcf37",
+    "programme_name": "Collegiate Network Summer Internship",
+    "organizer": "Intercollegiate Studies Institute",
+    "official_url": "https://isi.org/students/collegiate-network/journalism-internships-and-fellowships/",
+    "allowed_path_hints": [
+      "students/collegiate-network/journalism-internships-and-fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-kplaunch-kaiserpermanente-org-87242820",
+    "programme_id": "internship-found-kplaunch-kaiserpermanente-org-87242820",
+    "programme_name": "KP LAUNCH Summer Internship Program",
+    "organizer": "Kaiser Permanente Northern California",
+    "official_url": "https://kplaunch.kaiserpermanente.org/apply-now/",
+    "allowed_path_hints": [
+      "apply-now"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-lajollaplayhouse-org-282b4590",
+    "programme_id": "internship-found-lajollaplayhouse-org-282b4590",
+    "programme_name": "La Jolla Playhouse Summer Internship",
+    "organizer": "La Jolla Playhouse",
+    "official_url": "https://lajollaplayhouse.org/who-we-are/get-involved/internships/",
+    "allowed_path_hints": [
+      "who-we-are/get-involved/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-longwoodgardens-org-52bf006b",
+    "programme_id": "internship-found-longwoodgardens-org-52bf006b",
+    "programme_name": "College and University Internship Program",
+    "organizer": "Longwood Gardens",
+    "official_url": "https://longwoodgardens.org/education/college-university-programs/internships-for-us-students",
+    "allowed_path_hints": [
+      "education/college-university-programs/internships-for-us-students"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-mcbath-house-gov-40c1498d",
+    "programme_id": "internship-found-mcbath-house-gov-40c1498d",
+    "programme_name": "Congresswoman Lucy McBath Internship",
+    "organizer": "Office of U.S. Representative Lucy McBath",
+    "official_url": "https://mcbath.house.gov/services/internships/",
+    "allowed_path_hints": [
+      "services/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-mission-cmaquarium-org-f5175b9f",
+    "programme_id": "internship-found-mission-cmaquarium-org-f5175b9f",
+    "programme_name": "Internship Program",
+    "organizer": "Clearwater Marine Aquarium",
+    "official_url": "https://mission.cmaquarium.org/get-involved/careers/internships/",
+    "allowed_path_hints": [
+      "get-involved/careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-nondoc-com-00a4d030",
+    "programme_id": "internship-found-nondoc-com-00a4d030",
+    "programme_name": "NonDoc Summer Editorial Internship",
+    "organizer": "NonDoc",
+    "official_url": "https://nondoc.com/2026/11/24/apply-for-nondocs-2027-internship-program-by-feb-21/",
+    "allowed_path_hints": [
+      "2026/11/24/apply-for-nondocs-2027-internship-program-by-feb-21"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-oakparkfestival-com-ce284c32",
+    "programme_id": "internship-found-oakparkfestival-com-ce284c32",
+    "programme_name": "Summer Apprenticeship Program",
+    "organizer": "Oak Park Festival Theatre",
+    "official_url": "https://oakparkfestival.com/apprenticeship-internship-program/",
+    "allowed_path_hints": [
+      "apprenticeship-internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-orise-orau-gov-cebd6483",
+    "programme_id": "internship-found-orise-orau-gov-cebd6483",
+    "programme_name": "AFRL Repperger Research Intern Program",
+    "organizer": "Air Force Research Laboratory",
+    "official_url": "https://orise.orau.gov/afrl/index.html",
+    "allowed_path_hints": [
+      "afrl/index.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-pcpa-org-8fd66220",
+    "programme_id": "internship-found-pcpa-org-8fd66220",
+    "programme_name": "Technical Theatre Internships",
+    "organizer": "Pacific Conservatory Theatre",
+    "official_url": "https://pcpa.org/techinternships/",
+    "allowed_path_hints": [
+      "techinternships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-seagrant-psu-edu-4115beec",
+    "programme_id": "internship-found-seagrant-psu-edu-4115beec",
+    "programme_name": "Sea Grant Summer Undergraduate Internship",
+    "organizer": "Pennsylvania Sea Grant",
+    "official_url": "https://seagrant.psu.edu/summer-internship/",
+    "allowed_path_hints": [
+      "summer-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-taproottheatre-org-2821eb7e",
+    "programme_id": "internship-found-taproottheatre-org-2821eb7e",
+    "programme_name": "Acting Studio Summer Internship",
+    "organizer": "Taproot Theatre Company",
+    "official_url": "https://taproottheatre.org/internships/",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-torres-house-gov-f0dd4655",
+    "programme_id": "internship-found-torres-house-gov-f0dd4655",
+    "programme_name": "Congresswoman Norma Torres Internship",
+    "organizer": "Office of U.S. Representative Norma Torres",
+    "official_url": "https://torres.house.gov/services/internships",
+    "allowed_path_hints": [
+      "services/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-treasury-tn-gov-30d4c61a",
+    "programme_id": "internship-found-treasury-tn-gov-30d4c61a",
+    "programme_name": "Treasury Summer Internship Program",
+    "organizer": "Tennessee Department of Treasury",
+    "official_url": "https://treasury.tn.gov/Internship-Program",
+    "allowed_path_hints": [
+      "Internship-Program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-victoryinstitute-org-1b417a8b",
+    "programme_id": "internship-found-victoryinstitute-org-1b417a8b",
+    "programme_name": "Victory Congressional Internship",
+    "organizer": "LGBTQ+ Victory Institute",
+    "official_url": "https://victoryinstitute.org/programs/victory-congressional-internship/",
+    "allowed_path_hints": [
+      "programs/victory-congressional-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-virginiaaquarium-com-8cc1ee37",
+    "programme_id": "internship-found-virginiaaquarium-com-8cc1ee37",
+    "programme_name": "Stranding Response Program Internship",
+    "organizer": "Virginia Aquarium & Marine Science Center",
+    "official_url": "https://virginiaaquarium.com/work-with-us",
+    "allowed_path_hints": [
+      "work-with-us"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-amphilsoc-org-75a8d14e",
+    "programme_id": "internship-found-www-amphilsoc-org-75a8d14e",
+    "programme_name": "Native American Scholars Initiative (NASI) Summer Undergraduate Internships",
+    "organizer": "American Philosophical Society",
+    "official_url": "https://www.amphilsoc.org/grants/fellowships",
+    "allowed_path_hints": [
+      "grants/fellowships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-apaics-org-bdf15c59",
+    "programme_id": "internship-found-www-apaics-org-bdf15c59",
+    "programme_name": "APAICS Congressional Internship (Fall)",
+    "organizer": "Asian Pacific American Institute for Congressional Studies",
+    "official_url": "https://www.apaics.org/congressional-internship",
+    "allowed_path_hints": [
+      "congressional-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-atfestival-org-3a4b54e5",
+    "programme_id": "internship-found-www-atfestival-org-3a4b54e5",
+    "programme_name": "Summer Internship",
+    "organizer": "Adirondack Theatre Festival",
+    "official_url": "https://www.atfestival.org/summer-internships",
+    "allowed_path_hints": [
+      "summer-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-botanicgardens-org-a92464f4",
+    "programme_id": "internship-found-www-botanicgardens-org-a92464f4",
+    "programme_name": "Summer Horticulture Internship",
+    "organizer": "Denver Botanic Gardens",
+    "official_url": "https://www.botanicgardens.org/join-give/internship-opportunities",
+    "allowed_path_hints": [
+      "join-give/internship-opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-disl-edu-ff2d1f08",
+    "programme_id": "internship-found-www-disl-edu-ff2d1f08",
+    "programme_name": "Discovery Hall Summer Environmental Education Internship",
+    "organizer": "Dauphin Island Sea Lab",
+    "official_url": "https://www.disl.edu/about/internships/",
+    "allowed_path_hints": [
+      "about/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-doa-nc-gov-b3566fa4",
+    "programme_id": "internship-found-www-doa-nc-gov-b3566fa4",
+    "programme_name": "State of North Carolina Internship Program",
+    "organizer": "North Carolina Department of Administration",
+    "official_url": "https://www.doa.nc.gov/news/press-releases/2026/12/07/annual-state-nc-internship-program-now-accepting-applications-summer-2027",
+    "allowed_path_hints": [
+      "news/press-releases/2026/12/07/annual-state-nc-internship-program-now-accepting-applications-summer-2027"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-emeraldcoastwildliferefuge-org-5ecd9560",
+    "programme_id": "internship-found-www-emeraldcoastwildliferefuge-org-5ecd9560",
+    "programme_name": "Education Team Internship",
+    "organizer": "Emerald Coast Wildlife Refuge",
+    "official_url": "https://www.emeraldcoastwildliferefuge.org/education-team-internship",
+    "allowed_path_hints": [
+      "education-team-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-fpri-org-d94d36fb",
+    "programme_id": "internship-found-www-fpri-org-d94d36fb",
+    "programme_name": "FPRI Summer Internship",
+    "organizer": "Foreign Policy Research Institute",
+    "official_url": "https://www.fpri.org/about/internships/",
+    "allowed_path_hints": [
+      "about/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-getty-edu-6e0f96a2",
+    "programme_id": "internship-found-www-getty-edu-6e0f96a2",
+    "programme_name": "Getty Marrow Undergraduate Internships",
+    "organizer": "Getty Foundation",
+    "official_url": "https://www.getty.edu/projects/getty-marrow-undergraduate-internships/",
+    "allowed_path_hints": [
+      "projects/getty-marrow-undergraduate-internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-giss-nasa-gov-abb77a17",
+    "programme_id": "internship-found-www-giss-nasa-gov-abb77a17",
+    "programme_name": "NASA GISS OSTEM Internships",
+    "organizer": "NASA Goddard Institute for Space Studies",
+    "official_url": "https://www.giss.nasa.gov/edu/intern/",
+    "allowed_path_hints": [
+      "edu/intern"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-ilfnational-org-28c93bc6",
+    "programme_id": "internship-found-www-ilfnational-org-28c93bc6",
+    "programme_name": "ILF Civic Fellowship Program",
+    "organizer": "International Leadership Foundation",
+    "official_url": "https://www.ilfnational.org/international-leadership-foundation-2027-civic-fellow-application/",
+    "allowed_path_hints": [
+      "international-leadership-foundation-2027-civic-fellow-application"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-inhf-org-1c8790b5",
+    "programme_id": "internship-found-www-inhf-org-1c8790b5",
+    "programme_name": "Conservation Grants and Communications Internships",
+    "organizer": "Iowa Natural Heritage Foundation",
+    "official_url": "https://www.inhf.org/about-us/internships/conservation-grants",
+    "allowed_path_hints": [
+      "about-us/internships/conservation-grants"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-inhf-org-35f3f795",
+    "programme_id": "internship-found-www-inhf-org-35f3f795",
+    "programme_name": "Land Stewardship Internship",
+    "organizer": "Iowa Natural Heritage Foundation",
+    "official_url": "https://www.inhf.org/about-us/internships/land-stewardship-internship",
+    "allowed_path_hints": [
+      "about-us/internships/land-stewardship-internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-lanl-gov-6328d5e5",
+    "programme_id": "internship-found-www-lanl-gov-6328d5e5",
+    "programme_name": "LANL High School Internship",
+    "organizer": "Los Alamos National Laboratory",
+    "official_url": "https://www.lanl.gov/engage/collaboration/student-programs/high-school",
+    "allowed_path_hints": [
+      "engage/collaboration/student-programs/high-school"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-lockheedmartin-com-26cd30bc",
+    "programme_id": "internship-found-www-lockheedmartin-com-26cd30bc",
+    "programme_name": "Lockheed Martin Space High School Internship",
+    "organizer": "Lockheed Martin",
+    "official_url": "https://www.lockheedmartin.com/en-us/careers/candidates/students-early-careers/high-school.html",
+    "allowed_path_hints": [
+      "en-us/careers/candidates/students-early-careers/high-school.html"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mass-gov-321f8dad",
+    "programme_id": "internship-found-www-mass-gov-321f8dad",
+    "programme_name": "Undergraduate & Graduate Summer Internship Program",
+    "organizer": "Massachusetts Attorney General's Office",
+    "official_url": "https://www.mass.gov/info-details/internships-at-the-attorney-generals-office-ago",
+    "allowed_path_hints": [
+      "info-details/internships-at-the-attorney-generals-office-ago"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-mbari-org-c8389609",
+    "programme_id": "internship-found-www-mbari-org-c8389609",
+    "programme_name": "MBARI Summer Internship Program",
+    "organizer": "Monterey Bay Aquarium Research Institute",
+    "official_url": "https://www.mbari.org/about/careers/internships/how-to-apply/",
+    "allowed_path_hints": [
+      "about/careers/internships/how-to-apply"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-nationalgeographic-org-47933164",
+    "programme_id": "internship-found-www-nationalgeographic-org-47933164",
+    "programme_name": "National Geographic Society Summer Internship",
+    "organizer": "National Geographic Society",
+    "official_url": "https://www.nationalgeographic.org/about/careers/internships",
+    "allowed_path_hints": [
+      "about/careers/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-njpa-org-ded85fd2",
+    "programme_id": "internship-found-www-njpa-org-ded85fd2",
+    "programme_name": "New Jersey Press Foundation Summer Internship Program",
+    "organizer": "New Jersey Press Foundation",
+    "official_url": "https://www.njpa.org/NJPF/2027-Summer-Internship-Application-Form.pdf",
+    "allowed_path_hints": [
+      "NJPF/2027-Summer-Internship-Application-Form.pdf"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-nps-gov-9173d56c",
+    "programme_id": "internship-found-www-nps-gov-9173d56c",
+    "programme_name": "Scientists in Parks Internship",
+    "organizer": "National Park Service",
+    "official_url": "https://www.nps.gov/subjects/science/scientists-in-parks.htm",
+    "allowed_path_hints": [
+      "subjects/science/scientists-in-parks.htm"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-pa-gov-d52d8b76",
+    "programme_id": "internship-found-www-pa-gov-d52d8b76",
+    "programme_name": "Summer Internship Program",
+    "organizer": "Pennsylvania Office of State Inspector General",
+    "official_url": "https://www.pa.gov/agencies/osig/what-we-do/employment/internship-program",
+    "allowed_path_hints": [
+      "agencies/osig/what-we-do/employment/internship-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-philamuseum-org-df0685a6",
+    "programme_id": "internship-found-www-philamuseum-org-df0685a6",
+    "programme_name": "Museum Studies Internship Program",
+    "organizer": "Philadelphia Museum of Art",
+    "official_url": "https://www.philamuseum.org/internships",
+    "allowed_path_hints": [
+      "internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-reef-org-52f4ef36",
+    "programme_id": "internship-found-www-reef-org-52f4ef36",
+    "programme_name": "REEF Marine Education and Conservation Internship",
+    "organizer": "Reef Environmental Education Foundation",
+    "official_url": "https://www.reef.org/internship",
+    "allowed_path_hints": [
+      "internship"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-roundhousetheatre-org-db8815c1",
+    "programme_id": "internship-found-www-roundhousetheatre-org-db8815c1",
+    "programme_name": "Summer Theatre Education Internship",
+    "organizer": "Round House Theatre",
+    "official_url": "https://www.roundhousetheatre.org/about/opportunities/",
+    "allowed_path_hints": [
+      "about/opportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-umass-edu-fc40bdc3",
+    "programme_id": "internship-found-www-umass-edu-fc40bdc3",
+    "programme_name": "CAFE Fruit Research and Extension Experiences for Undergraduates Program",
+    "organizer": "UMass Amherst",
+    "official_url": "https://www.umass.edu/agriculture-food-environment/cafe/research/research-extension-experiences-for-undergraduates-reeu-program",
+    "allowed_path_hints": [
+      "agriculture-food-environment/cafe/research/research-extension-experiences-for-undergraduates-reeu-program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-usasiainstitute-org-65b9b8e6",
+    "programme_id": "internship-found-www-usasiainstitute-org-65b9b8e6",
+    "programme_name": "US-Asia Internship Program",
+    "organizer": "US-Asia Institute",
+    "official_url": "https://www.usasiainstitute.org/workwithus",
+    "allowed_path_hints": [
+      "workwithus"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-vanhollen-senate-gov-47f85f34",
+    "programme_id": "internship-found-www-vanhollen-senate-gov-47f85f34",
+    "programme_name": "Senator Chris Van Hollen Summer Internship",
+    "organizer": "Office of U.S. Senator Chris Van Hollen",
+    "official_url": "https://www.vanhollen.senate.gov/constituent-services/internships",
+    "allowed_path_hints": [
+      "constituent-services/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-weather-gov-1088583d",
+    "programme_id": "internship-found-www-weather-gov-1088583d",
+    "programme_name": "Summer College Student Volunteer Program",
+    "organizer": "National Weather Service Baltimore/Washington",
+    "official_url": "https://www.weather.gov/lwx/student",
+    "allowed_path_hints": [
+      "lwx/student"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-weather-gov-7ebacb27",
+    "programme_id": "internship-found-www-weather-gov-7ebacb27",
+    "programme_name": "Summer Student Volunteer Program",
+    "organizer": "National Weather Service Greenville-Spartanburg",
+    "official_url": "https://www.weather.gov/gsp/students",
+    "allowed_path_hints": [
+      "gsp/students"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-weather-gov-f839c100",
+    "programme_id": "internship-found-www-weather-gov-f839c100",
+    "programme_name": "NWS Omaha Student Volunteer Program",
+    "organizer": "National Weather Service Omaha",
+    "official_url": "https://www.weather.gov/oax/StudentOpportunities",
+    "allowed_path_hints": [
+      "oax/StudentOpportunities"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-young-senate-gov-d75b1509",
+    "programme_id": "internship-found-www-young-senate-gov-d75b1509",
+    "programme_name": "Senator Young Internship",
+    "organizer": "Office of U.S. Senator Todd Young",
+    "official_url": "https://www.young.senate.gov/help/internships/",
+    "allowed_path_hints": [
+      "help/internships"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
   }
 ]

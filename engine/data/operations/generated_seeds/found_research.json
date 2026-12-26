@@ -1,5 +1,20 @@
 [
  {
+  "source_id": "research-found-agsci-colostate-edu-61aa03c6",
+  "programme_id": "research-found-agsci-colostate-edu-61aa03c6",
+  "programme_name": "ARIDS REEU: Applied Research and IPM for Dryland Systems",
+  "organizer": "Colorado State University",
+  "official_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+  "allowed_path_hints": [
+   "agbio/ipm/reeu-information"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-alcoholhealthsummertraining-syracuse-edu-5aa8cdac",
   "programme_id": "research-found-alcoholhealthsummertraining-syracuse-edu-5aa8cdac",
   "programme_name": "Syracuse Training in Alcohol and Health Research - Undergraduate (STAHR-U)",
@@ -7,6 +22,21 @@
   "official_url": "https://alcoholhealthsummertraining.syracuse.edu/",
   "allowed_path_hints": [
    "/"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-aspirnaut-org-9d3e63e1",
+  "programme_id": "research-found-aspirnaut-org-9d3e63e1",
+  "programme_name": "Aspirnaut High School Summer Research Internship",
+  "organizer": "Vanderbilt University Medical Center",
+  "official_url": "https://aspirnaut.org/high-school-internships/",
+  "allowed_path_hints": [
+   "high-school-internships"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -105,6 +135,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-carnegiescience-edu-0755a509",
+  "programme_id": "research-found-carnegiescience-edu-0755a509",
+  "programme_name": "Carnegie Astrophysics Summer Student Internship Program (CASSI)",
+  "organizer": "Carnegie Observatories",
+  "official_url": "https://carnegiescience.edu/about/working/interns/cassi",
+  "allowed_path_hints": [
+   "about/working/interns/cassi"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-carney-brown-edu-95d85d23",
   "programme_id": "research-found-carney-brown-edu-95d85d23",
   "programme_name": "Carney Summer Scholars",
@@ -127,6 +172,21 @@
   "official_url": "https://case.edu/cancer/training-education/yes",
   "allowed_path_hints": [
    "cancer/training-education/yes"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-cfans-umn-edu-b9a1f255",
+  "programme_id": "research-found-cfans-umn-edu-b9a1f255",
+  "programme_name": "SOAR-REEU Summer Research Program",
+  "organizer": "University of Minnesota",
+  "official_url": "https://cfans.umn.edu/about/diversity-inclusion/undergrad/SOAR-REEU",
+  "allowed_path_hints": [
+   "about/diversity-inclusion/undergrad/SOAR-REEU"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -172,6 +232,21 @@
   "official_url": "https://coloradosph.cuanschutz.edu/education/departments/biostatistics-informatics/cosibs",
   "allowed_path_hints": [
    "education/departments/biostatistics-informatics/cosibs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-compression-stanford-edu-fedba043",
+  "programme_id": "research-found-compression-stanford-edu-fedba043",
+  "programme_name": "SHTEM: Summer Internships for High Schoolers",
+  "organizer": "Stanford Compression Forum",
+  "official_url": "https://compression.stanford.edu/outreach/shtem-summer-internships-high-schoolers",
+  "allowed_path_hints": [
+   "outreach/shtem-summer-internships-high-schoolers"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -450,6 +525,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-ibc-wsu-edu-3658eca9",
+  "programme_id": "research-found-ibc-wsu-edu-3658eca9",
+  "programme_name": "REEU – Agriculture in a Changing Climate",
+  "organizer": "Washington State University",
+  "official_url": "https://ibc.wsu.edu/undergraduate-summer-research",
+  "allowed_path_hints": [
+   "undergraduate-summer-research"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-inbre-montana-edu-fd637694",
   "programme_id": "research-found-inbre-montana-edu-fd637694",
   "programme_name": "Montana INBRE Statewide Scholars",
@@ -487,6 +577,21 @@
   "official_url": "https://isi-buds.ics.uci.edu/",
   "allowed_path_hints": [
    "/"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-joslin-org-d71c2f32",
+  "programme_id": "research-found-joslin-org-d71c2f32",
+  "programme_name": "Summer Student Research Internship",
+  "organizer": "Joslin Diabetes Center",
+  "official_url": "https://joslin.org/education-training/internships",
+  "allowed_path_hints": [
+   "education-training/internships"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1050,6 +1155,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-scripps-ucsd-edu-dff2f947",
+  "programme_id": "research-found-scripps-ucsd-edu-dff2f947",
+  "programme_name": "Marine Physical Laboratory (MPL) Summer Internship",
+  "organizer": "Scripps Institution of Oceanography",
+  "official_url": "https://scripps.ucsd.edu/education/research-internships",
+  "allowed_path_hints": [
+   "education/research-internships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-sites-google-com-9bc1d668",
   "programme_id": "research-found-sites-google-com-9bc1d668",
   "programme_name": "NSF IRES: Soft Matter",
@@ -1072,6 +1192,21 @@
   "official_url": "https://sites.google.com/sandiego.edu/nsf-ires-us-sweden/home",
   "allowed_path_hints": [
    "sandiego.edu/nsf-ires-us-sweden/home"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-sites-google-com-edfa9f78",
+  "programme_id": "research-found-sites-google-com-edfa9f78",
+  "programme_name": "AgTech REEU",
+  "organizer": "Texas A&M University-Corpus Christi",
+  "official_url": "https://sites.google.com/view/tamucc-reeu/home",
+  "allowed_path_hints": [
+   "view/tamucc-reeu/home"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1132,6 +1267,21 @@
   "official_url": "https://step-up.arizona.edu/",
   "allowed_path_hints": [
    "/"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-steps-center-org-02920d62",
+  "programme_id": "research-found-steps-center-org-02920d62",
+  "programme_name": "STEPS Center Research Experience for Undergraduates (REU)",
+  "organizer": "NC State University",
+  "official_url": "https://steps-center.org/reu/",
+  "allowed_path_hints": [
+   "reu"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1275,6 +1425,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-uthscsa-edu-192594cc",
+  "programme_id": "research-found-uthscsa-edu-192594cc",
+  "programme_name": "San Antonio Program for Undergraduate Research in Renal Science (SPURRS)",
+  "organizer": "UT Health San Antonio",
+  "official_url": "https://uthscsa.edu/biomedical-sciences/programs/summer",
+  "allowed_path_hints": [
+   "biomedical-sciences/programs/summer"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-vetmed-illinois-edu-5631de33",
   "programme_id": "research-found-vetmed-illinois-edu-5631de33",
   "programme_name": "Summer Undergraduate Research Experience in Toxicology (SURE Tox)",
@@ -1365,6 +1530,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-www-augusta-edu-4ecfa684",
+  "programme_id": "research-found-www-augusta-edu-4ecfa684",
+  "programme_name": "Summer Research Experience (GCC SRE) for High School Students",
+  "organizer": "Georgia Cancer Center at Augusta University",
+  "official_url": "https://www.augusta.edu/cancer/education/summer-research-experience.php",
+  "allowed_path_hints": [
+   "cancer/education/summer-research-experience.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-www-avmf-org-6fdce661",
   "programme_id": "research-found-www-avmf-org-6fdce661",
   "programme_name": "AVMA/AVMF 2nd Opportunity Summer Research Stipend",
@@ -1372,6 +1552,21 @@
   "official_url": "https://www.avmf.org/grants-and-scholarships/research-support/2nd-opportunity/",
   "allowed_path_hints": [
    "grants-and-scholarships/research-support/2nd-opportunity"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-buckinstitute-org-567e211d",
+  "programme_id": "research-found-www-buckinstitute-org-567e211d",
+  "programme_name": "Buck Summer Scholars Program",
+  "organizer": "Buck Institute for Research on Aging",
+  "official_url": "https://www.buckinstitute.org/education-training/undergraduate-postbacc/",
+  "allowed_path_hints": [
+   "education-training/undergraduate-postbacc"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1545,6 +1740,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-www-hmh-cdi-org-739dba93",
+  "programme_id": "research-found-www-hmh-cdi-org-739dba93",
+  "programme_name": "Summer Research Scholar Program",
+  "organizer": "Hackensack Meridian Health Center for Discovery and Innovation",
+  "official_url": "https://www.hmh-cdi.org/en/research/summer-research-program",
+  "allowed_path_hints": [
+   "en/research/summer-research-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-houstonmethodist-org-17a41623",
+  "programme_id": "research-found-www-houstonmethodist-org-17a41623",
+  "programme_name": "Summer High School Research Internship",
+  "organizer": "Houston Methodist Academic Institute",
+  "official_url": "https://www.houstonmethodist.org/academic-institute/education/research/summer-internship-program/highschoolresearchinternship/",
+  "allowed_path_hints": [
+   "academic-institute/education/research/summer-internship-program/highschoolresearchinternship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-www-idahospacegrant-org-21cd879c",
   "programme_id": "research-found-www-idahospacegrant-org-21cd879c",
   "programme_name": "ISGC Industry Internships",
@@ -1560,6 +1785,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-www-jax-org-881a4f7d",
+  "programme_id": "research-found-www-jax-org-881a4f7d",
+  "programme_name": "JAX Summer Student Program",
+  "organizer": "The Jackson Laboratory",
+  "official_url": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore/admission",
+  "allowed_path_hints": [
+   "education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore/admission"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-kucancercenter-org-d1975edf",
+  "programme_id": "research-found-www-kucancercenter-org-d1975edf",
+  "programme_name": "Accelerate Cancer Education (ACE) High School Summer Research Program",
+  "organizer": "The University of Kansas Cancer Center",
+  "official_url": "https://www.kucancercenter.org/training-education/high-school-undergraduate/summer-research-program",
+  "allowed_path_hints": [
+   "training-education/high-school-undergraduate/summer-research-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-louisianacancercenter-org-405d1ad6",
+  "programme_id": "research-found-www-louisianacancercenter-org-405d1ad6",
+  "programme_name": "Summer Undergraduate Cancer Research Experience (SUCRE)",
+  "organizer": "Louisiana Cancer Research Center",
+  "official_url": "https://www.louisianacancercenter.org/research/undergraduate-summer-program",
+  "allowed_path_hints": [
+   "research/undergraduate-summer-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-www-lsuneworleans-edu-ee2c560b",
   "programme_id": "research-found-www-lsuneworleans-edu-ee2c560b",
   "programme_name": "ECOTROP Field School in Tropical Ecology, Gabon",
@@ -1567,6 +1837,21 @@
   "official_url": "https://www.lsuneworleans.edu/studyabroad/gabon/about",
   "allowed_path_hints": [
    "studyabroad/gabon/about"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-mainehealth-org-184cf75c",
+  "programme_id": "research-found-www-mainehealth-org-184cf75c",
+  "programme_name": "Summer Undergraduate Research Program",
+  "organizer": "MaineHealth Institute for Research",
+  "official_url": "https://www.mainehealth.org/education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program",
+  "allowed_path_hints": [
+   "education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1612,6 +1897,21 @@
   "official_url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
   "allowed_path_hints": [
    "departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-mcw-edu-e2e6dd7e",
+  "programme_id": "research-found-www-mcw-edu-e2e6dd7e",
+  "programme_name": "Summer Program for Undergraduate Research (SPUR)",
+  "organizer": "Medical College of Wisconsin",
+  "official_url": "https://www.mcw.edu/education/graduate-school/prospective-students/summer-program-for-undergraduate-research",
+  "allowed_path_hints": [
+   "education/graduate-school/prospective-students/summer-program-for-undergraduate-research"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1740,6 +2040,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "research-found-www-plantpath-k-state-edu-ab751b01",
+  "programme_id": "research-found-www-plantpath-k-state-edu-ab751b01",
+  "programme_name": "Plant Pathology Research & Extension Experiences for Undergraduates (REEU)",
+  "organizer": "Kansas State University",
+  "official_url": "https://www.plantpath.k-state.edu/academics/undergraduate-programs/reeu/application.html",
+  "allowed_path_hints": [
+   "academics/undergraduate-programs/reeu/application.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "research-found-www-pnw-edu-3d583977",
   "programme_id": "research-found-www-pnw-edu-3d583977",
   "programme_name": "IRES anaerobic digestion",
@@ -1852,6 +2167,21 @@
   "official_url": "https://www.seattlechildrens.org/research/centers-programs/science-education-department/high-school-training-programs/",
   "allowed_path_hints": [
    "research/centers-programs/science-education-department/high-school-training-programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-slu-edu-99104a0d",
+  "programme_id": "research-found-www-slu-edu-99104a0d",
+  "programme_name": "Summer Undergraduate Research Program",
+  "organizer": "Saint Louis University School of Medicine",
+  "official_url": "https://www.slu.edu/medicine/ignatian-mission/pathway-programs/summer-undergraduate-research.php",
+  "allowed_path_hints": [
+   "medicine/ignatian-mission/pathway-programs/summer-undergraduate-research.php"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
