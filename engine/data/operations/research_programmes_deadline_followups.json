@@ -611,8 +611,8 @@
  },
  "research-doe-nnsa-sscgf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-duke-medical-school-summer-undergraduate-research": {
@@ -1478,6 +1478,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-hiprc-org-training-undergrad-grad-baa7a4": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-hub-hosting-astro-cornell-edu-specialprograms-reu-9f1449": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
@@ -1492,8 +1498,8 @@
  },
  "research-hub-hsrpkm-bwh-harvard-edu-dd832a": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://hsrpkm.bwh.harvard.edu/program/"
  },
@@ -1517,10 +1523,10 @@
  },
  "research-hub-iaeste-org-internships-1be801": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hub-ict-usc-edu-academics-internships-5d700e": {
   "outcome": "not_found",
@@ -1671,10 +1677,10 @@
  },
  "research-hub-medicine-utah-edu-pediatrics-research-df31c8": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hub-mhir-org-education-training-undergraduate-summer-student-res-7becf1": {
   "outcome": "not_found",
@@ -1871,8 +1877,8 @@
  },
  "research-hub-sfp-caltech-edu-undergraduate-research-programs-5622a9": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information"
  },
@@ -1896,8 +1902,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -2504,10 +2510,10 @@
  },
  "research-hub-www-iiserb-ac-in-fb7b98": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hub-www-iiserkol-ac-in-07e7f1": {
   "outcome": "not_found",
@@ -2942,8 +2948,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -3064,17 +3070,17 @@
  },
  "research-ibab-internship": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-ibab-research-training-programmes": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-icmr-nirt-internship-and-dissertation-programme": {
   "outcome": "not_found",
@@ -3909,8 +3915,8 @@
  },
  "research-ncar-siparcs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-nccs-project-trainee-programme": {
@@ -3927,10 +3933,10 @@
  },
  "research-ncra-visiting-students-research-programme-vsrp": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-ncra-vsrp-site": {
   "outcome": "not_found",
@@ -4003,6 +4009,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-northwestern-summer-research-opportunity-program": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "research-nrsc-student-projects-and-internships": {
