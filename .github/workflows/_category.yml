@@ -239,8 +239,7 @@ jobs:
         id: s3
         if: ${{ !inputs.dry_run }}
         run: |
-          aws s3 cp "data/lake/shards/$CAT.json" "s3://$AWS_S3_BUCKET/lake/shards/$CAT.json"
-          aws s3 cp "data/lake/shards/$CAT.json" "s3://$AWS_S3_BUCKET/archive/shards/$CAT-$(date -u +%Y%m%dT%H%M%SZ).json"
+          bash scripts/lake_s3.sh save "data/lake/shards/$CAT.json" "lake/shards/$CAT.json" "archive/shards/$CAT-$(date -u +%Y%m%dT%H%M%SZ).json.gz"
           # This category's served programmes, read by the job sweeps (engine core/dedupe programme twins).
           # One writer: this category's run.
           if [ -f "data/lake/programme_twins/$CAT.json" ]; then aws s3 cp "data/lake/programme_twins/$CAT.json" "s3://$AWS_S3_BUCKET/lake/programme_twins/$CAT.json"; fi

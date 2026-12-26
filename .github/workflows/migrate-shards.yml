@@ -58,7 +58,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         run: |
           STRIP=""; [ "${{ inputs.strip_main }}" = "true" ] && STRIP="--strip-main"
-          aws s3 cp data/lake/opportunities.json "s3://$AWS_S3_BUCKET/archive/pre-shard-opportunities-$(date -u +%Y%m%dT%H%M%SZ).json"
+          bash scripts/lake_s3.sh save data/lake/opportunities.json "archive/pre-shard-opportunities-$(date -u +%Y%m%dT%H%M%SZ).json.gz"
           python3 -m pipeline.split_lake --execute $STRIP
       - name: Upload shards
         if: ${{ !inputs.dry_run }}
@@ -68,8 +68,8 @@ jobs:
             if [ "${{ inputs.overwrite }}" != "true" ] && aws s3api head-object --bucket "$AWS_S3_BUCKET" --key "lake/shards/$n" >/dev/null 2>&1; then
               echo "skip $n (exists; pass overwrite to replace)"; continue
             fi
-            aws s3 cp "$f" "s3://$AWS_S3_BUCKET/lake/shards/$n"
+            bash scripts/lake_s3.sh save "$f" "lake/shards/$n"
           done
           if [ "${{ inputs.strip_main }}" = "true" ]; then
-            aws s3 cp data/lake/opportunities.json "s3://$AWS_S3_BUCKET/lake/opportunities.json"
+            bash scripts/lake_s3.sh save data/lake/opportunities.json lake/opportunities.json
           fi

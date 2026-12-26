@@ -214,9 +214,11 @@ jobs:
       - name: Write shard to S3
         if: ${{ env.DRY_RUN != 'true' }}
         run: |
-          aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.json"
-          [ -f "data/lake/shards/$SHARD.hidden.json" ] && aws s3 cp "data/lake/shards/$SHARD.hidden.json" "s3://$AWS_S3_BUCKET/lake/shards/$SHARD.hidden.json"
-          aws s3 cp "data/lake/shards/$SHARD.json" "s3://$AWS_S3_BUCKET/archive/shards/$SHARD-$(date -u +%Y%m%dT%H%M%SZ).json"
+          TS=$(date -u +%Y%m%dT%H%M%SZ)
+          for F in "$SHARD" "$SHARD.hidden"; do
+            if [ "$F" != "$SHARD" ] && [ ! -f "data/lake/shards/$F.json" ]; then continue; fi  # a shard may have no hidden rows file
+            bash scripts/lake_s3.sh save "data/lake/shards/$F.json" "lake/shards/$F.json" "archive/shards/$F-$TS.json.gz"
+          done
           if [ "$P" = "careersite" ] && [ -d data/lake/page_index ]; then aws s3 cp data/lake/page_index/ "s3://$AWS_S3_BUCKET/lake/page_index/" --recursive; fi
           if [ -f "data/lake/twins/$SHARD.json" ]; then aws s3 cp "data/lake/twins/$SHARD.json" "s3://$AWS_S3_BUCKET/lake/twins/$SHARD.json"; fi
 

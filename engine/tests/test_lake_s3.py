@@ -103,8 +103,8 @@ class LakeS3(unittest.TestCase):
 
 
 class WorkflowsUseIt(unittest.TestCase):
-    def test_no_workflow_loads_a_shard_or_the_full_lake_directly(self):
-        direct = re.compile(r"aws s3 cp \"s3://\$AWS_S3_BUCKET/(?:lake/shards/|lake/opportunities\.json|lake/hidden\.json|\$KEY)")
+    def test_no_workflow_copies_a_shard_or_the_full_lake_directly(self):
+        direct = re.compile(r"aws s3 cp [^\n]*s3://\$AWS_S3_BUCKET/(?:lake/shards/|archive/shards/|lake/opportunities\.json|lake/hidden\.json|\$KEY)")
         for path in glob.glob(os.path.join(WORKFLOWS, "*.yml")):
             with open(path, encoding="utf-8") as fh:
                 self.assertIsNone(direct.search(fh.read()), os.path.basename(path))
