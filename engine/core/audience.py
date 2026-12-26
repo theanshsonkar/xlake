@@ -458,7 +458,10 @@ INDIVIDUAL_TEXT = re.compile(
 GRANT_POOL_USD = 1_000_000
 _FELLOW_TITLE = re.compile(r"\bfellow(?:s|ship|ships)?\b", re.I)
 # Curated grants for people that the organisation rule would wrongly hide.
-KEEP_IDS = frozenset({"programme:grant-github-fund"})
+KEEP_IDS = frozenset({"programme:grant-github-fund",
+                      # Their pages take single citizens of India: a researcher, a postgraduate student, an artist.
+                      "programme:grants-found-anrfonline-in-00ae3984", "programme:grants-found-nticva-org-03d78276",
+                      "programme:grants-found-www-charleswallaceindiatrust-com-49c779c0"})
 
 
 def _organisation(title: str, own: str, funding_usd: object, row_id: object) -> Optional[str]:

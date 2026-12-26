@@ -1918,7 +1918,8 @@ def apply_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], now
         merged_evidence = dict(existing_evidence) if isinstance(existing_evidence, dict) else {}
         verification_evidence = verification.get("official_evidence")
         if isinstance(verification_evidence, dict):
-            merged_evidence.update({k: v for k, v in verification_evidence.items() if k not in skipped})
+            merged_evidence.update({k: v for k, v in strong_facts.of_record(verification_evidence).items()
+                                    if k not in skipped})
         row["official_evidence"] = merged_evidence
         if verification.get("title") and not row.get("programme_name"):
             row["programme_name"] = verification["title"]

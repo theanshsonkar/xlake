@@ -85,6 +85,27 @@ class StrongPolicyTest(unittest.TestCase):
                     "<p>$30,000 in tuition scholarships divided amongst team members.</p>")
         self.assertEqual(team["funding"], "not_stated")
 
+    def test_a_checked_records_quoted_facts_are_served(self):
+        page = "https://example.org/scholarship"
+        record = {"programme_id": "s", "programme_name": "Example Scholarship", "organizer": "Example Foundation",
+                  "official_url": page, "region": "India", "verified_at": "2026-12-25T00:00:00Z",
+                  "recheck_after": "2027-02-01", "funding": "Up to £1,500 per award",
+                  "eligibility": "Citizens of India who are studying",
+                  "official_evidence": {
+                      "funding": {"quote": "The awards are of a maximum of £1,500", "url": "https://example.org/terms"},
+                      "eligibility": {"quote": "Candidates must be citizens of India who are studying", "url": page}}}
+        row = scholarships.apply_verifications([read(LOOSE)], [record], WHEN)[0]
+        served = rowshape.to_standard(row)
+        self.assertEqual((served["funding"], served["country"]),
+                         ("Up to £1,500 per award", "IN"))
+        self.assertIn("Citizens of India", served["eligibility"]["other"])
+        self.assertNotIn("levels", strong_facts.apply(row))
+        self.assertNotIn("basis", record["official_evidence"]["funding"])
+
+    def test_a_record_fact_without_its_quote_is_dropped(self):
+        row = {"fact_policy": "strong", "funding": "$5", "official_evidence": {"funding": {"basis": "record"}}}
+        self.assertEqual(strong_facts.apply(row)["funding"], "not_stated")
+
     def test_an_unknown_policy_is_an_error(self):
         with self.assertRaises(ValueError):
             strong_facts.apply({"fact_policy": "loose"})

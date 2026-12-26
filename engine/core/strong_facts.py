@@ -8,11 +8,12 @@ states nothing there, so only strongly stated facts are kept. Name, organiser, l
   group of several too often; the conditions kept under eligibility say it in the page's own words;
 * amount: a labelled box, or the only money amount the page's award sentences state;
 * eligibility: the page's own list of conditions or a labelled field;
-* amount and eligibility come from the programme's own page, not from a page it links to;
+* amount and eligibility come from the programme's own page, not from a page it links to, except in a checked
+  record, which quotes the sentence and names the official page it stands on;
 * other facts about who may apply are read from loose sentences, so none is kept.
 
 Each kept fact says where it came from in its evidence, ``official_evidence[fact]["basis"]``: ``box`` or ``only``
-(funding), ``list`` or ``field`` (eligibility, set by its reader), ``programme`` (level). A fact without one of these is dropped, so the
+(funding), ``list`` or ``field`` (eligibility, set by its reader), ``programme`` (level), ``record`` (a checked verification record). A fact without one of these is dropped, so the
 rule holds wherever a stored row is read again.
 """
 from __future__ import annotations
@@ -28,8 +29,9 @@ POLICIES = (FULL, STRONG)
 FIELD = "fact_policy"
 
 PROGRAMME = "programme"
+RECORD = "record"  # a verification record's quoted fact, checked against its official page
 
-BASES = {"level": (PROGRAMME,), "funding": ("box", "only"), "eligibility": (LIST, "field")}
+BASES = {"level": (PROGRAMME,), "funding": ("box", "only", RECORD), "eligibility": (LIST, "field", RECORD)}
 _LOOSE_EVIDENCE = ("applicants", "gender", "international_eligibility")
 _LOOSE_FIELDS = ("gender", "age_limit", "underrepresented", "intl_eligible", "covers", "requirements")
 _FUNDING_FIELDS = ("funding_amount", "funding_amount_usd", "funding_amount_max", "funding_currency", "funding_period")
@@ -96,8 +98,16 @@ def _tag(record: Dict, evidence: Dict, page: str, origin: Optional[str]) -> None
 
 
 def _strongly_stated(item: Dict[str, Any], bases: tuple, page_url: Optional[str]) -> bool:
+    if item.get("basis") == RECORD:
+        return RECORD in bases and bool(item.get("quote") and item.get("url"))
     own_page = not item.get("url") or not page_url or str(item["url"]).rstrip("/") == str(page_url).rstrip("/")
     return item.get("basis") in bases and own_page
+
+
+def of_record(evidence: Dict[str, Any]) -> Dict[str, Any]:
+    """A verification record's evidence, its quoted facts marked as such."""
+    return {fact: dict(item, basis=RECORD) if RECORD in BASES.get(fact, ()) and isinstance(item, dict) else item
+            for fact, item in evidence.items()}
 
 
 def apply(record: Dict[str, Any], page: Optional[str] = None, policy: Optional[str] = None,
