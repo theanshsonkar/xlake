@@ -343,6 +343,16 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
         P.retire_orphans("grant", ["https://r.test/"], [old, new], NOW, ["new"])
         self.assertEqual(old["hidden_reason"], "source_removed")
 
+    def test_a_link_met_while_reading_another_programme_keeps_a_row_but_never_revives_one(self):
+        def rows(hidden):
+            return [self._orphan(hidden_reason=hidden)] + [
+                self._orphan(programme_id="o%d" % i, official_url="https://o%d.test/" % i, hidden_reason=None) for i in range(2)]
+        seeds, ids = ["https://o0.test/", "https://o1.test/"], ["o0", "o1"]
+        kept, gone = rows(None), rows("source_removed")
+        P.retire_orphans("grant", seeds, kept, NOW, ids, ["https://r.test/"])
+        P.retire_orphans("grant", seeds, gone, NOW, ids, ["https://r.test/"])
+        self.assertEqual((kept[0]["hidden_reason"], gone[0]["hidden_reason"]), (None, "source_removed"))
+
     def test_two_current_entries_of_one_page_both_stay(self):
         old, new = self._same_page()
         P.retire_orphans("grant", ["https://r.test/"], [old, new], NOW, ["old", "new"])

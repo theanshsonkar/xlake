@@ -2341,13 +2341,15 @@ def _superseded_rows(category_rows: List[Dict], current_ids: set) -> Dict[int, s
 
 
 def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: List[Dict], now: str,
-                   current_seed_ids: Iterable[str] = ()) -> List[Dict]:
+                   current_seed_ids: Iterable[str] = (), read_urls: Iterable[str] = ()) -> List[Dict]:
     """Hide retained programme rows whose source seed no longer exists.
 
     A row whose programme_id is a current seed's is never an orphan, even when its stored link differs
     from the seed's (the seed moved to a new page whose read failed this run): a failed read never retires.
     Any other row is kept by its links, unless its page is another current source's (``_superseded_rows``).
-    ``current_seed_ids``: programme_ids of the seeds and of the hand-verified records.
+    ``current_seed_ids``: programme_ids of the seeds and of the hand-verified records. ``read_urls``: pages this run's
+    reads passed through (redirects, hops). They keep a row but never bring a withdrawn one back: a link met while
+    reading another programme is no source, and which links are met changes from run to run.
     """
     seed_ids = {str(i) for i in current_seed_ids or () if i}
     current_urls = set()
@@ -2370,12 +2372,14 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
         return lake_rows
 
     superseded = _superseded_rows(category_rows, seed_ids)
+    keeping_urls = current_urls | {url for value in read_urls or () if (url := _normalise_programme_url(value))}
 
     def is_current(row: Dict) -> bool:
         if row.get("programme_id") in seed_ids:
             return True
+        urls = current_urls if row.get("hidden_reason") == "source_removed" else keeping_urls
         return id(row) not in superseded and any(
-            _normalise_programme_url(value) in current_urls for value in _programme_row_urls(row))
+            _normalise_programme_url(value) in urls for value in _programme_row_urls(row))
 
     current = {id(row) for row in category_rows if is_current(row)}
     candidates = [row for row in category_rows if id(row) not in current
@@ -3891,10 +3895,8 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         seed.get("official_url") for seed in config.source_registry
         if seed.get("official_url") not in rejected_seed_urls
     ]
-    for current_item in records + observations:
-        if current_item.get("official_url") in rejected_seed_urls:
-            continue
-        current_seed_urls.extend(_programme_row_urls(current_item))
+    read_urls = [url for item in records + observations if item.get("official_url") not in rejected_seed_urls
+                 for url in _programme_row_urls(item)]
     verifications = load_verifications(config.verifications_path)
     if any(current_seed_urls):
         # A hand-verified record is its own source: its row is never an orphan, whatever its
@@ -3905,7 +3907,7 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         seed.get("programme_id") for seed in config.source_registry
         if seed.get("official_url") not in rejected_seed_urls
     ] + verification_ids(verifications)
-    merged = retire_orphans(config.category, current_seed_urls, merged, now, current_seed_ids)
+    merged = retire_orphans(config.category, current_seed_urls, merged, now, current_seed_ids, read_urls)
     retire_closed(config.category, merged, checked_at.date(), now)
     _atomic_json(lake_path, merged)
     rechecked, stats["verifications"] = recheck_and_report(verifications, config.category, now, recheck_fetch)
