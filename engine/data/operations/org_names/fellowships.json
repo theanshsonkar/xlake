@@ -1496,6 +1496,24 @@
    "state": "named",
    "url": "https://www.brookings.edu/"
   },
+  "buckinstitute.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 96,
+    "rejected": {
+     "https://www.buckinstitute.org/wp-content/uploads/2022/10/1200x630_1.jpg": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.buckinstitute.org/wp-content/uploads/2018/06/android-chrome-96x96.png"
+   },
+   "name": "BUCK",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.buckinstitute.org/"
+  },
   "build.a16z.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2155,6 +2173,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://clarkedsfellowship.org/"
+  },
+  "clintonlibrary.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.clintonlibrary.gov/sites/default/files/favicon.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "William J. Clinton Presidential Library and Museum",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.clintonlibrary.gov/"
   },
   "clir.org": {
    "checked_at": "2026-12-20",
@@ -3306,6 +3339,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://fapesp.br/"
+  },
+  "faspe-ethics.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.faspe-ethics.org/wp-content/uploads/2018/08/cropped-512_faspe-180x180.png"
+   },
+   "name": "FASPE",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.faspe-ethics.org/"
   },
   "fastlane.nsf.gov": {
    "checked_at": "2026-12-18",
@@ -4504,6 +4552,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.hsbc.com/"
+  },
+  "hudson.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.hudson.org/themes/custom/hudson_2022/dist/images/svg/logo.svg"
+   },
+   "name": "Hudson Institute",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.hudson.org/"
   },
   "humphreyfellowship.org": {
    "checked_at": "2026-12-22",
@@ -7660,6 +7723,20 @@
    "state": "named",
    "url": "https://pancan.org/"
   },
+  "paragonfellowship.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/8a81a0_b1db0b76dfce4a6f960b86bac0b3cb72%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/8a81a0_b1db0b76dfce4a6f960b86bac0b3cb72%7Emv2.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.paragonfellowship.org/"
+  },
   "parkinson.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -9528,6 +9605,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.theaftd.org/"
+  },
+  "thecollegefix.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 1763,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.thecollegefix.com/wp-content/uploads/2025/07/logo.png"
+   },
+   "name": "The College Fix",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.thecollegefix.com/"
   },
   "thegenderlab.org": {
    "checked_at": "2026-12-19",
