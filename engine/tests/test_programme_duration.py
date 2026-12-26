@@ -38,6 +38,7 @@ class DurationTest(unittest.TestCase):
             "Grants are valid for 12 months from the date of the offer letter.",
             "Verification process takes 4-6 weeks from submission date.",
             "Our 10.5 weeks REU program will provide financial support.",
+            "Students enrolled at a 2-year, 4-year, or graduate program may apply.",
             "However, students graduating from a 2-year program interested in transferring are eligible to apply.",
             "The background check is required for all volunteers and can take 6-8 weeks.",
             "Interns commit to a minimum of 3 weeks between June 22 and August 21.",

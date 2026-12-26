@@ -1217,7 +1217,7 @@ _PAST_TENSE_BEFORE = re.compile(
 # give ("available for a minimum of 6 weeks"), the study one comes from ("graduating from a 2-year program").
 _SCHOOL_KIND_AFTER = re.compile(
     r"^s?[- ]*(?:\(?\w+\)?[- ]+){0,4}?(?:colleges?|universit(?:y|ies)|institutions?|schools?|degrees?)\b", re.I)
-_YEAR_PAIR = re.compile(r"\b(?:2|two)[- ]*(?:year)?s?[- ]*(?:or|and|/|to)[- ]*(?:a )?(?:4|four)[- ]*years?\b", re.I)
+_YEAR_PAIR = re.compile(r"\b(?:2|two)[- ]*(?:year)?s?[- ]*(?:,\s*(?:or|and)?|or|and|/|to)[- ]*(?:a )?(?:4|four)[- ]*years?\b", re.I)
 _OTHER_LENGTH_BEFORE = re.compile(
     r"\b(?:(?:past|last|previous|preceding|prior)|(?:minimum(?: of)?|at least|no less than)|"
     r"(?:graduat\w+ from|enrolled in|attend\w*|completed)\s+(?:an?|the|their))\s*$", re.I)
