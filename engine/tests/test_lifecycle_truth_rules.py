@@ -345,13 +345,23 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
 
     def test_a_link_met_while_reading_another_programme_keeps_a_row_but_never_revives_one(self):
         def rows(hidden):
-            return [self._orphan(hidden_reason=hidden)] + [
+            return [self._orphan(hidden_reason=hidden, is_live=True, programme_status="open")] + [
                 self._orphan(programme_id="o%d" % i, official_url="https://o%d.test/" % i, hidden_reason=None) for i in range(2)]
         seeds, ids = ["https://o0.test/", "https://o1.test/"], ["o0", "o1"]
         kept, gone = rows(None), rows("source_removed")
         P.retire_orphans("grant", seeds, kept, NOW, ids, ["https://r.test/"])
         P.retire_orphans("grant", seeds, gone, NOW, ids, ["https://r.test/"])
         self.assertEqual((kept[0]["hidden_reason"], gone[0]["hidden_reason"]), (None, "source_removed"))
+
+    def test_a_page_a_review_rejected_goes_whatever_it_links_to(self):
+        row = self._orphan(hidden_reason=None, is_live=True, programme_status="open", official_evidence={"p": {"quote": "q", "url": "https://o0.test/"}})
+        others = [self._orphan(programme_id="o%d" % i, official_url="https://o%d.test/" % i, hidden_reason=None) for i in range(2)]
+        seeds, ids = ["https://o0.test/", "https://o1.test/"], ["o0", "o1"]
+        P.retire_orphans("grant", seeds, [row] + others, NOW, ids)
+        self.assertIsNone(row["hidden_reason"])
+        P.retire_orphans("grant", seeds, [row] + others, NOW, ids, rejected_urls=["https://r.test/", "https://o0.test/"])
+        self.assertEqual(row["hidden_reason"], "source_removed")
+        self.assertIsNone(others[0]["hidden_reason"])  # its own entry is a current source
 
     def test_two_current_entries_of_one_page_both_stay(self):
         old, new = self._same_page()

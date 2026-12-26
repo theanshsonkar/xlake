@@ -2341,7 +2341,8 @@ def _superseded_rows(category_rows: List[Dict], current_ids: set) -> Dict[int, s
 
 
 def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: List[Dict], now: str,
-                   current_seed_ids: Iterable[str] = (), read_urls: Iterable[str] = ()) -> List[Dict]:
+                   current_seed_ids: Iterable[str] = (), read_urls: Iterable[str] = (),
+                   rejected_urls: Iterable[str] = ()) -> List[Dict]:
     """Hide retained programme rows whose source seed no longer exists.
 
     A row whose programme_id is a current seed's is never an orphan, even when its stored link differs
@@ -2350,6 +2351,7 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
     ``current_seed_ids``: programme_ids of the seeds and of the hand-verified records. ``read_urls``: pages this run's
     reads passed through (redirects, hops). They keep a row but never bring a withdrawn one back: a link met while
     reading another programme is no source, and which links are met changes from run to run.
+    ``rejected_urls``: pages a human review rejected; a row of one goes, whatever else it links to.
     """
     seed_ids = {str(i) for i in current_seed_ids or () if i}
     current_urls = set()
@@ -2373,10 +2375,13 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
 
     superseded = _superseded_rows(category_rows, seed_ids)
     keeping_urls = current_urls | {url for value in read_urls or () if (url := _normalise_programme_url(value))}
+    rejected = {_normalise_programme_url(value) for value in rejected_urls or ()} - {""}
 
     def is_current(row: Dict) -> bool:
         if row.get("programme_id") in seed_ids:
             return True
+        if _normalise_programme_url(row.get("official_url")) in rejected:
+            return False
         urls = current_urls if row.get("hidden_reason") == "source_removed" else keeping_urls
         return id(row) not in superseded and any(
             _normalise_programme_url(value) in urls for value in _programme_row_urls(row))
@@ -3907,7 +3912,9 @@ def collect(config: ProgrammeConfig, fetch: Callable[[str], str] = _default_fetc
         seed.get("programme_id") for seed in config.source_registry
         if seed.get("official_url") not in rejected_seed_urls
     ] + verification_ids(verifications)
-    merged = retire_orphans(config.category, current_seed_urls, merged, now, current_seed_ids, read_urls)
+    generated_dir = generated_seeds_dir()
+    merged = retire_orphans(config.category, current_seed_urls, merged, now, current_seed_ids, read_urls,
+                            review_rejected_urls(generated_dir) if generated_dir else ())
     retire_closed(config.category, merged, checked_at.date(), now)
     _atomic_json(lake_path, merged)
     rechecked, stats["verifications"] = recheck_and_report(verifications, config.category, now, recheck_fetch)
