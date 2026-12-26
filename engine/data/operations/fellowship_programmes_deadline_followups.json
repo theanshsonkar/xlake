@@ -874,8 +874,8 @@
  },
  "fellowship-john-s-knight-journalism-fellowships": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://jsk.stanford.edu/become-a-fellow/faq"
  },
@@ -2113,6 +2113,12 @@
   "retry_after": "2027-01-08",
   "method": 2
  },
+ "fellowships-found-nticva-org-2329ca66": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3": {
   "outcome": "not_found",
   "checked_on": "2026-12-25",
@@ -2125,10 +2131,34 @@
   "retry_after": "2027-01-08",
   "method": 2
  },
+ "fellowships-found-www-allwomeninmedia-org-4333a804": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "fellowships-found-www-highered-texas-gov-8964c172": {
   "outcome": "not_found",
   "checked_on": "2026-12-25",
   "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "fellowships-found-www-microsoft-com-3ec61734": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "fellowships-found-www-pranavainstitute-com-25843573": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "fellowships-found-www-primeministerfellowshipscheme-in-9da23f40": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "fellowships-hub-aaai-org-awards-dissertation-award-php-af2746": {

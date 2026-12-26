@@ -545,6 +545,21 @@
    "state": "named",
    "url": "https://allenai.org/"
   },
+  "allwomeninmedia.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 2560,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://allwomeninmedia.org/app/uploads/2026/02/AWM_Logo_Stacked_VioletPurple_RGB-Transparent-scaled.png"
+   },
+   "name": "Alliance for Women in Media",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://allwomeninmedia.org/"
+  },
   "alpfa.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2641,8 +2656,8 @@
    "url": "https://grandgoldman.com"
   },
   "dallasadex.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
    "logo": {
     "checked_at": "2026-12-18",
     "rejected": {
@@ -2652,7 +2667,7 @@
     },
     "state": "none"
    },
-   "retry_after": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://dallasadex.org/"
   },
@@ -2830,9 +2845,9 @@
    "url": "https://digitalswarajfellowship.org/"
   },
   "dot.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://www.dot.gov"
   },
@@ -3129,10 +3144,14 @@
    "url": "https://entsoc.org/"
   },
   "epik.go.kr": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://epik.go.kr/web/epik/main"
   },
   "erafellowship.org": {
@@ -3178,9 +3197,9 @@
    "url": "https://www.esrf.fr/"
   },
   "ets.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://www.ets.org:443/"
   },
@@ -3418,9 +3437,9 @@
    "url": "https://fftf.slb.com/"
   },
   "fhwa.dot.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-26",
+   "fail_count": 3,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-30",
    "state": "fetch_failed",
    "url": "https://fhwa.dot.gov/"
   },
@@ -3440,9 +3459,9 @@
    "url": "https://fic.nih.gov/"
   },
   "fmsh.fr": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://fmsh.fr/"
   },
@@ -4903,9 +4922,9 @@
    "url": "https://ijp.org/"
   },
   "illinois.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://www.illinois.edu/"
   },
@@ -6402,11 +6421,19 @@
    "url": "https://mercy-mission.org/"
   },
   "metp.olemiss.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
-   "state": "fetch_failed",
-   "url": "https://metp.olemiss.edu/"
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/7b9bbc_a0252822f5bb45beac9fdc94fb073577%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/7b9bbc_a0252822f5bb45beac9fdc94fb073577%7Emv2.png"
+   },
+   "name": "METP",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.metp.olemiss.edu/"
   },
   "michigan.gov": {
    "fail_count": 4,
@@ -6446,9 +6473,9 @@
    "url": "https://www.mindscdt.southampton.ac.uk/"
   },
   "minsocam.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://minsocam.org/"
   },
@@ -6800,6 +6827,20 @@
    "state": "named",
    "url": "https://ncspacegrant.ncsu.edu/"
   },
+  "nd.jpf.go.jp": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 259,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nd.jpf.go.jp/wp-content/uploads/2022/07/JP-NewDelhi_Logo-04-1.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://nd.jpf.go.jp/"
+  },
   "ndseg.sysplus.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7013,9 +7054,9 @@
    "url": "https://nij.ojp.gov/"
   },
   "nims.go.jp": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://nims.go.jp/"
   },
@@ -7140,6 +7181,21 @@
    "state": "no_name",
    "url": "https://nserc-crsng.canada.ca"
   },
+  "nsfgrfp.org": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "rejected": {
+     "https://nsfgrfp.org/apple-touch-icon.png": "type",
+     "https://nsfgrfp.org/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-01-03",
+   "state": "fetch_failed",
+   "url": "https://nsfgrfp.org/"
+  },
   "nspe.org": {
    "checked_at": "2026-12-25",
    "logo": {
@@ -7154,6 +7210,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.nspe.org/"
+  },
+  "nticva.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 446,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nticva.org/wp-content/uploads/2025/07/previous-logo.jpg"
+   },
+   "name": "NTICVA",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nticva.org/"
   },
   "ntu.edu.sg": {
    "checked_at": "2026-12-18",
@@ -7826,6 +7897,21 @@
    "state": "named",
    "url": "https://praja.org/"
   },
+  "pranavainstitute.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/72dce4_2c1ee4bd3a8d42a3b91147d463f61a05%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/72dce4_2c1ee4bd3a8d42a3b91147d463f61a05%7Emv2.png"
+   },
+   "name": "ThePranavaInstitute",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.pranavainstitute.com/"
+  },
   "presidentialinnovationfellows.gov": {
    "checked_at": "2026-12-21",
    "logo": {
@@ -7872,6 +7958,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://preventcancer.org/"
+  },
+  "primeministerfellowshipscheme.in": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 600,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://primeministerfellowshipscheme.in/images/center-blue.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://primeministerfellowshipscheme.in/"
   },
   "princetoninafrica.org": {
    "checked_at": "2026-12-21",
@@ -8066,6 +8166,20 @@
    "state": "named",
    "url": "https://raeng.org.uk/"
   },
+  "rangelprogram.org": {
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-18",
+    "px": 180,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://i0.wp.com/rangelprogram.org/wp-content/uploads/2020/08/cropped-Rangel-sitcon.png?fit=180%2C180&ssl=1"
+   },
+   "retry_after": "2027-01-03",
+   "state": "fetch_failed",
+   "url": "https://rangelprogram.org/"
+  },
   "rcb.res.in": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -8190,9 +8304,9 @@
    "url": "https://research.ie/"
   },
   "researcher.watson.ibm.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://research.ibm.com/404?referrer=https%3A%2F%2Fresearcher.watson.ibm.com%2F"
   },
@@ -8745,9 +8859,9 @@
    "url": "https://www.sissa.it/en"
   },
   "siteprogram.wixsite.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://siteprogram.wixsite.com/"
   },
