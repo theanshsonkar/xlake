@@ -335253,5 +335253,717 @@
     "basis": "list"
    }
   }
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-macarthur",
+  "programme_id": "grant-macarthur",
+  "official_url": "https://www.macfound.org/grants",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-prototype-fund",
+  "programme_id": "grant-prototype-fund",
+  "official_url": "https://prototypefund.de/en/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-skoll-awards",
+  "programme_id": "grant-skoll-awards",
+  "official_url": "https://skoll.org/about/skoll-awards/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-aps-travel-grants",
+  "programme_id": "grant-aps-travel-grants",
+  "official_url": "https://www.aps.org/funding-recognition/travel-grants",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-emergent-ventures",
+  "programme_id": "grant-emergent-ventures",
+  "official_url": "https://www.mercatus.org/emergent-ventures",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-agu-org-honors-fmstg-e5744c",
+  "programme_id": "grants-hub-www-agu-org-honors-fmstg-e5744c",
+  "official_url": "https://www.agu.org/honors/fmstg",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-aps-org-funding-recognition-grant-45d0eb",
+  "programme_id": "grants-hub-www-aps-org-funding-recognition-grant-45d0eb",
+  "official_url": "https://www.aps.org/funding-recognition/grant/innovation-fund",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
+  "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
+  "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-grants-cohere-com-research-grants-48add1",
+  "programme_id": "grants-hub-cohere-com-research-grants-48add1",
+  "official_url": "https://cohere.com/research/grants",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "programme_id": "grants-hub-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "official_url": "https://www.conservationleadershipprogramme.org/awards-opportunities/team-awards/future-conservationist-award",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-grants-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "programme_id": "grants-hub-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "official_url": "https://www.forwomeninscience.com/authority/international-awards",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "programme_id": "grants-hub-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "official_url": "https://www.isf.org.il/Files/GuidelinesPersonalGrant_En_3111_2.pdf",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-mla-org-resources-career-a722fa",
+  "programme_id": "grants-hub-www-mla-org-resources-career-a722fa",
+  "official_url": "https://www.mla.org/Resources/Career/MLA-Grants-and-Awards/Humanities-Innovation-Grants-Workforce-Equity",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "programme_id": "grants-hub-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "official_url": "https://www.nhmrc.gov.au/funding/find-funding/investigator-grants",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-sigchi-org-resources-gary-marsden-travel-awards-9dc9dd",
+  "programme_id": "grants-hub-sigchi-org-resources-gary-marsden-travel-awards-9dc9dd",
+  "official_url": "https://sigchi.org/resources/gary-marsden-travel-awards",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "There are seven deadlines: the 9th of January, February, March, May, July, September, and November at 11:59 PM AoE.",
+    "url": "https://sigchi.org/resources/gary-marsden-travel-awards"
+   },
+   "application": {
+    "quote": "call for applications",
+    "url": "https://sigchi.org/resources/gary-marsden-travel-awards"
+   },
+   "application_url": {
+    "quote": "call for applications",
+    "url": "https://sigchi.org/resources/gary-marsden-travel-awards"
+   },
+   "opening_date": {
+    "quote": "There are seven deadlines: the 9th of January, February, March, May, July, September, and November at 11:59 PM AoE.",
+    "url": "https://sigchi.org/resources/gary-marsden-travel-awards"
+   },
+   "deadline": {
+    "quote": "There are seven deadlines: the 9th of January, February, March, May, July, September, and November at 11:59 PM AoE.",
+    "url": "https://sigchi.org/resources/gary-marsden-travel-awards"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Please see our call for applications for specific eligibility criteria, details of the award, and review timelines.",
+    "url": "https://sigchi.org/resources/gary-marsden-travel-awards"
+   },
+   "level": {
+    "quote": "The Gary Marsden Travel Awards support undergraduate and graduate students, early-career researchers (such as those who are \u2264 5 years post-graduation), and those experiencing financial hardship or lacking institutional support, in attending ACM SIGCHI conferences.",
+    "url": "https://sigchi.org/resources/gary-marsden-travel-awards"
+   }
+  }
+ },
+ {
+  "source_id": "hub-grants-www-sony-com-en-sonyinfo-6e25ff",
+  "programme_id": "grants-hub-www-sony-com-en-sonyinfo-6e25ff",
+  "official_url": "https://www.sony.com/en/SonyInfo/research-award-program",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-tech-alibabagroup-com-6d423d",
+  "programme_id": "grants-hub-tech-alibabagroup-com-6d423d",
+  "official_url": "https://tech.alibabagroup.com/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-wennergren-org-program-post-phd-research-grant-3fca38",
+  "programme_id": "grants-hub-wennergren-org-program-post-phd-research-grant-3fca38",
+  "official_url": "https://wennergren.org/program/post-phd-research-grant",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "programme_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "official_url": "https://eit-hei.eu/funding-support/funding-opportunities/open-calls/call-for-proposals-2026/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "programme_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "official_url": "https://cipher-eu.com/open-call-1/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-found-ichr-ac-in-2070a147",
+  "programme_id": "grants-found-ichr-ac-in-2070a147",
+  "official_url": "https://ichr.ac.in/contingency-study.php",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The ICHR may award Contingency (Study-cum-Travel) grant to an Indian citizen, or to a non-Indian,to assist him in pursuing research on History within India.",
+    "url": "https://ichr.ac.in/contingency-study.php"
+   },
+   "programme_name": {
+    "quote": "ICHR Contingency (Study-cum-Travel) Grant",
+    "url": "https://ichr.ac.in/contingency-study.php"
+   },
+   "organizer": {
+    "quote": "Indian Council of Historical Research",
+    "url": "https://ichr.ac.in/contingency-study.php"
+   },
+   "official_url": {
+    "quote": "https://ichr.ac.in/contingency-study.php",
+    "url": "https://ichr.ac.in/contingency-study.php"
+   },
+   "level": {
+    "quote": "Ph.D. students shall have completed at least six months of their registration with their University, before they can receive grants, though they may apply earlier.",
+    "url": "https://ichr.ac.in/contingency-study.php"
+   },
+   "eligibility": {
+    "quote": "Indians registered for research or otherwise affiliated to foreign universities and Non-Resident Indians (NRIs) shall not be eligible for the grant.",
+    "url": "https://ichr.ac.in/contingency-study.php"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-ichr-ac-in-9f4fe211",
+  "programme_id": "grants-found-ichr-ac-in-9f4fe211",
+  "official_url": "https://ichr.ac.in/foreign-travel-fellowship.php",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The ICHR may refer to one or more Experts for an assessment of the value or practicability of the proposal and the applicant\u2019s competence in the field, in order to assist the Research Projects Committee or the Foreign Travel Grant Committee in taking a decision.",
+    "url": "https://ichr.ac.in/foreign-travel-fellowship.php"
+   },
+   "programme_name": {
+    "quote": "ICHR Foreign Travel Grant",
+    "url": "https://ichr.ac.in/foreign-travel-fellowship.php"
+   },
+   "organizer": {
+    "quote": "Indian Council of Historical Research",
+    "url": "https://ichr.ac.in/foreign-travel-fellowship.php"
+   },
+   "official_url": {
+    "quote": "https://ichr.ac.in/foreign-travel-fellowship.php",
+    "url": "https://ichr.ac.in/foreign-travel-fellowship.php"
+   },
+   "level": {
+    "quote": "For Conferences/Seminar/Workshop abroad: Only scholars with Doctorate degree or above are eligible to apply.",
+    "url": "https://ichr.ac.in/foreign-travel-fellowship.php"
+   },
+   "eligibility": {
+    "quote": "Phil or registered for Ph.D degree or above are eligible to apply.",
+    "url": "https://ichr.ac.in/foreign-travel-fellowship.php"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-inlaksfoundation-org-6eac593c",
+  "programme_id": "grants-found-inlaksfoundation-org-6eac593c",
+  "official_url": "https://inlaksfoundation.org/opportunities/grants/aaa-inlaks-art-grant/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Closed",
+    "url": "https://inlaksfoundation.org/opportunities/grants/aaa-inlaks-art-grant/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-inlaksfoundation-org-f3b904d5",
+  "programme_id": "grants-found-inlaksfoundation-org-f3b904d5",
+  "official_url": "https://inlaksfoundation.org/opportunities/grants/inlaks-attakalari-dance-studentship/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Closed",
+    "url": "https://inlaksfoundation.org/opportunities/grants/inlaks-attakalari-dance-studentship/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-nticva-org-03d78276",
+  "programme_id": "grants-found-nticva-org-03d78276",
+  "official_url": "https://nticva.org/small-study-and-research-grant-india/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Trust awards a number of small study and research grants to students, scholars and professionals based in India for the purpose of undertaking short periods of fieldwork and for the acquisition of research materials essential to their work within India in the field of Indian art and cultural heritage.",
+    "url": "https://nticva.org/small-study-and-research-grant-india/"
+   },
+   "programme_name": {
+    "quote": "NTICVA Small Study and Research Grant (India)",
+    "url": "https://nticva.org/small-study-and-research-grant-india/"
+   },
+   "organizer": {
+    "quote": "Nehru Trust for the Indian Collections at the Victoria and Albert Museum (NTICVA)",
+    "url": "https://nticva.org/small-study-and-research-grant-india/"
+   },
+   "official_url": {
+    "quote": "https://nticva.org/small-study-and-research-grant-india/",
+    "url": "https://nticva.org/small-study-and-research-grant-india/"
+   },
+   "level": {
+    "quote": "These awards are available to citizens of India, who are postgraduate students, scholars or professionals engaged in the study of India\u2019s art and culture.",
+    "url": "https://nticva.org/small-study-and-research-grant-india/"
+   },
+   "eligibility": {
+    "quote": "These awards are available to citizens of India, who are postgraduate students, scholars or professionals engaged in the study of India\u2019s art and culture.",
+    "url": "https://nticva.org/small-study-and-research-grant-india/"
+   },
+   "applicants": {
+    "quote": "These awards are available to citizens of India, who are postgraduate students, scholars or professionals engaged in the study of India\u2019s art and culture.",
+    "url": "https://nticva.org/small-study-and-research-grant-india/"
+   },
+   "application_url": {
+    "quote": "Application Form",
+    "url": "https://nticva.org/wp-content/uploads/2026/01/SSRGIN-form.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-nticva-org-5f4a99b8",
+  "programme_id": "grants-found-nticva-org-5f4a99b8",
+  "official_url": "https://nticva.org/uk-travel-awards/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Trust makes up to three travel awards per year to students (graduates and, PhDs), scholars and museum professionals based in India wishing to speak at conferences or undertake research or study in the field of Indian art and cultural heritage, for a short period of time.",
+    "url": "https://nticva.org/uk-travel-awards/"
+   },
+   "programme_name": {
+    "quote": "NTICVA UK Travel Award",
+    "url": "https://nticva.org/uk-travel-awards/"
+   },
+   "organizer": {
+    "quote": "Nehru Trust for the Indian Collections at the Victoria and Albert Museum (NTICVA)",
+    "url": "https://nticva.org/uk-travel-awards/"
+   },
+   "official_url": {
+    "quote": "https://nticva.org/uk-travel-awards/",
+    "url": "https://nticva.org/uk-travel-awards/"
+   },
+   "funding": {
+    "quote": "The awards, which are of a maximum of \u00a31,500, are intended to support maintenance and/or air fare to and from the UK.",
+    "url": "https://nticva.org/uk-travel-awards/"
+   },
+   "eligibility": {
+    "quote": "Candidates must be citizens of India who are either studying or are employed by museums, galleries or other institutions concerned within the arts and heritage sector.",
+    "url": "https://nticva.org/uk-travel-awards/"
+   },
+   "applicants": {
+    "quote": "Candidates must be citizens of India who are either studying or are employed by museums, galleries or other institutions concerned within the arts and heritage sector.",
+    "url": "https://nticva.org/uk-travel-awards/"
+   },
+   "application_url": {
+    "quote": "Application Form",
+    "url": "https://nticva.org/wp-content/uploads/2026/01/UKTA-form-pdf.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-www-charleswallaceindiatrust-com-49c779c0",
+  "programme_id": "grants-found-www-charleswallaceindiatrust-com-49c779c0",
+  "official_url": "https://www.charleswallaceindiatrust.com/research",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications close on 28 February 2027.",
+    "url": "https://www.charleswallaceindiatrust.com/research"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Applications close on 28 February 2027.",
+    "url": "https://www.charleswallaceindiatrust.com/research"
+   },
+   "deadline": {
+    "quote": "Applications close on 28 February 2027.",
+    "url": "https://www.charleswallaceindiatrust.com/research"
+   },
+   "funding": {
+    "quote": "These grants are small (\u00a3700) and intended to help fill a funding gap.",
+    "url": "https://www.charleswallaceindiatrust.com/research"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Be an Indian citizen living in India; Be aged between 25 and 45; Have good knowledge of English; Have completed their studies and have four or more years of research or experience in their specialisation, or be in the final stages of their doctorates; and more conditions on the page",
+    "url": "https://www.charleswallaceindiatrust.com/research",
+    "basis": "list"
+   },
+   "applicants": {
+    "quote": "Be an Indian citizen living in India.",
+    "url": "https://www.charleswallaceindiatrust.com/research"
+   },
+   "experience": {
+    "quote": "Have completed their studies and have four or more years of research or experience in their specialisation, or be in the final stages of their doctorates.",
+    "url": "https://www.charleswallaceindiatrust.com/research"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-www-optica-org-939f69b5",
+  "programme_id": "grants-found-www-optica-org-939f69b5",
+  "official_url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Paper Submission Deadline: 26 May 2026.",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+   },
+   "last_deadline": {
+    "quote": "Paper Submission Deadline: 26 May 2026.",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+   },
+   "programme_name": {
+    "quote": "Hilbert Memorial Student Travel Grant",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+   },
+   "organizer": {
+    "quote": "Optica Foundation",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+   },
+   "official_url": {
+    "quote": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+   },
+   "funding": {
+    "quote": "Three grants of USD 1,000 can be awarded annually to allow students to travel to the International Optical Design Conference (IODC) and/or the Frontiers in Optics (FiO+LS) conference.",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/"
+   },
+   "level": {
+    "quote": "Be an undergraduate or graduate student of an educational institution of collegiate grade who is devoting more than half-time to studies within the institution at the time the paper was written",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/",
+    "basis": "list"
+   },
+   "eligibility": {
+    "quote": "Be a current Optica Student Member; Be the presenter of an accepted paper/poster at IODC or FiO that includes research in the areas of optical engineering, lens design and/or illumination design; and more conditions on the page",
+    "url": "https://www.optica.org/foundation/opportunities/scholarships/robert_s_hilbert_memorial_student_travel_grant/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-www-thehabitatstrust-org-a5815a33",
+  "programme_id": "grants-found-www-thehabitatstrust-org-a5815a33",
+  "official_url": "https://www.thehabitatstrust.org/grants/action-grant",
+  "checked_at": "2026-12-26T01:54:01+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Grassroots conservationists applying as individuals, and not employed by any registered not-for-profit entity in India, such as a Society, Trust, or Section 8 (previously Section 25) company, are eligible to apply for this grant.",
+    "url": "https://www.thehabitatstrust.org/grants/action-grant"
+   },
+   "programme_name": {
+    "quote": "The Habitats Trust Action Grant for Individuals (Service Project)",
+    "url": "https://www.thehabitatstrust.org/grants/action-grant"
+   },
+   "organizer": {
+    "quote": "The Habitats Trust",
+    "url": "https://www.thehabitatstrust.org/grants/action-grant"
+   },
+   "official_url": {
+    "quote": "https://www.thehabitatstrust.org/grants/action-grant",
+    "url": "https://www.thehabitatstrust.org/grants/action-grant"
+   },
+   "level": {
+    "quote": "The project's key personnel must declare the enrollment status of their postgraduate, PhD, or postdoctoral studies/research in the Profile section of the application form.",
+    "url": "https://www.thehabitatstrust.org/grants/action-grant"
+   },
+   "eligibility": {
+    "quote": "Applicants must be based in India for the entire duration of the project, preferably full-time within or in close proximity to the proposed project site.",
+    "url": "https://www.thehabitatstrust.org/grants/action-grant"
+   }
+  }
  }
 ]

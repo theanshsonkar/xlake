@@ -713,6 +713,21 @@
    "state": "named",
    "url": "https://chanzuckerberg.com/"
   },
+  "charleswallaceindiatrust.com": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 101,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5def939067a5b420e8546d7d/1575983060122-9WM88UMNLSX4AE8N8KOG/favicon.ico?format=100w"
+   },
+   "name": "Charles Wallace India Trust",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.charleswallaceindiatrust.com/"
+  },
   "churchillfellowship.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -1988,9 +2003,9 @@
    "url": "https://huggingface.co/"
   },
   "iarcs.org.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://iarcs.org.in/"
   },
@@ -2611,11 +2626,26 @@
    "url": "https://www.nsf.gov/"
   },
   "nsfc.gov.cn": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://nsfc.gov.cn/"
+  },
+  "nticva.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 446,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://nticva.org/wp-content/uploads/2025/07/previous-logo.jpg"
+   },
+   "name": "NTICVA",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://nticva.org/"
   },
   "numfocus.org": {
    "checked_at": "2026-12-18",
@@ -2811,9 +2841,9 @@
    "url": "https://projectcatalyst.io/"
   },
   "prototypefund.de": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://prototypefund.de/"
   },
@@ -3017,9 +3047,9 @@
    "url": "https://rubycentral.org/"
   },
   "ruffordsmallgrants.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://ruffordsmallgrants.org/"
   },
@@ -3126,9 +3156,9 @@
    "url": "https://seedfund.nsf.gov/"
   },
   "serb.gov.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://serb.gov.in/"
   },
@@ -3501,9 +3531,9 @@
    "url": "https://support.claude.com/en/"
   },
   "surgeahead.com": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://surgeahead.com/"
   },
@@ -3566,6 +3596,13 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://tezos.foundation/"
+  },
+  "thehabitatstrust.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://thehabitatstrust.org/"
   },
   "thepollinationproject.org": {
    "checked_at": "2026-12-19",
@@ -3811,9 +3848,9 @@
    "url": "https://us.pycon.org/2027/"
   },
   "usaid.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-22",
-   "retry_after": "2026-12-26",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://www.usaid.gov/"
   },
