@@ -429,7 +429,7 @@
    "checked": "2026-12-26",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
-    "ccpa"
+    "sbccpcb"
    ],
    "roots": [
     "https://openlab.bmcc.cuny.edu/groups/jaysonabreu/",
@@ -3845,7 +3845,7 @@
    "basis": "guess_verified",
    "domain": "hamptonu.edu",
    "host": "home.hamptonu.edu",
-   "v": 3
+   "v": 4
   },
   "harvard university": {
    "basis": "guess_verified",
@@ -4050,8 +4050,8 @@
   },
   "mount desert island biological laboratory": {
    "domain": "",
-   "retry_after": "2027-01-18",
-   "v": 3
+   "retry_after": "2027-01-25",
+   "v": 4
   },
   "nantucket maria mitchell association": {
    "basis": "org_host_verified",
@@ -4221,8 +4221,8 @@
   },
   "rocky mountain biological laboratory": {
    "domain": "",
-   "retry_after": "2027-01-18",
-   "v": 3
+   "retry_after": "2027-01-25",
+   "v": 4
   },
   "rutgers university new brunswick": {
    "basis": "org_host_verified",
@@ -5161,11 +5161,11 @@
    "hints": [],
    "institution": "New Jersey Institute of Technology",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "njit.edu",
    "state": "NJ",
@@ -5719,11 +5719,11 @@
    "hints": [],
    "institution": "Williams College",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "williams.edu",
    "state": "MA",
@@ -6398,11 +6398,11 @@
    ],
    "institution": "William Marsh Rice University",
    "official": {
-    "checked_at": "2026-12-23",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-31",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "rice.edu",
    "state": "TX",
@@ -6786,11 +6786,11 @@
    ],
    "institution": "Delaware State University",
    "official": {
-    "checked_at": "2026-12-23",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-31",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "desu.edu",
    "state": "DE",
@@ -7322,15 +7322,16 @@
    "institution": "The University Corporation, Northridge",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2025-03-15",
      "quote": "Application Deadline: 03/15/2025"
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "REU Site: Applying Data Science on Energy-efficient Cluster Systems and Applications",
     "url": "https://www.csun.edu/reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "csun.edu",
    "state": "CA",
@@ -7432,10 +7433,10 @@
    "hints": [],
    "institution": "Central State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "centralstate.edu",
    "state": "OH",
@@ -7448,10 +7449,10 @@
    "hints": [],
    "institution": "St Mary's University San Antonio",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "stmarytx.edu",
    "state": "TX",
@@ -7464,11 +7465,11 @@
    "hints": [],
    "institution": "Smithsonian Institution",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "si.edu",
    "state": "DC",
@@ -7481,10 +7482,10 @@
    "hints": [],
    "institution": "Northern Illinois University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "niu.edu",
    "state": "IL",
@@ -7535,10 +7536,10 @@
    "hints": [],
    "institution": "Emory University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "emory.edu",
    "state": "GA",
@@ -7551,10 +7552,10 @@
    "hints": [],
    "institution": "Michigan State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "msu.edu",
    "state": "MI",
@@ -7567,10 +7568,10 @@
    "hints": [],
    "institution": "Virginia Polytechnic Institute and State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "vt.edu",
    "state": "VA",
@@ -7621,10 +7622,10 @@
    "hints": [],
    "institution": "University of Pennsylvania",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "cis.upenn.edu",
    "state": "PA",
@@ -7637,10 +7638,10 @@
    "hints": [],
    "institution": "University of Texas of the Permian Basin",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "utpb.edu",
    "state": "TX",
@@ -7653,10 +7654,10 @@
    "hints": [],
    "institution": "Louisiana State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "lsu.edu",
    "state": "LA",
@@ -7671,11 +7672,11 @@
    ],
    "institution": "Johns Hopkins University",
    "official": {
-    "checked_at": "2026-12-23",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-31",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "jhu.edu",
    "state": "MD",
@@ -7688,10 +7689,10 @@
    "hints": [],
    "institution": "University of North Carolina at Charlotte",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "uncc.edu",
    "state": "NC",
@@ -7705,15 +7706,16 @@
    "institution": "University of North Dakota Main Campus",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-03-31",
      "quote": "The deadline for Summer 2027 is March 31, 2027."
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Interdisciplinary Renewable and Environmental Collaborative REU Program | University of North Dakota",
     "url": "https://arts-sciences.und.edu/academics/chemistry/und-reu-irec/index.html",
-    "v": 3
+    "v": 4
    },
    "org_host": "und.edu",
    "state": "ND",
@@ -7727,11 +7729,12 @@
    "institution": "Kansas State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "K-State Physics REU: Interactions of Matter, Light and Learning",
     "url": "https://www.phys.k-state.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "phys.ksu.edu",
    "state": "KS",
@@ -7763,10 +7766,10 @@
    "hints": [],
    "institution": "Portland State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "pdx.edu",
    "state": "OR",
@@ -7779,10 +7782,10 @@
    "hints": [],
    "institution": "Illinois Institute of Technology",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "iit.edu",
    "state": "IL",
@@ -7795,10 +7798,10 @@
    "hints": [],
    "institution": "Texas A&M University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -7811,10 +7814,10 @@
    "hints": [],
    "institution": "University of Illinois at Urbana-Champaign",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "illinois.edu",
    "state": "IL",
@@ -7827,10 +7830,10 @@
    "hints": [],
    "institution": "University of Southern California",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "usc.edu",
    "state": "CA",
@@ -7843,10 +7846,10 @@
    "hints": [],
    "institution": "Boise State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "boisestate.edu",
    "state": "ID",
@@ -7879,11 +7882,12 @@
    "institution": "University of Colorado at Boulder",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Home | Physics/JILA REU Program | University of Colorado Boulder",
     "url": "https://www.colorado.edu/physics-jila-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "colorado.edu",
    "state": "CO",
@@ -7897,15 +7901,16 @@
    "institution": "Trustees of Boston University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2025-02-03",
      "quote": "Preferred application deadline: February 3, 2025 (Rolling Admission Policy)"
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "T he Boston University \u2013 Physics Research Opportunity (BU-PRO) Program at Boston University is designed to promote access to research opportunities for talented undergraduate students, with particular emphasis on students from community colleges and small four-year colleges who might not otherwise h",
     "url": "https://sites.bu.edu/physics-resources/physics-reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "bu.edu",
    "state": "MA",
@@ -7918,10 +7923,11 @@
    "hints": [],
    "institution": "University of Alabama Tuscaloosa",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-27",
+    "v": 4
    },
    "org_host": "eng.ua.edu",
    "state": "AL",
@@ -7934,10 +7940,10 @@
    "hints": [],
    "institution": "Marshall University Research Corporation",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "marshall.edu",
    "state": "WV",
@@ -7951,11 +7957,12 @@
    "institution": "Regents of the University of Idaho",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Research Experiences for Undergraduates (REU) Site: Elements of Sustainability | University of Idaho",
     "url": "https://www.uidaho.edu/research/office-undergraduate-research/elements-sustainability-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "uidaho.edu",
    "state": "ID",
@@ -7968,10 +7975,10 @@
    "hints": [],
    "institution": "University of Florida",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "ufl.edu",
    "state": "FL",
@@ -8003,10 +8010,10 @@
    "hints": [],
    "institution": "Rocky Mountain Biological Laboratory",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "rmbl.org",
    "state": "CO",
@@ -8020,15 +8027,16 @@
    "institution": "University of Florida",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-02-01",
      "quote": "The due date for applications is February 1st, 2027."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "the last week of May through the first week of August (dates tentative, pending UF Housing arrangements). Students will work on a diverse range of projects in Astrophysics, with a particular slant toward computationally and data-intensive projects. Areas of research include, but are not limited to:",
     "url": "https://astro.ufl.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "ufl.edu",
    "state": "FL",
@@ -8041,11 +8049,11 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -8096,10 +8104,10 @@
    "hints": [],
    "institution": "Texas State University - San Marcos",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "txstate.edu",
    "state": "TX",
@@ -8112,10 +8120,10 @@
    "hints": [],
    "institution": "Mississippi State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "ece.msstate.edu",
    "state": "MS",
@@ -8165,10 +8173,10 @@
    "hints": [],
    "institution": "University of Maryland Baltimore County",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "umbc.edu",
    "state": "MD",
@@ -8200,10 +8208,10 @@
    "hints": [],
    "institution": "Brigham Young University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "byu.edu",
    "state": "UT",
@@ -8216,10 +8224,10 @@
    "hints": [],
    "institution": "Clemson University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "clemson.edu",
    "state": "SC",
@@ -8232,10 +8240,10 @@
    "hints": [],
    "institution": "University of Southern Mississippi",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "usm.edu",
    "state": "MS",
@@ -8248,10 +8256,10 @@
    "hints": [],
    "institution": "Temple University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "temple.edu",
    "state": "PA",
@@ -8283,10 +8291,10 @@
    "hints": [],
    "institution": "University of Kentucky Research Foundation",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "uky.edu",
    "state": "KY",
@@ -8299,10 +8307,10 @@
    "hints": [],
    "institution": "Old Dominion University Research Foundation",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "odu.edu",
    "state": "VA",
@@ -8334,10 +8342,10 @@
    "hints": [],
    "institution": "University of Louisville Research Foundation Inc",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "louisville.edu",
    "state": "KY",
@@ -8350,10 +8358,10 @@
    "hints": [],
    "institution": "University of Texas at Dallas",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "utdallas.edu",
    "state": "TX",
@@ -8366,10 +8374,10 @@
    "hints": [],
    "institution": "Oakland University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "oakland.edu",
    "state": "MI",
@@ -8407,10 +8415,10 @@
    "hints": [],
    "institution": "CUNY College of Staten Island",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "csi.cuny.edu",
    "state": "NY",
@@ -8424,11 +8432,12 @@
    "institution": "College of Wooster",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "The College of Wooster\u2019s 9-week REU program is housed in the Physics Department and includes a range of projects from astrophysics to quantum optics, from granular materials to chemistry.",
     "url": "https://physics.wooster.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "wooster.edu",
    "state": "OH",
@@ -8476,10 +8485,10 @@
    "hints": [],
    "institution": "The University of Central Florida Board of Trustees",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "ucf.edu",
    "state": "FL",
@@ -8530,10 +8539,10 @@
    "hints": [],
    "institution": "University of Washington",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "cs.washington.edu",
    "state": "WA",
@@ -8547,11 +8556,12 @@
    "institution": "University of Maryland Eastern Shore",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Research Experience for Undergraduates The Research Experiences for Undergraduates (REU) in Marine and Estuarine Science program at the University of Maryla ...",
     "url": "https://www.umes.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "umes.edu",
    "state": "MD",
@@ -8565,11 +8575,12 @@
    "institution": "University of Wisconsin-Madison",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "NSF REU Site: Psychology Research Experience Program \u2013 Department of Psychology \u2013 UW\u2013Madison",
     "url": "https://psych.wisc.edu/climate-diversity/nsf-reu-site-psychology-research-experience-program/",
-    "v": 3
+    "v": 4
    },
    "org_host": "wisc.edu",
    "state": "WI",
@@ -8582,10 +8593,10 @@
    "hints": [],
    "institution": "University of South Alabama",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "southalabama.edu",
    "state": "AL",
@@ -8657,10 +8668,10 @@
    "hints": [],
    "institution": "Georgia State University Research Foundation, Inc.",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "gsu.edu",
    "state": "GA",
@@ -8673,11 +8684,11 @@
    "hints": [],
    "institution": "American Museum Natural History",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "amnh.org",
    "state": "NY",
@@ -8690,10 +8701,10 @@
    "hints": [],
    "institution": "CUNY Graduate School University Center",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "lagcc.cuny.edu",
    "state": "NY",
@@ -8706,10 +8717,10 @@
    "hints": [],
    "institution": "Michigan State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "msu.edu",
    "state": "MI",
@@ -8741,10 +8752,10 @@
    "hints": [],
    "institution": "University of Wisconsin-Madison",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "wisc.edu",
    "state": "WI",
@@ -8782,10 +8793,10 @@
    "hints": [],
    "institution": "Boise State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "boisestate.edu",
    "state": "ID",
@@ -8798,10 +8809,10 @@
    "hints": [],
    "institution": "Santa Fe Institute",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "santafe.edu",
    "state": "NM",
@@ -8814,10 +8825,10 @@
    "hints": [],
    "institution": "Tufts University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "tufts.edu",
    "state": "MA",
@@ -8869,11 +8880,12 @@
    "institution": "University of Minnesota-Twin Cities",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Computer Science and Engineering Human-Centered Computing for Social Good [email protected] Computer Science and Engineering REU website Virtual Reality, Visualization, Human-computer Interaction, and Human-robot Interaction",
     "url": "https://cse.umn.edu/college/research/umn-research-experiences-undergraduates-reu-opportunities",
-    "v": 3
+    "v": 4
    },
    "org_host": "umn.edu",
    "state": "MN",
@@ -8886,10 +8898,10 @@
    "hints": [],
    "institution": "University of Louisville Research Foundation Inc",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "louisville.edu",
    "state": "KY",
@@ -8902,11 +8914,11 @@
    "hints": [],
    "institution": "Savannah State University",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "savannahstate.edu",
    "state": "GA",
@@ -8958,15 +8970,16 @@
    "institution": "Montana State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2026-02-18",
      "quote": "Application deadline is February 18, 2026."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Our sustainable future: Remote sensing, smart systems, and innovative devices",
     "url": "https://ece.montana.edu/research/ece_reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "ece.montana.edu",
    "state": "MT",
@@ -8979,10 +8992,10 @@
    "hints": [],
    "institution": "Board of Regents, NSHE, obo University of Nevada, Reno",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "unr.edu",
    "state": "NV",
@@ -8995,10 +9008,10 @@
    "hints": [],
    "institution": "Yale University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "yale.edu",
    "state": "CT",
@@ -9011,10 +9024,10 @@
    "hints": [],
    "institution": "Tennessee Technological University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "tntech.edu",
    "state": "TN",
@@ -9047,15 +9060,16 @@
    "institution": "East Texas A&m University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2026-02-28",
      "quote": "Deadline: February 28, 2026."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Research Experiences for Undergraduates 10-Week Summer Opportunity for Community and Liberal Arts college Students Work with faculty mentors on projects",
     "url": "https://www.etamu.edu/physics-and-autonomy/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "etamu.edu",
    "state": "TX",
@@ -9087,11 +9101,11 @@
    "hints": [],
    "institution": "University of Iowa",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "uiowa.edu",
    "state": "IA",
@@ -9161,10 +9175,10 @@
    "hints": [],
    "institution": "Texas A&M University Corpus Christi",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "robots_blocked",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "tamucc.edu",
    "state": "TX",
@@ -9233,10 +9247,10 @@
    "hints": [],
    "institution": "Trustees of Boston University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "bu.edu",
    "state": "MA",
@@ -9268,15 +9282,16 @@
    "institution": "University of Arkansas",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-02-15",
      "quote": "Application Due Date:: February 15, 2027"
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "Chemistry majors or those in fields related to sustainable chemistry are eligible",
     "url": "https://chemistry.uark.edu/academics/undergraduate/nsf-reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "uark.edu",
    "state": "AR",
@@ -9289,10 +9304,10 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -9305,11 +9320,10 @@
    "hints": [],
    "institution": "SUNY at Buffalo",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "buffalo.edu",
    "state": "NY",
@@ -9323,15 +9337,16 @@
    "institution": "Nantucket Maria Mitchell Association",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-02-01",
      "quote": "The 2027 Astronomy REU Internship application closes: February 1, 2027 at 11PM EST."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "For more than 60 years, the Maria Mitchell Observatory (MMO) has offered summer research opportunities in astronomy and astrophysics for students on the picturesque island of Nantucket.",
     "url": "https://www.mariamitchell.org/reu-internship-in-astronomy",
-    "v": 3
+    "v": 4
    },
    "org_host": "mariamitchell.org",
    "state": "MA",
@@ -9345,11 +9360,12 @@
    "institution": "Virginia Commonwealth University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Mechanobiology at VCU",
     "url": "https://egr.vcu.edu/departments/biomedical-engineering/mechanobiology-reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "vcu.edu",
    "state": "VA",
@@ -9400,10 +9416,10 @@
    "hints": [],
    "institution": "University of Illinois at Urbana-Champaign",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "illinois.edu",
    "state": "IL",
@@ -9472,11 +9488,12 @@
    "institution": "Rutgers University New Brunswick",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "NSF REU Site in Cellular Bioengineering: From Biomaterials to Stem Cells",
     "url": "https://sites.rutgers.edu/celleng/",
-    "v": 3
+    "v": 4
    },
    "org_host": "rutgers.edu",
    "state": "NJ",
@@ -9512,10 +9529,10 @@
    "hints": [],
    "institution": "Bigelow Laboratory for Ocean Sciences",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "bigelow.org",
    "state": "ME",
@@ -9528,10 +9545,10 @@
    "hints": [],
    "institution": "University of Missouri-Kansas City",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "umkc.edu",
    "state": "MO",
@@ -9545,15 +9562,16 @@
    "institution": "University of Utah",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-02-01",
      "quote": "The application portal opens on November 9, 2026 and the application deadline for our REU program is on February 1, 2027 by 11:59 PM (EST)."
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU Opportunities \u2013 Department of Physics & Astronomy",
     "url": "https://www.physics.utah.edu/reu-opportunities/",
-    "v": 3
+    "v": 4
    },
    "org_host": "physics.utah.edu",
    "state": "UT",
@@ -9604,10 +9622,10 @@
    "hints": [],
    "institution": "Florida State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "eng.famu.fsu.edu",
    "state": "FL",
@@ -9735,11 +9753,12 @@
    "institution": "University of Minnesota-Twin Cities",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "The Sustainable Land and Water Resources Research Experience for Undergraduates (SLAWR REU) is a summer program that explores the interactions between physical, natural and social processes through the weaving of Indigenous knowledge with Western knowledge to advance scientific understanding and sup",
     "url": "https://environment.umn.edu/research/projects/sustainable-land-and-water-resources-research-experience-undergraduates-slawr-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "umn.edu",
    "state": "MN",
@@ -9796,10 +9815,10 @@
    "hints": [],
    "institution": "Rutgers University New Brunswick",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "hsrl.rutgers.edu",
    "state": "NJ",
@@ -9813,11 +9832,12 @@
    "institution": "South Dakota State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Collaboration to Combat Crime (C3) \u2013 REU Summer Research Program Application Form | South Dakota State University",
     "url": "https://www.sdstate.edu/chemistry-biochemistry-physics/willand-charnley-lab/collaboration-combat-crime-c3-reu-summer",
-    "v": 3
+    "v": 4
    },
    "org_host": "sdstate.edu",
    "state": "SD",
@@ -9869,11 +9889,12 @@
    "institution": "Howard University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU 2014 | Howard University Physics Department",
     "url": "https://physics.howard.edu/reu-2014",
-    "v": 3
+    "v": 4
    },
    "org_host": "howard.edu",
    "state": "DC",
@@ -9943,10 +9964,10 @@
    "hints": [],
    "institution": "SUNY at Binghamton",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "binghamton.edu",
    "state": "NY",
@@ -9978,10 +9999,10 @@
    "hints": [],
    "institution": "University of Southern Mississippi",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "usm.edu",
    "state": "MS",
@@ -9994,11 +10015,11 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "psu.edu",
    "state": "PA",
@@ -10012,11 +10033,12 @@
    "institution": "University of South Carolina at Columbia",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Research Experience for Undergraduates (REU) - Department of Physics and Astronomy | University of South Carolina",
     "url": "https://sc.edu/study/colleges_schools/artsandsciences/physics_and_astronomy/research/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "mailbox.sc.edu",
    "state": "SC",
@@ -10048,10 +10070,10 @@
    "hints": [],
    "institution": "University of Maine",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "maine.edu",
    "state": "ME",
@@ -10064,10 +10086,10 @@
    "hints": [],
    "institution": "Syracuse University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "syr.edu",
    "state": "NY",
@@ -10080,10 +10102,10 @@
    "hints": [],
    "institution": "University of Texas at Dallas",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "utdallas.edu",
    "state": "TX",
@@ -10134,10 +10156,10 @@
    "hints": [],
    "institution": "Michigan State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "msu.edu",
    "state": "MI",
@@ -10151,15 +10173,16 @@
    "institution": "CUNY Baruch College",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2022-07-01",
      "quote": "Preference will be given to application packages submitted before July 1st, 2022."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "The Queens Experience in Discrete Mathematics (QED) is an academic-year Research Experience for Undergraduates (REU), sponsored by the National Science Foundation (NSF). QED aims to give students, who are passionate and curious about mathematics, the opportunity to do research in a supportive and st",
     "url": "https://www.york.cuny.edu/mathematics-computer-science/resources/qed",
-    "v": 3
+    "v": 4
    },
    "org_host": "baruch.cuny.edu",
    "state": "NY",
@@ -10172,10 +10195,10 @@
    "hints": [],
    "institution": "Clemson University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "clemson.edu",
    "state": "SC",
@@ -10189,15 +10212,16 @@
    "institution": "Worcester Polytechnic Institute",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2026-11-01",
      "quote": "When are WPI's application deadlines?: Nov 1, Jan 5, or Feb 1: pick your round"
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "REU SITE 2349370 | Applied Artificial Intelligence for Advanced Applications",
     "url": "https://www.wpi.edu/academics/departments/data-science/students/reu-program",
-    "v": 3
+    "v": 4
    },
    "org_host": "wpi.edu",
    "state": "MA",
@@ -10210,11 +10234,11 @@
    "hints": [],
    "institution": "Johns Hopkins University",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "jhu.edu",
    "state": "MD",
@@ -10246,10 +10270,10 @@
    "hints": [],
    "institution": "Florida State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "math.fsu.edu",
    "state": "FL",
@@ -10487,11 +10511,10 @@
    "hints": [],
    "institution": "Gallaudet University",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "gallaudet.edu",
    "state": "DC",
@@ -10504,11 +10527,11 @@
    "hints": [],
    "institution": "University of California-Irvine",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "uci.edu",
    "state": "CA",
@@ -11255,11 +11278,11 @@
    ],
    "institution": "Auburn University",
    "official": {
-    "checked_at": "2026-12-23",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-31",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "auburn.edu",
    "state": "AL",
@@ -11611,10 +11634,9 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Flint",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 1,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
+    "checked_at": "2026-12-26",
+    "outcome": "no_candidate",
+    "retry_after": "2027-01-25",
     "v": 4
    },
    "org_host": "umich.edu",
@@ -12783,11 +12805,11 @@
    "hints": [],
    "institution": "University of North Carolina at Chapel Hill",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "renci.org",
    "state": "NC",
@@ -13034,11 +13056,11 @@
    "hints": [],
    "institution": "University of Wisconsin-Madison",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "wisc.edu",
    "state": "WI",
@@ -13301,10 +13323,11 @@
    "hints": [],
    "institution": "University of California-Santa Cruz",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-27",
+    "v": 4
    },
    "org_host": "ucolick.org",
    "state": "CA",
@@ -13333,11 +13356,11 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "engr.psu.edu",
    "state": "PA",
@@ -13723,10 +13746,11 @@
    "hints": [],
    "institution": "Gallaudet University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-27",
+    "v": 4
    },
    "org_host": "gallaudet.edu",
    "state": "DC",
@@ -13739,10 +13763,10 @@
    "hints": [],
    "institution": "New York University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "nyu.edu",
    "state": "NY",
@@ -14553,11 +14577,11 @@
    "hints": [],
    "institution": "Johns Hopkins University",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "jhu.edu",
    "state": "MD",
@@ -14653,10 +14677,10 @@
    "hints": [],
    "institution": "Mount Desert Island Biological Laboratory",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "mdibl.org",
    "state": "ME",
@@ -14777,11 +14801,11 @@
    "hints": [],
    "institution": "Princeton University",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "princeton.edu",
    "state": "NJ",
@@ -14960,11 +14984,11 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
-    "checked_at": "2026-12-25",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "psu.edu",
    "state": "PA",
@@ -16095,10 +16119,10 @@
    "hints": [],
    "institution": "Lewis and Clark Community College",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "lc.edu",
    "state": "IL",
@@ -16130,10 +16154,10 @@
    "hints": [],
    "institution": "North Carolina Agricultural & Technical State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "ncat.edu",
    "state": "NC",
@@ -16166,11 +16190,12 @@
    "institution": "William Marsh Rice University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Research and Leadership Enabling Discoveries (RLEAD) in Chemical Nanoscience",
     "url": "https://rlead.rice.edu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "rice.edu",
    "state": "TX",
@@ -16183,10 +16208,10 @@
    "hints": [],
    "institution": "Oregon State University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "oregonstate.edu",
    "state": "OR",
@@ -16200,15 +16225,16 @@
    "institution": "Embry-Riddle Aeronautical University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-01-24",
      "quote": "Application Deadline: January 24, 2027"
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Cybersecurity Research of Unmanned Aerial Vehicles",
     "url": "https://erau.edu/research-and-innovation/undergraduate-research/research-experiences-for-undergraduates",
-    "v": 3
+    "v": 4
    },
    "org_host": "erau.edu",
    "state": "FL",
@@ -16221,10 +16247,10 @@
    "hints": [],
    "institution": "Florida International University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "fiu.edu",
    "state": "FL",
@@ -16237,10 +16263,10 @@
    "hints": [],
    "institution": "University of Rhode Island",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "uri.edu",
    "state": "RI",
@@ -16272,10 +16298,10 @@
    "hints": [],
    "institution": "Northeastern University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "northeastern.edu",
    "state": "MA",
@@ -16288,10 +16314,10 @@
    "hints": [],
    "institution": "SUNY at Albany",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "albany.edu",
    "state": "NY",
@@ -16304,10 +16330,10 @@
    "hints": [],
    "institution": "The College of Idaho",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "collegeofidaho.edu",
    "state": "ID",
@@ -16320,10 +16346,10 @@
    "hints": [],
    "institution": "University of Georgia Research Foundation Inc",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "uga.edu",
    "state": "GA",
@@ -16337,11 +16363,12 @@
    "institution": "CUNY Baruch College",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "NSF REU Site: Undergraduate Research in Basic and Applied Science of Psychology",
     "url": "https://weissman.baruch.cuny.edu/weissman-academic-departments/the-department-of-psychology/nsf-reu-program/",
-    "v": 3
+    "v": 4
    },
    "org_host": "baruch.cuny.edu",
    "state": "NY",
@@ -16354,11 +16381,11 @@
    "hints": [],
    "institution": "CUNY City College",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "ccny.cuny.edu",
    "state": "NY",
@@ -16371,10 +16398,10 @@
    "hints": [],
    "institution": "SUNY at Buffalo",
    "official": {
-    "checked_at": "2026-12-20",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-19",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "buffalo.edu",
    "state": "NY",
@@ -16387,10 +16414,10 @@
    "hints": [],
    "institution": "University of Texas at San Antonio",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "utsa.edu",
    "state": "TX",
@@ -16422,10 +16449,11 @@
    "hints": [],
    "institution": "SUNY at Buffalo",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-27",
+    "v": 4
    },
    "org_host": "buffalo.edu",
    "state": "NY",
@@ -16439,15 +16467,16 @@
    "institution": "University of North Dakota Main Campus",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-03-31",
      "quote": "The deadline for Summer 2027 is March 31, 2027."
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Interdisciplinary Renewable and Environmental Collaborative REU Program | University of North Dakota",
     "url": "https://arts-sciences.und.edu/academics/chemistry/und-reu-irec/index.html",
-    "v": 3
+    "v": 4
    },
    "org_host": "und.edu",
    "state": "ND",
@@ -16460,10 +16489,10 @@
    "hints": [],
    "institution": "University of Wyoming",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "uwyo.edu",
    "state": "WY",
@@ -16477,15 +16506,16 @@
    "institution": "SUNY at Albany",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-01-31",
      "quote": "Application Deadline: January 31, 2027"
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Research Experiences for Undergraduates at The RNA Institute | University at Albany",
     "url": "https://www.albany.edu/rna/reu-in-rna",
-    "v": 3
+    "v": 4
    },
    "org_host": "albany.edu",
    "state": "NY",
@@ -16498,10 +16528,10 @@
    "hints": [],
    "institution": "Texas A&M Engineering Experiment Station",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "ece.tamu.edu",
    "state": "TX",
@@ -16516,11 +16546,11 @@
    ],
    "institution": "Johns Hopkins University",
    "official": {
-    "checked_at": "2026-12-23",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-31",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "jhu.edu",
    "state": "MD",
@@ -16533,10 +16563,10 @@
    "hints": [],
    "institution": "Board of Regents, NSHE, obo University of Nevada, Reno",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "unr.edu",
    "state": "NV",
@@ -16549,10 +16579,10 @@
    "hints": [],
    "institution": "Colorado School of Mines",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "mines.edu",
    "state": "CO",
@@ -16567,11 +16597,11 @@
    ],
    "institution": "CUNY Borough of Manhattan Community College",
    "official": {
-    "checked_at": "2026-12-23",
-    "fail_count": 4,
+    "checked_at": "2026-12-26",
+    "fail_count": 5,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-31",
-    "v": 3
+    "retry_after": "2027-01-11",
+    "v": 4
    },
    "org_host": "bmcc.cuny.edu",
    "state": "NY",
@@ -16604,15 +16634,16 @@
    "institution": "University of Dayton",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-01-31",
      "quote": "Applications for the summer 2027 REU program will open on Dec 1 and will be due on Jan 31, 2027."
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Semiconductor Electronics and Photonics REU : University of Dayton, Ohio",
     "url": "https://udayton.edu/engineering/research/reu-semiconductor.php",
-    "v": 3
+    "v": 4
    },
    "org_host": "udayton.edu",
    "state": "OH",
@@ -16626,11 +16657,12 @@
    "institution": "Kansas State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "K-State Physics REU: Interactions of Matter, Light and Learning",
     "url": "https://www.phys.k-state.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "phys.ksu.edu",
    "state": "KS",
@@ -16644,15 +16676,16 @@
    "institution": "Hampton University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2027-02-23",
      "quote": "Applications due: 2/23/2027"
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "hosted by Hampton University is centered around the broad theme \u201cMeasurement and Analysis of Atmospheric Properties.\u201d REU students will work with mentors from the Department of Atmospheric and Planetary Sciences, with support from its associated research center, the Center for Atmospheric Sciences.",
     "url": "https://cas.hamptonu.edu/education/internships-fellowships/research-experience-for-undergraduates/",
-    "v": 3
+    "v": 4
    },
    "org_host": "nianet.org",
    "state": "VA",
@@ -16665,10 +16698,10 @@
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "ku.edu",
    "state": "KS",
@@ -16681,11 +16714,11 @@
    "hints": [],
    "institution": "University of Oklahoma Norman Campus",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
+    "checked_at": "2026-12-26",
+    "fail_count": 4,
     "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "retry_after": "2027-01-03",
+    "v": 4
    },
    "org_host": "ou.edu",
    "state": "OK",
@@ -16754,10 +16787,10 @@
    "hints": [],
    "institution": "Purdue University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "purdue.edu",
    "state": "IN",
@@ -16770,10 +16803,11 @@
    "hints": [],
    "institution": "University of Missouri-Columbia",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-27",
+    "v": 4
    },
    "org_host": "missouri.edu",
    "state": "MO",
@@ -16786,10 +16820,10 @@
    "hints": [],
    "institution": "University of New Hampshire",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "unh.edu",
    "state": "NH",
@@ -16802,10 +16836,10 @@
    "hints": [],
    "institution": "Illinois Institute of Technology",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "iit.edu",
    "state": "IL",
@@ -16837,10 +16871,11 @@
    "hints": [],
    "institution": "University of Alabama Tuscaloosa",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-27",
+    "v": 4
    },
    "org_host": "ua.edu",
    "state": "AL",
@@ -16853,10 +16888,11 @@
    "hints": [],
    "institution": "University of Missouri-Columbia",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "checked_at": "2026-12-26",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-27",
+    "v": 4
    },
    "org_host": "missouri.edu",
    "state": "MO",
@@ -16869,10 +16905,10 @@
    "hints": [],
    "institution": "Illinois Institute of Technology",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "iit.edu",
    "state": "IL",
@@ -16885,10 +16921,10 @@
    "hints": [],
    "institution": "University of Alabama in Huntsville",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "uah.edu",
    "state": "AL",
@@ -16902,15 +16938,16 @@
    "institution": "The University Corporation, Northridge",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "deadline": {
      "date": "2025-03-15",
      "quote": "Application Deadline: 03/15/2025"
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "REU Site: Applying Data Science on Energy-efficient Cluster Systems and Applications",
     "url": "https://www.csun.edu/reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "csun.edu",
    "state": "CA",
@@ -16924,11 +16961,12 @@
    "institution": "University of Colorado at Boulder",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Home | Physics/JILA REU Program | University of Colorado Boulder",
     "url": "https://www.colorado.edu/physics-jila-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "colorado.edu",
    "state": "CO",
@@ -16941,10 +16979,10 @@
    "hints": [],
    "institution": "Northern Arizona University",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "nau.edu",
    "state": "AZ",
@@ -16957,10 +16995,10 @@
    "hints": [],
    "institution": "Old Dominion University Research Foundation",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-26",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-25",
+    "v": 4
    },
    "org_host": "cs.odu.edu",
    "state": "VA",
