@@ -103,10 +103,10 @@
  },
  "startup-cloudflare-launchpad": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "startup-collegiate-inventors": {
   "outcome": "not_found",

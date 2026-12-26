@@ -222697,5 +222697,4484 @@
   "result": "failed",
   "state": "failed",
   "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "startup-yc-batch",
+  "programme_id": "startup-yc-batch",
+  "official_url": "https://www.ycombinator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Y Combinator Batch",
+    "url": "https://www.ycombinator.com/"
+   },
+   "organizer": {
+    "quote": "Y Combinator",
+    "url": "https://www.ycombinator.com/"
+   },
+   "official_url": {
+    "quote": "https://www.ycombinator.com/",
+    "url": "https://www.ycombinator.com/"
+   },
+   "eligibility": {
+    "quote": "We have an application process that's open to any startup, anywhere in the world.",
+    "url": "https://www.ycombinator.com/faq"
+   }
+  }
+ },
+ {
+  "source_id": "startup-techstars",
+  "programme_id": "startup-techstars",
+  "official_url": "https://www.techstars.com/accelerators",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "startup-500-global",
+  "programme_id": "startup-500-global",
+  "official_url": "https://500.co/founders",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The 500 Global Accelerator Program in Eurasia is tailor-made for ambitious tech startups operating in the dynamic Eurasia region.",
+    "url": "https://500.co/founders"
+   },
+   "programme_name": {
+    "quote": "500 Global Accelerator",
+    "url": "https://500.co/founders"
+   },
+   "organizer": {
+    "quote": "500 Global",
+    "url": "https://500.co/founders"
+   },
+   "official_url": {
+    "quote": "https://500.co/founders",
+    "url": "https://500.co/founders"
+   },
+   "duration": {
+    "quote": "\u2192 EURASIA Georgia Startup Academy by 500 Global \ufeffA comprehensive 12-month program designed for founders in Georgia at the start of their entrepreneurial journey and focused on the essentials of company-building.",
+    "url": "https://500.co/founders"
+   }
+  }
+ },
+ {
+  "source_id": "startup-pioneer",
+  "programme_id": "startup-pioneer",
+  "official_url": "https://pioneer.app/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Pioneer team as well as the other founders in the cohort are some of the smartest and kindest people I know.",
+    "url": "https://pioneer.app/"
+   },
+   "programme_name": {
+    "quote": "Pioneer",
+    "url": "https://pioneer.app/"
+   },
+   "organizer": {
+    "quote": "Pioneer",
+    "url": "https://pioneer.app/"
+   },
+   "official_url": {
+    "quote": "https://pioneer.app/",
+    "url": "https://pioneer.app/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-sequoia-surge",
+  "programme_id": "startup-sequoia-surge",
+  "official_url": "https://surge.peakxv.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u201cSurge was one of the best programs I\u2019ve ever been part of.",
+    "url": "https://surge.peakxv.com/"
+   },
+   "programme_name": {
+    "quote": "Surge (Peak XV)",
+    "url": "https://surge.peakxv.com/"
+   },
+   "organizer": {
+    "quote": "Peak XV Partners",
+    "url": "https://surge.peakxv.com/"
+   },
+   "official_url": {
+    "quote": "https://surge.peakxv.com/",
+    "url": "https://surge.peakxv.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-axilor",
+  "programme_id": "startup-axilor",
+  "official_url": "https://www.axilor.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup-seedcamp",
+  "programme_id": "startup-seedcamp",
+  "official_url": "https://seedcamp.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup-nvidia-inception",
+  "programme_id": "startup-nvidia-inception",
+  "official_url": "https://www.nvidia.com/en-us/startups/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Discover your AI opportunity, build faster, and grow with the NVIDIA Inception program.",
+    "url": "https://www.nvidia.com/en-us/startups/"
+   },
+   "programme_name": {
+    "quote": "NVIDIA Inception",
+    "url": "https://www.nvidia.com/en-us/startups/"
+   },
+   "organizer": {
+    "quote": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/startups/"
+   },
+   "official_url": {
+    "quote": "https://www.nvidia.com/en-us/startups/",
+    "url": "https://www.nvidia.com/en-us/startups/"
+   },
+   "application_cost": {
+    "quote": "There are no application fees, deadlines, or cohorts.",
+    "url": "https://www.nvidia.com/en-us/startups/"
+   },
+   "eligibility": {
+    "quote": "The NVIDIA Inception VC Alliance helps eligible startups connect with a global ecosystem of top-tier VC firms.",
+    "url": "https://www.nvidia.com/en-us/startups/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://programs.nvidia.com/phoenix/application"
+   }
+  }
+ },
+ {
+  "source_id": "startup-flat6labs",
+  "programme_id": "startup-flat6labs",
+  "official_url": "https://flat6labs.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Flat6Labs is the leading entrepreneurship platform in emerging markets, empowering entrepreneurs to build, launch and grow transformative ideas through acceleration programs, ecosystem development, and tailored innovation services.",
+    "url": "https://flat6labs.com/"
+   },
+   "programme_name": {
+    "quote": "Flat6Labs",
+    "url": "https://flat6labs.com/"
+   },
+   "organizer": {
+    "quote": "Flat6Labs",
+    "url": "https://flat6labs.com/"
+   },
+   "official_url": {
+    "quote": "https://flat6labs.com/",
+    "url": "https://flat6labs.com/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://flat6labs.com/apply-now/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-wayra",
+  "programme_id": "startup-wayra",
+  "official_url": "https://wayra.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our experience allows us to design and deliver open innovation and corporate venture programmes for Telef\u00f3nica and other corporations, either directly or through our open innovation platforms.",
+    "url": "https://wayra.com/"
+   },
+   "programme_name": {
+    "quote": "Wayra",
+    "url": "https://wayra.com/"
+   },
+   "organizer": {
+    "quote": "Telefonica Open Innovation (Wayra)",
+    "url": "https://wayra.com/"
+   },
+   "official_url": {
+    "quote": "https://wayra.com/",
+    "url": "https://wayra.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-plug-and-play",
+  "programme_id": "startup-plug-and-play",
+  "official_url": "https://www.plugandplaytechcenter.com/innovation-services/startups",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ApplyBoard is a SaaS-enabled marketplace making it easy for international students to find matched programs and apply to top universities.",
+    "url": "https://www.plugandplaytechcenter.com/innovation-services/startups"
+   },
+   "programme_name": {
+    "quote": "Plug and Play Tech Center",
+    "url": "https://www.plugandplaytechcenter.com/innovation-services/startups"
+   },
+   "organizer": {
+    "quote": "Plug and Play",
+    "url": "https://www.plugandplaytechcenter.com/innovation-services/startups"
+   },
+   "official_url": {
+    "quote": "https://www.plugandplaytechcenter.com/innovation-services/startups",
+    "url": "https://www.plugandplaytechcenter.com/innovation-services/startups"
+   },
+   "eligibility": {
+    "quote": "We work as a bridge between Silicon Valley and the rest of the world, making innovation open to anyone, anywhere.",
+    "url": "https://www.plugandplaytechcenter.com/innovation-services/startups"
+   }
+  }
+ },
+ {
+  "source_id": "startup-google-for-startups-accelerator",
+  "programme_id": "startup-google-for-startups-accelerator",
+  "official_url": "https://startup.google.com/programs/accelerator/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Google for Startups Accelerators serve top growth-stage startups with tailored technical, product, and leadership training from Google experts.",
+    "url": "https://startup.google.com/programs/accelerator/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups Accelerator",
+    "url": "https://startup.google.com/programs/accelerator/"
+   },
+   "organizer": {
+    "quote": "Google",
+    "url": "https://startup.google.com/programs/accelerator/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/accelerator/",
+    "url": "https://startup.google.com/programs/accelerator/"
+   },
+   "eligibility": {
+    "quote": "Startups demonstrating traction, ideally between Seed and Series A stage; Building a scalable product or service with a significant total addressable market and defensible growth model; Deeply technical, preferably leveraging technologies like machine learning and AI; and more conditions on the page",
+    "url": "https://startup.google.com/programs/accelerator/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup-aws-startups-programs",
+  "programme_id": "startup-aws-startups-programs",
+  "official_url": "https://startups.aws.com/programs",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "AWS Startups empowers entrepreneurs through a range of program types tailored to meet diverse startup needs around the globe.",
+    "url": "https://startups.aws.com/programs"
+   },
+   "programme_name": {
+    "quote": "AWS Startups Programs",
+    "url": "https://startups.aws.com/programs"
+   },
+   "organizer": {
+    "quote": "Amazon Web Services",
+    "url": "https://startups.aws.com/programs"
+   },
+   "official_url": {
+    "quote": "https://startups.aws.com/programs",
+    "url": "https://startups.aws.com/programs"
+   }
+  }
+ },
+ {
+  "source_id": "startup-odf-founder-fellowship",
+  "programme_id": "startup-odf-founder-fellowship",
+  "official_url": "https://joinodf.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "It brings together people who are exceptional, ready to start a company and the mentorship needed.",
+    "url": "https://joinodf.com/"
+   },
+   "programme_name": {
+    "quote": "ODF Founder Fellowship",
+    "url": "https://joinodf.com/"
+   },
+   "organizer": {
+    "quote": "On Deck Founders (ODF)",
+    "url": "https://joinodf.com/"
+   },
+   "official_url": {
+    "quote": "https://joinodf.com/",
+    "url": "https://joinodf.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startup-wise-guys",
+  "programme_id": "startup-startup-wise-guys",
+  "official_url": "https://startupwiseguys.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Global VC funds and accelerators for passionate B2B startup founders.",
+    "url": "https://startupwiseguys.com/"
+   },
+   "programme_name": {
+    "quote": "Startup Wise Guys Accelerator Programs",
+    "url": "https://startupwiseguys.com/"
+   },
+   "organizer": {
+    "quote": "Startup Wise Guys",
+    "url": "https://startupwiseguys.com/"
+   },
+   "official_url": {
+    "quote": "https://startupwiseguys.com/",
+    "url": "https://startupwiseguys.com/"
+   },
+   "experience": {
+    "quote": "Our 10+ year experience has proved that startups need tailored and specific support \u2013 our vertical focused programs help to scale and achieve exponential MRR growth.",
+    "url": "https://startupwiseguys.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-hax",
+  "programme_id": "startup-hax",
+  "official_url": "https://hax.co/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Two Years in Deep Tech Venture: Introducing the SOSV HAX Analyst Program.",
+    "url": "https://hax.co/"
+   },
+   "programme_name": {
+    "quote": "HAX Hard-Tech Accelerator",
+    "url": "https://hax.co/"
+   },
+   "organizer": {
+    "quote": "HAX (SOSV)",
+    "url": "https://hax.co/"
+   },
+   "official_url": {
+    "quote": "https://hax.co/",
+    "url": "https://hax.co/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-kerala-startup-mission",
+  "programme_id": "startup-kerala-startup-mission",
+  "official_url": "https://startupmission.kerala.gov.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We had participated with them in the Reverse Pitch with Kerala startups where we interacted one on one with entrepreneurs of different and varied domains to participate in the Bosch DNA cohort.",
+    "url": "https://startupmission.kerala.gov.in/"
+   },
+   "programme_name": {
+    "quote": "Kerala Startup Mission Programs",
+    "url": "https://startupmission.kerala.gov.in/"
+   },
+   "organizer": {
+    "quote": "Kerala Startup Mission",
+    "url": "https://startupmission.kerala.gov.in/"
+   },
+   "official_url": {
+    "quote": "https://startupmission.kerala.gov.in/",
+    "url": "https://startupmission.kerala.gov.in/"
+   },
+   "gender": {
+    "quote": "Women Productisation Grant An inclusive funding support designed to help women and transgender-led startups transform their Minimum Viable Prototype (MVP) into a market-ready product.",
+    "url": "https://startupmission.kerala.gov.in/"
+   },
+   "eligibility": {
+    "quote": "A reimbursement is a support mechanism where startups are refunded for eligible expenses they have already incurred.",
+    "url": "https://startupmission.kerala.gov.in/schemes/early-stage-funding"
+   }
+  }
+ },
+ {
+  "source_id": "startup-iimcip",
+  "programme_id": "startup-iimcip",
+  "official_url": "https://iimcip.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Live Programs Apply for Incubation.",
+    "url": "https://iimcip.org/"
+   },
+   "programme_name": {
+    "quote": "IIMCIP Incubation and Acceleration Programs",
+    "url": "https://iimcip.org/"
+   },
+   "organizer": {
+    "quote": "IIM Calcutta Innovation Park",
+    "url": "https://iimcip.org/"
+   },
+   "official_url": {
+    "quote": "https://iimcip.org/",
+    "url": "https://iimcip.org/"
+   },
+   "application_url": {
+    "quote": "Apply for Incubation",
+    "url": "https://iimcipcontest.iimcip.org/register/108284c9-5490-4929-9c48-70ff14bf3be3"
+   }
+  }
+ },
+ {
+  "source_id": "startup-venture-center",
+  "programme_id": "startup-venture-center",
+  "official_url": "https://www.venturecenter.co.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The incubator offers a robust innovation ecosystem, providing comprehensive support like mentoring, funding, scientific assistance, incubation, and specialized resource centers.",
+    "url": "https://www.venturecenter.co.in/"
+   },
+   "programme_name": {
+    "quote": "Venture Center Incubation and Accelerators",
+    "url": "https://www.venturecenter.co.in/"
+   },
+   "organizer": {
+    "quote": "Venture Center, Pune",
+    "url": "https://www.venturecenter.co.in/"
+   },
+   "official_url": {
+    "quote": "https://www.venturecenter.co.in/",
+    "url": "https://www.venturecenter.co.in/"
+   },
+   "experience": {
+    "quote": "Protoshop at Venture Center invites you to an exclusive Open House on \u201cIdea to Product: Design Thinking and The Innovation Walkthrough\u201d, designed for startup founders, engineers, innovators and industry professionals interested in hardware product development.",
+    "url": "https://www.venturecenter.co.in/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-masschallenge",
+  "programme_id": "startup-masschallenge",
+  "official_url": "https://masschallenge.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "startup-gener8tor",
+  "programme_id": "startup-gener8tor",
+  "official_url": "https://www.gener8tor.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Browse all gener8tor programs in one place.",
+    "url": "https://www.gener8tor.com/"
+   },
+   "programme_name": {
+    "quote": "gener8tor Accelerators",
+    "url": "https://www.gener8tor.com/"
+   },
+   "organizer": {
+    "quote": "gener8tor",
+    "url": "https://www.gener8tor.com/"
+   },
+   "official_url": {
+    "quote": "https://www.gener8tor.com/",
+    "url": "https://www.gener8tor.com/"
+   },
+   "funding": {
+    "quote": "Capital and Mentorship Support: Investing $100K and helping high-growth startups gain business knowledge through a nationally ranked system and a 12-week investment-for-equity program.",
+    "url": "https://www.gener8tor.com/"
+   },
+   "duration": {
+    "quote": "Explore programs \u2192 Coaching + community Free Accelerators Coaching Support: Enabling startups to identify, build, and grow through a 4- or 7-week free program to create wealth and jobs in the community.",
+    "url": "https://www.gener8tor.com/"
+   },
+   "eligibility": {
+    "quote": "Each program has a dedicated webpage where you can learn about specific program requirements.",
+    "url": "https://www.gener8tor.com/faqs"
+   }
+  }
+ },
+ {
+  "source_id": "startup-start-up-chile",
+  "programme_id": "startup-start-up-chile",
+  "official_url": "https://www.startupchile.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Las bases legales del programa son claves para hacer una buena postulaci\u00f3n y conocer todas las reglas del juego.",
+    "url": "https://www.startupchile.org/"
+   },
+   "programme_name": {
+    "quote": "Start-Up Chile",
+    "url": "https://www.startupchile.org/"
+   },
+   "organizer": {
+    "quote": "Start-Up Chile (CORFO)",
+    "url": "https://www.startupchile.org/"
+   },
+   "official_url": {
+    "quote": "https://www.startupchile.org/",
+    "url": "https://www.startupchile.org/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-dorm-room-fund",
+  "programme_id": "startup-dorm-room-fund",
+  "official_url": "https://dormroomfund.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "John was overseeing billions of dollars for the Navy's submarine and missile programs when he first saw the rare earth magnet crisis coming, years before the headlines caught up.",
+    "url": "https://dormroomfund.com/"
+   },
+   "programme_name": {
+    "quote": "Dorm Room Fund",
+    "url": "https://dormroomfund.com/"
+   },
+   "organizer": {
+    "quote": "Dorm Room Fund",
+    "url": "https://dormroomfund.com/"
+   },
+   "official_url": {
+    "quote": "https://dormroomfund.com/",
+    "url": "https://dormroomfund.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-hult-prize",
+  "programme_id": "startup-hult-prize",
+  "official_url": "https://www.hultprize.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Hult Prize inspires students to solve the world's biggest challenges through the power of business.",
+    "url": "https://www.hultprize.org/"
+   },
+   "programme_name": {
+    "quote": "Hult Prize",
+    "url": "https://www.hultprize.org/"
+   },
+   "organizer": {
+    "quote": "Hult Prize Foundation",
+    "url": "https://www.hultprize.org/"
+   },
+   "official_url": {
+    "quote": "https://www.hultprize.org/",
+    "url": "https://www.hultprize.org/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-eit-jumpstarter",
+  "programme_id": "startup-eit-jumpstarter",
+  "official_url": "https://eitjumpstarter.eu/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "EIT Jumpstarter is a seven-month pre-acceleration programme for early-stage innovators across Europe.",
+    "url": "https://eitjumpstarter.eu/"
+   },
+   "programme_name": {
+    "quote": "EIT Jumpstarter",
+    "url": "https://eitjumpstarter.eu/"
+   },
+   "organizer": {
+    "quote": "EIT",
+    "url": "https://eitjumpstarter.eu/"
+   },
+   "official_url": {
+    "quote": "https://eitjumpstarter.eu/",
+    "url": "https://eitjumpstarter.eu/"
+   },
+   "funding": {
+    "quote": "Kickstart your innovation journey and compete for up to \u20ac10,000 in funding.",
+    "url": "https://eitjumpstarter.eu/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-hello-tomorrow",
+  "programme_id": "startup-hello-tomorrow",
+  "official_url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Deadline: 4 Jan 2027 \u00b7 23:59 CET.",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   },
+   "application": {
+    "quote": "Apply to the Challenge",
+    "url": "https://apply.hello-tomorrow.org/"
+   },
+   "application_url": {
+    "quote": "Apply to the Challenge",
+    "url": "https://apply.hello-tomorrow.org/"
+   },
+   "opening_date": {
+    "quote": "Deadline: 4 Jan 2027 \u00b7 23:59 CET.",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   },
+   "deadline": {
+    "quote": "Deadline: 4 Jan 2027 \u00b7 23:59 CET.",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   },
+   "funding": {
+    "quote": "Selected startups become Deep Tech Pioneers, part of our network for life, and the best compete on the Hello Tomorrow Summit stage for the \u20ac200,000 Grand Prize.",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "The Challenge is open to deep tech startups everywhere, and every application gets the same shot at becoming a Pioneer or a finalist.",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   },
+   "level": {
+    "quote": "Research and PhD teams can apply to the Spinout Breakthroughs track before incorporating.",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   },
+   "application_cost": {
+    "quote": "Applying is free, and we take no equity for it.",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   },
+   "experience": {
+    "quote": "You are always welcome to join our Investor Day, and we will keep your application on file and come back to you when a corporate partner is looking for a technology like yours, whether that\u2019s next month or in five years..",
+    "url": "https://www.hello-tomorrow.org/challenge/hello-tomorrow-challenge"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startmate",
+  "programme_id": "startup-startmate",
+  "official_url": "https://www.startmate.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.startmate.com/accelerator",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Express interest Winter '27 applications open in 2027.",
+    "url": "https://www.startmate.com/accelerator"
+   },
+   "application": {
+    "quote": "Read the application guide",
+    "url": "https://www.startmate.com/accelerator"
+   },
+   "application_url": {
+    "quote": "Read the application guide",
+    "url": "https://www.startmate.com/accelerator"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "The rest of the program is remote-first, and our Melbourne and Sydney offices are open to co-work from any week you like.",
+    "url": "https://www.startmate.com/accelerator"
+   },
+   "duration": {
+    "quote": "Startmate Accelerator \u2013 $120k for ANZ's most ambitious founders Startmate Accelerator Get $120k and ANZ's best mentors behind your startup For 14 weeks, we help Australia and New Zealand's most ambitious founders move faster, build something people want, and raise their next round.",
+    "url": "https://www.startmate.com/accelerator"
+   }
+  }
+ },
+ {
+  "source_id": "startup-velocity-waterloo",
+  "programme_id": "startup-velocity-waterloo",
+  "official_url": "https://velocityincubator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Two weeks, real customers, real validation: Cornerstone wins best entrepreneurship program.",
+    "url": "https://velocityincubator.com/"
+   },
+   "programme_name": {
+    "quote": "Velocity Incubator",
+    "url": "https://velocityincubator.com/"
+   },
+   "organizer": {
+    "quote": "University of Waterloo Velocity",
+    "url": "https://velocityincubator.com/"
+   },
+   "official_url": {
+    "quote": "https://velocityincubator.com/",
+    "url": "https://velocityincubator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-gfs-founders-academy",
+  "programme_id": "startup-gfs-founders-academy",
+  "official_url": "https://startup.google.com/programs/founders-academy/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Each cohort will be given access to online training, wellbeing support and relevant connections that will help them move their startup forward.",
+    "url": "https://startup.google.com/programs/founders-academy/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups Founders Academy",
+    "url": "https://startup.google.com/programs/founders-academy/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/founders-academy/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/founders-academy/",
+    "url": "https://startup.google.com/programs/founders-academy/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-sine-iitb",
+  "programme_id": "startup-sine-iitb",
+  "official_url": "https://www.sineiitb.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-siic-iitk",
+  "programme_id": "startup-siic-iitk",
+  "official_url": "https://siicincubator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-startuptn",
+  "programme_id": "startup-startuptn",
+  "official_url": "https://startuptn.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-startup-haryana",
+  "programme_id": "startup-startup-haryana",
+  "official_url": "https://startupharyana.gov.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Get your INCUBATOR registered with Startup Haryana today.",
+    "url": "https://startupharyana.gov.in/"
+   },
+   "programme_name": {
+    "quote": "Startup Haryana",
+    "url": "https://startupharyana.gov.in/"
+   },
+   "organizer": {
+    "quote": "Government of Haryana",
+    "url": "https://startupharyana.gov.in/"
+   },
+   "official_url": {
+    "quote": "https://startupharyana.gov.in/",
+    "url": "https://startupharyana.gov.in/"
+   },
+   "eligibility": {
+    "quote": "Eligibility Conditions for Registration of Incubators under Startup Haryana Cell, Industries and Commerce, Haryana.",
+    "url": "https://startupharyana.gov.in/front/eligibility-for-incubator"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startinup",
+  "programme_id": "startup-startinup",
+  "official_url": "https://startinup.up.gov.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Incubator Registration Manual.",
+    "url": "https://startinup.up.gov.in/"
+   },
+   "programme_name": {
+    "quote": "Start-up UP",
+    "url": "https://startinup.up.gov.in/"
+   },
+   "organizer": {
+    "quote": "Government of Uttar Pradesh",
+    "url": "https://startinup.up.gov.in/"
+   },
+   "official_url": {
+    "quote": "https://startinup.up.gov.in/",
+    "url": "https://startinup.up.gov.in/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startup-bihar",
+  "programme_id": "startup-startup-bihar",
+  "official_url": "https://startup.bihar.gov.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-aic",
+  "programme_id": "startup-aic",
+  "official_url": "https://aim.gov.in/aic.php",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "To create an ever-evolving ecosystem of start-ups and entrepreneurs, AIM has been establishing world class incubators called Atal Incubation Centres (AICs) at universities, institutions and corporates among others.",
+    "url": "https://aim.gov.in/aic.php"
+   },
+   "programme_name": {
+    "quote": "Atal Incubation Centres",
+    "url": "https://aim.gov.in/aic.php"
+   },
+   "organizer": {
+    "quote": "Atal Innovation Mission",
+    "url": "https://aim.gov.in/aic.php"
+   },
+   "official_url": {
+    "quote": "https://aim.gov.in/aic.php",
+    "url": "https://aim.gov.in/aic.php"
+   }
+  }
+ },
+ {
+  "source_id": "startup-msins",
+  "programme_id": "startup-msins",
+  "official_url": "https://msins.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-aim-acic",
+  "programme_id": "startup-aim-acic",
+  "official_url": "https://aim.gov.in/acic.php",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Press Information Bureau: Atal Innovation Mission (AIM) launches Atal Community Innovation Centre (ACIC) Program.",
+    "url": "https://aim.gov.in/acic.php"
+   },
+   "programme_name": {
+    "quote": "Atal Community Innovation Centre",
+    "url": "https://aim.gov.in/acic.php"
+   },
+   "organizer": {
+    "quote": "Atal Innovation Mission",
+    "url": "https://aim.gov.in/acic.php"
+   },
+   "official_url": {
+    "quote": "https://aim.gov.in/acic.php",
+    "url": "https://aim.gov.in/acic.php"
+   },
+   "application_url": {
+    "quote": "Call for ACIC Application - Apply Here",
+    "url": "https://aimapp2.aim.gov.in/acic2023/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-aim-arise",
+  "programme_id": "startup-aim-arise",
+  "official_url": "https://aim.gov.in/arise.php",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Aatmanirbhar Bharat ARISE-ANIC program is national initiative to promote research & innovation and increase competitiveness of Indian startups and MSMEs.",
+    "url": "https://aim.gov.in/arise.php"
+   },
+   "programme_name": {
+    "quote": "ARISE Challenge",
+    "url": "https://aim.gov.in/arise.php"
+   },
+   "organizer": {
+    "quote": "Atal Innovation Mission",
+    "url": "https://aim.gov.in/arise.php"
+   },
+   "official_url": {
+    "quote": "https://aim.gov.in/arise.php",
+    "url": "https://aim.gov.in/arise.php"
+   }
+  }
+ },
+ {
+  "source_id": "startup-aim-rise",
+  "programme_id": "startup-aim-rise",
+  "official_url": "https://aim.gov.in/rise.php",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The India Australia Rapid Innovation and Start-up Expansion (RISE) Accelerator, is a purpose-built program to support and accelerate Indian and Australian start-ups.",
+    "url": "https://aim.gov.in/rise.php"
+   },
+   "programme_name": {
+    "quote": "AIM RISE Accelerator",
+    "url": "https://aim.gov.in/rise.php"
+   },
+   "organizer": {
+    "quote": "Atal Innovation Mission",
+    "url": "https://aim.gov.in/rise.php"
+   },
+   "official_url": {
+    "quote": "https://aim.gov.in/rise.php",
+    "url": "https://aim.gov.in/rise.php"
+   },
+   "application_url": {
+    "quote": "Apply for fellowship",
+    "url": "https://forms.gle/mmF6R7KYbbCc9Uwx8"
+   }
+  }
+ },
+ {
+  "source_id": "startup-aim-icrest",
+  "programme_id": "startup-aim-icrest",
+  "official_url": "https://aim.gov.in/aim-icrest.php",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "AIM has launched the iCrest program with the objective of enabling and empowering its incubators so that they are able to nurture and hand-hold to next-gen disruptive startups that shall provide transformative solutions for India and the world.",
+    "url": "https://aim.gov.in/aim-icrest.php"
+   },
+   "programme_name": {
+    "quote": "AIM-iCREST",
+    "url": "https://aim.gov.in/aim-icrest.php"
+   },
+   "organizer": {
+    "quote": "Atal Innovation Mission",
+    "url": "https://aim.gov.in/aim-icrest.php"
+   },
+   "official_url": {
+    "quote": "https://aim.gov.in/aim-icrest.php",
+    "url": "https://aim.gov.in/aim-icrest.php"
+   }
+  }
+ },
+ {
+  "source_id": "startup-aim-millet",
+  "programme_id": "startup-aim-millet",
+  "official_url": "https://aim.gov.in/anic-millet-challenge.php",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "ANIC Millet Challenge",
+    "url": "https://aim.gov.in/anic-millet-challenge.php"
+   },
+   "organizer": {
+    "quote": "Atal Innovation Mission",
+    "url": "https://aim.gov.in/anic-millet-challenge.php"
+   },
+   "official_url": {
+    "quote": "https://aim.gov.in/anic-millet-challenge.php",
+    "url": "https://aim.gov.in/anic-millet-challenge.php"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startupchile-build",
+  "programme_id": "startup-startupchile-build",
+  "official_url": "https://startupchile.org/postula/build/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Revisa toda la informaci\u00f3n del programa Build y explora los t\u00e9rminos y condiciones que encontrar\u00e1s al final de la p\u00e1gina.",
+    "url": "https://startupchile.org/postula/build/"
+   },
+   "programme_name": {
+    "quote": "Start-Up Chile Build",
+    "url": "https://startupchile.org/postula/build/"
+   },
+   "organizer": {
+    "quote": "Start-Up Chile",
+    "url": "https://startupchile.org/postula/build/"
+   },
+   "official_url": {
+    "quote": "https://startupchile.org/postula/build/",
+    "url": "https://startupchile.org/postula/build/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startupchile-ignite",
+  "programme_id": "startup-startupchile-ignite",
+  "official_url": "https://startupchile.org/postula/ignite/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Revisa toda la informaci\u00f3n del programa Ignite y explora los t\u00e9rminos y condiciones que encontrar\u00e1s al final de la p\u00e1gina.",
+    "url": "https://startupchile.org/postula/ignite/"
+   },
+   "programme_name": {
+    "quote": "Start-Up Chile Ignite",
+    "url": "https://startupchile.org/postula/ignite/"
+   },
+   "organizer": {
+    "quote": "Start-Up Chile",
+    "url": "https://startupchile.org/postula/ignite/"
+   },
+   "official_url": {
+    "quote": "https://startupchile.org/postula/ignite/",
+    "url": "https://startupchile.org/postula/ignite/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startupchile-growth",
+  "programme_id": "startup-startupchile-growth",
+  "official_url": "https://startupchile.org/postula/growth/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Revisa toda la informaci\u00f3n del programa Growth y explora los t\u00e9rminos y condiciones que encontrar\u00e1s al final de la p\u00e1gina.",
+    "url": "https://startupchile.org/postula/growth/"
+   },
+   "programme_name": {
+    "quote": "Start-Up Chile Growth",
+    "url": "https://startupchile.org/postula/growth/"
+   },
+   "organizer": {
+    "quote": "Start-Up Chile",
+    "url": "https://startupchile.org/postula/growth/"
+   },
+   "official_url": {
+    "quote": "https://startupchile.org/postula/growth/",
+    "url": "https://startupchile.org/postula/growth/"
+   },
+   "eligibility": {
+    "quote": "We want to support everyone without limits, but we need you to at least meet these requirements.",
+    "url": "https://startupchile.org/en/apply/growth/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-startupchile-ffa",
+  "programme_id": "startup-startupchile-ffa",
+  "official_url": "https://startupchile.org/female-founder-factor/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Un 77% de las mujeres en Chile deben usar sus ahorros como m\u00e9todo de financiamiento y s\u00f3lo 14% logran acceder a co-financimiento por parte de programas p\u00fablicos o privados.",
+    "url": "https://startupchile.org/female-founder-factor/"
+   },
+   "programme_name": {
+    "quote": "Female Founder Factor",
+    "url": "https://startupchile.org/female-founder-factor/"
+   },
+   "organizer": {
+    "quote": "Start-Up Chile",
+    "url": "https://startupchile.org/female-founder-factor/"
+   },
+   "official_url": {
+    "quote": "https://startupchile.org/female-founder-factor/",
+    "url": "https://startupchile.org/female-founder-factor/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-eit-seedbed",
+  "programme_id": "startup-eit-seedbed",
+  "official_url": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This call is for startup teams created by the Venture Builders in the Seedbed Venture Catalyst programme.",
+    "url": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups"
+   },
+   "programme_name": {
+    "quote": "EIT Seedbed Venture Catalyst Call for Startups",
+    "url": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups"
+   },
+   "organizer": {
+    "quote": "EIT",
+    "url": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups"
+   },
+   "official_url": {
+    "quote": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups",
+    "url": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups"
+   },
+   "eligibility": {
+    "quote": "Important: Only projects from the seven Venture Catalyst partners are eligible.",
+    "url": "https://www.eit.europa.eu/our-activities/opportunities/seedbed-venture-catalyst-call-startups"
+   }
+  }
+ },
+ {
+  "source_id": "startup-eit-rocket",
+  "programme_id": "startup-eit-rocket",
+  "official_url": "https://www.eit.europa.eu/our-activities/opportunities/rocket-2027-take-your-startup-new-european-market",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are open for Rocket Up 2027, the sixth edition of the programme by EIT Community Supernovas that helps women entrepreneurs expand their startups into a new European market.",
+    "url": "https://www.eit.europa.eu/our-activities/opportunities/rocket-2027-take-your-startup-new-european-market"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "It creates growth and jobs for Europe and improves the lives of citizens across Europe.",
+    "url": "https://www.eit.europa.eu/who-we-are/faq"
+   }
+  }
+ },
+ {
+  "source_id": "startup-gfs-americas",
+  "programme_id": "startup-gfs-americas",
+  "official_url": "https://startup.google.com/programs/accelerator/americas/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our accelerators are designed to bring the best of Google's programs, products, people and technology to early-stage startups using AI technology.",
+    "url": "https://startup.google.com/programs/accelerator/americas/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups Accelerator Americas",
+    "url": "https://startup.google.com/programs/accelerator/americas/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/accelerator/americas/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/accelerator/americas/",
+    "url": "https://startup.google.com/programs/accelerator/americas/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-gfs-apac",
+  "programme_id": "startup-gfs-apac",
+  "official_url": "https://startup.google.com/programs/accelerator/asia-pacific/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our accelerators are designed to bring the best of Google's programs, products, people and technology to early-stage startups using AI technology.",
+    "url": "https://startup.google.com/programs/accelerator/asia-pacific/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups Accelerator Asia Pacific",
+    "url": "https://startup.google.com/programs/accelerator/asia-pacific/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/accelerator/asia-pacific/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/accelerator/asia-pacific/",
+    "url": "https://startup.google.com/programs/accelerator/asia-pacific/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-gfs-startup-school",
+  "programme_id": "startup-gfs-startup-school",
+  "official_url": "https://startup.google.com/programs/startup-school/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through a mix of virtual workshops, expert panels, and fireside chats, the program provides founders with essential growth and tech skills, such as setting OKRs, making technical hires, preparing a data pipeline, and leveraging Google\u2019s Cloud and Ads technologies.",
+    "url": "https://startup.google.com/programs/startup-school/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups Startup School",
+    "url": "https://startup.google.com/programs/startup-school/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/startup-school/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/startup-school/",
+    "url": "https://startup.google.com/programs/startup-school/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-gfs-immersion",
+  "programme_id": "startup-gfs-immersion",
+  "official_url": "https://startup.google.com/programs/immersion/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Immersion is an intensive technical program for founders building and scaling with AI.",
+    "url": "https://startup.google.com/programs/immersion/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups Immersion Programs",
+    "url": "https://startup.google.com/programs/immersion/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/immersion/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/immersion/",
+    "url": "https://startup.google.com/programs/immersion/"
+   },
+   "eligibility": {
+    "quote": "Google for Startups Immersion is application-based across both phases.",
+    "url": "https://startup.google.com/programs/immersion/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-gfs-black-founders",
+  "programme_id": "startup-gfs-black-founders",
+  "official_url": "https://startup.google.com/programs/black-founders-fund/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "When I saw that Google for Startups created a program specifically for Black founders, it really hit home how valuable it is to connect with people who understand your struggles.",
+    "url": "https://startup.google.com/programs/black-founders-fund/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups Black Founders Fund",
+    "url": "https://startup.google.com/programs/black-founders-fund/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/black-founders-fund/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/black-founders-fund/",
+    "url": "https://startup.google.com/programs/black-founders-fund/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-antler-pitch",
+  "programme_id": "startup-antler-pitch",
+  "official_url": "https://india.antler.co/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Antler India AI Residency is a high-intensity program designed to back India\u2019s most ambitious AI founders from day zero.",
+    "url": "https://india.antler.co/"
+   },
+   "programme_name": {
+    "quote": "Antler India Residency",
+    "url": "https://india.antler.co/"
+   },
+   "organizer": {
+    "quote": "Antler",
+    "url": "https://india.antler.co/"
+   },
+   "official_url": {
+    "quote": "https://india.antler.co/",
+    "url": "https://india.antler.co/"
+   },
+   "duration": {
+    "quote": "3 weeks.",
+    "url": "https://india.antler.co/"
+   },
+   "experience": {
+    "quote": "Nitin brings 12+ years of experience in global venture capital, having invested in 100+ tech startups across stages, from being the first believer all the way to pre-IPO.",
+    "url": "https://india.antler.co/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-founders-factory-africa",
+  "programme_id": "startup-founders-factory-africa",
+  "official_url": "https://foundersfactory.africa/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup-stanford-seed",
+  "programme_id": "startup-stanford-seed",
+  "official_url": "https://www.gsb.stanford.edu/seed",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Stanford Seed",
+    "url": "https://www.gsb.stanford.edu/seed"
+   },
+   "organizer": {
+    "quote": "Stanford GSB",
+    "url": "https://www.gsb.stanford.edu/seed"
+   },
+   "official_url": {
+    "quote": "https://www.gsb.stanford.edu/seed",
+    "url": "https://www.gsb.stanford.edu/seed"
+   }
+  }
+ },
+ {
+  "source_id": "startup-wharton-venture-initiation",
+  "programme_id": "startup-wharton-venture-initiation",
+  "official_url": "https://entrepreneurship.wharton.upenn.edu/programs/venture-initiation-program/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for VIP-C (Community) are accepted on a rolling basis.",
+    "url": "https://entrepreneurship.wharton.upenn.edu/programs/venture-initiation-program/"
+   },
+   "application": {
+    "quote": "LEARN MORE AND APPLY",
+    "url": "https://entrepreneurship.wharton.upenn.edu/venture-initiation-program/vip-c/"
+   },
+   "application_url": {
+    "quote": "LEARN MORE AND APPLY",
+    "url": "https://entrepreneurship.wharton.upenn.edu/venture-initiation-program/vip-c/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "startup-georgia-tech-create-x",
+  "programme_id": "startup-georgia-tech-create-x",
+  "official_url": "https://create-x.gatech.edu/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Our Startup Launch application is now open for 2027 Spring and Summer cohorts.",
+    "url": "https://create-x.gatech.edu/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Through LAUNCH, Startup Launch provides teams with $5,000 in seed funding and $30,000 worth of in-kind services, including legal and accounting services, coaching, space, mentorship, visibility, and IP protection.",
+    "url": "https://create-x.gatech.edu/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "These entrepreneurship programs are open to all students, from incoming freshmen and undergraduate students of all years, to masters and Ph.D. students.",
+    "url": "https://create-x.gatech.edu/"
+   },
+   "level": {
+    "quote": "These entrepreneurship programs are open to all students, from incoming freshmen and undergraduate students of all years, to masters and Ph.D. students.",
+    "url": "https://create-x.gatech.edu/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-mit-sandbox",
+  "programme_id": "startup-mit-sandbox",
+  "official_url": "https://sandbox.mit.edu/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\u201c The Sandbox Innovation Program was the first program in which I felt that I was truly empowered as a founder independently from my research activities.",
+    "url": "https://sandbox.mit.edu/"
+   },
+   "programme_name": {
+    "quote": "MIT Sandbox Innovation Fund",
+    "url": "https://sandbox.mit.edu/"
+   },
+   "organizer": {
+    "quote": "MIT",
+    "url": "https://sandbox.mit.edu/"
+   },
+   "official_url": {
+    "quote": "https://sandbox.mit.edu/",
+    "url": "https://sandbox.mit.edu/"
+   },
+   "duration": {
+    "quote": "Many teams spend 12-18 months in the Sandbox developing into viable startups by leveraging guidance from experienced mentors, insights from startup-related experts, and up to $25K in non-dilutive, cumulative funding.",
+    "url": "https://sandbox.mit.edu/"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://sandbox.mit.edu/applynow"
+   },
+   "eligibility": {
+    "quote": "Before you apply, please be sure to review all program details on the program overview page including eligibility requirements and program requirements.",
+    "url": "https://sandbox.mit.edu/applynow"
+   },
+   "funding": {
+    "quote": "The awarded dollar amount if the reviewers decided to award you under $5K.",
+    "url": "https://sandbox.mit.edu/applynow"
+   },
+   "experience": {
+    "quote": "He has 30+ years operating experience within leading companies across the breadth of the biotech industry from industrial enzymes, to bioinformatics, to biopharmaceuticals, and in analytical and diagnostic instrumentation.",
+    "url": "https://sandbox.mit.edu/board-members"
+   },
+   "level": {
+    "quote": "Joe earned a BS from the Massachusetts Institute of Technology and an MBA from the Anderson Graduate School of Management at UCLA and currently resides in San Francisco.",
+    "url": "https://sandbox.mit.edu/board-members"
+   }
+  }
+ },
+ {
+  "source_id": "startup-mit-100k",
+  "programme_id": "startup-mit-100k",
+  "official_url": "https://www.mit100k.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Founded in the 1989-1990 academic year, the MIT $100K Entrepreneurship Competition has brought together students and researchers from across MIT and Greater Boston to launch their talent, ideas, and technology into leading companies.",
+    "url": "https://www.mit100k.org/"
+   },
+   "programme_name": {
+    "quote": "MIT $100K Entrepreneurship Competition",
+    "url": "https://www.mit100k.org/"
+   },
+   "organizer": {
+    "quote": "MIT",
+    "url": "https://www.mit100k.org/"
+   },
+   "official_url": {
+    "quote": "https://www.mit100k.org/",
+    "url": "https://www.mit100k.org/"
+   },
+   "funding": {
+    "quote": "More than $300K in non-dilutive funding is awarded to new ventures each year.",
+    "url": "https://www.mit100k.org/"
+   },
+   "eligibility": {
+    "quote": "Individual entrants must be currently registered MIT students.",
+    "url": "https://www.mit100k.org/eligibility-rules"
+   },
+   "level": {
+    "quote": "\"Currently registered MIT students\" includes all full-time and part-time undergraduate and graduate students, including PhD and doctoral candidates.",
+    "url": "https://www.mit100k.org/eligibility-rules"
+   }
+  }
+ },
+ {
+  "source_id": "startup-collegiate-inventors",
+  "programme_id": "startup-collegiate-inventors",
+  "official_url": "https://www.invent.org/collegiate-inventors",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Take Your Innovation to the Next Level With Our Collegiate Inventors Competition.",
+    "url": "https://www.invent.org/collegiate-inventors"
+   },
+   "programme_name": {
+    "quote": "Collegiate Inventors Competition",
+    "url": "https://www.invent.org/collegiate-inventors"
+   },
+   "organizer": {
+    "quote": "National Inventors Hall of Fame",
+    "url": "https://www.invent.org/collegiate-inventors"
+   },
+   "official_url": {
+    "quote": "https://www.invent.org/collegiate-inventors",
+    "url": "https://www.invent.org/collegiate-inventors"
+   },
+   "funding": {
+    "quote": "* Please note that if a Finalist is awarded competition winnings of $2,000 or more, a 1099 form will be issued to them at the conclusion of the tax year.",
+    "url": "https://www.invent.org/collegiate-inventors"
+   },
+   "level": {
+    "quote": "Who: Undergraduate and graduate students who are enrolled either part time or full time at a U.S. college or university.",
+    "url": "https://www.invent.org/collegiate-inventors"
+   },
+   "eligibility": {
+    "quote": "If you are a part-time or full-time student enrolled in a U.S. college or university, you are eligible to enter.",
+    "url": "https://www.invent.org/collegiate-inventors/apply"
+   }
+  }
+ },
+ {
+  "source_id": "startup-diamond-challenge",
+  "programme_id": "startup-diamond-challenge",
+  "official_url": "https://diamondchallenge.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Awarded to the top global teams that demonstrate extraordinary entrepreneurship excellence and embody the true spirit of the Diamond Challenge.",
+    "url": "https://diamondchallenge.org/"
+   },
+   "programme_name": {
+    "quote": "Diamond Challenge",
+    "url": "https://diamondchallenge.org/"
+   },
+   "organizer": {
+    "quote": "University of Delaware",
+    "url": "https://diamondchallenge.org/"
+   },
+   "official_url": {
+    "quote": "https://diamondchallenge.org/",
+    "url": "https://diamondchallenge.org/"
+   },
+   "level": {
+    "quote": "The Diamond Challenge invites high school students worldwide to build solutions to solve problems they are passionate about and join a growing community of innovators and changemakers.",
+    "url": "https://diamondchallenge.org/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-epfl-innogrants",
+  "programme_id": "startup-epfl-innogrants",
+  "official_url": "https://www.epfl.ch/innovation/startup/programs/innogrants/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Innogrants are supported by UBS as Program Partner, helping EPFL researchers accelerate the journey from breakthrough research to entrepreneurial impact.",
+    "url": "https://www.epfl.ch/innovation/startup/programs/innogrants/"
+   },
+   "programme_name": {
+    "quote": "EPFL Innogrants",
+    "url": "https://www.epfl.ch/innovation/startup/programs/innogrants/"
+   },
+   "organizer": {
+    "quote": "EPFL",
+    "url": "https://www.epfl.ch/innovation/startup/programs/innogrants/"
+   },
+   "official_url": {
+    "quote": "https://www.epfl.ch/innovation/startup/programs/innogrants/",
+    "url": "https://www.epfl.ch/innovation/startup/programs/innogrants/"
+   },
+   "funding": {
+    "quote": "The Innogrant provides up to CHF 100,000 to cover the founder\u2019s salary for up to one year, allowing you to focus full-time on building your venture.",
+    "url": "https://www.epfl.ch/innovation/startup/programs/innogrants/"
+   },
+   "duration": {
+    "quote": "You have a clear roadmap for the next 12 months.",
+    "url": "https://www.epfl.ch/innovation/startup/programs/innogrants/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-vit-tbi",
+  "programme_id": "startup-vit-tbi",
+  "official_url": "https://vit.ac.in/tbi",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://vittbi.com/apply-now/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply Now for Incubation.",
+    "url": "https://vittbi.com/apply-now/"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://vittbi.com/apply-now/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://vittbi.com/apply-now/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "startup-mahe-incubator",
+  "programme_id": "startup-mahe-incubator",
+  "official_url": "https://manipal.edu/mu/research-and-innovation/incubator.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "startup-south-park-commons",
+  "programme_id": "startup-south-park-commons",
+  "official_url": "https://www.southparkcommons.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Abiel and Andres grew up just 30 minutes apart in Mexico, but only met during the Fellowship, where they bonded over the frustration of navigating U.",
+    "url": "https://www.southparkcommons.com/"
+   },
+   "programme_name": {
+    "quote": "South Park Commons",
+    "url": "https://www.southparkcommons.com/"
+   },
+   "organizer": {
+    "quote": "South Park Commons",
+    "url": "https://www.southparkcommons.com/"
+   },
+   "official_url": {
+    "quote": "https://www.southparkcommons.com/",
+    "url": "https://www.southparkcommons.com/"
+   },
+   "eligibility": {
+    "quote": "If accepted, you must be ready to commit to SPC full-time within the next three months.",
+    "url": "https://www.southparkcommons.com/apply"
+   }
+  }
+ },
+ {
+  "source_id": "startup-meity-startup-hub",
+  "programme_id": "startup-meity-startup-hub",
+  "official_url": "https://msh.meity.gov.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-accel-atoms",
+  "programme_id": "startup-accel-atoms",
+  "official_url": "https://atoms.accel.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Accel Atoms is a pre-seed scaling program that brings together the best of Accel\u2019s resources and global network, for Indian & Indian-origin founders building from anywhere.",
+    "url": "https://atoms.accel.com/"
+   },
+   "programme_name": {
+    "quote": "Accel Atoms",
+    "url": "https://atoms.accel.com/"
+   },
+   "organizer": {
+    "quote": "Accel",
+    "url": "https://atoms.accel.com/"
+   },
+   "official_url": {
+    "quote": "https://atoms.accel.com/",
+    "url": "https://atoms.accel.com/"
+   },
+   "eligibility": {
+    "quote": "Foundational Layer: Developing foundational models for complex modalities or enterprise automation; B2B Application Layer: New age applications building AI-native, multi-modal UX for next generation of consumer experiences; and more conditions on the page",
+    "url": "https://atoms.accel.com/faqs",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup-100x-vc",
+  "programme_id": "startup-100x-vc",
+  "official_url": "https://www.100x.vc/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "100X.VC",
+    "url": "https://www.100x.vc/"
+   },
+   "organizer": {
+    "quote": "100X.VC",
+    "url": "https://www.100x.vc/"
+   },
+   "official_url": {
+    "quote": "https://www.100x.vc/",
+    "url": "https://www.100x.vc/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-plug-and-play-accelerator-programs",
+  "programme_id": "startup-plug-and-play-accelerator-programs",
+  "official_url": "https://www.plugandplaytechcenter.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "How DualTech by Takeoff became one of NATO DIANA\u2019s first accelerator sites, driving aerospace and defense innovation.",
+    "url": "https://www.plugandplaytechcenter.com/"
+   },
+   "programme_name": {
+    "quote": "Plug and Play Accelerator Programs",
+    "url": "https://www.plugandplaytechcenter.com/"
+   },
+   "organizer": {
+    "quote": "Plug and Play",
+    "url": "https://www.plugandplaytechcenter.com/"
+   },
+   "official_url": {
+    "quote": "https://www.plugandplaytechcenter.com/",
+    "url": "https://www.plugandplaytechcenter.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-capital-factory-accelerator",
+  "programme_id": "startup-capital-factory-accelerator",
+  "official_url": "https://www.capitalfactory.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Capital Factory Accelerator",
+    "url": "https://www.capitalfactory.com/"
+   },
+   "organizer": {
+    "quote": "Capital Factory",
+    "url": "https://www.capitalfactory.com/"
+   },
+   "official_url": {
+    "quote": "https://www.capitalfactory.com/",
+    "url": "https://www.capitalfactory.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-iima-ventures-incubation",
+  "programme_id": "startup-iima-ventures-incubation",
+  "official_url": "https://iimaventures.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "State-of-the-art physical infrastructure, training programs, and access to a network of like-minded collaborators and partners.",
+    "url": "https://iimaventures.com/"
+   },
+   "programme_name": {
+    "quote": "IIMA Ventures Incubation",
+    "url": "https://iimaventures.com/"
+   },
+   "organizer": {
+    "quote": "IIM Ahmedabad",
+    "url": "https://iimaventures.com/"
+   },
+   "official_url": {
+    "quote": "https://iimaventures.com/",
+    "url": "https://iimaventures.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-villgro-incubation",
+  "programme_id": "startup-villgro-incubation",
+  "official_url": "https://villgro.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Join Villgro and empower the next generation of innovators by mentoring startups and shaping a brighter future for social impact ventures.",
+    "url": "https://villgro.org/"
+   },
+   "programme_name": {
+    "quote": "Villgro Incubation",
+    "url": "https://villgro.org/"
+   },
+   "organizer": {
+    "quote": "Villgro",
+    "url": "https://villgro.org/"
+   },
+   "official_url": {
+    "quote": "https://villgro.org/",
+    "url": "https://villgro.org/"
+   },
+   "funding": {
+    "quote": "Provided Rs 671 Mn seed funding.",
+    "url": "https://villgro.org/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-social-alpha-programmes",
+  "programme_id": "startup-social-alpha-programmes",
+  "official_url": "https://www.socialalpha.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through real-world pilots, scale-up programs, and ecosystem partnerships, we help de-risk innovations, enable their market adoption, and unlock capital from philanthropy, venture capital, and strategic investors.",
+    "url": "https://www.socialalpha.org/"
+   },
+   "programme_name": {
+    "quote": "Social Alpha Programmes",
+    "url": "https://www.socialalpha.org/"
+   },
+   "organizer": {
+    "quote": "Social Alpha",
+    "url": "https://www.socialalpha.org/"
+   },
+   "official_url": {
+    "quote": "https://www.socialalpha.org/",
+    "url": "https://www.socialalpha.org/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-venture-catalysts-accelerator",
+  "programme_id": "startup-venture-catalysts-accelerator",
+  "official_url": "https://www.venturecatalysts.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Fundraising support, growth mentoring, market access, and hiring.",
+    "url": "https://www.venturecatalysts.in/"
+   },
+   "programme_name": {
+    "quote": "Venture Catalysts Accelerator",
+    "url": "https://www.venturecatalysts.in/"
+   },
+   "organizer": {
+    "quote": "Venture Catalysts",
+    "url": "https://www.venturecatalysts.in/"
+   },
+   "official_url": {
+    "quote": "https://www.venturecatalysts.in/",
+    "url": "https://www.venturecatalysts.in/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-zone-startups-india",
+  "programme_id": "startup-zone-startups-india",
+  "official_url": "https://zonestartups.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "An initiative with Zone Startups India, empoWer is an accelerator for female founders based in Mumbai looking to scale and grow their....",
+    "url": "https://zonestartups.com/"
+   },
+   "programme_name": {
+    "quote": "Zone Startups India",
+    "url": "https://zonestartups.com/"
+   },
+   "organizer": {
+    "quote": "Zone Startups",
+    "url": "https://zonestartups.com/"
+   },
+   "official_url": {
+    "quote": "https://zonestartups.com/",
+    "url": "https://zonestartups.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-openai-startup-program",
+  "programme_id": "startup-openai-startup-program",
+  "official_url": "https://openai.com/startups/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Explore founder events and community programs that expand your network.",
+    "url": "https://openai.com/startups/"
+   },
+   "programme_name": {
+    "quote": "OpenAI Startup Program",
+    "url": "https://openai.com/startups/"
+   },
+   "organizer": {
+    "quote": "OpenAI",
+    "url": "https://openai.com/startups/"
+   },
+   "official_url": {
+    "quote": "https://openai.com/startups/",
+    "url": "https://openai.com/startups/"
+   },
+   "eligibility": {
+    "quote": "Unlock credits and dedicated support through eligible VC partners.",
+    "url": "https://openai.com/startups/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-cloudflare-launchpad",
+  "programme_id": "startup-cloudflare-launchpad",
+  "official_url": "https://www.cloudflare.com/forstartups/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Cloudflare may change or discontinue the program or any aspect of it (including these terms) at any time without notice.",
+    "url": "https://www.cloudflare.com/forstartups/"
+   },
+   "programme_name": {
+    "quote": "Cloudflare Launchpad",
+    "url": "https://www.cloudflare.com/forstartups/"
+   },
+   "organizer": {
+    "quote": "Cloudflare",
+    "url": "https://www.cloudflare.com/forstartups/"
+   },
+   "official_url": {
+    "quote": "https://www.cloudflare.com/forstartups/",
+    "url": "https://www.cloudflare.com/forstartups/"
+   },
+   "funding": {
+    "quote": "Receive up to $350,000 in credits for a year to support your startup.",
+    "url": "https://www.cloudflare.com/forstartups/"
+   },
+   "eligibility": {
+    "quote": "Once your credits are confirmed, all eligible usage-based features will be automatically deducted from your credit balance or applied at no cost as a program benefit.",
+    "url": "https://www.cloudflare.com/forstartups/"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://www.cloudflare.com/lp/startups"
+   }
+  }
+ },
+ {
+  "source_id": "startup-seedstars-programmes",
+  "programme_id": "startup-seedstars-programmes",
+  "official_url": "https://www.seedstars.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Our team has once again selected 8 of the most promising ventures to join the Seedstars Portfolio and to participate in our Growth Program.",
+    "url": "https://www.seedstars.com/"
+   },
+   "programme_name": {
+    "quote": "Seedstars Programmes",
+    "url": "https://www.seedstars.com/"
+   },
+   "organizer": {
+    "quote": "Seedstars",
+    "url": "https://www.seedstars.com/"
+   },
+   "official_url": {
+    "quote": "https://www.seedstars.com/",
+    "url": "https://www.seedstars.com/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://www.seedstars.com/community/entrepreneurs/programs/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-hello-tomorrow-global-challenge",
+  "programme_id": "startup-hello-tomorrow-global-challenge",
+  "official_url": "https://www.hello-tomorrow.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Hello Tomorrow designs and runs these programmes for governments and agencies, powered by the world\u2019s largest deep tech network.",
+    "url": "https://www.hello-tomorrow.org/"
+   },
+   "programme_name": {
+    "quote": "Hello Tomorrow Global Challenge",
+    "url": "https://www.hello-tomorrow.org/"
+   },
+   "organizer": {
+    "quote": "Hello Tomorrow",
+    "url": "https://www.hello-tomorrow.org/"
+   },
+   "official_url": {
+    "quote": "https://www.hello-tomorrow.org/",
+    "url": "https://www.hello-tomorrow.org/"
+   }
+  }
+ },
+ {
+  "source_id": "startup-owlspark-accelerator",
+  "programme_id": "startup-owlspark-accelerator",
+  "official_url": "https://alliance.rice.edu/owlspark",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The OwlSpark Startup and Small Business Accelerator is a 12-week immersive experience that blends supportive founders, industry leaders, investors and mentors, an unrivaled entrepreneurial curriculum, and an invitation to Houston\u2019s thriving entrepreneurship ecosystem.",
+    "url": "https://alliance.rice.edu/owlspark"
+   },
+   "programme_name": {
+    "quote": "OwlSpark Accelerator",
+    "url": "https://alliance.rice.edu/owlspark"
+   },
+   "organizer": {
+    "quote": "Rice Alliance for Technology and Entrepreneurship",
+    "url": "https://alliance.rice.edu/owlspark"
+   },
+   "official_url": {
+    "quote": "https://alliance.rice.edu/owlspark",
+    "url": "https://alliance.rice.edu/owlspark"
+   },
+   "duration": {
+    "quote": "Built on years of refinement, but uniquely crafted each summer, our 12-week accelerator meets founders exactly where they are on their journey with the tools they need for their unique milestones\u2014activating the game-changing potential of Rice founders.",
+    "url": "https://alliance.rice.edu/owlspark"
+   },
+   "eligibility": {
+    "quote": "Open to Rice University students, faculty, staff and recent alumni.",
+    "url": "https://alliance.rice.edu/owlspark"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-accelerator-london-com-8de612",
+  "programme_id": "startup_founder-hub-accelerator-london-com-8de612",
+  "official_url": "http://accelerator-london.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-acceleratoracademy-com-7c8916",
+  "programme_id": "startup_founder-hub-acceleratoracademy-com-7c8916",
+  "official_url": "http://acceleratoracademy.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-startup_founder-www-acceleratorcorp-com-adfc80",
+  "programme_id": "startup_founder-hub-www-acceleratorcorp-com-adfc80",
+  "official_url": "http://www.acceleratorcorp.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-aka-ms-startuphelp-12b40c",
+  "programme_id": "startup_founder-hub-aka-ms-startuphelp-12b40c",
+  "official_url": "https://aka.ms/startuphelp",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-alchemistaccelerator-com-7f981f",
+  "programme_id": "startup_founder-hub-alchemistaccelerator-com-7f981f",
+  "official_url": "http://alchemistaccelerator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Alchemist Accelerator and University of Chicago Launch Deep-Tech Cohort with Strong Quantum Focus.",
+    "url": "http://alchemistaccelerator.com/"
+   },
+   "programme_name": {
+    "quote": "The Alchemist Accelerator",
+    "url": "http://alchemistaccelerator.com/"
+   },
+   "organizer": {
+    "quote": "alchemistaccelerator.com",
+    "url": "http://alchemistaccelerator.com/"
+   },
+   "official_url": {
+    "quote": "http://alchemistaccelerator.com/",
+    "url": "http://alchemistaccelerator.com/"
+   },
+   "eligibility": {
+    "quote": "Every playbook, the full network and fourteen years of know-how are open to you, with a plan built around your company.",
+    "url": "http://alchemistaccelerator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-austintexas-gov-soulyatx-ec17a6",
+  "programme_id": "startup_founder-hub-austintexas-gov-soulyatx-ec17a6",
+  "official_url": "https://austintexas.gov/soulyatx",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-auth0-com-startups-vip-3be21b",
+  "programme_id": "startup_founder-hub-auth0-com-startups-vip-3be21b",
+  "official_url": "https://auth0.com/startups/vip",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Apply for the Auth0 for Startups program, which includes everything in our B2B Professional plan, to help you launch your product.",
+    "url": "https://auth0.com/startups/vip"
+   },
+   "programme_name": {
+    "quote": "$864k in credits $21.6k/participant",
+    "url": "https://auth0.com/startups/vip"
+   },
+   "organizer": {
+    "quote": "auth0.com",
+    "url": "https://auth0.com/startups/vip"
+   },
+   "official_url": {
+    "quote": "https://auth0.com/startups/vip",
+    "url": "https://auth0.com/startups/vip"
+   },
+   "duration": {
+    "quote": "When your 12 months in the program end > Apply now 3 Grow Continue scaling your product with Auth0's flexible plan options, including self-service and enterprise plans that can be customized for your needs.",
+    "url": "https://auth0.com/startups/vip"
+   },
+   "eligibility": {
+    "quote": "Venture-backed with less than $5M in funding; Less than $1M in annual recurring revenue; Less than two years from the date of incorporation",
+    "url": "https://auth0.com/startups/vip",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-berlinstartupacademy-com-b9ca3c",
+  "programme_id": "startup_founder-hub-berlinstartupacademy-com-b9ca3c",
+  "official_url": "http://berlinstartupacademy.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-betakit-com-resources-canadian-accelerator-programs-e189fb",
+  "programme_id": "startup_founder-hub-betakit-com-resources-canadian-accelerator-programs-e189fb",
+  "official_url": "http://betakit.com/resources/canadian-accelerator-programs/name/entrepreneurshipalacrity",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-bethnalgreenventures-com-6bcb1f",
+  "programme_id": "startup_founder-hub-bethnalgreenventures-com-6bcb1f",
+  "official_url": "https://bethnalgreenventures.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications for our next programme are now open.",
+    "url": "https://bethnalgreenventures.com/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-boomtownaccelerator-com-5cab5a",
+  "programme_id": "startup_founder-hub-www-boomtownaccelerator-com-5cab5a",
+  "official_url": "http://www.boomtownaccelerator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-startup_founder-www-canadasmusicincubator-com-5689ec",
+  "programme_id": "startup_founder-hub-www-canadasmusicincubator-com-5689ec",
+  "official_url": "http://www.canadasmusicincubator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Canada\u2019s Music Incubator (CMI) is a not-for-profit organization dedicated to providing customized, hands-on creative and entrepreneurial development for emerging artists, artist managers and industry professionals.",
+    "url": "http://www.canadasmusicincubator.com/"
+   },
+   "programme_name": {
+    "quote": "Canada\u2019s Music Incubator",
+    "url": "http://www.canadasmusicincubator.com/"
+   },
+   "organizer": {
+    "quote": "canadasmusicincubator.com",
+    "url": "http://www.canadasmusicincubator.com/"
+   },
+   "official_url": {
+    "quote": "http://www.canadasmusicincubator.com/",
+    "url": "http://www.canadasmusicincubator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-cfda-com-programs-designers-d7b551",
+  "programme_id": "startup_founder-hub-cfda-com-programs-designers-d7b551",
+  "official_url": "https://cfda.com/programs/designers/cfda-fashion-incubator",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-www-city-ac-uk-business-services-research-and-consultancy-00a597",
+  "programme_id": "startup_founder-hub-www-city-ac-uk-business-services-research-and-consultancy-00a597",
+  "official_url": "http://www.city.ac.uk/business-services/research-and-consultancy/incubation/london-incubator",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-www-codeforamerica-org-dfd5a9",
+  "programme_id": "startup_founder-hub-www-codeforamerica-org-dfd5a9",
+  "official_url": "https://www.codeforamerica.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-www-creagenincubator-com-3d34ac",
+  "programme_id": "startup_founder-hub-www-creagenincubator-com-3d34ac",
+  "official_url": "http://www.creagenincubator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Massachusetts Association of Business Incubators (MABi) : C2I Accelerator is listed as a life science incubator and accelerator within Massachusetts' business incubation network.",
+    "url": "http://www.creagenincubator.com/"
+   },
+   "programme_name": {
+    "quote": "CreaGen Life Science Incubator",
+    "url": "http://www.creagenincubator.com/"
+   },
+   "organizer": {
+    "quote": "creagenincubator.com",
+    "url": "http://www.creagenincubator.com/"
+   },
+   "official_url": {
+    "quote": "http://www.creagenincubator.com/",
+    "url": "http://www.creagenincubator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-d1-awsstatic-com-onedam-marketing-channels-e576ef",
+  "programme_id": "startup_founder-hub-d1-awsstatic-com-onedam-marketing-channels-e576ef",
+  "official_url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/product-categories/ai-ml/artificial-intelligence/approved/documents/aws-readiness-v13-final.pdf",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-dallasventurepartners-com-community-b84db5",
+  "programme_id": "startup_founder-hub-dallasventurepartners-com-community-b84db5",
+  "official_url": "http://dallasventurepartners.com/community",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-dbx4startups-com-436054",
+  "programme_id": "startup_founder-hub-dbx4startups-com-436054",
+  "official_url": "https://dbx4startups.com/?itm_category=home&itm_page=home&itm_source=www",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Startup Events Join Databricks and our VC partners for Founders Dinners, meetups and hands-on workshops in a city near y",
+    "url": "https://dbx4startups.com/?itm_category=home&itm_page=home&itm_source=www"
+   },
+   "organizer": {
+    "quote": "dbx4startups.com",
+    "url": "https://dbx4startups.com/?itm_category=home&itm_page=home&itm_source=www"
+   },
+   "official_url": {
+    "quote": "https://dbx4startups.com/?itm_category=home&itm_page=home&itm_source=www",
+    "url": "https://dbx4startups.com/?itm_category=home&itm_page=home&itm_source=www"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-digitalhealthaccelerator-com-aaaf6c",
+  "programme_id": "startup_founder-hub-digitalhealthaccelerator-com-aaaf6c",
+  "official_url": "http://digitalhealthaccelerator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The New York Digital Health Accelerator (NYDHA) was a collaborative effort orchestrated by the Partnership Fund for New York City and the NY eHealth Collaborative .",
+    "url": "http://digitalhealthaccelerator.com/"
+   },
+   "programme_name": {
+    "quote": "New York Digital Health Accelerator",
+    "url": "http://digitalhealthaccelerator.com/"
+   },
+   "organizer": {
+    "quote": "digitalhealthaccelerator.com",
+    "url": "http://digitalhealthaccelerator.com/"
+   },
+   "official_url": {
+    "quote": "http://digitalhealthaccelerator.com/",
+    "url": "http://digitalhealthaccelerator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-downtown-vegas-tech-coaccelerator-las-vegas-4703af",
+  "programme_id": "startup_founder-hub-downtown-vegas-tech-coaccelerator-las-vegas-4703af",
+  "official_url": "http://downtown.vegas/tech-coaccelerator-las-vegas",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-dreamit-com-66c7ce",
+  "programme_id": "startup_founder-hub-www-dreamit-com-66c7ce",
+  "official_url": "http://www.dreamit.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-ecomachinesventures-com-dae2cf",
+  "programme_id": "startup_founder-hub-ecomachinesventures-com-dae2cf",
+  "official_url": "http://ecomachinesventures.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-egbi-org-888878",
+  "programme_id": "startup_founder-hub-egbi-org-888878",
+  "official_url": "http://egbi.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Economic Growth Business Incubator (EGBI) is an award winning, 501(c)3 non-profit business accelerator based in Austin, Texas that helps aspiring and existing small business owners in Central Texas to make their Main Street businesses more profitable and sustainable, especially those who face barriers to success.",
+    "url": "http://egbi.org/"
+   },
+   "programme_name": {
+    "quote": "EGBI Business Accelerator",
+    "url": "http://egbi.org/"
+   },
+   "organizer": {
+    "quote": "egbi.org",
+    "url": "http://egbi.org/"
+   },
+   "official_url": {
+    "quote": "http://egbi.org/",
+    "url": "http://egbi.org/"
+   },
+   "duration": {
+    "quote": "We offer our signature 8-week series and 1-day bootcamps on building a business plan, business managing topics, bookkeeping & marketing basics, and profitability workshops.",
+    "url": "http://egbi.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-elmspringaccelerator-com-f72279",
+  "programme_id": "startup_founder-hub-elmspringaccelerator-com-f72279",
+  "official_url": "http://elmspringaccelerator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Buyers Agent Accelerator leverages an unparalleled network of real estate and housing industry professionals, investors, mentors, and strategic partners to accelerate innovators in the field.",
+    "url": "http://elmspringaccelerator.com/"
+   },
+   "programme_name": {
+    "quote": "Elmspring Accelerator",
+    "url": "http://elmspringaccelerator.com/"
+   },
+   "organizer": {
+    "quote": "elmspringaccelerator.com",
+    "url": "http://elmspringaccelerator.com/"
+   },
+   "official_url": {
+    "quote": "http://elmspringaccelerator.com/",
+    "url": "http://elmspringaccelerator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-entrepreneurship-mit-edu-accelerator-d3e514",
+  "programme_id": "startup_founder-hub-entrepreneurship-mit-edu-accelerator-d3e514",
+  "official_url": "http://entrepreneurship.mit.edu/accelerator",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-eonetwork-org-germany-berlin-fc4dbe",
+  "programme_id": "startup_founder-hub-www-eonetwork-org-germany-berlin-fc4dbe",
+  "official_url": "https://www.eonetwork.org/germany-berlin",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-www-eonetwork-org-seattle-63b256",
+  "programme_id": "startup_founder-hub-www-eonetwork-org-seattle-63b256",
+  "official_url": "https://www.eonetwork.org/seattle",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-executivebusinessaccelerator-com-executive-business-accelera-3b968f",
+  "programme_id": "startup_founder-hub-executivebusinessaccelerator-com-executive-business-accelera-3b968f",
+  "official_url": "http://executivebusinessaccelerator.com/executive-business-accelerator-en",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-www-fashionincubator-com-47a6d3",
+  "programme_id": "startup_founder-hub-www-fashionincubator-com-47a6d3",
+  "official_url": "http://www.fashionincubator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-founderfuel-com-71c023",
+  "programme_id": "startup_founder-hub-founderfuel-com-71c023",
+  "official_url": "http://founderfuel.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-startup_founder-www-founderlabs-org-354b0e",
+  "programme_id": "startup_founder-hub-www-founderlabs-org-354b0e",
+  "official_url": "https://www.founderlabs.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-startup_founder-foundersfund-com-b75854",
+  "programme_id": "startup_founder-hub-foundersfund-com-b75854",
+  "official_url": "https://foundersfund.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-founderspad-com-53fb1b",
+  "programme_id": "startup_founder-hub-founderspad-com-53fb1b",
+  "official_url": "http://founderspad.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Founders Pad",
+    "url": "http://founderspad.com/"
+   },
+   "organizer": {
+    "quote": "founderspad.com",
+    "url": "http://founderspad.com/"
+   },
+   "official_url": {
+    "quote": "http://founderspad.com/",
+    "url": "http://founderspad.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-gaminginc-ca-c9a785",
+  "programme_id": "startup_founder-hub-www-gaminginc-ca-c9a785",
+  "official_url": "http://www.gaminginc.ca/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_5xx"
+ },
+ {
+  "source_id": "hub-startup_founder-www-gdhcc-com-7c99cd",
+  "programme_id": "startup_founder-hub-www-gdhcc-com-7c99cd",
+  "official_url": "http://www.gdhcc.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Subscribe to the GDHCC newsletter for timely information on upcoming events, educational programs, certification workshops, procurement and contracting opportunities, member spotlights, advocacy efforts, and exclusive Chamber announcements.",
+    "url": "http://www.gdhcc.com/"
+   },
+   "programme_name": {
+    "quote": "Greater Dallas Hispanic Chamber of Commerce Incubator Program",
+    "url": "http://www.gdhcc.com/"
+   },
+   "organizer": {
+    "quote": "gdhcc.com",
+    "url": "http://www.gdhcc.com/"
+   },
+   "official_url": {
+    "quote": "http://www.gdhcc.com/",
+    "url": "http://www.gdhcc.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-googleforentrepreneurs-com-startup-communities-notman-ho-fadc1c",
+  "programme_id": "startup_founder-hub-www-googleforentrepreneurs-com-startup-communities-notman-ho-fadc1c",
+  "official_url": "https://www.googleforentrepreneurs.com/startup-communities/notman-house",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-hhaccelerator-com-c6f072",
+  "programme_id": "startup_founder-hub-www-hhaccelerator-com-c6f072",
+  "official_url": "http://www.hhaccelerator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-hubraum-com-programs-incubator-berlin-960af5",
+  "programme_id": "startup_founder-hub-www-hubraum-com-programs-incubator-berlin-960af5",
+  "official_url": "https://www.hubraum.com/programs/incubator-berlin",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-illumina-com-science-accelerator-html-358d1f",
+  "programme_id": "startup_founder-hub-www-illumina-com-science-accelerator-html-358d1f",
+  "official_url": "http://www.illumina.com/science/accelerator.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We are accepting rolling applications for Illumina for Startups Grants.",
+    "url": "http://www.illumina.com/science/accelerator.html"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.illumina.com/landing/illumina-accelerator/grant-competition-application.html"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.illumina.com/landing/illumina-accelerator/grant-competition-application.html"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-inc39-com-c87980",
+  "programme_id": "startup_founder-hub-www-inc39-com-c87980",
+  "official_url": "http://www.inc39.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-startup_founder-www-indexventures-com-b619cf",
+  "programme_id": "startup_founder-hub-www-indexventures-com-b619cf",
+  "official_url": "https://www.indexventures.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-insightpd-com-accelerator-insight-accelerator-labs-4c60ac",
+  "programme_id": "startup_founder-hub-insightpd-com-accelerator-insight-accelerator-labs-4c60ac",
+  "official_url": "http://insightpd.com/accelerator/insight-accelerator-labs",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-ironyardventures-com-current-programs-dd973d",
+  "programme_id": "startup_founder-hub-ironyardventures-com-current-programs-dd973d",
+  "official_url": "http://ironyardventures.com/current-programs",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-joinffl-com-dc9938",
+  "programme_id": "startup_founder-hub-www-joinffl-com-dc9938",
+  "official_url": "http://www.joinffl.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Founder Friendly Labs (FFL) is the equity-free startup accelerator for experienced professionals.",
+    "url": "http://www.joinffl.com/"
+   },
+   "programme_name": {
+    "quote": "FFL Startup Accelerator",
+    "url": "http://www.joinffl.com/"
+   },
+   "organizer": {
+    "quote": "joinffl.com",
+    "url": "http://www.joinffl.com/"
+   },
+   "official_url": {
+    "quote": "http://www.joinffl.com/",
+    "url": "http://www.joinffl.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-kaplanedtechaccelerator-com-s3-website-us-east-1-amazona-a9f4a2",
+  "programme_id": "startup_founder-hub-www-kaplanedtechaccelerator-com-s3-website-us-east-1-amazona-a9f4a2",
+  "official_url": "http://www.kaplanedtechaccelerator.com.s3-website-us-east-1.amazonaws.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "source_id": "hub-startup_founder-launchdfw-com-startup-resources-accelerators-8425dc",
+  "programme_id": "startup_founder-hub-launchdfw-com-startup-resources-accelerators-8425dc",
+  "official_url": "http://launchdfw.com/startup-resources/accelerators",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-madronavl-com-2ae970",
+  "programme_id": "startup_founder-hub-madronavl-com-2ae970",
+  "official_url": "http://madronavl.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-www-marsdd-com-bap-b24158",
+  "programme_id": "startup_founder-hub-www-marsdd-com-bap-b24158",
+  "official_url": "https://www.marsdd.com/bap",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-mewe360-com-home-d26edb",
+  "programme_id": "startup_founder-hub-mewe360-com-home-d26edb",
+  "official_url": "http://mewe360.com/home",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-mognodb-com-startup-accelerator-628b96",
+  "programme_id": "startup_founder-hub-mognodb-com-startup-accelerator-628b96",
+  "official_url": "http://mognodb.com/startup-accelerator",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-www-newme-in-87378b",
+  "programme_id": "startup_founder-hub-www-newme-in-87378b",
+  "official_url": "http://www.newme.in/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-www-newventuresbc-com-ef463f",
+  "programme_id": "startup_founder-hub-www-newventuresbc-com-ef463f",
+  "official_url": "http://www.newventuresbc.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The 2026 New Ventures BC Competition, presented by Innovate BC, has come to a close!",
+    "url": "http://www.newventuresbc.com/"
+   },
+   "programme_name": {
+    "quote": "New Ventures BC, Vancouver",
+    "url": "http://www.newventuresbc.com/"
+   },
+   "organizer": {
+    "quote": "newventuresbc.com",
+    "url": "http://www.newventuresbc.com/"
+   },
+   "official_url": {
+    "quote": "http://www.newventuresbc.com/",
+    "url": "http://www.newventuresbc.com/"
+   },
+   "funding": {
+    "quote": "Compete for over $250,000 in cash and prizes.",
+    "url": "http://www.newventuresbc.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-notion-so-notion-for-startup-terms-936b74c0323745a186b14-b118d3",
+  "programme_id": "startup_founder-hub-www-notion-so-notion-for-startup-terms-936b74c0323745a186b14-b118d3",
+  "official_url": "https://www.notion.so/Notion-for-Startup-Terms-936b74c0323745a186b1497747074020",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-nventures-ai-91a6f6",
+  "programme_id": "startup_founder-hub-www-nventures-ai-91a6f6",
+  "official_url": "https://www.nventures.ai/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "While NVentures is the venture capital arm focusing on strategic investment, Inception is an ecosystem-wide program for broader startup support.",
+    "url": "https://www.nventures.ai/"
+   },
+   "programme_name": {
+    "quote": "Venture Capital",
+    "url": "https://www.nventures.ai/"
+   },
+   "organizer": {
+    "quote": "nventures.ai",
+    "url": "https://www.nventures.ai/"
+   },
+   "official_url": {
+    "quote": "https://www.nventures.ai/",
+    "url": "https://www.nventures.ai/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-oregonrain-org-65a973",
+  "programme_id": "startup_founder-hub-oregonrain-org-65a973",
+  "official_url": "http://oregonrain.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Join us at an upcoming event in your area or join one of our upcoming events or programs.",
+    "url": "http://oregonrain.org/"
+   },
+   "programme_name": {
+    "quote": "Regional Accelerator and Innovation Network",
+    "url": "http://oregonrain.org/"
+   },
+   "organizer": {
+    "quote": "oregonrain.org",
+    "url": "http://oregonrain.org/"
+   },
+   "official_url": {
+    "quote": "http://oregonrain.org/",
+    "url": "http://oregonrain.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-otradi-org-0f9c7d",
+  "programme_id": "startup_founder-hub-www-otradi-org-0f9c7d",
+  "official_url": "http://www.otradi.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "From shaping an early idea to building an investor-ready company, OBI\u2019s BioIgnite and BioBuild programs are designed to help bioscience founders move forward.",
+    "url": "http://www.otradi.org/"
+   },
+   "programme_name": {
+    "quote": "OTRADI Bioscience Incubator",
+    "url": "http://www.otradi.org/"
+   },
+   "organizer": {
+    "quote": "otradi.org",
+    "url": "http://www.otradi.org/"
+   },
+   "official_url": {
+    "quote": "http://www.otradi.org/",
+    "url": "http://www.otradi.org/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-paris-numa-co-startups-fe95d1",
+  "programme_id": "startup_founder-hub-paris-numa-co-startups-fe95d1",
+  "official_url": "https://paris.numa.co/startups",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-paulgraham-com-startupideas-html-2c48a4",
+  "programme_id": "startup_founder-hub-www-paulgraham-com-startupideas-html-2c48a4",
+  "official_url": "http://www.paulgraham.com/startupideas.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: advice_page"
+ },
+ {
+  "source_id": "hub-startup_founder-www-paypal-incubator-com-fea1d0",
+  "programme_id": "startup_founder-hub-www-paypal-incubator-com-fea1d0",
+  "official_url": "https://www.paypal-incubator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-pdx-edu-impactentrepreneurs-incubator-126cae",
+  "programme_id": "startup_founder-hub-www-pdx-edu-impactentrepreneurs-incubator-126cae",
+  "official_url": "https://www.pdx.edu/impactentrepreneurs/incubator",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-projectstartups-com-d62e60",
+  "programme_id": "startup_founder-hub-projectstartups-com-d62e60",
+  "official_url": "http://projectstartups.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-rencenter-org-ea3e5e",
+  "programme_id": "startup_founder-hub-www-rencenter-org-ea3e5e",
+  "official_url": "http://www.rencenter.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-revtechaccelerator-com-0b5507",
+  "programme_id": "startup_founder-hub-www-revtechaccelerator-com-0b5507",
+  "official_url": "http://www.revtechaccelerator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-rgaaccelerator-com-connecteddevices-2d1f84",
+  "programme_id": "startup_founder-hub-rgaaccelerator-com-connecteddevices-2d1f84",
+  "official_url": "http://rgaaccelerator.com/connecteddevices",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+ },
+ {
+  "source_id": "hub-startup_founder-salesforceventures-com-543c8f",
+  "programme_id": "startup_founder-hub-salesforceventures-com-543c8f",
+  "official_url": "https://salesforceventures.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We offer customized mentorship, hands-on assistance, and domain-specific insights from enterprise leaders and active Salesforce executives so you can drive measurable growth faster.",
+    "url": "https://salesforceventures.com/"
+   },
+   "programme_name": {
+    "quote": "Salesforce Ventures",
+    "url": "https://salesforceventures.com/"
+   },
+   "organizer": {
+    "quote": "salesforceventures.com",
+    "url": "https://salesforceventures.com/"
+   },
+   "official_url": {
+    "quote": "https://salesforceventures.com/",
+    "url": "https://salesforceventures.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-sfu-ca-io-venture-e7f53d",
+  "programme_id": "startup_founder-hub-www-sfu-ca-io-venture-e7f53d",
+  "official_url": "http://www.sfu.ca/io/venture/venture-connection.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Venture Connection program was launched on all 3 campuses in 2008 as an exploration of student entrepreneurship at SFU.",
+    "url": "http://www.sfu.ca/io/venture/venture-connection.html"
+   },
+   "programme_name": {
+    "quote": "SFU TIME Ventures",
+    "url": "http://www.sfu.ca/io/venture/venture-connection.html"
+   },
+   "organizer": {
+    "quote": "sfu.ca",
+    "url": "http://www.sfu.ca/io/venture/venture-connection.html"
+   },
+   "official_url": {
+    "quote": "http://www.sfu.ca/io/venture/venture-connection.html",
+    "url": "http://www.sfu.ca/io/venture/venture-connection.html"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-springu-is-home-seattle-188054",
+  "programme_id": "startup_founder-hub-springu-is-home-seattle-188054",
+  "official_url": "http://springu.is/home/seattle",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-starburst-aero-91672e",
+  "programme_id": "startup_founder-hub-starburst-aero-91672e",
+  "official_url": "http://starburst.aero/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Combining three complementary activities \u2013 startup accelerators, strategy consulting, & venture investments \u2013 we help aerospace and defense stakeholders innovate, navigate and invest in the dynamic ecosystem.",
+    "url": "http://starburst.aero/"
+   },
+   "programme_name": {
+    "quote": "Starburst Accelerator",
+    "url": "http://starburst.aero/"
+   },
+   "organizer": {
+    "quote": "starburst.aero",
+    "url": "http://starburst.aero/"
+   },
+   "official_url": {
+    "quote": "http://starburst.aero/",
+    "url": "http://starburst.aero/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-startl-org-accelerator-65fcc7",
+  "programme_id": "startup_founder-hub-startl-org-accelerator-65fcc7",
+  "official_url": "http://startl.org/accelerator",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-startupnext-co-d1f4d3",
+  "programme_id": "startup_founder-hub-www-startupnext-co-d1f4d3",
+  "official_url": "http://www.startupnext.co/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-startups-aws-com-learn-made-in-boston-home-grown-talent-insp-2e7ad1",
+  "programme_id": "startup_founder-hub-startups-aws-com-learn-made-in-boston-home-grown-talent-insp-2e7ad1",
+  "official_url": "https://startups.aws.com/learn/made-in-boston-home-grown-talent-inspires-world-changing-innovations",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-startupsafaryberlin2016-sched-org-event-6q8h-c2a2ec",
+  "programme_id": "startup_founder-hub-startupsafaryberlin2016-sched-org-event-6q8h-c2a2ec",
+  "official_url": "https://startupsafaryberlin2016.sched.org/event/6q8h/you-is-now-meet-the-startup-accelerator-of-the-scout24-portals",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-www-surfincubator-com-d24fb5",
+  "programme_id": "startup_founder-hub-www-surfincubator-com-d24fb5",
+  "official_url": "http://www.surfincubator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Since 2009, SURF Incubator has been where entrepreneurs explore ideas and find their footing.",
+    "url": "http://www.surfincubator.com/"
+   },
+   "programme_name": {
+    "quote": "SURF Incubator",
+    "url": "http://www.surfincubator.com/"
+   },
+   "organizer": {
+    "quote": "surfincubator.com",
+    "url": "http://www.surfincubator.com/"
+   },
+   "official_url": {
+    "quote": "http://www.surfincubator.com/",
+    "url": "http://www.surfincubator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "hub-startup_founder-www-thedec-co-dee55f",
+  "programme_id": "startup_founder-hub-www-thedec-co-dee55f",
+  "official_url": "http://www.thedec.co/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-ucdenver-edu-academics-colleges-0d3190",
+  "programme_id": "startup_founder-hub-www-ucdenver-edu-academics-colleges-0d3190",
+  "official_url": "http://www.ucdenver.edu/academics/colleges/business/about/Centers/bard/incubator/Pages/Incubator.aspx",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-umassd-edu-innovate-809534",
+  "programme_id": "startup_founder-hub-www-umassd-edu-innovate-809534",
+  "official_url": "https://www.umassd.edu/innovate",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-urbanchamber-org-pages-servicesandprograms-7f1442",
+  "programme_id": "startup_founder-hub-www-urbanchamber-org-pages-servicesandprograms-7f1442",
+  "official_url": "http://www.urbanchamber.org/pages/ServicesandPrograms",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-www-usbusinessincubator-com-about-0325dc",
+  "programme_id": "startup_founder-hub-www-usbusinessincubator-com-about-0325dc",
+  "official_url": "http://www.usbusinessincubator.com/about",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-www-venturelabs-ca-ab5d31",
+  "programme_id": "startup_founder-hub-www-venturelabs-ca-ab5d31",
+  "official_url": "http://www.venturelabs.ca/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-ventureshot-com-c740fb",
+  "programme_id": "startup_founder-hub-ventureshot-com-c740fb",
+  "official_url": "http://ventureshot.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-vimeo-com-1115290416-6ad4e5",
+  "programme_id": "startup_founder-hub-vimeo-com-1115290416-6ad4e5",
+  "official_url": "https://vimeo.com/1115290416",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-vmsaccelerators-com-f0131e",
+  "programme_id": "startup_founder-hub-www-vmsaccelerators-com-f0131e",
+  "official_url": "http://www.vmsaccelerators.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-startup_founder-www-wcti-org-d80178",
+  "programme_id": "startup_founder-hub-www-wcti-org-d80178",
+  "official_url": "http://www.wcti.org/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+ },
+ {
+  "source_id": "hub-startup_founder-web-unlv-edu-accelerator-c066c8",
+  "programme_id": "startup_founder-hub-web-unlv-edu-accelerator-c066c8",
+  "official_url": "http://web.unlv.edu/accelerator",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-zahncenternyc-com-930d75",
+  "programme_id": "startup_founder-hub-www-zahncenternyc-com-930d75",
+  "official_url": "http://www.zahncenternyc.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "find-startup_founder-canadasmusicincubator-com-e4fc11",
+  "programme_id": "startup_founder-find-canadasmusicincubator-com-e4fc11",
+  "official_url": "https://canadasmusicincubator.com/london-music-accelerator/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "London Music Accelerator+ \u2022 Canada's Music Incubator",
+    "url": "https://canadasmusicincubator.com/london-music-accelerator/"
+   },
+   "organizer": {
+    "quote": "canadasmusicincubator.com",
+    "url": "https://canadasmusicincubator.com/london-music-accelerator/"
+   },
+   "official_url": {
+    "quote": "https://canadasmusicincubator.com/london-music-accelerator/",
+    "url": "https://canadasmusicincubator.com/london-music-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "find-startup_founder-startupbootcamp-org-a7ad0e",
+  "programme_id": "startup_founder-find-startupbootcamp-org-a7ad0e",
+  "official_url": "https://startupbootcamp.org/accelerator-apply",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Accelerator Apply",
+    "url": "https://startupbootcamp.org/accelerator-apply"
+   },
+   "organizer": {
+    "quote": "Startupbootcamp",
+    "url": "https://startupbootcamp.org/accelerator-apply"
+   },
+   "official_url": {
+    "quote": "https://startupbootcamp.org/accelerator-apply",
+    "url": "https://startupbootcamp.org/accelerator-apply"
+   }
+  }
+ },
+ {
+  "source_id": "bench-startup_founder-alchemistaccelerator-com-8af5d4",
+  "programme_id": "startup_founder-bench-alchemistaccelerator-com-8af5d4",
+  "official_url": "https://alchemistaccelerator.com/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Alchemist Accelerator and University of Chicago Launch Deep-Tech Cohort with Strong Quantum Focus.",
+    "url": "https://alchemistaccelerator.com/"
+   },
+   "programme_name": {
+    "quote": "Alchemist Accelerator",
+    "url": "https://alchemistaccelerator.com/"
+   },
+   "organizer": {
+    "quote": "Alchemist Accelerator",
+    "url": "https://alchemistaccelerator.com/"
+   },
+   "official_url": {
+    "quote": "https://alchemistaccelerator.com/",
+    "url": "https://alchemistaccelerator.com/"
+   },
+   "eligibility": {
+    "quote": "Every playbook, the full network and fourteen years of know-how are open to you, with a plan built around your company.",
+    "url": "https://alchemistaccelerator.com/"
+   }
+  }
+ },
+ {
+  "source_id": "bench-startup_founder-stationf-co-d398ea",
+  "programme_id": "startup_founder-bench-stationf-co-d398ea",
+  "official_url": "https://stationf.co/programs/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "STATION F's program for unconventional founders from all backgrounds.",
+    "url": "https://stationf.co/programs/"
+   },
+   "programme_name": {
+    "quote": "Station F Founders Program",
+    "url": "https://stationf.co/programs/"
+   },
+   "organizer": {
+    "quote": "Station F",
+    "url": "https://stationf.co/programs/"
+   },
+   "official_url": {
+    "quote": "https://stationf.co/programs/",
+    "url": "https://stationf.co/programs/"
+   },
+   "eligibility": {
+    "quote": "Generalist incubator by a leading business school that is open to all, dedicated to \"responsible by design\" entrepreneurship.",
+    "url": "https://stationf.co/programs/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-eu-cascade-financial-support-for-start-ups-register-c7c50702",
+  "programme_id": "startup_founder-list-eu-cascade-financial-support-for-start-ups-register-c7c50702",
+  "official_url": "https://www.startupincubator.ee/en/cyberaccelerator/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Tehnopol Kiirendi nimi on paremini koosk\u00f5las programmi sisu ja ettev\u00f5tjate vajadustega,\u201c \u00fctles Tehnopol Kiirendi juht Anne-Liisa Elbrecht.",
+    "url": "https://www.startupincubator.ee/en/cyberaccelerator/"
+   },
+   "programme_name": {
+    "quote": "Financial support for start-ups registered in Estonia for developing new cybersecurity tools or services (Cyber Accelerator)",
+    "url": "https://www.startupincubator.ee/en/cyberaccelerator/"
+   },
+   "organizer": {
+    "quote": "Cybersecurity Community Building and Continuation of the Estonian Coordination Centre Activities",
+    "url": "https://www.startupincubator.ee/en/cyberaccelerator/"
+   },
+   "official_url": {
+    "quote": "https://www.startupincubator.ee/en/cyberaccelerator/",
+    "url": "https://www.startupincubator.ee/en/cyberaccelerator/"
+   },
+   "application_url": {
+    "quote": "13.01.2027, 09.45 - 12.30 Tehnopol soovitab | Applied Research Programme (RUP): Securing R&D Funding for HealthTech Startups Tehnopol, Teaduspargi 6/1, Tallinn (Room Saturn) Loe l\u00e4hemalt",
+    "url": "https://www.tehnopol.ee/uritus/applied-research-programme-rup-securing-rd-funding-for-healthtech-startups-220502/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-berkeley-skydeck-berkeley-skydeck-bio-track-fdde8023",
+  "programme_id": "startup_founder-list-hub-berkeley-skydeck-berkeley-skydeck-bio-track-fdde8023",
+  "official_url": "https://skydeck.berkeley.edu/biohealth-track/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "... and of course, access to all of the other resources provided by the Berkeley SkyDeck accelerator.",
+    "url": "https://skydeck.berkeley.edu/biohealth-track/"
+   },
+   "programme_name": {
+    "quote": "Berkeley SkyDeck: Bio-Track",
+    "url": "https://skydeck.berkeley.edu/biohealth-track/"
+   },
+   "organizer": {
+    "quote": "Berkeley SkyDeck",
+    "url": "https://skydeck.berkeley.edu/biohealth-track/"
+   },
+   "official_url": {
+    "quote": "https://skydeck.berkeley.edu/biohealth-track/",
+    "url": "https://skydeck.berkeley.edu/biohealth-track/"
+   },
+   "eligibility": {
+    "quote": "Up to 12 months resident access to Berkeley SkyDeck.",
+    "url": "https://skydeck.berkeley.edu/biohealth-track/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3d9f8095",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3d9f8095",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Launched in Spring 2020, the CSL Fellows is a program with the Corporate Startup Lab that pairs interdisciplinary graduate students with corporate partners to work as \u201ccorporate venture and innovation associates.",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html"
+   },
+   "programme_name": {
+    "quote": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Corporate Startup Lab",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html"
+   },
+   "organizer": {
+    "quote": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html"
+   },
+   "level": {
+    "quote": "Any Carnegie Mellon University Graduate student located in Pittsburgh may apply for the Spring 2027 programs.",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/csl/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3e6009b6",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-3e6009b6",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "\" The Project Olympus incubator provided me with the much-needed network of truly world-class advisors that helped me start and build my business when I was a student at Carnegie Mellon.",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html"
+   },
+   "programme_name": {
+    "quote": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Project Olympus Incubator Program",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html"
+   },
+   "organizer": {
+    "quote": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html"
+   },
+   "level": {
+    "quote": "Project Olympus is open to teams with at least one CMU affiliate founder (faculty, staff, undergrad, grad, postdoc, alumni).",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html"
+   },
+   "eligibility": {
+    "quote": "Project Olympus is open to teams with at least one CMU affiliate founder (faculty, staff, undergrad, grad, postdoc, alumni).",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/mentorship-and-programs/project-olympus/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-632d9b0c",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-632d9b0c",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/beyond-2-fund/index.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Beyond 2% Fund",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/beyond-2-fund/index.html"
+   },
+   "organizer": {
+    "quote": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/beyond-2-fund/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/beyond-2-fund/index.html",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/beyond-2-fund/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-ab7bf9bf",
+  "programme_id": "startup_founder-list-hub-cmu-swartz-swartz-center-for-entrepreneurship-carne-ab7bf9bf",
+  "official_url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "If you are a current CMU student founder/co-founder that has worked with Swartz Center for Entrepreneurship programs we encourage you to apply.",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html"
+   },
+   "programme_name": {
+    "quote": "Swartz Center for Entrepreneurship - Carnegie Mellon University: Spark Grants",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html"
+   },
+   "organizer": {
+    "quote": "Carnegie Mellon University Swartz Center for Entrepreneurship",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html"
+   },
+   "funding": {
+    "quote": "Projects are awarded up to $3K micro-grants from the Project Olympus Spark Grant Fund.",
+    "url": "https://www.cmu.edu/swartz-center-for-entrepreneurship/resources-funding-and-talent/project-olympus-spark-grants/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-bendaniel-ve-e6b30750",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-bendaniel-ve-e6b30750",
+  "official_url": "https://eship.cornell.edu/item/bendaniel-venture-challenge/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The BenDaniel Venture Challenge (BVC) is Big Red Venture\u2019s Annual Pitch Competition.",
+    "url": "https://eship.cornell.edu/item/bendaniel-venture-challenge/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: BenDaniel Venture Challenge",
+    "url": "https://eship.cornell.edu/item/bendaniel-venture-challenge/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/bendaniel-venture-challenge/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/bendaniel-venture-challenge/",
+    "url": "https://eship.cornell.edu/item/bendaniel-venture-challenge/"
+   },
+   "funding": {
+    "quote": "Winners of the competition will earn up to a cash prize totaling $25K (an additional $25K match if the technology is licensed through Cornell) to push their idea forward.",
+    "url": "https://eship.cornell.edu/item/bendaniel-venture-challenge/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-big-idea-com-48c95f21",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-big-idea-com-48c95f21",
+  "official_url": "https://eship.cornell.edu/item/big-idea-competition/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Big Idea Competition at Cornell is designed to provide undergrad students with early-stage ideas to compete for cash prizes!",
+    "url": "https://eship.cornell.edu/item/big-idea-competition/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: Big Idea Competition",
+    "url": "https://eship.cornell.edu/item/big-idea-competition/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/big-idea-competition/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/big-idea-competition/",
+    "url": "https://eship.cornell.edu/item/big-idea-competition/"
+   },
+   "level": {
+    "quote": "Competition for Cornell undergraduates who have a great idea for a for-profit or non-profit enterprise.",
+    "url": "https://eship.cornell.edu/item/big-idea-competition/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-cornell-engi-11d7d6a9",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-cornell-engi-11d7d6a9",
+  "official_url": "https://eship.cornell.edu/item/commercialization-fellowship/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home / Items / Funding and Fellowships / Cornell Engineering Commercialization Fellowship.",
+    "url": "https://eship.cornell.edu/item/commercialization-fellowship/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: Cornell Engineering Commercialization Fellowship",
+    "url": "https://eship.cornell.edu/item/commercialization-fellowship/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/commercialization-fellowship/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/commercialization-fellowship/",
+    "url": "https://eship.cornell.edu/item/commercialization-fellowship/"
+   },
+   "level": {
+    "quote": "The Commercialization Fellowship is an opportunity for engineering PhD students to take a deep dive into the commercialization process and potential real-world applications of university inventions.",
+    "url": "https://eship.cornell.edu/item/commercialization-fellowship/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-johnson-summ-f6932de8",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-johnson-summ-f6932de8",
+  "official_url": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Johnson Summer Startup Accelerator provides those student the opportunity to follow their dreams in a structured and supportive program that includes hands-on training and the ability to build their professional networks.",
+    "url": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: Johnson Summer Startup Accelerator",
+    "url": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/",
+    "url": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/"
+   },
+   "duration": {
+    "quote": "A 10-week summer intensive that enables students to continue growing their startups over the summer.",
+    "url": "https://eship.cornell.edu/item/johnson-summer-startup-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-nsf-energy-s-fc36a37c",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-nsf-energy-s-fc36a37c",
+  "official_url": "https://eship.cornell.edu/item/nsf-energy-storage-engine/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home / Items / Accelerators and Incubators, Funding and Fellowships, Regional Resources / NSF Energy Storage Engine.",
+    "url": "https://eship.cornell.edu/item/nsf-energy-storage-engine/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: NSF Energy Storage Engine",
+    "url": "https://eship.cornell.edu/item/nsf-energy-storage-engine/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/nsf-energy-storage-engine/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/nsf-energy-storage-engine/",
+    "url": "https://eship.cornell.edu/item/nsf-energy-storage-engine/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-sbir-sttr-as-bb394d6f",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-sbir-sttr-as-bb394d6f",
+  "official_url": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home / Items / Funding and Fellowships / SBIR/STTR Assistance Program.",
+    "url": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: SBIR/STTR Assistance Program",
+    "url": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/",
+    "url": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/"
+   },
+   "eligibility": {
+    "quote": "Companies in the Interior Northeast region, which includes New York, New Hampshire, Vermont, West Virginia, and Western Pennsylvania are eligible to apply.",
+    "url": "https://eship.cornell.edu/item/sbir-sttr-assistance-program/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-social-impac-a59b41f3",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-social-impac-a59b41f3",
+  "official_url": "https://eship.cornell.edu/item/social-impact-internship-fund/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home / Items / Funding and Fellowships, Social Entrepreneurship Programs / Social Impact Internship Fund.",
+    "url": "https://eship.cornell.edu/item/social-impact-internship-fund/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: Social Impact Internship Fund",
+    "url": "https://eship.cornell.edu/item/social-impact-internship-fund/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/social-impact-internship-fund/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/social-impact-internship-fund/",
+    "url": "https://eship.cornell.edu/item/social-impact-internship-fund/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-the-gene-70-fdd65a86",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-the-gene-70-fdd65a86",
+  "official_url": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home / Items / Competitions / The Gene \u201970, MD \u201974 and Susan Resnick Prize for Excellence in Entrepreneurship.",
+    "url": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: The Gene '70, MD '74 and Susan Resnick Prize for Excellence in Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/",
+    "url": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/"
+   },
+   "eligibility": {
+    "quote": "Startups initiated on the Weill Cornell, Ithaca, Qatar or Tech campuses are eligible to apply.",
+    "url": "https://eship.cornell.edu/item/gene-susan-resnick-eship-prize/"
+   },
+   "application_url": {
+    "quote": "Apply Here",
+    "url": "https://innovation.weill.cornell.edu/programs-offerings-and-support/de-risking-gap-and-seed-funding-sources/susan-and-gene-d-resnick-70"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-vrinda-kadiy-803b1f33",
+  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-vrinda-kadiy-803b1f33",
+  "official_url": "https://eship.cornell.edu/item/vrinda-kadiyali-student-entrepreneur-fund/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Home / Items / Funding and Fellowships / Vrinda Kadiyali Student Entrepreneur Fund.",
+    "url": "https://eship.cornell.edu/item/vrinda-kadiyali-student-entrepreneur-fund/"
+   },
+   "programme_name": {
+    "quote": "Entrepreneurship at Cornell: Vrinda Kadiyali Student Entrepreneur Fund",
+    "url": "https://eship.cornell.edu/item/vrinda-kadiyali-student-entrepreneur-fund/"
+   },
+   "organizer": {
+    "quote": "Cornell Entrepreneurship",
+    "url": "https://eship.cornell.edu/item/vrinda-kadiyali-student-entrepreneur-fund/"
+   },
+   "official_url": {
+    "quote": "https://eship.cornell.edu/item/vrinda-kadiyali-student-entrepreneur-fund/",
+    "url": "https://eship.cornell.edu/item/vrinda-kadiyali-student-entrepreneur-fund/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-launch-55a17ed3",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-launch-55a17ed3",
+  "official_url": "https://create-x.gatech.edu/launch",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The CREATE-X LAUNCH element consists of a program and workshops for students and alumni who want to launch their projects from idea stage (or beyond) into fully functioning and viable startups.",
+    "url": "https://create-x.gatech.edu/launch"
+   },
+   "programme_name": {
+    "quote": "CREATE-X LAUNCH",
+    "url": "https://create-x.gatech.edu/launch"
+   },
+   "organizer": {
+    "quote": "Georgia Tech CREATE-X",
+    "url": "https://create-x.gatech.edu/launch"
+   },
+   "official_url": {
+    "quote": "https://create-x.gatech.edu/launch",
+    "url": "https://create-x.gatech.edu/launch"
+   },
+   "duration": {
+    "quote": "Image Startup Launch Startup Launch is a 12-week summer program where students and alumni \u201cintern\u201d to launch their own startup.",
+    "url": "https://create-x.gatech.edu/launch"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
+  "official_url": "https://create-x.gatech.edu/quadrant-i-startup-launch",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In addition to this side of the accelerator, CREATE-X, in collaboration with Quadrant-i, offers a special section of Startup Launch for faculty, graduate students, and researchers commercializing research from a Georgia Tech lab.",
+    "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+   },
+   "programme_name": {
+    "quote": "CREATE-X: Quadrant-i Startup Launch",
+    "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+   },
+   "organizer": {
+    "quote": "Georgia Tech CREATE-X",
+    "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+   },
+   "official_url": {
+    "quote": "https://create-x.gatech.edu/quadrant-i-startup-launch",
+    "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+   },
+   "funding": {
+    "quote": "During the summer, CREATE-X offers Georgia Tech students, faculty, researchers, and alumni the opportunity to build startups through Startup Launch, a 12-week summer program that gives these founders $5,000 in seed funding and $150,000 in in-kind services.",
+    "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+   },
+   "duration": {
+    "quote": "About Quadrant-i Startup Launch During the summer, CREATE-X offers Georgia Tech students, faculty, researchers, and alumni the opportunity to build startups through Startup Launch , a 12-week summer program that gives these founders $5,000 in seed funding and $150,000 in in-kind services.",
+    "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+   },
+   "eligibility": {
+    "quote": "Projects must be based on funded research from a Georgia Tech lab; Teams with their own IP can apply but won't be eligible for the $10K grant; In-person participation required",
+    "url": "https://create-x.gatech.edu/quadrant-i-startup-launch",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
+  "official_url": "https://create-x.gatech.edu/learn/startup-lab",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The entrepreneurship ecosystem that these programs help foster has given me access to invaluable resources.",
+    "url": "https://create-x.gatech.edu/learn/startup-lab"
+   },
+   "programme_name": {
+    "quote": "CREATE-X: Startup Lab",
+    "url": "https://create-x.gatech.edu/learn/startup-lab"
+   },
+   "organizer": {
+    "quote": "Georgia Tech CREATE-X",
+    "url": "https://create-x.gatech.edu/learn/startup-lab"
+   },
+   "official_url": {
+    "quote": "https://create-x.gatech.edu/learn/startup-lab",
+    "url": "https://create-x.gatech.edu/learn/startup-lab"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-launch-67e57d59",
+  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-launch-67e57d59",
+  "official_url": "https://create-x.gatech.edu/launch/startup-launch",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "CREATE-X Startup Launch is a program for Georgia Tech students, faculty, researchers, and alumni who want to launch their projects from idea stage (or beyond) into fully functioning and viable startups.",
+    "url": "https://create-x.gatech.edu/launch/startup-launch"
+   },
+   "programme_name": {
+    "quote": "CREATE-X: Startup Launch",
+    "url": "https://create-x.gatech.edu/launch/startup-launch"
+   },
+   "organizer": {
+    "quote": "Georgia Tech CREATE-X",
+    "url": "https://create-x.gatech.edu/launch/startup-launch"
+   },
+   "official_url": {
+    "quote": "https://create-x.gatech.edu/launch/startup-launch",
+    "url": "https://create-x.gatech.edu/launch/startup-launch"
+   },
+   "funding": {
+    "quote": "Teams accepted into the program receive $5,000 in seed funding and $150,000 worth of in-kind services to put students on the road to startup success.",
+    "url": "https://create-x.gatech.edu/launch/startup-launch"
+   },
+   "duration": {
+    "quote": "During the 12-week summer program, Startup Launch participants intern for themselves and attend sessions, team socials, and pitch practices.",
+    "url": "https://create-x.gatech.edu/launch/startup-launch"
+   },
+   "eligibility": {
+    "quote": "You are eligible to receive $5K in optional seed funding, and over $200,000 in-kind services.",
+    "url": "https://create-x.gatech.edu/startup-launch-frequently-asked-questions"
+   },
+   "application_url": {
+    "quote": "Apply to Startup Launch",
+    "url": "https://airtable.com/appaTqlTL2zQkXBBR/pagdkIvjQbvDbSD2F/form"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-google-for-startups-google-for-startups-domestic-violence-is-b338a288",
+  "programme_id": "startup_founder-list-hub-google-for-startups-google-for-startups-domestic-violence-is-b338a288",
+  "official_url": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The three-month program is aimed at pre-seed startups based in Israel focused on eradicating domestic violence through technology and innovation.",
+    "url": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups: Domestic Violence Israel",
+    "url": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/",
+    "url": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/"
+   },
+   "duration": {
+    "quote": "Founders Academy: Domestic Violence Israel Israel - In-person 3 months About the program About the program Google for Startups has partnered with The Michal Sela Forum to help eliminate domestic violence in Israel and beyond.",
+    "url": "https://startup.google.com/programs/founders-academy/domestic-violence/israel/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-google-for-startups-google-for-startups-gemini-api-sprints-b-715bd946",
+  "programme_id": "startup_founder-list-hub-google-for-startups-google-for-startups-gemini-api-sprints-b-715bd946",
+  "official_url": "https://startup.google.com/programs/gemini-api-sprints/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Google for Startups: Gemini API Sprints: Build with AI hand in hand with experts from Google.",
+    "url": "https://startup.google.com/programs/gemini-api-sprints/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/gemini-api-sprints/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/gemini-api-sprints/",
+    "url": "https://startup.google.com/programs/gemini-api-sprints/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-google-for-startups-google-for-startups-growth-academy-uk-9b016117",
+  "programme_id": "startup_founder-list-hub-google-for-startups-google-for-startups-growth-academy-uk-9b016117",
+  "official_url": "https://startup.google.com/programs/growth-academy/UK/Europe/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Google for Startups Growth Academy is an equity-free, three-month program aiming to support founders and marketing leaders from high-potential startups grow their user base, scale, and go global.",
+    "url": "https://startup.google.com/programs/growth-academy/UK/Europe/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups: Growth Academy UK",
+    "url": "https://startup.google.com/programs/growth-academy/UK/Europe/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/growth-academy/UK/Europe/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/growth-academy/UK/Europe/",
+    "url": "https://startup.google.com/programs/growth-academy/UK/Europe/"
+   },
+   "duration": {
+    "quote": "UK Growth Academy UK - hybrid 3 months About the program About the program Google for Startups Growth Academy is an equity-free, three-month program aiming to support founders and marketing leaders from high-potential startups grow their user base, scale, and go global.",
+    "url": "https://startup.google.com/programs/growth-academy/UK/Europe/"
+   },
+   "eligibility": {
+    "quote": "B2C or B2SMB business model; Between Seed and Series A.; Scalable product or service with a significant total addressable market and defensible growth model; Ready to go global; Ready to migrate or using Google Cloud technologies; and more conditions on the page",
+    "url": "https://startup.google.com/programs/growth-academy/UK/Europe/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-google-for-startups-google-for-startups-startup-school-promp-475f43ea",
+  "programme_id": "startup_founder-list-hub-google-for-startups-google-for-startups-startup-school-promp-475f43ea",
+  "official_url": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through a series of guided online trainings and workshops, the program empowers non-technical and creative founders, as well as pre-entrepreneurs to ideate, design, and validate prototypes using intuitive, prompt-based tools like Gemini, Nano Banana, Imagen, and Veo in AI Studio.",
+    "url": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/"
+   },
+   "programme_name": {
+    "quote": "Google for Startups: Startup School: Prompt to Prototype",
+    "url": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/"
+   },
+   "organizer": {
+    "quote": "Google for Startups",
+    "url": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/"
+   },
+   "official_url": {
+    "quote": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/",
+    "url": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/"
+   },
+   "eligibility": {
+    "quote": "Become eligible to enter the \"Build the Future\" Showcase in January.",
+    "url": "https://startup.google.com/programs/startup-school/prompt-to-prototype/india/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-hult-prize-ef-hult-prize-competition-journey-c12ee27d",
+  "programme_id": "startup_founder-list-hub-hult-prize-ef-hult-prize-competition-journey-c12ee27d",
+  "official_url": "https://www.hultprize.org/competition",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The EF Hult Prize is a year-long program that challenges students to build for-profit startups that tackle global issues.",
+    "url": "https://www.hultprize.org/competition"
+   },
+   "programme_name": {
+    "quote": "EF Hult Prize competition journey",
+    "url": "https://www.hultprize.org/competition"
+   },
+   "organizer": {
+    "quote": "Hult Prize Foundation",
+    "url": "https://www.hultprize.org/competition"
+   },
+   "official_url": {
+    "quote": "https://www.hultprize.org/competition",
+    "url": "https://www.hultprize.org/competition"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-mit-trust-center-mit-fuse-3bea95b6",
+  "programme_id": "startup_founder-list-hub-mit-trust-center-mit-fuse-3bea95b6",
+  "official_url": "https://entrepreneurship.mit.edu/mit-fuse/",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The program is designed for students and small teams looking to work, think, and talk like an entrepreneur and start the path towards becoming a company.",
+    "url": "https://entrepreneurship.mit.edu/mit-fuse/"
+   },
+   "programme_name": {
+    "quote": "MIT Fuse",
+    "url": "https://entrepreneurship.mit.edu/mit-fuse/"
+   },
+   "organizer": {
+    "quote": "MIT Martin Trust Center for Entrepreneurship",
+    "url": "https://entrepreneurship.mit.edu/mit-fuse/"
+   },
+   "official_url": {
+    "quote": "https://entrepreneurship.mit.edu/mit-fuse/",
+    "url": "https://entrepreneurship.mit.edu/mit-fuse/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-aic-semiconductor-41b2a308",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-aic-semiconductor-41b2a308",
+  "official_url": "https://www.t-hub.co/aic-semiconductors-program",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "AIC T-Hub Semiconductor Program.",
+    "url": "https://www.t-hub.co/aic-semiconductors-program"
+   },
+   "programme_name": {
+    "quote": "T-Hub: AIC Semiconductor",
+    "url": "https://www.t-hub.co/aic-semiconductors-program"
+   },
+   "organizer": {
+    "quote": "T-Hub",
+    "url": "https://www.t-hub.co/aic-semiconductors-program"
+   },
+   "official_url": {
+    "quote": "https://www.t-hub.co/aic-semiconductors-program",
+    "url": "https://www.t-hub.co/aic-semiconductors-program"
+   },
+   "eligibility": {
+    "quote": "The program is open to startups across India.",
+    "url": "https://www.t-hub.co/aic-semiconductors-program"
+   },
+   "location": {
+    "quote": "Most aspects of the program are virtual.",
+    "url": "https://www.t-hub.co/aic-semiconductors-program"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.t-hub.co/aic-semiconductors-program#fillform"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-feg-innovation-hackathon-2026-c32d6db3",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-feg-innovation-hackathon-2026-c32d6db3",
+  "official_url": "https://www.t-hub.co/feg-innovation-hackathon-2026",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Startups, tech enthusiasts, working professionals, and students are all eligible to apply and participate in the competition.",
+    "url": "https://www.t-hub.co/feg-innovation-hackathon-2026"
+   },
+   "programme_name": {
+    "quote": "T-Hub: FEG Innovation Hackathon 2026",
+    "url": "https://www.t-hub.co/feg-innovation-hackathon-2026"
+   },
+   "organizer": {
+    "quote": "T-Hub",
+    "url": "https://www.t-hub.co/feg-innovation-hackathon-2026"
+   },
+   "official_url": {
+    "quote": "https://www.t-hub.co/feg-innovation-hackathon-2026",
+    "url": "https://www.t-hub.co/feg-innovation-hackathon-2026"
+   },
+   "eligibility": {
+    "quote": "Target Audience: Open to individual developers, innovator teams, startups, university students, and developer networks; Submission Quality: Applications must directly address the official FEG challenge statements; Anonymised or sample data only; and more conditions on the page",
+    "url": "https://www.t-hub.co/feg-innovation-hackathon-2026",
+    "basis": "list"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.t-hub.co/feg-innovation-hackathon-2026"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-dhruva-space-63f50c5d",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-dhruva-space-63f50c5d",
+  "official_url": "https://www.t-hub.co/flashpoint-x-dhruva-space",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "*Applications reviewed on a rolling basis.",
+    "url": "https://www.t-hub.co/flashpoint-x-dhruva-space"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.t-hub.co/flashpoint-x-dhruva-space"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.t-hub.co/flashpoint-x-dhruva-space"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "duration": {
+    "quote": "Apply Now See the problems 5 to start \u00b7 10 max Team Day - 0 Labs, testbeds & supply chain 12\u201318 weeks Discovery sprint 100% it's yours No Participation equity 2 partners, hands-on Mentorship ABOUT THE STUDIO Built around real problems and everything you need to solve them.",
+    "url": "https://www.t-hub.co/flashpoint-x-dhruva-space"
+   },
+   "application_cost": {
+    "quote": "Cohort 1 \u00b7 5 teams to start, up to 10 \u00b7 no equity for participation \u00b7 no application fee.",
+    "url": "https://www.t-hub.co/flashpoint-x-dhruva-space"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-kheyti-agritech-dcbd63d9",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-flashpoint-kheyti-agritech-dcbd63d9",
+  "official_url": "https://www.t-hub.co/flashpoint-x-kheyti-agritech",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "*Applications reviewed on a rolling basis \u00b7 Hyderabad, India.",
+    "url": "https://www.t-hub.co/flashpoint-x-kheyti-agritech"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://www.t-hub.co/flashpoint-x-kheyti-agritech"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.t-hub.co/flashpoint-x-kheyti-agritech"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "duration": {
+    "quote": "(4\u20138 weeks) Up to 5 teams test concepts directly with farmers.",
+    "url": "https://www.t-hub.co/flashpoint-x-kheyti-agritech"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-honda-innovation-challenge-1-0-cb7546d7",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-honda-innovation-challenge-1-0-cb7546d7",
+  "official_url": "https://www.t-hub.co/honda-innovation-challenge-1-0",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Closed",
+    "url": "https://www.t-hub.co/honda-innovation-challenge-1-0"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-list-hub-t-hub-programmes-t-hub-spacetech-program-65741f63",
+  "programme_id": "startup_founder-list-hub-t-hub-programmes-t-hub-spacetech-program-65741f63",
+  "official_url": "https://www.t-hub.co/spacetech",
+  "checked_at": "2026-12-26T11:06:59+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "AIC T-Hub SpaceTech Program.",
+    "url": "https://www.t-hub.co/spacetech"
+   },
+   "programme_name": {
+    "quote": "T-Hub: Spacetech Program",
+    "url": "https://www.t-hub.co/spacetech"
+   },
+   "organizer": {
+    "quote": "T-Hub",
+    "url": "https://www.t-hub.co/spacetech"
+   },
+   "official_url": {
+    "quote": "https://www.t-hub.co/spacetech",
+    "url": "https://www.t-hub.co/spacetech"
+   },
+   "eligibility": {
+    "quote": "Stage of Startup: Early-stage startups (idea-to-early revenue stage).",
+    "url": "https://www.t-hub.co/spacetech"
+   }
+  }
  }
 ]
