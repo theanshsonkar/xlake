@@ -27,6 +27,33 @@ class DurationTest(unittest.TestCase):
         ):
             self.assertEqual(pe.extract_duration(text), want, text)
 
+    def test_other_lengths_on_the_page_are_not_the_awards(self):
+        for text in (
+            "Students may attend any accredited U.S. 2-year community college or 4-year college or university of their choice.",
+            "Planning to attend a 2- or 4-year accredited college/university or a vocational school.",
+            "Be enrolled full-time at a 2- or 4-year Colorado post-secondary institution.",
+            "Freshman (with one semester completed at a 2 or 4-year college) at the time of application.",
+            "Applicants have legally resided in the state of Texas for the past 12 months.",
+            "Employees who have worked at least 500 hours over the last 12 months.",
+            "Grants are valid for 12 months from the date of the offer letter.",
+            "Verification process takes 4-6 weeks from submission date.",
+            "Our 10.5 weeks REU program will provide financial support.",
+        ):
+            self.assertIsNone(pe.extract_duration(text), text)
+
+    def test_the_sentence_is_kept(self):
+        self.assertEqual(pe.duration_statement("About us. Recipients may receive this scholarship for up to 4 years total."),
+                         ("4 years", "Recipients may receive this scholarship for up to 4 years total."))
+
+    def test_a_scholarships_length_needs_its_sentence(self):
+        row = {"category": "scholarship", "duration": "4 years"}
+        self.assertIsNone(pe.served_duration(row))
+        quoted = dict(row, official_evidence={"duration": {"quote": "for up to 4 years"}})
+        self.assertEqual(pe.served_duration(quoted), "4 years")
+        other = dict(row, duration="3 months", official_evidence={"duration": {"quote": "There is a 3-month probationary period."}})
+        self.assertIsNone(pe.served_duration(other))
+        self.assertEqual(pe.served_duration(dict(row, category="research", duration="10 weeks")), "10 weeks")
+
     def test_stored_values_longer_than_any_award_are_not_served(self):
         self.assertIsNone(pe.plausible_duration("30 years"))
         self.assertIsNone(pe.plausible_duration("24-45 years"))

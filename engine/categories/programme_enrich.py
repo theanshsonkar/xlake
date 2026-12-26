@@ -1148,7 +1148,7 @@ _COVERS_PATTERNS = (
 )
 _COVERS_CONTEXT = re.compile(r"\b(?:cover(?:s|ed)?|provid(?:e|es|ed|ing)|include(?:s|d)?|funded|paid|free|receive|support(?:s|ed)?|reimburse\w*|allowance|stipend|offered|benefits?)\b", re.I)
 _DURATION = re.compile(
-    r"\b(\d{1,2}(?:\s?(?:-|–|to)\s?\d{1,2})?)[- ]?(week|month|year|day)s?\b(?:[- ]long)?\s*(?:(?:summer|research|internship|fellowship|programme|program|residency|placement|stay)\b)?", re.I)
+    r"(?<![\d.])(\d{1,2}(?:\s?(?:-|–|to)\s?\d{1,2})?)[- ]?(week|month|year|day)s?\b(?:[- ]long)?\s*(?:(?:summer|research|internship|fellowship|programme|program|residency|placement|stay)\b)?", re.I)
 _DURATION_CUE = re.compile(r"\b(?:duration|lasts?|last(?:ing)?|runs?|tenure|period of|for (?:a )?(?:period|term)|-week|-month|-year|weeks|months|years)\b", re.I)
 _WOMEN = r"(?:female|wom[ae]n|girls?)"
 # A sentence that limits the programme to women. "We encourage women to apply" or a menu's "Women in Science" does not.
@@ -1212,6 +1212,25 @@ _PAST_TENSE_BEFORE = re.compile(
     r"history of|in the)\s*$", re.I)
 
 
+# A number of months or years that is not the award's length: the kind of college ("a 2- or 4-year university"), a
+# look back ("lived in Texas for the past 12 months"), how long a letter is valid or a check takes.
+_SCHOOL_KIND_AFTER = re.compile(
+    r"^s?[- ]*(?:\(?\w+\)?[- ]+){0,4}?(?:colleges?|universit(?:y|ies)|institutions?|schools?|degrees?)\b", re.I)
+_YEAR_PAIR = re.compile(r"\b(?:2|two)[- ]*(?:year)?s?[- ]*(?:or|and|/|to)[- ]*(?:a )?(?:4|four)[- ]*years?\b", re.I)
+_LOOK_BACK_BEFORE = re.compile(r"\b(?:past|last|previous|preceding|prior)\s*$", re.I)
+_OTHER_CLOCK = re.compile(r"\bvalid(?:ity)?\b|\bexpir\w+|\bverif\w+|\bprocess(?:ing|ed)?\s+(?:takes?|time)\b|"
+                          r"\breview\w*\s+(?:takes?|process|period)\b", re.I)
+
+
+def _other_length(sentence: str, match: "re.Match", unit: str) -> bool:
+    if _LOOK_BACK_BEFORE.search(sentence[:match.start(1)]):
+        return True
+    if unit != "year":
+        return False
+    return bool(_SCHOOL_KIND_AFTER.search(sentence[match.end(2):])
+                or any(m.start() <= match.start(1) < m.end() for m in _YEAR_PAIR.finditer(sentence)))
+
+
 def _is_tenure(sentence: str, match: "re.Match", amount: str, unit: str) -> bool:
     if max(int(n) for n in amount.split("-")) > _MAX_DURATION[unit]:
         return False
@@ -1225,23 +1244,31 @@ def _is_tenure(sentence: str, match: "re.Match", amount: str, unit: str) -> bool
     return bool(hyphenated or _TENURE_BEFORE.search(before) or _TENURE_AFTER.search(after))
 
 
-def extract_duration(text: str) -> Optional[str]:
+def duration_statement(text: str) -> Optional[Tuple[str, str]]:
+    """``(duration, the page's sentence)`` of the first sentence that states the programme's own length."""
     for sentence in _sentence_split((text or "").replace("\xa0", " ")):
         if len(sentence) > 300 or not _DURATION_CUE.search(sentence):
             continue
         if re.search(r"\b(?:deadline|notif\w+|within|before|after|prior|ago|cycle|reference|older|years? of age|years? old|experience)\b", sentence, re.I):
             continue
+        if _OTHER_CLOCK.search(sentence):
+            continue
         for match in _DURATION.finditer(sentence):
             amount = re.sub(r"\s*(?:-|–|to)\s*", "-", match.group(1))
             unit = match.group(2).lower()
-            if not _is_tenure(sentence, match, amount, unit):
+            if _other_length(sentence, match, unit) or not _is_tenure(sentence, match, amount, unit):
                 continue
             if amount == "1":
-                return "1 " + unit
+                return "1 " + unit, sentence.strip()
             if "-" not in amount and unit == "day" and int(amount) > 31:
                 continue
-            return "{} {}s".format(amount, unit)
+            return "{} {}s".format(amount, unit), sentence.strip()
     return None
+
+
+def extract_duration(text: str) -> Optional[str]:
+    stated = duration_statement(text)
+    return stated[0] if stated else None
 
 
 def plausible_duration(value: Optional[str]) -> Optional[str]:
@@ -1250,6 +1277,28 @@ def plausible_duration(value: Optional[str]) -> Optional[str]:
     if match and int(match.group(2)) > _MAX_DURATION[match.group(3).lower()]:
         return None
     return value
+
+
+# In these categories a page mostly speaks of other lengths (the degree, the kind of college, a residence rule), so
+# the length must stand right after the award's own words ("for up to 4 years").
+_AWARD_LENGTH_ONLY = frozenset({"scholarship", "scholarships", "grant", "grants"})
+
+
+def _award_length(value: str, quote: str) -> bool:
+    return any(re.sub(r"\s*(?:-|–|to)\s*", "-", m.group(1)) == value.split(" ")[0] and _TENURE_BEFORE.search(quote[:m.start(1)])
+               for m in _DURATION.finditer(quote))
+
+
+def served_duration(row: Dict) -> Optional[str]:
+    """A row's duration as it may be served: a plausible length; a scholarship's or grant's only when its stored
+    sentence ties it to the award."""
+    value = plausible_duration(row.get("duration"))
+    if not value or str(row.get("category") or "").lower() not in _AWARD_LENGTH_ONLY:
+        return value
+    evidence = row.get("official_evidence")
+    item = evidence.get("duration") if isinstance(evidence, dict) else None
+    quote = str(item.get("quote") or "") if isinstance(item, dict) else ""
+    return value if _award_length(value, quote) else None
 
 
 def gender_quote(text: str) -> Optional[str]:
@@ -1477,9 +1526,9 @@ def extract_details(text: str, today: Optional[date] = None) -> Dict:
     covers = extract_covers(text)
     if covers:
         out["covers"] = covers
-    duration = extract_duration(text)
-    if duration:
-        out["duration"] = duration
+    stated = duration_statement(text)
+    if stated:
+        out["duration"], out["_duration_quote"] = stated
     women = gender_quote(text)
     if women:
         out["gender"], out["_gender_quote"] = "women", women

@@ -886,6 +886,8 @@ def _apply_enrichment(record: Dict, evidence: Dict, enriched: Dict, seed: Dict,
             evidence["level"]["basis"] = strong_facts.LIST
     if enriched.get("gender") and enriched.get("_gender_quote") and _evidence(enriched["_gender_quote"], url):
         evidence["gender"] = _evidence(enriched["_gender_quote"], url)
+    if enriched.get("duration") and enriched.get("_duration_quote"):
+        evidence["duration"] = {"quote": enriched["_duration_quote"], "url": url}  # already judged (duration_statement)
     if enriched.get("application_cost"):
         record["application_cost"] = enriched["application_cost"]
         quote = enriched.get("_application_cost_quote")

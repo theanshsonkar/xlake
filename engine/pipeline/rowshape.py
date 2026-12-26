@@ -712,7 +712,7 @@ def map_programme(row: dict) -> Dict[str, Any]:
         "workplace": _workplace(row.get("mode"), "remote" if row.get("remote") is True else None),
         "funding": funding,
         "funding_amount": amount, "currency": currency,
-        "duration": scrub(programme_enrich.plausible_duration(row.get("duration")), 60),
+        "duration": scrub(programme_enrich.served_duration(row), 60),
         "cost_to_apply": row.get("application_cost") if row.get("application_cost") in ("free", "fee") else None,
         "proof": _prediction_proof(row, url) if predicted else _evidence_proof(
             row, url, apply_url, dates=(to_date(_first(row.get("deadline"), row.get("registration_deadline"))),
