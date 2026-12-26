@@ -3640,21 +3640,6 @@
     "fact_policy": "strong"
   },
   {
-    "source_id": "internship-found-pcpa-org-8fd66220",
-    "programme_id": "internship-found-pcpa-org-8fd66220",
-    "programme_name": "Technical Theatre Internships",
-    "organizer": "Pacific Conservatory Theatre",
-    "official_url": "https://pcpa.org/techinternships/",
-    "allowed_path_hints": [
-      "techinternships"
-    ],
-    "check_cadence": "monthly",
-    "region_hint": "US",
-    "seed_origin": "research_found",
-    "source_kind": "official",
-    "fact_policy": "strong"
-  },
-  {
     "source_id": "internship-found-seagrant-psu-edu-4115beec",
     "programme_id": "internship-found-seagrant-psu-edu-4115beec",
     "programme_name": "Sea Grant Summer Undergraduate Internship",

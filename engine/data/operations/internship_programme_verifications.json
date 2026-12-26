@@ -362,7 +362,7 @@
     "organizer": "Air Force Research Laboratory",
     "verified_at": "2026-12-26T00:00:00Z",
     "verified_by": "manual-ai",
-    "recheck_after": "2027-02-09",
+    "recheck_after": "2027-01-19",
     "funding": "Undergraduate $9,000 for 10 weeks, plus $500 relocation allowance",
     "eligibility": "Undergraduate or graduate students at an accredited institution pursuing a STEM degree; cumulative GPA of 3.0 or higher on a 4.00 scale; U.S. citizens only.",
     "official_url": "https://orise.orau.gov/afrl/index.html",
@@ -387,9 +387,14 @@
       "eligibility_3": {
         "quote": "Citizenship is a requirement of participating in the Repperger Internship Program, and applicants must confirm their citizenship status in order for their application to be viewed by AFRL.",
         "url": "https://orise.orau.gov/afrl/applicants/index.html"
+      },
+      "deadline": {
+        "quote": "Apply by January 18, 2027",
+        "url": "https://orise.orau.gov/afrl/applicants/index.html"
       }
     },
-    "programme_status": "open"
+    "programme_status": "open",
+    "deadline": "2027-01-18"
   },
   {
     "programme_id": "internship-found-www-doa-nc-gov-b3566fa4",
@@ -1317,33 +1322,6 @@
       }
     },
     "programme_status": "upcoming"
-  },
-  {
-    "programme_id": "internship-found-pcpa-org-8fd66220",
-    "programme_name": "Technical Theatre Internships",
-    "organizer": "Pacific Conservatory Theatre",
-    "verified_at": "2026-12-26T00:00:00Z",
-    "verified_by": "manual-ai",
-    "recheck_after": "2027-02-09",
-    "opening_date": "2026-12-01",
-    "funding": "$696 per week from January 2027, as a stipend tied to an internship course at Allan Hancock College (fees waived)",
-    "official_url": "https://pcpa.org/techinternships/",
-    "region": "US",
-    "official_evidence": {
-      "opening_date": {
-        "quote": "Applications for Summer 2027 and beyond will open on December 1, 2026",
-        "url": "https://pcpa.org/techinternships/"
-      },
-      "funding": {
-        "quote": "Beginning January 2027, the rate will be increased to $696.",
-        "url": "https://pcpa.org/techinternships/"
-      },
-      "status": {
-        "quote": "Applications for Summer 2027 and beyond will open on December 1, 2026",
-        "url": "https://pcpa.org/techinternships/"
-      }
-    },
-    "programme_status": "open"
   },
   {
     "programme_id": "internship-found-glimmerglass-org-bb16c83d",
