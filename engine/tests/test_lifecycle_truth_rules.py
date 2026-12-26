@@ -330,6 +330,19 @@ class SeenOpenClearsStaleFlagTest(unittest.TestCase):
             self.assertEqual(old["hidden_reason"], "source_removed")
             self.assertIsNone(new["hidden_reason"])
 
+    def test_a_programme_never_disappears_with_nothing_in_its_place(self):
+        for state in (dict(hidden_reason="closed_deadline_passed"), dict(programme_status="closed", is_live=False)):
+            old, new = self._same_page(**state)
+            others = [self._orphan(programme_id="o%d" % i, official_url="https://o%d.test/" % i, hidden_reason=None) for i in range(2)]
+            P.retire_orphans("grant", ["https://r.test/"], [old, new] + others, NOW, ["new", "o0", "o1"])
+            self.assertIsNone(old["hidden_reason"], state)
+
+    def test_withdrawn_row_does_not_return_when_the_other_entry_closes(self):
+        old, new = self._same_page(programme_status="closed", is_live=False)
+        old["hidden_reason"] = "source_removed"
+        P.retire_orphans("grant", ["https://r.test/"], [old, new], NOW, ["new"])
+        self.assertEqual(old["hidden_reason"], "source_removed")
+
     def test_two_current_entries_of_one_page_both_stay(self):
         old, new = self._same_page()
         P.retire_orphans("grant", ["https://r.test/"], [old, new], NOW, ["old", "new"])

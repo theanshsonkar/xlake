@@ -26,7 +26,7 @@ from core import cycles, date_source, evidence_page, fact_owner, fact_quotes, li
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core import applicant_countries, apply_label, listed_page, read_state, seed_health, similar_pairs
+from core import applicant_countries, apply_label, listed_page, read_state, seed_health, serving_quality, similar_pairs
 from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.award_db import is_missing_page
@@ -167,9 +167,11 @@ def load_generated_seeds(stem: str) -> tuple:
         if not isinstance(loaded, list):
             raise ValueError("generated {} seed registry must be a JSON array".format(name))
         if name == stem:
-            # Hub seeds: the durable name/URL negatives apply on load too, so a rule added after a seed was
-            # admitted takes effect at once instead of waiting for the next hub regeneration (merge).
-            loaded = [seed for seed in loaded if isinstance(seed, dict) and not _merge_seed_filter_reason(
+            # Hub seeds: the name cleaning and the durable name/URL negatives apply on load too, so a rule added
+            # after a seed was admitted takes effect at once instead of waiting for the next hub regeneration (merge).
+            loaded = [dict(seed, programme_name=serving_quality.clean_title(seed.get("programme_name")))
+                      for seed in loaded if isinstance(seed, dict)]
+            loaded = [seed for seed in loaded if not _merge_seed_filter_reason(
                 stem, seed.get("programme_name"), seed.get("official_url"))]
         elif name in ("finder_" + stem, "uni_" + stem, "cc_" + stem):
             # uni_: university/institute pages open to external applicants (pipeline.university_programmes);
@@ -2312,16 +2314,30 @@ def _undo_withdrawal(row: Dict, now: str) -> None:
     lifecycle.transition(row, lifecycle.SEEN_OPEN, now)
 
 
-def _superseded_rows(category_rows: List[Dict], current_ids: set) -> set:
-    """``id()`` of each row whose official page now belongs to another entry: its own programme_id is no current
-    source's, and a row of a current source, not itself hidden as a copy, has the same official page. Without this
-    an entry that was renamed or rejected would stay served for as long as its page has a current source."""
-    owned = {_normalise_programme_url(row.get("official_url")) for row in category_rows
-             if row.get("programme_id") in current_ids
-             and not str(row.get("hidden_reason") or "").startswith("duplicate")}
-    owned.discard("")
-    return {id(row) for row in category_rows if row.get("programme_id") not in current_ids
-            and _normalise_programme_url(row.get("official_url")) in owned}
+def _superseded_rows(category_rows: List[Dict], current_ids: set) -> Dict[int, str]:
+    """``id(row)`` -> programme_id of the entry that took over its official page. Such a row's own programme_id is no
+    current source's, and a row of a current source has the same official page. Without this an entry that was renamed
+    or rejected would stay served for as long as its page has a current source.
+
+    The other row must be live and visible, so a programme never disappears with nothing in its place; once the old
+    row is withdrawn it stays so when the other one closes."""
+    live: Dict[str, str] = {}
+    known: Dict[str, str] = {}
+    for row in category_rows:
+        hidden = str(row.get("hidden_reason") or "")
+        page = _normalise_programme_url(row.get("official_url"))
+        if not page or row.get("programme_id") not in current_ids or hidden.startswith("duplicate"):
+            continue
+        known.setdefault(page, row["programme_id"])
+        if not hidden and not _already_closed(row):
+            live.setdefault(page, row["programme_id"])
+    found = {}
+    for row in category_rows:
+        owners = known if row.get("hidden_reason") == "source_removed" else live
+        owner = owners.get(_normalise_programme_url(row.get("official_url")))
+        if owner and row.get("programme_id") not in current_ids:
+            found[id(row)] = owner
+    return found
 
 
 def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: List[Dict], now: str,
@@ -2367,8 +2383,9 @@ def retire_orphans(category: str, current_seed_urls: Iterable[str], lake_rows: L
     for row in candidates[:60]:
         title = row.get("programme_name") or row.get("title") or row.get("name") or row.get("programme_id") or ""
         url = row.get("official_url") or row.get("url") or ""
-        print("retire_orphans {}: candidate {} | {}".format(
-            category, str(title)[:70], url), flush=True)
+        print("retire_orphans {}: candidate {} | {}{}".format(
+            category, str(title)[:70], url,
+            " | page now of " + superseded[id(row)] if id(row) in superseded else ""), flush=True)
 
     forced_categories = {
         item.strip().casefold()

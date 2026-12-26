@@ -119,11 +119,16 @@ def is_github_list_url(url: object) -> bool:
 _BOLD_WRAPPED = re.compile(r"^\*\*([^*|#\[\]]+)\*\*$")
 
 
+# A link's call to action before the name it links to ("Learn more about the Rhodes Scholarship").
+_LINK_LEAD = re.compile(r"^(?:learn|read|find\s+out)\s+more\s+about\s+(?:the\s+|our\s+)?(?=\S)", re.I)
+
+
 def clean_title(title: object) -> str:
-    """Whitespace-normalised title; a title that is only ``**bold**`` loses the markers."""
+    """Whitespace-normalised title; a title that is only ``**bold**`` loses the markers, a link text its
+    "Learn more about the"."""
     t = _norm_ws(title)
     m = _BOLD_WRAPPED.match(t)
-    return m.group(1).strip() if m else t
+    return _LINK_LEAD.sub("", m.group(1).strip() if m else t)
 
 
 def _bad_host(url: object) -> bool:

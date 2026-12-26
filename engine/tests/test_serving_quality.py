@@ -115,6 +115,8 @@ class QaRoundTwoGateTests(unittest.TestCase):
 
     def test_bold_wrapped_title_is_cleaned_not_dropped(self):
         self.assertEqual(Q.clean_title("**Ethereum Protocol Fellowship**"), "Ethereum Protocol Fellowship")
+        self.assertEqual(Q.clean_title("Learn more about the Rhodes Scholarship"), "Rhodes Scholarship")
+        self.assertEqual(Q.clean_title("Learn more"), "Learn more")  # no name in it: the gate refuses it
         self.assertIsNone(Q.title_gate("**Ethereum Protocol Fellowship**"))
         self.assertEqual(Q.title_gate("**Ethereum** Fellowship **x**"), "scrape_junk_title")
 
