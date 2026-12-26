@@ -1,10 +1,10 @@
 name: discovery-refresh
 
-# Board discovery. Daily (03:43 UTC) and on demand.
+# Board discovery. Every 6 hours (03:43, 09:43, 15:43, 21:43 UTC) and on demand.
 #   1. refresh board names;
 #   2. refresh Common Crawl leads (rolling cache, time budget, polite delays in core.discovery);
 #   2b. blocked Workday boards: find each employer's own careers site (pipeline.blocked_fronts: a rotating
-#      window of employers a day; official evidence only, never around a block) and feed it to step 3;
+#      window of employers a run; official evidence only, never around a block) and feed it to step 3;
 #   3. admit crawler-found boards (s3://$BUCKET/lake/crawler/runs/*/boards.jsonl.gz, last 14 days)
 #      plus Common Crawl candidates through the SAME pipeline.admit_boards checks:
 #      verified live, a tech posting the lake serves required (admit_boards.is_served_tech_posting), agency/outlier review, capped per run.
@@ -12,7 +12,7 @@ name: discovery-refresh
 # Boards are never deleted here; boards that never yield are swept rarely by core/tiering.
 on:
   schedule:
-    - cron: "43 3 * * *"   # daily: company-list resolution and the admission backlog advance every day
+    - cron: "43 3,9,15,21 * * *"   # every 6 hours: checked boards are remembered, so each run goes on where the last one stopped
   workflow_dispatch:
     inputs:
       admit_crawler_boards:
@@ -211,9 +211,9 @@ jobs:
             || echo "::warning::no jobs-workday shard to read employer domains from"
           LAKE=""
           [ -f data/lake/shards/jobs-workday.json ] && LAKE="--lake data/lake/shards/jobs-workday.json"
-          # A rotating window over the blocked employers: a different set each day, all of them in about a week.
+          # A rotating window over the blocked employers: a different set each run, all of them in about two days.
           python3 -u -m pipeline.blocked_fronts --out out/blocked-fronts.jsonl --report out/blocked-fronts-report.json \
-            --limit "$BF_LIMIT" --offset "$(( 10#$(date -u +%j) * BF_LIMIT ))" --max-seconds 1800 $LAKE \
+            --limit "$BF_LIMIT" --offset "$(( (10#$(date -u +%j) * 4 + 10#$(date -u +%H) / 6) * BF_LIMIT ))" --max-seconds 1800 $LAKE \
             || { echo "::warning::blocked-board careers-site discovery failed"; : > out/blocked-fronts.jsonl; }
           wc -l out/blocked-fronts.jsonl
 
