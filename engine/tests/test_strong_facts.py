@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 from datetime import datetime, timezone
 
 from categories.scholarships import scholarships
@@ -94,12 +95,13 @@ class StrongPolicyTest(unittest.TestCase):
                   "official_evidence": {
                       "funding": {"quote": "The awards are of a maximum of £1,500", "url": "https://example.org/terms"},
                       "eligibility": {"quote": "Candidates must be citizens of India who are studying", "url": page}}}
-        row = scholarships.apply_verifications([read(LOOSE)], [record], WHEN)[0]
-        served = rowshape.to_standard(row)
-        self.assertEqual((served["funding"], served["country"]),
-                         ("Up to £1,500 per award", "IN"))
-        self.assertIn("Citizens of India", served["eligibility"]["other"])
-        self.assertNotIn("levels", strong_facts.apply(row))
+        for registry in ({}, {"s": {"programme_id": "s"}}):  # a registry's own programme is overlaid once more
+            with self.subTest(registry=registry), mock.patch.object(scholarships, "SOURCE_BY_ID", registry):
+                row = scholarships.apply_verifications([read(LOOSE)], [record], WHEN)[0]
+                served = rowshape.to_standard(row)
+                self.assertEqual((served["funding"], served["country"]), ("Up to £1,500 per award", "IN"))
+                self.assertIn("Citizens of India", served["eligibility"]["other"])
+                self.assertNotIn("levels", strong_facts.apply(row))
         self.assertNotIn("basis", record["official_evidence"]["funding"])
 
     def test_a_record_fact_without_its_quote_is_dropped(self):

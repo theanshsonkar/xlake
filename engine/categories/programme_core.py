@@ -2030,6 +2030,7 @@ def overlay_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], s
             continue
         verification = verified.get(row["programme_id"])
         if verification:
+            quoted = strong_facts.of_record(verification.get("official_evidence") or {})
             evidence = row.get("official_evidence")
             if not isinstance(evidence, dict):
                 evidence = {}
@@ -2038,8 +2039,8 @@ def overlay_verifications(rows: Iterable[Dict], verifications: Iterable[Dict], s
                 if _fact_is_backed(verification, field):
                     row[field] = verification[field]
                     for key in FACT_EVIDENCE_KEYS[field]:
-                        if key in verification.get("official_evidence", {}):
-                            evidence[key] = deepcopy(verification["official_evidence"][key])
+                        if key in quoted:
+                            evidence[key] = deepcopy(quoted[key])
         status = row.get("programme_status")
         if (status in _LIVE_STATUSES and not lifecycle.pending_confirmation(row)
                 and not lifecycle.deadline_passed(row, today=today)):
