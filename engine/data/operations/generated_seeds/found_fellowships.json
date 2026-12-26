@@ -538,5 +538,20 @@
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-ladytatatrust-tatatrusts-org-e6e115c4",
+  "programme_id": "fellowships-found-ladytatatrust-tatatrusts-org-e6e115c4",
+  "programme_name": "Lady Tata Memorial Trust Junior Scholarship",
+  "organizer": "Lady Tata Memorial Trust",
+  "official_url": "https://ladytatatrust.tatatrusts.org/StaticPageIndia/Awards/7",
+  "allowed_path_hints": [
+   "StaticPageIndia/Awards/7"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
  }
 ]

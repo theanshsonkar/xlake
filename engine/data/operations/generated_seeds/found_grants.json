@@ -343,5 +343,65 @@
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-schemes-dhr-gov-in-e03c1af3",
+  "programme_id": "grants-found-schemes-dhr-gov-in-e03c1af3",
+  "programme_name": "MD/MS/DM/MCh/DNB/DrNB/MDS Thesis Support Program",
+  "organizer": "Department of Health Research (DHR-ICMR)",
+  "official_url": "https://schemes.dhr.gov.in/staticweb/pdf/DHR/Downloads/HRD/HRD-SCHEME-AMENDED-GUIDELINES-01-01-2026.pdf#thesis",
+  "allowed_path_hints": [
+   "staticweb/pdf/DHR/Downloads/HRD/HRD-SCHEME-AMENDED-GUIDELINES-01-01-2026.pdf"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-kscste-kerala-gov-in-dc2fa1d2",
+  "programme_id": "grants-found-kscste-kerala-gov-in-dc2fa1d2",
+  "programme_name": "KSCSTE Student Project Scheme",
+  "organizer": "Kerala State Council for Science, Technology and Environment (KSCSTE)",
+  "official_url": "https://kscste.kerala.gov.in/student-programmes/",
+  "allowed_path_hints": [
+   "student-programmes"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-kscste-kerala-gov-in-ed7bfce0",
+  "programme_id": "grants-found-kscste-kerala-gov-in-ed7bfce0",
+  "programme_name": "Scheme for promoting Young Talents in Science (SPYTiS)",
+  "organizer": "Kerala State Council for Science, Technology and Environment (KSCSTE)",
+  "official_url": "https://kscste.kerala.gov.in/student-programmes/#spytis",
+  "allowed_path_hints": [
+   "student-programmes"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-ladytatatrust-tatatrusts-org-6b48f108",
+  "programme_id": "grants-found-ladytatatrust-tatatrusts-org-6b48f108",
+  "programme_name": "Lady Tata Memorial Trust International Awards",
+  "organizer": "Lady Tata Memorial Trust",
+  "official_url": "https://ladytatatrust.tatatrusts.org/StaticPage/Awards/3",
+  "allowed_path_hints": [
+   "StaticPage/Awards/3"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
  }
 ]

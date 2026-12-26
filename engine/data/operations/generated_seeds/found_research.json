@@ -2443,5 +2443,50 @@
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-schemes-dhr-gov-in-353c1732",
+  "programme_id": "research-found-schemes-dhr-gov-in-353c1732",
+  "programme_name": "Short-Term Studentship (STS)",
+  "organizer": "Department of Health Research (DHR-ICMR)",
+  "official_url": "https://schemes.dhr.gov.in/staticweb/pdf/DHR/Downloads/HRD/HRD-SCHEME-AMENDED-GUIDELINES-01-01-2026.pdf",
+  "allowed_path_hints": [
+   "staticweb/pdf/DHR/Downloads/HRD/HRD-SCHEME-AMENDED-GUIDELINES-01-01-2026.pdf"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-clri-org-fa6b1349",
+  "programme_id": "research-found-www-clri-org-fa6b1349",
+  "programme_name": "Project Internship at CSIR-CLRI",
+  "organizer": "CSIR-Central Leather Research Institute (CSIR-CLRI)",
+  "official_url": "https://www.clri.org/DepartmentDetails.aspx?DP=2542",
+  "allowed_path_hints": [
+   "DepartmentDetails.aspx"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "research-found-www-rgcb-res-in-0c9d476d",
+  "programme_id": "research-found-www-rgcb-res-in-0c9d476d",
+  "programme_name": "Short Term and Long Term Training Programs (dissertation and project work)",
+  "organizer": "BRIC-Rajiv Gandhi Centre for Biotechnology (RGCB)",
+  "official_url": "https://www.rgcb.res.in/short-long-training",
+  "allowed_path_hints": [
+   "short-long-training"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
  }
 ]
