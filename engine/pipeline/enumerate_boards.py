@@ -38,16 +38,27 @@ over the most recent CC_DOMAIN_CRAWLS crawls (default 4), and zohorecruit.in
 (Zoho's India data centre) is queried as well as zohorecruit.com.
 
 Results are cached to disk. Re-enumerating on every run would be rude and slow.
+A run has a time budget (--max-seconds) and stops asking when the index throttles.
+Each platform named on the command line ends in one state:
+  cached      its list was already on disk, no request made
+  enumerated  its list was read in full and saved
+  deferred    not reached, or cut short (nothing saved; a later run reads it)
+  failed      read but unusable (nothing saved)
+A list older than --stale-days is read again, at most --max-refresh per run, oldest
+first; the old list stays unless the new read is complete and has not shrunk sharply.
+Read dates are kept in cc_lists_index.json, so they survive a cache restore.
 """
 
 from __future__ import annotations
 
+import argparse
+import datetime
 import json
 import os
 import re
 import urllib.parse
 import urllib.request
-from typing import Dict, List, Set
+from typing import Dict, List, NamedTuple, Optional, Sequence, Set
 
 from core import discovery, robots
 from core.paths import DISCOVERY_CACHE_DIR
@@ -124,9 +135,13 @@ NOT_TOKENS = {
 }
 
 
+# The budget of the run in progress (set by run()); None for other callers of _cc_get.
+_BUDGET: Optional[discovery.CCBudget] = None
+
+
 def _cc_get(url: str, timeout: int = 120, attempts: int = 6) -> str:
     """GET the Common Crawl index with backoff (see core.discovery.cc_get)."""
-    return discovery.cc_get(url, timeout, attempts)
+    return discovery.cc_get(url, timeout, attempts, budget=_BUDGET)
 
 
 def _latest_crawl() -> str:
@@ -163,7 +178,7 @@ def _index_pages(crawl: str, query: str, mode: str) -> int:
     url = "https://index.commoncrawl.org/{}-index?{}".format(crawl, q)
     try:
         return int(json.loads(_cc_get(url, 90)).get("pages") or 0)
-    except Exception:
+    except discovery.CCNoCaptures:
         return 0
 
 
@@ -176,7 +191,7 @@ def _index_page(crawl: str, query: str, mode: str, page: int) -> List[str]:
     out = []
     try:
         body = _cc_get(url, 180)
-    except Exception:
+    except discovery.CCNoCaptures:
         return out
     for line in body.splitlines():
         line = line.strip()
@@ -284,14 +299,28 @@ _URL_TOKEN = {
 MAX_PAGES = 60
 
 
-def enumerate_platform(platform: str, max_pages: int = MAX_PAGES,
-                       refresh: bool = False) -> List[str]:
-    """Return distinct board tokens for one platform, cached to disk."""
-    os.makedirs(CACHE_DIR, exist_ok=True)
-    cache = os.path.join(CACHE_DIR, "boards_{}.json".format(platform))
-    if os.path.exists(cache) and not refresh:
-        return json.load(open(cache))
+def _list_path(platform: str) -> str:
+    return os.path.join(CACHE_DIR, "boards_{}.json".format(platform))
 
+
+def _load_json(path: str, default):
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return default
+
+
+def _save_json(path: str, value) -> None:
+    """Write whole or not at all: a killed run must not leave half a list."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + ".tmp", "w") as fh:
+        json.dump(value, fh, indent=0)
+    os.replace(path + ".tmp", path)
+
+
+def _read_platform(platform: str, max_pages: int) -> List[str]:
+    """Read one platform's board tokens from the index. Raises unless the read is complete."""
     tokens: Set[str] = set()
     latest = _latest_crawl()
     for query, mode, host in SOURCES.get(platform, []):
@@ -301,30 +330,156 @@ def enumerate_platform(platform: str, max_pages: int = MAX_PAGES,
         for crawl in crawls:
             _collect(crawl, query, mode, host, platform, max_pages, tokens)
 
-    result = sorted(tokens)
     # Never cache an empty result. Common Crawl throttles aggressive querying and
     # returns nothing; caching that would permanently poison the registry with
     # "this platform has no boards", which is the silent-failure mode this whole
     # project is built to avoid.
-    if result:
-        with open(cache, "w") as fh:
-            json.dump(result, fh, indent=0)
-    else:
+    if not tokens:
         raise RuntimeError(
             "enumeration returned 0 boards for {} — refusing to cache. "
             "Common Crawl is likely throttling; retry later.".format(platform)
         )
+    return sorted(tokens)
+
+
+def enumerate_platform(platform: str, max_pages: int = MAX_PAGES,
+                       refresh: bool = False) -> List[str]:
+    """Return distinct board tokens for one platform, cached to disk."""
+    cache = _list_path(platform)
+    if os.path.exists(cache) and not refresh:
+        return _load_json(cache, [])
+    result = _read_platform(platform, max_pages)
+    _save_json(cache, result)
     return result
 
 
-if __name__ == "__main__":
-    import sys
+# ---------------------------------------------------------------- one run
 
-    plats = sys.argv[1:] or list(SOURCES)
-    grand = 0
-    for p in plats:
-        toks = enumerate_platform(p)
-        grand += len(toks)
-        print("{:<18} {:>6} boards   e.g. {}".format(
-            p, len(toks), ", ".join(toks[:5])))
-    print("\ntotal boards discoverable: {}".format(grand))
+CACHED, ENUMERATED, DEFERRED, FAILED = "cached", "enumerated", "deferred", "failed"
+
+INDEX_NAME = "cc_lists_index.json"
+STALE_DAYS = 30
+MAX_REFRESH = 2
+CRAWL_LIST_DAYS = 7
+# A new read with less than this share of the old list's boards is a failed read.
+MIN_KEPT_SHARE = 0.5
+
+
+class Result(NamedTuple):
+    platform: str
+    state: str
+    boards: int   # boards in the list now on disk
+    note: str = ""
+
+
+def _older_than(day: str, days: int, today: datetime.date) -> bool:
+    try:
+        return (today - datetime.date.fromisoformat(day)).days > days
+    except (TypeError, ValueError):
+        return True   # no recorded date: age unknown, read it again
+
+
+def _refresh_crawl_list(index: dict, today: datetime.date) -> None:
+    """A restored cache also restores the crawl ids; without this every re-read
+    would ask for the same old crawl. On failure the cached ids are used."""
+    if os.environ.get("CC_CRAWL_ID") or not _older_than(index.get("crawls_read"), CRAWL_LIST_DAYS, today):
+        return
+    try:
+        discovery.refresh_crawl_ids(CACHE_DIR, max(DOMAIN_MODE_CRAWLS, 1), get=_cc_get)
+        index["crawls_read"] = today.isoformat()
+    except discovery.CCStop:
+        raise
+    except Exception as e:  # noqa: BLE001
+        print("crawl list not re-read ({}); using the cached one".format(e))
+
+
+def run(platforms: Sequence[str], max_seconds: Optional[float] = None,
+        stale_days: int = STALE_DAYS, max_refresh: int = MAX_REFRESH,
+        max_pages: int = MAX_PAGES, now: Optional[datetime.datetime] = None,
+        budget: Optional[discovery.CCBudget] = None) -> List[Result]:
+    """Bring the board lists of `platforms` up to date within the budget.
+    Missing lists come first, then up to `max_refresh` stale ones."""
+    global _BUDGET
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    today = now.date()
+    index_path = os.path.join(CACHE_DIR, INDEX_NAME)
+    index = _load_json(index_path, {})
+    seen = index.setdefault("lists", {})
+    old: Dict[str, List[str]] = {p: _load_json(_list_path(p), []) for p in platforms}
+
+    results: Dict[str, Result] = {}
+    missing, stale = [], []
+    for p in platforms:
+        if not old[p]:
+            missing.append(p)
+        elif _older_than(seen.get(p, {}).get("read"), stale_days, today):
+            stale.append(p)
+        else:
+            results[p] = Result(p, CACHED, len(old[p]))
+
+    # Least recently touched first, so one platform that keeps failing cannot hold the queue.
+    def touched(p: str) -> str:
+        entry = seen.get(p, {})
+        return max(entry.get("tried", ""), entry.get("read", ""))
+
+    missing.sort(key=touched)
+    stale.sort(key=touched)
+    for p in stale[max_refresh:]:
+        results[p] = Result(p, CACHED, len(old[p]), "stale; a later run reads it again")
+    work = missing + stale[:max_refresh]
+
+    _BUDGET = budget or discovery.CCBudget(max_seconds)
+    stop: Optional[discovery.CCStop] = None
+    try:
+        if work:
+            try:
+                _refresh_crawl_list(index, today)
+            except discovery.CCStop as e:
+                stop = e
+        for p in work:
+            kept = len(old[p])
+            keep_note = "; old list of {} kept".format(kept) if kept else ""
+            try:
+                if stop:
+                    raise stop
+                _BUDGET.check()
+                seen.setdefault(p, {})["tried"] = now.isoformat()
+                tokens = _read_platform(p, max_pages)
+                if len(tokens) < kept * MIN_KEPT_SHARE:
+                    raise RuntimeError("sharp drop, {} boards read".format(len(tokens)))
+                _save_json(_list_path(p), tokens)
+                seen[p]["read"] = today.isoformat()
+                results[p] = Result(p, ENUMERATED, len(tokens))
+            except discovery.CCStop as e:
+                stop = e
+                results[p] = Result(p, DEFERRED, kept, str(e) + keep_note)
+            except Exception as e:  # noqa: BLE001
+                results[p] = Result(p, FAILED, kept, str(e) + keep_note)
+            _save_json(index_path, index)
+    finally:
+        _BUDGET = None
+    return [results[p] for p in platforms]
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description="Board lists from Common Crawl.")
+    ap.add_argument("platforms", nargs="*", help="default: every platform")
+    ap.add_argument("--max-seconds", type=float, default=None,
+                    help="wall-clock budget for all platforms together")
+    ap.add_argument("--stale-days", type=int, default=STALE_DAYS)
+    ap.add_argument("--max-refresh", type=int, default=MAX_REFRESH,
+                    help="stale lists read again per run")
+    args = ap.parse_args(argv)
+    results = run(args.platforms or list(SOURCES), args.max_seconds,
+                  args.stale_days, args.max_refresh)
+    for r in results:
+        print("{}{:<18} {:<11} {:>6} boards  {}".format(
+            "::warning::" if r.state == FAILED else "", r.platform, r.state, r.boards, r.note).rstrip())
+    print("\n" + "  ".join("{}={}".format(s, sum(r.state == s for r in results))
+                           for s in (CACHED, ENUMERATED, DEFERRED, FAILED)))
+    print("total boards discoverable: {}".format(sum(r.boards for r in results)))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

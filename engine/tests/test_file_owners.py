@@ -74,6 +74,7 @@ class OwnershipTableTests(unittest.TestCase):
             "health_history.json": "data-health",
             "registry.json": "discovery-refresh",
             "discovery_review.json": "discovery-refresh",
+            "board_checks.json": "discovery-refresh",
             "rendered_cache/abc.json": "rendered-pages",
         }
         for name, owner in expected.items():

@@ -89,15 +89,12 @@ class AdmitCapAndFilterTest(unittest.TestCase):
             res, _ = self._run({"lever": ["s", "u"]}, mapping, require_tech_posting=True)
         self.assertEqual(res["admit_entries"], [])
 
-    def test_max_checks_caps_verifications_and_rotates(self):
+    def test_max_checks_caps_verifications(self):
         toks = ["a", "b", "c", "d"]
         mapping = {("lever", t): {"count": 1, "postings": _posts("Software Intern")}
                    for t in toks}
         _, v = self._run({"lever": toks}, mapping, max_checks=2, require_tech_posting=True)
         self.assertEqual([t for _, t in v.calls], ["a", "b"])
-        _, v = self._run({"lever": toks}, mapping, max_checks=2, check_offset=2,
-                         require_tech_posting=True)
-        self.assertEqual([t for _, t in v.calls], ["c", "d"])
 
     def test_time_budget_defers_the_rest_per_platform(self):
         toks = ["a", "b", "c", "d"]

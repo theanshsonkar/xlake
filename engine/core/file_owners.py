@@ -83,7 +83,8 @@ _FIXED_OWNERS = (
     Owner("sweep", _ops("runs.jsonl", "tier_state.json")),
     Owner("page-reader", _ops("pagereader_rows.json", "pagereader_state.json")),
     Owner("data-health", _ops("health_history.json")),
-    Owner("discovery-refresh", _ops("registry.json", "discovery_review.json", "discovery_pending_enrichment.json"),
+    Owner("discovery-refresh", _ops("registry.json", "discovery_review.json", "discovery_pending_enrichment.json",
+                                      "board_checks.json"),
           merge_hand_edits=True),
     Owner("rendered-pages", _ops("rendered_cache/*"), propagate_deletions=True),
 )

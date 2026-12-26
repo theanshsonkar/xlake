@@ -524,9 +524,9 @@ class TestAdmitHints(unittest.TestCase):
             return self._verifier(p, t)
 
         out = admit_boards.run_admission(caches, [], list_board_fn=verify, max_checks=1,
-                                         check_offset=1, require_tech_posting=True,
+                                         require_tech_posting=True,
                                          refused_fn=lambda p: None, hints=hints)
-        self.assertEqual(calls, ["zepto"])  # the hinted board is checked before the window
+        self.assertEqual(calls, ["zepto"])  # the hinted board is checked first
         e = out["admit_entries"][0]
         self.assertEqual((e["company"], e["company_domain"], e["source"]),
                          ("Zepto", "zeptonow.com", "discovery"))

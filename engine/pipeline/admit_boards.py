@@ -9,6 +9,8 @@ Standalone (own cadence) - NOT wired into the daily sweep.
 Dry-run by DEFAULT: reports everything, writes nothing. Pass --write to persist.
 
 Reuses adapters.boards.list_board for verification; no new collection logic.
+Platforms can be checked side by side (--workers); the boards of one platform are
+always checked one after another. Check results are remembered (core.board_checks).
 Add a platform in ONE line: add it to PLATFORM_POLICY (and optionally EVIDENCE_URL).
 """
 import argparse
@@ -19,7 +21,10 @@ import os
 import re
 import sys
 import time
+import traceback
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from typing import Optional
 
 _ENGINE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +33,7 @@ if _ENGINE_ROOT not in sys.path:
 
 from adapters import boards as _boards  # noqa: E402
 from adapters.boards import list_board  # noqa: E402
-from core import job_scope, jobmeta, roles  # noqa: E402
+from core import board_checks, job_scope, jobmeta, roles  # noqa: E402
 from pipeline import board_names  # noqa: E402
 
 PLATFORM_POLICY = {
@@ -252,6 +257,7 @@ REGISTRY_PATH = os.path.join(_OPS_DIR, "registry.json")
 REVIEW_PATH = os.path.join(_OPS_DIR, "discovery_review.json")
 REJECTED_PATH = os.path.join(_OPS_DIR, "discovery_rejected.json")
 PENDING_PATH = os.path.join(_OPS_DIR, "discovery_pending_enrichment.json")
+CHECKS_PATH = os.path.join(_OPS_DIR, "board_checks.json")
 
 
 def _load_json(path, default):
@@ -327,16 +333,248 @@ def _read_clean(res):
     return bool(cov()) if callable(cov) else True
 
 
+@dataclass(frozen=True)
+class _Run:
+    """What every platform of one run shares. Read-only: platforms run side by side."""
+    registry_by_key: dict
+    existing: set
+    covered_ci: set
+    rejected: set
+    hints: dict
+    access: dict
+    list_board_fn: object
+    fronts_fn: object
+    refused_fn: object
+    clock: object
+    policy: dict
+    outlier: int
+    require_tech_posting: bool
+    max_checks: Optional[int]
+    max_consecutive_failures: int
+    max_seconds_per_platform: Optional[float]
+    memory: Optional[dict]
+    today: datetime.date
+
+
+@dataclass
+class PlatformResult:
+    """One platform's outcome, filled only by the thread checking it."""
+    platform: str
+    report: dict
+    entries: list = field(default_factory=list)
+    rows: list = field(default_factory=list)
+    review: list = field(default_factory=list)
+    pending: list = field(default_factory=list)
+    checks: dict = field(default_factory=dict)  # board_checks key -> event
+
+
+def _new_report(policy):
+    return {
+        "policy": policy,
+        "read": 0, "deduped": 0, "remembered": 0,
+        "verified": 0, "empty": 0, "dead": 0,
+        "blocked": 0, "failed": 0, "deferred": 0,
+        "admit": 0, "flagged": 0, "pending": 0,
+        "no_served_tech_posting": 0, "covered": 0,
+        "replaces_blocked": 0, "front_not_clean": 0, "over_cap": 0,
+        "checked": 0, "seconds": 0.0, "crashed": "",
+    }
+
+
+def _check_platform(run, out, tokens, cap):
+    """Check one platform's candidates, one after another, into ``out``; admit at most ``cap``."""
+    from core import board_access
+    platform, r = out.platform, out.report
+    pol = r["policy"]
+    hints = run.hints
+    registry_by_key = run.registry_by_key
+    access = run.access
+
+    uniq = list(dict.fromkeys(tokens))
+    new_tokens = [t for t in uniq
+                  if (platform, t) not in run.existing and (platform, t) not in run.rejected]
+    r["read"] = len(uniq)
+    r["deduped"] = len(uniq) - len(new_tokens)
+
+    if pol == "enrich":
+        r["pending"] = len(new_tokens)
+        if new_tokens:
+            out.pending.append({
+                "platform": platform,
+                "cache_file": "boards_{}.json".format(platform),
+                "new_tokens": len(new_tokens),
+                "total_in_cache": len(uniq),
+                "already_in_registry": r["deduped"],
+                "note": ("list API lacks fields required for admission; "
+                         "parked pending enrichment"),
+            })
+        return
+    if pol != "admit":
+        return
+    if run.refused_fn(platform):
+        # list_board would refuse every token: report, spend no checks.
+        r["blocked"] = len(new_tokens)
+        return
+
+    if run.memory is not None:
+        new_tokens, r["remembered"] = board_checks.plan(
+            platform, new_tokens, run.memory, run.today,
+            hinted={t for t in new_tokens if (platform, t) in hints})
+    elif hints:
+        new_tokens = ([t for t in new_tokens if (platform, t) in hints]
+                      + [t for t in new_tokens if (platform, t) not in hints])
+
+    # Failure streaks and rate limits are tracked per service, not per
+    # platform: a 429 from one Workday cluster (wd3) says nothing about
+    # wd1 or wd5, and must not stop the run from checking them.
+    streaks = collections.Counter()
+    limited = set()
+    # Each platform gets its own wall-clock budget, so one slow platform
+    # cannot use up the run and the job always ends with results written.
+    started = run.clock()
+    try:
+        for i, t in enumerate(new_tokens):
+            if cap is not None and len(out.entries) >= cap:
+                break
+            if run.max_checks is not None and r["checked"] >= run.max_checks:
+                break
+            if (run.max_seconds_per_platform is not None
+                    and run.clock() - started >= run.max_seconds_per_platform):
+                # Out of time: the rest are deferred to the next run, not failed.
+                r["deferred"] += len(new_tokens) - i
+                break
+            if _ci_key(platform, t) in run.covered_ci:
+                r["covered"] += 1
+                continue
+            svc = service_key(platform, t)
+            if (rate_limit_key(platform, t) in limited
+                    or streaks[svc] >= run.max_consecutive_failures):
+                r["deferred"] += 1
+                continue
+            r["checked"] += 1
+            board = board_checks.key(platform, t)
+            res = run.list_board_fn(platform, t)
+            outcome = classify_check(res)
+            if is_rate_limited(res):
+                # Consent withdrawn for this service: leave it alone for the
+                # rest of the run. Deferred (retried next run), not a failure.
+                limited.add(rate_limit_key(platform, t))
+                r["deferred"] += 1
+                continue
+            if outcome in (BLOCKED, READ_FAILED):
+                if getattr(res, "error", None) not in BOARD_ONLY_REFUSALS:
+                    streaks[svc] += 1
+                r["blocked" if outcome == BLOCKED else "failed"] += 1
+                if outcome == BLOCKED:
+                    out.checks[board] = board_checks.BLOCKED
+                continue
+            streaks[svc] = 0
+            if outcome == DEAD:
+                r["dead"] += 1
+                out.checks[board] = board_checks.DEAD
+                continue
+            if outcome == EMPTY:
+                r["empty"] += 1
+                out.checks[board] = board_checks.EMPTY
+                continue
+            count = getattr(res, "count", 0)
+            r["verified"] += 1
+            postings = getattr(res, "postings", None) or []
+            fronts = run.fronts_fn(platform, t, res)
+            stands_for = fronted_registered(fronts, hints.get((platform, t)),
+                                            registry_by_key, platform, t)
+            if stands_for:
+                if any(access.get(b, board_access.UNKNOWN) != board_access.BLOCKED
+                       for b in stands_for):
+                    r["covered"] += 1
+                    continue
+                if not _read_clean(res):
+                    r["front_not_clean"] += 1
+                    continue
+                replaced = [registry_by_key[b]["platform"] + ":" + registry_by_key[b]["token"]
+                            for b in stands_for]
+                entry = build_entry(
+                    platform, t, getattr(res, "token", None) or t, count,
+                    hint=hints.get((platform, t)), fronts=fronts, replaces=replaced,
+                    note="employer careers site standing for blocked board(s) {}".format(
+                        ", ".join(replaced)))
+                if not entry.get("company_domain"):
+                    from pipeline.link_fronts import own_domain
+                    if own_domain(platform, t):
+                        entry["company_domain"] = own_domain(platform, t)
+                if not hints.get((platform, t), {}).get("company"):
+                    entry["company"] = registry_by_key[stands_for[0]].get("company") or entry["company"]
+                r["admit"] += 1
+                r["replaces_blocked"] += 1
+                out.checks[board] = board_checks.ADMITTED
+                out.entries.append(entry)
+                out.rows.append({"platform": platform, "token": t, "company": entry["company"],
+                                 "count": count, "location": "",
+                                 "replaces": replaced})
+                continue
+            if run.require_tech_posting and not any(
+                    is_served_tech_posting(p) for p in postings):
+                r["no_served_tech_posting"] += 1
+                out.checks[board] = board_checks.NO_TECH
+                continue
+            # The name the board states for its employer, else the token.
+            stated = jobmeta.real_company(
+                (getattr(res, "extra", None) or {}).get("company_display_name"))
+            company = stated or getattr(res, "token", None) or t
+            location = getattr(postings[0], "location", "") if postings else ""
+            reasons = []
+            if count >= run.outlier:
+                reasons.append("outlier_count>={}".format(run.outlier))
+            if is_agency(t, company):
+                reasons.append("agency_pattern")
+            if reasons:
+                r["flagged"] += 1
+                out.checks[board] = board_checks.FLAGGED
+                out.review.append({
+                    "platform": platform,
+                    "token": t,
+                    "company": company,
+                    "count": count,
+                    "reason": ", ".join(reasons),
+                })
+                continue
+            r["admit"] += 1
+            out.checks[board] = board_checks.ADMITTED
+            entry = build_entry(platform, t, company, count,
+                                hint=hints.get((platform, t)), fronts=fronts)
+            out.entries.append(entry)
+            out.rows.append({
+                "platform": platform, "token": t, "company": entry["company"],
+                "count": count, "location": location,
+            })
+    finally:
+        r["seconds"] = round(run.clock() - started, 1)
+
+
+def _run_platform(run, platform, tokens, cap):
+    """``_check_platform`` that never raises: a crash marks this platform failed and keeps what
+    it had already checked; the other platforms are unaffected."""
+    out = PlatformResult(platform, _new_report(run.policy[platform]))
+    try:
+        _check_platform(run, out, tokens, cap)
+    except Exception as exc:  # noqa: BLE001 - reported per platform
+        out.report["crashed"] = "{}: {}".format(type(exc).__name__, str(exc)[:200])
+        print("::warning::admission failed for platform {}: {}".format(platform, out.report["crashed"]))
+        traceback.print_exc()
+    return out
+
+
 def run_admission(caches, registry, list_board_fn=list_board,
                   policy=PLATFORM_POLICY, outlier=OUTLIER_COUNT,
                   rejected=None, max_admit=None, require_tech_posting=False,
-                  max_checks=None, check_offset=0, refused_fn=platform_refusal,
+                  max_checks=None, refused_fn=platform_refusal,
                   max_consecutive_failures=MAX_CONSECUTIVE_FAILURES, hints=None,
                   max_seconds_per_platform=None, clock=time.monotonic,
-                  access=None, fronts_fn=None):
+                  access=None, fronts_fn=None, workers=1, memory=None, today=None):
     """`hints` maps (platform, token) to company-list facts. Hinted candidates
     were found on the company's own careers page, so they are checked first,
-    before the rotating window over the bulk Common Crawl leads.
+    before the bulk Common Crawl leads (with ``memory``: first among the
+    never-checked boards, and among due rechecks of the same date).
 
     A career site ("front") standing for registered boards (``fronted_registered``):
     while any of them is readable it is "covered" (the same jobs are never admitted
@@ -345,209 +583,69 @@ def run_admission(caches, registry, list_board_fn=list_board,
     cleanly, it is admitted in their place (``replaces_blocked``), without the
     tech-early-career and outlier checks: the employer was admitted already through the
     blocked board (owner rule 2026-12-19). ``fronts_fn(platform, token, res)``: boards a
-    verified read names (default: a Phenom site's apply links)."""
+    verified read names (default: a Phenom site's apply links).
+
+    ``workers`` platforms are checked at the same time (1: one after another); the boards of
+    one platform are always checked in turn, so each service is asked no faster.
+    ``memory`` (core.board_checks records) orders the candidates and skips those whose
+    recheck is not due; it is not changed here: ``checks`` in the result holds the events."""
     from core import board_access
-    access = access or {}
-    fronts_fn = fronts_fn or (lambda _p, _t, res: fronted_boards(res))
     registry_by_key = {board_access.board_key(e.get("platform"), e.get("token")): e
                        for e in registry}
-    hints = hints or {}
-    rejected = set(rejected or ())
     existing = {_key(e) for e in registry}
-    # Boards already read, case-folded, plus boards a registered front covers:
-    # the same jobs must never be admitted twice under two platforms.
-    existing_ci = {_ci_key(p, t) for p, t in existing}
-    covered_ci = fronted_keys(registry)
-    report = {}
-    admit_entries = []
-    admit_rows = []
-    review_rows = []
-    pending_rows = []
+    run = _Run(
+        registry_by_key=registry_by_key,
+        existing=existing,
+        # Boards a registered front covers: the same jobs must never be admitted
+        # twice under two platforms.
+        covered_ci=fronted_keys(registry),
+        rejected=set(rejected or ()),
+        hints=hints or {},
+        access=access or {},
+        list_board_fn=list_board_fn,
+        fronts_fn=fronts_fn or (lambda _p, _t, res: fronted_boards(res)),
+        refused_fn=refused_fn, clock=clock, policy=policy, outlier=outlier,
+        require_tech_posting=require_tech_posting, max_checks=max_checks,
+        max_consecutive_failures=max_consecutive_failures,
+        max_seconds_per_platform=max_seconds_per_platform, memory=memory,
+        today=today or datetime.datetime.now(datetime.timezone.utc).date())
+    platforms = [p for p in sorted(caches) if policy.get(p) is not None]
+    result = {"report": {}, "admit_entries": [], "admit_rows": [], "review_rows": [],
+              "pending_rows": [], "checks": {}}
 
-    for platform in sorted(caches):
-        tokens = caches[platform]
-        pol = policy.get(platform)
-        if pol is None:
-            continue
-        seen = set()
-        uniq = []
-        for t in tokens:
-            if t not in seen:
-                seen.add(t)
-                uniq.append(t)
-        new_tokens = [t for t in uniq if (platform, t) not in existing]
-        new_tokens = [t for t in new_tokens if (platform, t) not in rejected]
-        if max_checks is not None and new_tokens:
-            # Rotate the start so scheduled runs verify different candidates
-            # each time (boards that fail a check are retried, not rejected).
-            k = check_offset % len(new_tokens)
-            new_tokens = new_tokens[k:] + new_tokens[:k]
-        if hints:
-            new_tokens = ([t for t in new_tokens if (platform, t) in hints]
-                          + [t for t in new_tokens if (platform, t) not in hints])
-        checked = 0
-        r = {
-            "policy": pol,
-            "read": len(uniq),
-            "deduped": len(uniq) - len(new_tokens),
-            "verified": 0, "empty": 0, "dead": 0,
-            "blocked": 0, "failed": 0, "deferred": 0,
-            "admit": 0, "flagged": 0, "pending": 0,
-            "no_served_tech_posting": 0, "covered": 0,
-            "replaces_blocked": 0, "front_not_clean": 0,
-        }
+    def room():
+        return None if max_admit is None else max(0, max_admit - len(result["admit_entries"]))
 
-        if pol == "page_reader":
-            report[platform] = r
-            continue
+    def merge(out):
+        """Add one platform's result, applying the run's admission cap. A board cut by
+        the cap is forgotten (never remembered as checked)."""
+        keep = room()
+        cut = [] if keep is None else out.entries[keep:]
+        if cut:
+            del out.entries[keep:], out.rows[keep:]
+            out.report["admit"] -= len(cut)
+            out.report["replaces_blocked"] -= sum(1 for e in cut if e.get("replaces_blocked"))
+            out.report["over_cap"] = len(cut)
+        result["report"][out.platform] = out.report
+        result["admit_entries"] += out.entries
+        result["admit_rows"] += out.rows
+        result["review_rows"] += out.review
+        result["pending_rows"] += out.pending
+        result["checks"].update(out.checks)
 
-        if pol == "enrich":
-            r["pending"] = len(new_tokens)
-            if new_tokens:
-                pending_rows.append({
-                    "platform": platform,
-                    "cache_file": "boards_{}.json".format(platform),
-                    "new_tokens": len(new_tokens),
-                    "total_in_cache": len(uniq),
-                    "already_in_registry": r["deduped"],
-                    "note": ("list API lacks fields required for admission; "
-                             "parked pending enrichment"),
-                })
-            report[platform] = r
-            continue
-
-        if pol == "admit" and refused_fn(platform):
-            # list_board would refuse every token: report, spend no checks.
-            r["blocked"] = len(new_tokens)
-            report[platform] = r
-            continue
-
-        if pol == "admit":
-            # Failure streaks and rate limits are tracked per service, not per
-            # platform: a 429 from one Workday cluster (wd3) says nothing about
-            # wd1 or wd5, and must not stop the run from checking them.
-            streaks = collections.Counter()
-            limited = set()
-            # Each platform gets its own wall-clock budget, so one slow platform
-            # cannot use up the run and the job always ends with results written.
-            started = clock()
-            for i, t in enumerate(new_tokens):
-                if max_admit is not None and len(admit_entries) >= max_admit:
-                    break
-                if max_checks is not None and checked >= max_checks:
-                    break
-                if (max_seconds_per_platform is not None
-                        and clock() - started >= max_seconds_per_platform):
-                    # Out of time: the rest are deferred to the next run, not failed.
-                    r["deferred"] += len(new_tokens) - i
-                    break
-                if _ci_key(platform, t) in covered_ci:
-                    r["covered"] += 1
-                    continue
-                svc = service_key(platform, t)
-                if (rate_limit_key(platform, t) in limited
-                        or streaks[svc] >= max_consecutive_failures):
-                    r["deferred"] += 1
-                    continue
-                checked += 1
-                res = list_board_fn(platform, t)
-                outcome = classify_check(res)
-                if is_rate_limited(res):
-                    # Consent withdrawn for this service: leave it alone for the
-                    # rest of the run. Deferred (retried next run), not a failure.
-                    limited.add(rate_limit_key(platform, t))
-                    r["deferred"] += 1
-                    continue
-                if outcome in (BLOCKED, READ_FAILED):
-                    if getattr(res, "error", None) not in BOARD_ONLY_REFUSALS:
-                        streaks[svc] += 1
-                    r["blocked" if outcome == BLOCKED else "failed"] += 1
-                    continue
-                streaks[svc] = 0
-                if outcome == DEAD:
-                    r["dead"] += 1
-                    continue
-                if outcome == EMPTY:
-                    r["empty"] += 1
-                    continue
-                count = getattr(res, "count", 0)
-                r["verified"] += 1
-                postings = getattr(res, "postings", None) or []
-                fronts = fronts_fn(platform, t, res)
-                stands_for = fronted_registered(fronts, hints.get((platform, t)),
-                                                registry_by_key, platform, t)
-                if stands_for:
-                    if any(access.get(b, board_access.UNKNOWN) != board_access.BLOCKED
-                           for b in stands_for):
-                        r["covered"] += 1
-                        continue
-                    if not _read_clean(res):
-                        r["front_not_clean"] += 1
-                        continue
-                    replaced = [registry_by_key[b]["platform"] + ":" + registry_by_key[b]["token"]
-                                for b in stands_for]
-                    entry = build_entry(
-                        platform, t, getattr(res, "token", None) or t, count,
-                        hint=hints.get((platform, t)), fronts=fronts, replaces=replaced,
-                        note="employer careers site standing for blocked board(s) {}".format(
-                            ", ".join(replaced)))
-                    if not entry.get("company_domain"):
-                        from pipeline.link_fronts import own_domain
-                        if own_domain(platform, t):
-                            entry["company_domain"] = own_domain(platform, t)
-                    if not hints.get((platform, t), {}).get("company"):
-                        entry["company"] = registry_by_key[stands_for[0]].get("company") or entry["company"]
-                    r["admit"] += 1
-                    r["replaces_blocked"] += 1
-                    admit_entries.append(entry)
-                    admit_rows.append({"platform": platform, "token": t, "company": entry["company"],
-                                       "count": count, "location": "",
-                                       "replaces": replaced})
-                    continue
-                if require_tech_posting and not any(
-                        is_served_tech_posting(p) for p in postings):
-                    r["no_served_tech_posting"] += 1
-                    continue
-                # The name the board states for its employer, else the token.
-                stated = jobmeta.real_company(
-                    (getattr(res, "extra", None) or {}).get("company_display_name"))
-                company = stated or getattr(res, "token", None) or t
-                location = getattr(postings[0], "location", "") if postings else ""
-                reasons = []
-                if count >= outlier:
-                    reasons.append("outlier_count>={}".format(outlier))
-                if is_agency(t, company):
-                    reasons.append("agency_pattern")
-                if reasons:
-                    r["flagged"] += 1
-                    review_rows.append({
-                        "platform": platform,
-                        "token": t,
-                        "company": company,
-                        "count": count,
-                        "reason": ", ".join(reasons),
-                    })
-                    continue
-                r["admit"] += 1
-                entry = build_entry(platform, t, company, count,
-                                    hint=hints.get((platform, t)), fronts=fronts)
-                admit_entries.append(entry)
-                admit_rows.append({
-                    "platform": platform, "token": t, "company": entry["company"],
-                    "count": count, "location": location,
-                })
-            report[platform] = r
-            continue
-
-        report[platform] = r
-
-    return {
-        "report": report,
-        "admit_entries": admit_entries,
-        "admit_rows": admit_rows,
-        "review_rows": review_rows,
-        "pending_rows": pending_rows,
-    }
+    if workers <= 1:
+        # One at a time, each platform given only the room left under the cap.
+        for p in platforms:
+            merge(_run_platform(run, p, caches[p], room()))
+    else:
+        # Side by side, so the room left is not known yet: merge (in platform order,
+        # whatever finished first) applies the cap.
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_run_platform, run, p, caches[p], max_admit)
+                       for p in platforms]
+            for future in futures:
+                merge(future.result())
+    return result
 
 
 def write_step_summary(result, mode, path=None):
@@ -558,24 +656,27 @@ def write_step_summary(result, mode, path=None):
         return
     rep = result["report"]
     lines = ["### Board admission ({})".format(mode), "",
-             "| platform | candidates | new | checked-ok | admitted | dead | blocked | failed | deferred | empty | no served tech posting | flagged |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "| platform | candidates | new | checked-ok | admitted | dead | blocked | failed | deferred | empty | no served tech posting | flagged | remembered | checks | seconds |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     tot = collections.Counter()
     for p, r in rep.items():
         new = r["read"] - r["deduped"]
-        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+        lines.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
             p, r["read"], new, r["verified"], r["admit"], r["dead"], r["blocked"],
-            r["failed"], r["deferred"], r["empty"], r["no_served_tech_posting"], r["flagged"]))
+            r["failed"], r["deferred"], r["empty"], r["no_served_tech_posting"], r["flagged"],
+            r["remembered"], r["checked"], r["seconds"]))
         for k, v in (("read", r["read"]), ("new", new), ("admit", r["admit"]),
                      ("dead", r["dead"]), ("blocked", r["blocked"]),
                      ("failed", r["failed"]), ("deferred", r["deferred"]),
                      ("empty", r["empty"]),
                      ("no_served_tech_posting", r["no_served_tech_posting"]), ("flagged", r["flagged"]),
-                     ("covered", r.get("covered", 0))):
+                     ("covered", r["covered"]), ("remembered", r["remembered"])):
             tot[k] += v
     lines += ["", "candidates={read} new={new} admitted={admit}; rejected: dead={dead} "
               "blocked={blocked} failed={failed} deferred={deferred} empty={empty} no_served_tech_posting={no_served_tech_posting} flagged_for_review={flagged} "
-              "covered_by_registered_board={covered}".format(**tot), ""]
+              "covered_by_registered_board={covered} remembered={remembered}".format(**tot), ""]
+    lines += ["**Platform failed:** {} ({})".format(p, r["crashed"])
+              for p, r in rep.items() if r["crashed"]]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
@@ -1090,8 +1191,8 @@ def main(argv=None):
                     help="--refresh-names: wall-clock budget; names not reached wait for the next run")
     ap.add_argument("--max-checks", type=int, default=None,
                     help="verify at most N candidates per platform this run (polite cap)")
-    ap.add_argument("--check-offset", type=int, default=0,
-                    help="rotate the candidate list by this much (e.g. the week number)")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="platforms checked at the same time (boards of one platform stay one at a time)")
     ap.add_argument("--extra-candidates", metavar="JSONL", action="append", default=[],
                     help="jsonl of {platform, token} rows (crawler boards.jsonl) added to "
                          "the cached candidates; same verification applies")
@@ -1200,11 +1301,14 @@ def main(argv=None):
     from core import board_access
     from pipeline import link_fronts
     access = board_access.by_board(board_access.load())
+    memory = board_checks.load(CHECKS_PATH)
+    today = datetime.datetime.now(datetime.timezone.utc).date()
     result = run_admission(caches, registry, list_board_fn=list_board,
                            access=access, fronts_fn=link_fronts.front_evidence,
                            rejected=rejected_keys, max_admit=args.max_admit,
                            require_tech_posting=True,
-                           max_checks=args.max_checks, check_offset=args.check_offset,
+                           max_checks=args.max_checks, workers=args.workers,
+                           memory=memory, today=today,
                            max_seconds_per_platform=args.max_seconds_per_platform,
                            hints=hints)
 
@@ -1225,17 +1329,26 @@ def main(argv=None):
     print()
 
     tot = {k: sum(r[k] for r in rep.values())
-           for k in ("verified", "empty", "dead", "blocked", "failed", "deferred",
+           for k in ("remembered", "verified", "empty", "dead", "blocked", "failed", "deferred",
                      "no_served_tech_posting", "flagged", "covered", "replaces_blocked",
                      "front_not_clean")}
     print("admission: admitted={} verified={} empty={} dead={} blocked={} failed={} "
           "deferred={} no_served_tech_posting={} flagged={} covered_by_registered_board={} "
-          "replaces_blocked_board={} front_not_clean={} per_platform={}".format(
+          "replaces_blocked_board={} front_not_clean={} remembered={} per_platform={}".format(
               len(result["admit_entries"]), tot["verified"], tot["empty"],
               tot["dead"], tot["blocked"], tot["failed"], tot["deferred"],
               tot["no_served_tech_posting"], tot["flagged"], tot["covered"],
-              tot["replaces_blocked"], tot["front_not_clean"],
+              tot["replaces_blocked"], tot["front_not_clean"], tot["remembered"],
               {p: r["admit"] for p, r in rep.items()}))
+    print()
+
+    print("CHECKS PER PLATFORM:")
+    for p, r in rep.items():
+        print("  {:<16} checks={:<5} seconds={:<7} remembered={}".format(
+            p, r["checked"], r["seconds"], r["remembered"]))
+    for p, r in rep.items():
+        if r["crashed"]:
+            print("  PLATFORM FAILED {}: {}".format(p, r["crashed"]))
     print()
 
     print("FLAGGED FOR MANUAL REVIEW ({}):".format(len(result["review_rows"])))
@@ -1262,7 +1375,7 @@ def main(argv=None):
 
     if args.dry_run:
         print("DRY-RUN: nothing written to registry.json, discovery_review.json, "
-              "or discovery_pending_enrichment.json.")
+              "discovery_pending_enrichment.json or board_checks.json.")
     else:
         new_registry = merge_registry(registry, result["admit_entries"])
         # A career site admitted for blocked boards gives them its employer domain, so
@@ -1276,8 +1389,12 @@ def main(argv=None):
         _write_json(REVIEW_PATH, review)
         pending = merge_pending(_load_json(PENDING_PATH, []), result["pending_rows"])
         _write_json(PENDING_PATH, pending)
+        # Anything now registered (also by hand or from review) is forgotten.
+        events = dict(result["checks"])
+        events.update({board_checks.key(*_key(e)): board_checks.ADMITTED for e in new_registry})
+        board_checks.save(CHECKS_PATH, board_checks.apply(memory, events, today))
         print("WROTE: registry.json (+{} entries), discovery_review.json, "
-              "discovery_pending_enrichment.json".format(len(result["admit_entries"])))
+              "discovery_pending_enrichment.json, board_checks.json".format(len(result["admit_entries"])))
     return 0
 
 

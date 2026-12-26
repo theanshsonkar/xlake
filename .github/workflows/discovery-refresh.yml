@@ -2,7 +2,7 @@ name: discovery-refresh
 
 # Board discovery. Daily (03:43 UTC) and on demand.
 #   1. refresh board names;
-#   2. refresh Common Crawl leads (cached per month, polite delays in core.discovery);
+#   2. refresh Common Crawl leads (rolling cache, time budget, polite delays in core.discovery);
 #   2b. blocked Workday boards: find each employer's own careers site (pipeline.blocked_fronts: a rotating
 #      window of employers a day; official evidence only, never around a block) and feed it to step 3;
 #   3. admit crawler-found boards (s3://$BUCKET/lake/crawler/runs/*/boards.jsonl.gz, last 14 days)
@@ -22,17 +22,13 @@ on:
       max_admit:
         description: "Admission cap per run"
         required: false
-        default: "150"
+        default: "500"
       max_checks:
         description: "Boards verified per run (each is one read of the board's public API)"
         required: false
-        default: "400"
+        default: "1500"
       company_limit:
         description: "Company-list discovery: newly resolve at most N companies per region or YC step (blank = 120 for yc, 80 for the others)"
-        required: false
-        default: ""
-      check_offset:
-        description: "Start of the verification window in the candidate list (blank = day of year x max_checks)"
         required: false
         default: ""
       platforms:
@@ -40,9 +36,13 @@ on:
         required: false
         default: ""
       seconds_per_platform:
-        description: "Admission: wall-clock seconds per platform (blank = 210); the rest are deferred to the next run"
+        description: "Admission: wall-clock seconds per platform (blank = 1200); the rest are deferred to the next run"
         required: false
         default: ""
+      workers:
+        description: "Admission: platforms checked side by side"
+        required: false
+        default: "8"
       blocked_fronts_limit:
         description: "Blocked Workday boards: employers whose careers site is looked for per run (blank = 40, 0 = skip). Reads only; the admission mode above (dry | write) decides whether anything is admitted"
         required: false
@@ -58,10 +58,11 @@ permissions:
 jobs:
   refresh-names:
     runs-on: ubuntu-latest
-    # Steps have their own limits (names 15 + leads 45 + company lists 60 + blocked careers sites 40 + admit 60
-    # minutes in the worst case), so the job limit sits above their sum: a cancelled
-    # job loses every result, a step that ends on its budget keeps them.
-    timeout-minutes: 235
+    # Step limits: names 20 + leads 14 + company lists 70 + YC 20 + blocked careers sites 40
+    # + admit 90 + commit 10 = 264 minutes. The job limit sits above that sum (checkout and
+    # caches need a little too; GitHub's hard limit is 360): a cancelled job loses every
+    # result, a step that ends on its budget keeps them.
+    timeout-minutes: 280
     defaults:
       run:
         working-directory: engine
@@ -84,25 +85,41 @@ jobs:
         timeout-minutes: 20
         run: python3 -u -m pipeline.admit_boards --refresh-names --max-seconds 900 --write
 
-      - name: Restore Common Crawl lead cache (monthly key)
+      # Board lists roll over from run to run and month to month: restore the newest, save
+      # under a new key. pipeline.enumerate_boards itself decides which lists are stale.
+      - name: Restore Common Crawl lead cache (rolling)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
         id: cc-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: engine/data/raw/discovery-cache
-          key: cc-boards-v2-${{ steps.month.outputs.m }}  # v2: multi-crawl, zohorecruit.in, eightfold, company lists
+          key: cc-boards-v2-${{ steps.month.outputs.m }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            cc-boards-v2-${{ steps.month.outputs.m }}-
+            cc-boards-v2-
 
       - name: Refresh Common Crawl leads
-        # Runs on a cache hit too: enumerate_boards returns a platform's cached list
-        # without any request, so only a platform with no list yet (one added this
-        # month, e.g. kula) is enumerated.
+        # One call for every platform: a cached list costs no request; missing lists are
+        # read first, then at most two older than 30 days. What the 10 minutes do not
+        # reach is deferred to the next run.
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
-        timeout-minutes: 45
+        timeout-minutes: 14
+        continue-on-error: true
         run: |
-          # One platform at a time; a throttled platform is skipped, never cached empty.
-          for P in greenhouse lever workable smartrecruiters ashby recruitee keka zohorecruit darwinbox workday eightfold kula oracle gem breezy teamtailor; do
-            python3 -u -m pipeline.enumerate_boards "$P" || echo "::warning::common crawl enumeration failed for $P"
-          done
+          # Company caches that an older entry of this cache may carry have their own
+          # caches below; left here they would never be re-read.
+          rm -f data/raw/discovery-cache/companies_*.json data/raw/discovery-cache/resolved_*.json \
+            data/raw/discovery-cache/yc_boards.json
+          python3 -u -m pipeline.enumerate_boards --max-seconds 600
+
+      # Saved here, not at the end of the job, so the lists persist whatever later steps do.
+      - name: Save Common Crawl lead cache
+        if: ${{ !cancelled() && github.event.inputs.admit_crawler_boards != 'off' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: engine/data/raw/discovery-cache
+          key: ${{ steps.cc-cache.outputs.cache-primary-key }}
 
       # Company-list caches, restored after the Common Crawl cache so they win. The lists
       # are re-read monthly (immutable monthly key). Resolutions roll: every run saves
@@ -202,17 +219,18 @@ jobs:
 
       - name: Admit crawler + Common Crawl boards (same admission checks)
         if: ${{ github.event.inputs.admit_crawler_boards != 'off' }}
+        timeout-minutes: 90
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
           AWS_DEFAULT_REGION: ap-south-1
           MODE: ${{ github.event.inputs.admit_crawler_boards || 'write' }}
-          MAX_ADMIT: ${{ github.event.inputs.max_admit || '150' }}
-          MAX_CHECKS: ${{ github.event.inputs.max_checks || '400' }}
-          CHECK_OFFSET: ${{ github.event.inputs.check_offset }}
+          MAX_ADMIT: ${{ github.event.inputs.max_admit || '500' }}
+          MAX_CHECKS: ${{ github.event.inputs.max_checks || '1500' }}
           PLATFORMS: ${{ github.event.inputs.platforms }}
-          SECONDS_PER_PLATFORM: ${{ github.event.inputs.seconds_per_platform || '210' }}
+          SECONDS_PER_PLATFORM: ${{ github.event.inputs.seconds_per_platform || '1200' }}
+          WORKERS: ${{ github.event.inputs.workers || '8' }}
         run: |
           mkdir -p out/crawler-boards
           CUTOFF=$(date -u -d '14 days ago' +%Y-%m-%d)
@@ -224,12 +242,10 @@ jobs:
           wc -l out/crawler-boards/all.jsonl
           FLAG=""
           if [ "$MODE" = "write" ]; then FLAG="--write"; fi
-          # A tech posting the lake serves is always required (admit_boards). Candidates are verified in a
-          # rotating window (day of year) so every run checks different boards; a manual
-          # dispatch can set the window to drain the backlog faster. Each platform gets
-          # 210 s (about 16 platforms, so the step stays inside its 60-minute limit and
-          # always ends with its results written); boards not reached are deferred.
-          OFFSET="${CHECK_OFFSET:-$(( 10#$(date -u +%j) * MAX_CHECKS ))}"
+          # A tech posting the lake serves is always required (admit_boards), and boards already
+          # checked are remembered, so every run goes on where the last one stopped. Platforms
+          # run side by side ($WORKERS at a time), each with its own time budget; boards not
+          # reached are deferred.
           for R in yc india large_employers; do
             [ -f "out/company-boards-$R.jsonl" ] || : > "out/company-boards-$R.jsonl"
           done
@@ -239,10 +255,11 @@ jobs:
             --extra-candidates out/company-boards-india.jsonl \
             --extra-candidates out/company-boards-large_employers.jsonl \
             --extra-candidates out/blocked-fronts.jsonl \
-            --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --check-offset "$OFFSET" \
+            --max-admit "$MAX_ADMIT" --max-checks "$MAX_CHECKS" --workers "$WORKERS" \
             --max-seconds-per-platform "$SECONDS_PER_PLATFORM" --platforms "$PLATFORMS" $FLAG
 
       - name: Commit and push registry changes
+        timeout-minutes: 10
         working-directory: engine
         run: |
           python3 -m pipeline.commit_owned --owner discovery-refresh --ref "$GITHUB_REF_NAME" -m "Board discovery: refresh names, admit verified tech boards"
