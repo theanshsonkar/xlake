@@ -188,6 +188,21 @@
    "state": "no_name",
    "url": "https://admissions.kaust.edu.sa/"
   },
+  "advancedmaterials.wayne.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://wayne.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Wayne State University",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://advancedmaterials.wayne.edu/"
+  },
   "advising.uw.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1676,6 +1691,21 @@
    "state": "named",
    "url": "https://cancer.ufl.edu/"
   },
+  "cancerbiologyprogram.med.wayne.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://wayne.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "Wayne State University",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cancerbiologyprogram.med.wayne.edu/"
+  },
   "careers.cern": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2682,6 +2712,18 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.cornell.edu/"
+  },
+  "cos.unt.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "state": "failed"
+   },
+   "name": "University of North Texas",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cos.unt.edu/"
   },
   "cosm.georgiasouthern.edu": {
    "checked_at": "2026-12-22",
@@ -6646,6 +6688,22 @@
    "state": "named",
    "url": "https://iscrm.uw.edu/"
   },
+  "isi-buds.ics.uci.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://isi-buds.ics.uci.edu/apple-touch-icon.png": "http_404",
+     "https://isi-buds.ics.uci.edu/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "ISI-BUDS",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://isi-buds.ics.uci.edu/"
+  },
   "isical.ac.in": {
    "fail_count": 4,
    "last_attempt": "2026-12-25",
@@ -6678,9 +6736,9 @@
    "url": "https://isnap.nd.edu/"
   },
   "isro.gov.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-19",
-   "retry_after": "2026-12-20",
+   "fail_count": 4,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-03",
    "state": "fetch_failed",
    "url": "https://isro.gov.in/"
   },
@@ -6742,6 +6800,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://japan-internships.com/"
+  },
+  "java.engin.umich.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://java.engin.umich.edu/apple-touch-icon.png": "http_404",
+     "https://java.engin.umich.edu/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://java.engin.umich.edu/"
   },
   "jax.org": {
    "fail_count": 4,
@@ -6883,6 +6956,21 @@
    "state": "named",
    "url": "https://kai-x.kaist.ac.kr/"
   },
+  "keckgeology.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://keckgeology.org/wp-content/uploads/2021/01/cropped-earth-180x180.png"
+   },
+   "name": "Keck Geology Consortium",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://keckgeology.org/"
+  },
   "keio.ac.jp": {
    "fail_count": 3,
    "last_attempt": "2026-12-24",
@@ -6911,6 +6999,21 @@
    "retry_after": "2026-12-28",
    "state": "fetch_failed",
    "url": "https://kent.edu/"
+  },
+  "kettering.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.kettering.edu/themes/custom/kettering/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Kettering University",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.kettering.edu/"
   },
   "khipu.ai": {
    "checked_at": "2026-12-19",
@@ -7050,6 +7153,13 @@
    "state": "named",
    "url": "https://lar.wsu.edu/"
   },
+  "lasbest.usc.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://lasbest.usc.edu/"
+  },
   "laseagrant.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7150,6 +7260,21 @@
    "state": "no_name",
    "url": "https://www.lerner.ccf.org/"
   },
+  "liberalarts.utexas.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://liberalarts.utexas.edu/_public/images/base/apple-touch-icon-180x180.png"
+   },
+   "name": "The University of Texas at Austin",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://liberalarts.utexas.edu/"
+  },
   "ligo.caltech.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7164,6 +7289,23 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.ligo.caltech.edu/"
+  },
+  "limbitless-solutions.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://limbitless-solutions.org/apple-touch-icon.png": "type",
+     "https://limbitless-solutions.org/favicon.ico": "type",
+     "https://limbitless-solutions.org/img/LSI_favicon.png": "small_25"
+    },
+    "state": "none"
+   },
+   "name": "Limbitless Solutions",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://limbitless-solutions.org/"
   },
   "ll.mit.edu": {
    "fail_count": 4,
@@ -7234,6 +7376,13 @@
    "state": "named",
    "url": "https://www.lrsm.upenn.edu/"
   },
+  "lsom.uthscsa.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2027-01-25",
+   "state": "robots_blocked",
+   "url": "https://www.uthscsa.edu/academics/medicine"
+  },
   "lspace.asu.edu": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -7280,6 +7429,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.lsuhsc.edu/"
+  },
+  "lsuneworleans.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/69e23e1ddd1432cb87167a40/6a22d3d97aebbaabec6bd5bd_Favicon.png"
+   },
+   "name": "LSU New Orleans",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.lsuneworleans.edu/"
   },
   "lternet.edu": {
    "checked_at": "2026-12-19",
@@ -7329,6 +7493,35 @@
    "state": "named",
    "url": "https://lumcon.edu/"
   },
+  "macreu.ucr.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://macreu.ucr.edu/themes/custom/ucr_default/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "MacREU R'Side",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://macreu.ucr.edu/"
+  },
+  "mae.ufl.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 625,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://mae.ufl.edu/wp-content/uploads/sites/4/2025/07/HW_MAE.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mae.ufl.edu/"
+  },
   "maine.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7359,6 +7552,20 @@
    "state": "named",
    "url": "https://www.mariamitchell.org/"
   },
+  "marine.engin.umich.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://static.parastorage.com/client/pfavico.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://marine.engin.umich.edu/"
+  },
   "marquette.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7386,6 +7593,21 @@
    "state": "named",
    "url": "https://www.marshall.edu/"
   },
+  "masseycancercenter.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 329,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.masseycancercenter.org/media/massey-cancer-center/site-assets/images/logo_masseyVCULogo.png"
+   },
+   "name": "VCU Massey Comprehensive Cancer Center",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.masseycancercenter.org/"
+  },
   "massgeneral.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7401,6 +7623,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.massgeneralbrigham.org/en/about/massachusetts-general-hospital"
+  },
+  "materials.cmu.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://engineering.cmu.edu/_files/favicon/apple-touch-icon-180x180.png"
+   },
+   "name": "Materials Science and Engineering",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://materials.cmu.edu/"
   },
   "materials.ucsc.edu": {
    "checked_at": "2026-12-22",
@@ -7613,6 +7850,20 @@
    "state": "named",
    "url": "https://www.maths.cam.ac.uk//"
   },
+  "mathstats.uncg.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://static.uncg.edu/web-assets/theme/assets/images/favicon/icon.svg?v=2"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://mathstats.uncg.edu/"
+  },
   "mathweb.tifr.res.in": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -7822,6 +8073,20 @@
    "state": "named",
    "url": "https://med.stanford.edu/"
   },
+  "med.uc.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://med.uc.edu/img/uc-red-logo.svg"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://med.uc.edu/"
+  },
   "med.umn.edu": {
    "checked_at": "2026-12-21",
    "logo": {
@@ -7884,6 +8149,35 @@
    "state": "no_name",
    "url": "https://med.uth.edu/"
   },
+  "med.virginia.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://med.virginia.edu/favicon-som.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Rector and Visitors of the University of Virginia",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://med.virginia.edu/"
+  },
+  "med.wisc.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 200,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.med.wisc.edu/wp-content/uploads/2024/04/uw-crest-512x512-1-200x200.png"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.med.wisc.edu/"
+  },
   "medicaleducation.weill.cornell.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -7898,6 +8192,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://teach.weill.cornell.edu/medical-education/programs"
+  },
+  "medicine.duke.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 118,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://medicine.duke.edu/themes/contrib/som/favicon.ico"
+   },
+   "name": "Duke Department of Medicine",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://medicine.duke.edu/"
   },
   "medicine.ecu.edu": {
    "checked_at": "2026-12-22",
@@ -7943,6 +8252,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://medicine.missouri.edu/"
+  },
+  "medicine.musc.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://d3crna64wemw02.cloudfront.net/asset/339713052848/image_mm92lu8uqd1pl64qa937agao1n/?content-disposition=inline"
+   },
+   "name": "MUSC College of Medicine",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://medicine.musc.edu/"
   },
   "medicine.osu.edu": {
    "checked_at": "2026-12-20",
@@ -8007,6 +8331,35 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://medicine.yale.edu/"
+  },
+  "medosee.pitt.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.medosee.pitt.edu/wp-content/uploads/2026/03/shield-300x300.png"
+   },
+   "name": "University of Pittsburgh",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.medosee.pitt.edu/"
+  },
+  "medphysics.wisc.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://medphysics.wisc.edu/wp-content/themes/uw-theme-gutenberg/assets/images/favicon.svg"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://medphysics.wisc.edu/"
   },
   "medschool.cuanschutz.edu": {
    "checked_at": "2026-12-20",
@@ -8096,6 +8449,22 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://www.met.psu.edu/"
+  },
+  "metacomposites.uakron.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://metacomposites.uakron.edu/apple-touch-icon.png": "small_1",
+     "https://metacomposites.uakron.edu/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Advanced Metacomposites Laboratory",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://metacomposites.uakron.edu/"
   },
   "mhir.org": {
    "checked_at": "2026-12-22",
@@ -8300,6 +8669,21 @@
    "state": "named",
    "url": "https://mplsheart.org/"
   },
+  "mri.psu.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.mri.psu.edu/sites/default/files/favico.svg"
+   },
+   "name": "The Pennsylvania State University",
+   "retry_after": "2027-06-24",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.mri.psu.edu/"
+  },
   "mrsec.northwestern.edu": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -8420,6 +8804,21 @@
    "retry_after": "2026-12-27",
    "state": "fetch_failed",
    "url": "https://www.murap.unc.edu/"
+  },
+  "mysticaquarium.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.mysticaquarium.org/baseplate/releases/3.2.5/images/apple-touch-icon.png"
+   },
+   "name": "Mystic Aquarium",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.mysticaquarium.org:443/"
   },
   "nationwidechildrens.org": {
    "checked_at": "2026-12-20",
@@ -8778,6 +9177,21 @@
    "state": "named",
    "url": "https://nitt.edu/home/"
   },
+  "niu.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 260,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.niu.edu/masterto/themes/theme_4_0/common/images/niu-logo-root.png"
+   },
+   "name": "Northern Illinois University",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.niu.edu/index.shtml"
+  },
   "nius.hbcse.tifr.res.in": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -8838,6 +9252,21 @@
    "state": "named",
    "url": "https://www.nm.org/"
   },
+  "nmt.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.nmt.edu/apple-touch-icon.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "New Mexico Tech",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.nmt.edu/"
+  },
   "noaa.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -8852,6 +9281,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.noaa.gov/"
+  },
+  "noirlab.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://noirlab.edu/public/static/images/favicon/apple-touch-icon.f95555839091.png"
+   },
+   "name": "NOIRLab",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://noirlab.edu/public/"
   },
   "nottingham.ac.uk": {
    "checked_at": "2026-12-22",
@@ -9032,6 +9476,21 @@
    "state": "no_name",
    "url": "https://ohioseagrant.osu.edu/"
   },
+  "ohsu.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.ohsu.edu/themes/custom/ohsu_digs/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "OHSU",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ohsu.edu/"
+  },
   "oist.jp": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -9164,6 +9623,27 @@
    "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://www.pages.charlotte.edu/"
+  },
+  "pbcinternships.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://pbcinternships.org/visuals/cbg_negaunee_logo.svg"
+   },
+   "retry_after": "2027-02-24",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://pbcinternships.org/"
+  },
+  "pd28.blogs.rice.edu": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-26",
+   "retry_after": "2026-12-27",
+   "state": "fetch_failed",
+   "url": "https://pd28.blogs.rice.edu/"
   },
   "people.iitism.ac.in": {
    "fail_count": 3,
