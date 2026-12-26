@@ -1447,6 +1447,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "research-hub-gradsch-hku-hk-cb3d85": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "research-hub-graduate-engineering-asu-edu-suri-871710": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -3414,8 +3420,8 @@
  },
  "research-ista-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://phd.pages.ista.ac.at/apply/"
  },
@@ -4835,8 +4841,8 @@
  },
  "research-reu-2548510-www-colorado-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-20",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://www.colorado.edu/physics-jila-reu/application"
  },
