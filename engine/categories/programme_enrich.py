@@ -12,7 +12,7 @@ import re
 import unicodedata
 from datetime import date, datetime
 from html.parser import HTMLParser
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Dict, Iterable, Iterator, List, Optional, Tuple
 from urllib.parse import urljoin, urlparse
 
 from categories.stem import is_vacancy_text
@@ -1148,7 +1148,7 @@ _COVERS_PATTERNS = (
 )
 _COVERS_CONTEXT = re.compile(r"\b(?:cover(?:s|ed)?|provid(?:e|es|ed|ing)|include(?:s|d)?|funded|paid|free|receive|support(?:s|ed)?|reimburse\w*|allowance|stipend|offered|benefits?)\b", re.I)
 _DURATION = re.compile(
-    r"(?<![\d.])(\d{1,2}(?:\s?(?:-|–|to)\s?\d{1,2})?)[- ]?(week|month|year|day)s?\b(?:[- ]long)?\s*(?:(?:summer|research|internship|fellowship|programme|program|residency|placement|stay)\b)?", re.I)
+    r"(?<![\d.])(\d{1,2}(?:\s?(?:-\s?to\b[\s-]?|-|–|to)\s?\d{1,2})?)[- ]?(week|month|year|day)s?\b(?:[- ]long)?\s*(?:(?:summer|research|internship|fellowship|programme|program|residency|placement|stay)\b)?", re.I)
 _DURATION_CUE = re.compile(r"\b(?:duration|lasts?|last(?:ing)?|runs?|tenure|period of|for (?:a )?(?:period|term)|-week|-month|-year|weeks|months|years)\b", re.I)
 _WOMEN = r"(?:female|wom[ae]n|girls?)"
 # A sentence that limits the programme to women. "We encourage women to apply" or a menu's "Women in Science" does not.
@@ -1249,8 +1249,30 @@ def _is_tenure(sentence: str, match: "re.Match", amount: str, unit: str) -> bool
     return bool(hyphenated or _TENURE_BEFORE.search(before) or _TENURE_AFTER.search(after))
 
 
+def _length_amount(match: "re.Match") -> str:
+    """The number or range of a ``_DURATION`` match: "8- to 10" and "8 – 10" are "8-10"."""
+    return re.sub(r"\s*(?:-\s?to\b|-|–|to)[\s-]*", "-", match.group(1))
+
+
+_NUMBER_WORDS = {word: str(n) for n, word in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
+_NUMBER_WORD = re.compile(r"\b(?:{})\b(?=[\s-]*(?:to|week|month|year|{})\b)".format(
+    "|".join(_NUMBER_WORDS), "|".join(_NUMBER_WORDS)), re.I)
+
+
+def states_several_lengths(text: str) -> bool:
+    """The page states more than one length ("12 weeks" for spring, "8 weeks" for summer): which one is this
+    round's cannot be told."""
+    digits = _NUMBER_WORD.sub(lambda m: _NUMBER_WORDS[m.group(0).lower()], text or "")
+    return len({value for value, _ in _length_statements(digits)}) > 1
+
+
 def duration_statement(text: str) -> Optional[Tuple[str, str]]:
     """``(duration, the page's sentence)`` of the first sentence that states the programme's own length."""
+    return next(_length_statements(text), None)
+
+
+def _length_statements(text: str) -> Iterator[Tuple[str, str]]:
     for sentence in _sentence_split((text or "").replace("\xa0", " ")):
         if len(sentence) > 300 or not _DURATION_CUE.search(sentence):
             continue
@@ -1259,16 +1281,16 @@ def duration_statement(text: str) -> Optional[Tuple[str, str]]:
         if _OTHER_CLOCK.search(sentence):
             continue
         for match in _DURATION.finditer(sentence):
-            amount = re.sub(r"\s*(?:-|–|to)\s*", "-", match.group(1))
+            amount = _length_amount(match)
             unit = match.group(2).lower()
             if _other_length(sentence, match, unit) or not _is_tenure(sentence, match, amount, unit):
                 continue
             if amount == "1":
-                return "1 " + unit, sentence.strip()
+                yield "1 " + unit, sentence.strip()
+                continue
             if "-" not in amount and unit == "day" and int(amount) > 31:
                 continue
-            return "{} {}s".format(amount, unit), sentence.strip()
-    return None
+            yield "{} {}s".format(amount, unit), sentence.strip()
 
 
 def extract_duration(text: str) -> Optional[str]:
@@ -1290,7 +1312,7 @@ _AWARD_LENGTH_ONLY = frozenset({"scholarship", "scholarships", "grant", "grants"
 
 
 def _award_length(value: str, quote: str) -> bool:
-    return any(re.sub(r"\s*(?:-|–|to)\s*", "-", m.group(1)) == value.split(" ")[0] and _TENURE_BEFORE.search(quote[:m.start(1)])
+    return any(_length_amount(m) == value.split(" ")[0] and _TENURE_BEFORE.search(quote[:m.start(1)])
                for m in _DURATION.finditer(quote))
 
 

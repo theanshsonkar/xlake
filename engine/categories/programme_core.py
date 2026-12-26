@@ -1048,8 +1048,11 @@ def parse_programme(seed: Dict, html: str, checked_at: Optional[datetime] = None
     page's own statement that the programme comes round again (``core.cycles``)."""
     record, observation = _read_programme(seed, html, checked_at, final_url, config=config)
     if record is not None and strong_facts.is_strong(seed):
-        record = strong_facts.apply(record, _text(main_content.of(html))[0], seed[strong_facts.FIELD],
-                                    seed.get("seed_origin"))
+        page = _text(main_content.of(html))[0]
+        if record.get("duration") and enrich.states_several_lengths(page):
+            del record["duration"]
+            record["official_evidence"].pop("duration", None)
+        record = strong_facts.apply(record, page, seed[strong_facts.FIELD], seed.get("seed_origin"))
     if record is not None and config.next_cycle:
         quote = detect_recurrence(_text(main_content.of(html))[0])
         if quote and opening_is_this_programmes(quote, seed):

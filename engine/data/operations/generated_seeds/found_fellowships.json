@@ -330,21 +330,6 @@
   "fact_policy": "strong"
  },
  {
-  "source_id": "fellowships-found-www-masstreasury-gov-3f8232b9",
-  "programme_id": "fellowships-found-www-masstreasury-gov-3f8232b9",
-  "programme_name": "Treasury Finance Fellowship",
-  "organizer": "Massachusetts State Treasury",
-  "official_url": "https://www.masstreasury.gov/internships-fellowships",
-  "allowed_path_hints": [
-   "internships-fellowships"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
   "source_id": "fellowships-found-www-microsoft-com-3ec61734",
   "programme_id": "fellowships-found-www-microsoft-com-3ec61734",
   "programme_name": "MSR India PhD Award",

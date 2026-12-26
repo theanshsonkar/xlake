@@ -54,6 +54,13 @@ class InternshipProgrammeCategoryTest(unittest.TestCase):
         self.assertEqual(std["type"], "internship")
         self.assertEqual(std["id"], "programme:" + seed["programme_id"])
 
+    def test_a_found_page_with_several_lengths_shows_none(self):
+        seed = dict(ip.STATIC_SOURCE_REGISTRY[0], fact_policy="strong")
+        for rounds, want in (("<p>The programme lasts 8 weeks.</p>", "8 weeks"),
+                             ("<p>The spring programme lasts 12 weeks.</p><p>The summer programme lasts 8 weeks.</p>", None)):
+            record, _ = ip.parse_programme(seed, PAGE.replace("<a href", rounds + "<a href"), CHECKED_AT)
+            self.assertEqual(record.get("duration"), want, rounds)
+
     def test_hand_verifications_are_valid_and_quote_backed(self):
         records = ip.load_verifications()
         self.assertTrue(records)
