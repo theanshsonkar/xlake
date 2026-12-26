@@ -1,6 +1,22 @@
 [
  {
   "allowed_path_hints": [
+   "news-and-resources/scholarships-internships/nbc-news-summer-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:aaja-scholarships",
+  "fact_policy": "strong",
+  "official_url": "http://aaja.org/news-and-resources/scholarships-internships/nbc-news-summer-fellowship/",
+  "organizer": "Asian American Journalists Association",
+  "programme_id": "internship_programmes-list-hub-aaja-scholarships-nbcu-summer-internships-4ddb57ed",
+  "programme_name": "NBCU Summer Internships",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "internship_programmes-list-hub-aaja-scholarships-nbcu-summer-internships-4ddb57ed",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "internship"
   ],
   "check_cadence": "monthly",
