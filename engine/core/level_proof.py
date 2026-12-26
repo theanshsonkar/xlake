@@ -26,7 +26,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, NamedTuple, Optional, Set, Tuple
 
-from core import audience, fact_quotes, levels, name_match, page_sections, page_subject
+from core import audience, fact_quotes, levels, name_match, page_sections, page_subject, strong_facts
 
 TITLE, QUOTE, CONFIRMED, CONFLICT, UNPROVEN, NONE = "title", "quote", "confirmed", "conflict", "unproven", "none"
 
@@ -291,7 +291,11 @@ def judge(row: Dict[str, Any], title: object = None, claimed: Optional[List[str]
     ``experience``: the row's official experienced-only sentence (``core.audience``)."""
     names = [n for n in (title, row.get("programme_name")) if n]
     if row.get("fact_policy") == "strong":
-        return Judgement(NONE, [], None)  # core.strong_facts: a page of unknown layout states no level
+        # core.strong_facts: a page of unknown layout states no level, except the one its funder defines.
+        item = (row.get("official_evidence") or {}).get("level") or {}
+        if item.get("basis") == strong_facts.PROGRAMME and claimed:
+            return Judgement(QUOTE, list(claimed), item.get("quote"))
+        return Judgement(NONE, [], None)
     named: Set[str] = set()
     for name in names:
         named |= of_title(name)

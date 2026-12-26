@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from categories import programme_core as core  # noqa: E402
 from categories import programme_enrich as enrich  # noqa: E402
 from core import opportunity_text as ot  # noqa: E402
-from core import strong_facts  # noqa: E402
+from core import level_proof, strong_facts  # noqa: E402
 
 TODAY = date(2026, 12, 25)
 
@@ -169,6 +169,19 @@ class WeeklyMoneyTests(unittest.TestCase):
         page = "Participants receive a stipend of $700/wk."
         self.assertIsNone(strong_facts._only_amount(page, "$700 stipend"))
         self.assertEqual(strong_facts._only_amount(page, "$700 stipend per week"), page)
+
+    def test_a_reu_site_is_for_undergraduates_when_its_page_names_the_programme(self):
+        def level(origin, page):
+            row = strong_facts.apply({"official_url": "https://x.edu/reu", "official_evidence": {}},
+                                     page, "strong", origin)
+            judged = level_proof.judge(row, "Summer site", ["undergrad"] if row.get("levels") else [])
+            return row.get("levels"), (row["official_evidence"].get("level") or {}).get("quote"), judged.levels
+        page = "Our Research Experience for Undergraduates site studies corals."
+        self.assertEqual(level("nsf_reu_lead", page),
+                         (["undergraduate"], "Research Experience for Undergraduates", ["undergrad"]))
+        self.assertEqual(level("nsf_reu_lead", "Apply to our REU site."), (["undergraduate"], "REU", ["undergrad"]))
+        self.assertEqual(level("nsf_reu_lead", "Graduate students may apply."), (None, None, []))
+        self.assertEqual(level("research_found", page), (None, None, []))
 
 
 class SourceLineBreakTests(unittest.TestCase):
