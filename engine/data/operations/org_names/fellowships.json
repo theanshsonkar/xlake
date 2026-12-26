@@ -3975,6 +3975,21 @@
    "state": "no_name",
    "url": "https://www.governance.ai/"
   },
+  "governor.virginia.gov": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "rejected": {
+     "https://www.governor.virginia.gov/media/governorvirginiagov/bootstrap-5-sites/bootstrap/assets/bootstrap-icons.css": "type"
+    },
+    "state": "none"
+   },
+   "name": "Governor of Virginia",
+   "retry_after": "2027-06-24",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.governor.virginia.gov/"
+  },
   "graam.org.in": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -7025,6 +7040,18 @@
    "state": "named",
    "url": "https://www.newindiafoundation.org/"
   },
+  "newporthistory.org": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "state": "failed"
+   },
+   "name": "Newport Historical Society",
+   "retry_after": "2027-06-24",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://newporthistory.org/"
+  },
   "nextgen.team": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -9822,6 +9849,24 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.uicc.org/"
+  },
+  "uis.edu": {
+   "checked_at": "2026-12-26",
+   "logo": {
+    "checked_at": "2026-12-26",
+    "px": 177,
+    "rejected": {
+     "https://www.uis.edu/sites/default/files/logo.png": "http_404"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://uis.edu/themes/uismain/images/UIS_Wordmark_w_shadow.png"
+   },
+   "name": "University of Illinois Springfield",
+   "retry_after": "2027-06-24",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://uis.edu/"
   },
   "ummeed.org": {
    "checked_at": "2026-12-19",

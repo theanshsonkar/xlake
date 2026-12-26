@@ -2137,6 +2137,12 @@
   "retry_after": "2027-01-09",
   "method": 2
  },
+ "fellowships-found-www-governor-virginia-gov-0a6f8f9b": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "fellowships-found-www-highered-texas-gov-8964c172": {
   "outcome": "not_found",
   "checked_on": "2026-12-25",
@@ -2149,11 +2155,24 @@
   "retry_after": "2027-01-09",
   "method": 2
  },
+ "fellowships-found-www-in-gov-0186949e": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
+  "method": 2
+ },
  "fellowships-found-www-microsoft-com-3ec61734": {
   "outcome": "not_found",
   "checked_on": "2026-12-26",
   "retry_after": "2027-01-09",
   "method": 2
+ },
+ "fellowships-found-www-nyc-gov-4feb32cc": {
+  "outcome": "found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "url": "https://www.nyc.gov/site/em/about/how-apply.page"
  },
  "fellowships-found-www-pranavainstitute-com-25843573": {
   "outcome": "not_found",
