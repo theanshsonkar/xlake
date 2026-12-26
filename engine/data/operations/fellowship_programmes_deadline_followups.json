@@ -924,8 +924,8 @@
  },
  "fellowship-knight-science-journalism": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://ksj.mit.edu/fellowship/applying/"
  },
@@ -1370,8 +1370,8 @@
  },
  "fellowship-reagan-fascell-democracy-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "http://www.ned.org/fellowships/reagan-fascell-democracy-fellows-program/applying-for-a-fellowship/"
  },
@@ -1617,8 +1617,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
@@ -1705,8 +1705,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://intelligent-earth.ox.ac.uk/how-apply"
  },
@@ -1992,8 +1992,8 @@
  },
  "fellowships-bench-www-schweitzerfellowship-org-34829a": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://schweitzerfellowship.org/files/asf-arizona-chapter-brochure.pdf"
  },
@@ -2029,10 +2029,10 @@
  },
  "fellowships-cc-access-illinois-edu-72d1c1b2": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-cc-heinz-cmu-edu-080a5b9d": {
   "outcome": "not_found",
@@ -2218,10 +2218,10 @@
  },
  "fellowships-hub-admissions-kaust-edu-sa-study-internships-70c7bd": {
   "outcome": "blocked",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowships-hub-ai2050-schmidtsciences-org-fellows-4235e7": {
   "outcome": "not_found",
@@ -2328,10 +2328,10 @@
  },
  "fellowships-hub-beta-nsf-gov-funding-opportunities-3573c5": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-beta-nsf-gov-funding-opportunities-517448": {
   "outcome": "not_found",
@@ -2663,8 +2663,8 @@
  },
  "fellowships-hub-hearstfellowships-com-586f92": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
   "method": 2,
   "url": "https://hearstfellowships.com/faq/"
  },
@@ -2827,6 +2827,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
+  "method": 2
+ },
+ "fellowships-hub-mtsu-scholarships-ngwebsolutions-com-scholarships-search-9d9540": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-09",
   "method": 2
  },
  "fellowships-hub-naeducation-org-5ce8a5": {
@@ -4001,10 +4007,10 @@
  },
  "fellowships-hub-www-jswfoundationfellowship-org-fellowship-application-form-5fc948": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-www-kanthari-org-admissions-14fc95": {
   "outcome": "not_found",
@@ -4540,31 +4546,31 @@
  },
  "fellowships-hub-www-ssrc-org-e8075c": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-www-ssrc-org-how-we-work-fellowships-65b4b7": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-www-ssrc-org-programs-idrf-6d6608": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-www-ssrc-org-programs-idrf-a4dbeb": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-26",
+  "retry_after": "2027-01-03",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-www-theaftd-org-for-researchers-funding-opportunities-4f68c5": {
   "outcome": "not_found",
@@ -4718,6 +4724,13 @@
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
   "method": 2
+ },
+ "fellowships-list-cb-1393": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-26",
+  "retry_after": "2026-12-27",
+  "method": 2,
+  "fail_count": 1
  },
  "fellowships-list-cb-1405": {
   "outcome": "not_found",
