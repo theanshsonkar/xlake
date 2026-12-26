@@ -70,7 +70,8 @@ class InternshipProgrammeCategoryTest(unittest.TestCase):
                         self.assertTrue(quote_has_date(rec["official_evidence"][field]["quote"], rec[field]))
 
     def test_facts_only_records_are_not_served_without_a_read(self):
-        rows = ip.apply_verifications([], ip.load_verifications(), CHECKED_AT)
+        facts_only = [rec for rec in ip.load_verifications() if not rec.get("programme_status")]
+        rows = ip.apply_verifications([], facts_only, CHECKED_AT)
         self.assertTrue(rows)
         self.assertEqual({k: v for k, v in ex.route(rows).items() if v}, {})
 

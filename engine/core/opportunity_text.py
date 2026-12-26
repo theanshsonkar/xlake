@@ -2047,6 +2047,7 @@ def quote_has_date(quote: Optional[str], iso_date: Optional[str], order: str = M
         want = date.fromisoformat(str(iso_date)[:10])
     except ValueError:
         return False
+    quote = _ABBREV_DOT.sub(r"\1", str(quote))  # "Feb. 21, 2027"
     if order == ORDER_UNKNOWN:
         order = text_date_order(str(quote)) or ORDER_UNKNOWN
     orders = (DAY_FIRST, MONTH_FIRST) if order == ORDER_UNKNOWN else (order,)

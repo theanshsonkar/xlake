@@ -1986,7 +1986,6 @@
     "check_cadence": "monthly",
     "region_hint": "US"
   },
-
   {
     "source_id": "internship-wells-fargo-early-careers-finance-internship",
     "programme_id": "internship-wells-fargo-early-careers-finance-internship",
@@ -4221,6 +4220,66 @@
     ],
     "check_cadence": "monthly",
     "region_hint": "US",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-idsa-in-dc8773ce",
+    "programme_id": "internship-found-idsa-in-dc8773ce",
+    "programme_name": "MP-IDSA Internship Programme",
+    "organizer": "Manohar Parrikar Institute for Defence Studies and Analyses",
+    "official_url": "https://idsa.in/mp-idsa-internship-programme",
+    "allowed_path_hints": [
+      "mp-idsa-internship-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-bsip-res-in-6ea2e667",
+    "programme_id": "internship-found-www-bsip-res-in-6ea2e667",
+    "programme_name": "BSIP Bachelor's and Master's Dissertation Programme",
+    "organizer": "Birbal Sahni Institute of Palaeosciences",
+    "official_url": "https://www.bsip.res.in/en/bsip_master_dissertation_program",
+    "allowed_path_hints": [
+      "en/bsip_master_dissertation_program"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-iuac-res-in-6bf1e02b",
+    "programme_id": "internship-found-www-iuac-res-in-6bf1e02b",
+    "programme_name": "IUAC Summer Training Programme",
+    "organizer": "Inter-University Accelerator Centre",
+    "official_url": "https://www.iuac.res.in/en/summer-training-programme",
+    "allowed_path_hints": [
+      "en/summer-training-programme"
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India",
+    "seed_origin": "research_found",
+    "source_kind": "official",
+    "fact_policy": "strong"
+  },
+  {
+    "source_id": "internship-found-www-nccr-gov-in-f3981f5e",
+    "programme_id": "internship-found-www-nccr-gov-in-f3981f5e",
+    "programme_name": "NCCR Internship / Dissertation (Student Outreach Programme)",
+    "organizer": "National Centre for Coastal Research (MoES)",
+    "official_url": "https://www.nccr.gov.in/?q=internshipdissertation-1",
+    "allowed_path_hints": [
+      ""
+    ],
+    "check_cadence": "monthly",
+    "region_hint": "India",
     "seed_origin": "research_found",
     "source_kind": "official",
     "fact_policy": "strong"
