@@ -426,10 +426,11 @@
    "roots": []
   },
   "cuny.edu": {
-   "checked": "2026-12-23",
+   "checked": "2026-12-25",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
-    "sbccpcb"
+    "buee",
+    "impn"
    ],
    "roots": [
     "https://openlab.bmcc.cuny.edu/groups/jaysonabreu/",
@@ -1558,13 +1559,14 @@
    ]
   },
   "northwestern.edu": {
-   "checked": "2026-12-18",
+   "checked": "2026-12-25",
    "crawl": "CC-MAIN-2026-51",
    "markers": [
     "aisp",
     "nse",
     "sbndas",
-    "sbnfmts"
+    "sbnfmts",
+    "synbreu"
    ],
    "roots": [
     "https://deeps.northwestern.edu/undergraduate/further-opportunities/summer-programs-and-internships/nsf-reu.html",
@@ -3952,8 +3954,8 @@
   },
   "marine biological laboratory": {
    "domain": "",
-   "retry_after": "2027-01-17",
-   "v": 3
+   "retry_after": "2027-01-24",
+   "v": 4
   },
   "marine environmental sciences consortium": {
    "basis": "org_host_verified",
@@ -5139,10 +5141,13 @@
    "hints": [],
    "institution": "Ohio University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "REU Site: Treatment-Related Research for Youth with Social, Emotional and Behavioral Problems",
+    "url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/nsf",
+    "v": 4
    },
    "org_host": "ohio.edu",
    "state": "OH",
@@ -5175,11 +5180,12 @@
    "institution": "CUNY Brooklyn College",
    "official": {
     "basis": "organiser_in_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Brooklyn Urban Ecology and Environment Program (BUEE) \u2013 A NSF-Supported Research Experiences for Undergraduates Site",
     "url": "https://buee.blog.brooklyn.edu",
-    "v": 3
+    "v": 4
    },
    "org_host": "brooklyn.cuny.edu",
    "state": "NY",
@@ -5274,10 +5280,13 @@
    "hints": [],
    "institution": "The Ohio State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "NSF REU SITE: The Language of Science and the Science of Language",
+    "url": "https://u.osu.edu/blnsummer/",
+    "v": 4
    },
    "org_host": "osu.edu",
    "state": "OH",
@@ -5331,15 +5340,16 @@
    "institution": "Florida International University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-02-03",
      "quote": "Application portal closes on February 3, 2026 @ 11:59pm (ET)"
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU Site: Understanding Coastal Ecosystems \u2013 From the Everglades to the Coral Reefs | FIU Institute of Environment",
     "url": "https://environment.fiu.edu/get-involved/coastal-ecosystems-reu-site/",
-    "v": 3
+    "v": 4
    },
    "org_host": "fiu.edu",
    "state": "FL",
@@ -5371,11 +5381,12 @@
    "institution": "University of Tennessee Chattanooga",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "ICompBio is a 10-week, paid research experience for UTC undergraduates in interdisciplinary computational biology. Learn more now!",
     "url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "utc.edu",
    "state": "TN",
@@ -5575,11 +5586,13 @@
    ],
    "institution": "Purdue University",
    "official": {
-    "checked_at": "2026-12-23",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-31",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "REU Site: Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)",
+    "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+    "v": 4
    },
    "org_host": "purdue.edu",
    "state": "IN",
@@ -5592,10 +5605,13 @@
    "hints": [],
    "institution": "Case Western Reserve University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The GLWind REU Program provides a diverse group of undergraduate students with an authentic, engaging learning and research training experience and professional growth opportunities in the broad",
+    "url": "https://engineering.csuohio.edu/glwind_reu",
+    "v": 4
    },
    "org_host": "po.cwru.edu",
    "state": "OH",
@@ -5640,10 +5656,13 @@
    "hints": [],
    "institution": "Texas A&M AgriLife Research",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "We are pleased to announce the summer 2026 NSF-REU program: \u201cECOHYDROLOGY OF TROPICAL MONTANE FORESTS \u2013 DIVERSITY IN SCIENCE, INTERDISCIPLINARY BREADTH, AND GLOBAL AWARENESS\u201d.",
+    "url": "https://costaricareu.tamu.edu/",
+    "v": 4
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -5707,10 +5726,13 @@
    "hints": [],
    "institution": "William Marsh Rice University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "REU Site: Translating Research in the Psychological Sciences to the Real World is funded by the National Science Foundation, Award #2241704.",
+    "url": "https://pd28.blogs.rice.edu/",
+    "v": 4
    },
    "org_host": "rice.edu",
    "state": "TX",
@@ -5723,11 +5745,13 @@
    "hints": [],
    "institution": "Dartmouth College",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The National Science Foundation (NSF) REU Program in Materials Science at Dartmouth provides undergraduates from outside of Dartmouth the opportunity to engage in research.",
+    "url": "https://engineering.dartmouth.edu/undergraduate/research-experience-for-undergraduates-program-at-dartmouth",
+    "v": 4
    },
    "org_host": "dartmouth.edu",
    "state": "NH",
@@ -5740,10 +5764,13 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "University of Michigan Biophysics Summer Undergraduate Research Experience (REU)",
+    "url": "https://reu.biop.lsa.umich.edu/",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -5772,10 +5799,13 @@
    "hints": [],
    "institution": "Montana State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The Montana State University Algorithms Research Experience for Undergraduates (REU) is an eight-week residential summer program focused on collaborative algorithm development and problem-solving in",
+    "url": "https://www.cs.montana.edu/REU/",
+    "v": 4
    },
    "org_host": "montana.edu",
    "state": "MT",
@@ -5825,10 +5855,10 @@
    ],
    "institution": "Sanford Research/USD",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "sanfordhealth.org",
    "state": "ND",
@@ -5860,11 +5890,12 @@
    "institution": "CUNY City College",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Interdisciplinary Training for Research and Outreach in Climate Science (IT-ROCS) Apply Now Program Description Climate science is the unifying theme of IT-ROCS\u2026 Application Requirements Check the requirements and application process. IT-ROCS is a 10-week NSF-sponsored Research Experiences for Under",
     "url": "https://www.cipass.cuny.edu/it-rocs/",
-    "v": 3
+    "v": 4
    },
    "org_host": "ccny.cuny.edu",
    "state": "NY",
@@ -5877,10 +5908,13 @@
    "hints": [],
    "institution": "University of Massachusetts Lowell",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Experience for Undergraduates: Innovation in Medical Devices",
+    "url": "https://www.uml.edu/engineering/reu/",
+    "v": 4
    },
    "org_host": "uml.edu",
    "state": "MA",
@@ -5893,11 +5927,13 @@
    "hints": [],
    "institution": "University of Oklahoma Norman Campus",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The OU-REU is funded by the National Science Foundation and the University of Oklahoma.",
+    "url": "https://www.ou.edu/cas/physics-astronomy/students/undergraduate/research/reu",
+    "v": 4
    },
    "org_host": "ou.edu",
    "state": "OK",
@@ -5910,10 +5946,13 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The Optics in the City of Light REU program is funded by Physics Division of NSF through the Summer of 2029",
+    "url": "https://java.engin.umich.edu/ParisREU/",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -5942,10 +5981,13 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Dearborn",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "University of Michigan-Dearborn REU Site in Mathematical Analysis and Applications",
+    "url": "https://sites.google.com/a/umich.edu/math-reu/home",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -6025,10 +6067,13 @@
    "hints": [],
    "institution": "Massachusetts Institute of Technology",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Experiences for Undergraduates (REU)",
+    "url": "https://www.haystack.mit.edu/haystack-public-outreach/research-experiences-for-undergraduates-reu/",
+    "v": 4
    },
    "org_host": "mit.edu",
    "state": "MA",
@@ -6093,11 +6138,12 @@
    "institution": "North Carolina State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Modeling the Dynamics of Biological Systems | Biotechnology Program (BIT)",
     "url": "https://biotech.ncsu.edu/modeling-the-dynamics-of-biological-systems/",
-    "v": 3
+    "v": 4
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -6192,11 +6238,13 @@
    "hints": [],
    "institution": "Wake Forest University School of Medicine",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "2025 REU and WFIRM summer scholar program",
+    "url": "https://school.wakehealth.edu/research/institutes-and-centers/wake-forest-institute-for-regenerative-medicine/education-and-training/summer-scholars-program",
+    "v": 4
    },
    "org_host": "wfubmc.edu",
    "state": "NC",
@@ -6212,15 +6260,16 @@
    "institution": "California Academy of Sciences",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-02-05",
      "quote": "All application materials must be received by Friday, February 5, 2027, at 5:00 pm Pacific Standard Time."
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "The Academy's Summer Systematics Institute is an eight-week paid research internship for undergraduates interested in natural science. Learn more today!",
     "url": "https://www.calacademy.org/summer-systematics-institute",
-    "v": 3
+    "v": 4
    },
    "org_host": "calacademy.org",
    "state": "CA",
@@ -6433,10 +6482,13 @@
    "hints": [],
    "institution": "Cornell University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "We will not be offering our REU program in 2027. We expect to begin offering our program again in 2028.",
+    "url": "https://experience.cornell.edu/opportunities/astrophysics-and-planetary-science-research-cornell-university",
+    "v": 4
    },
    "org_host": "astro.cornell.edu",
    "state": "NY",
@@ -6452,11 +6504,12 @@
    "institution": "University of Nevada Las Vegas",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Research Experience for Undergraduates: AI-Enabled Research in Mechanisms of Evolution | School of Life Sciences | UNLV",
     "url": "https://www.unlv.edu/lifesciences/moereu",
-    "v": 3
+    "v": 4
    },
    "org_host": "unlv.edu",
    "state": "NV",
@@ -6469,10 +6522,13 @@
    "hints": [],
    "institution": "University of New Hampshire",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "ATTENTION: We will not be running the REU in summer 2027, but hope to return in summer 2028",
+    "url": "https://eos.unh.edu/opportunities/earth-oceans-space-reu-program",
+    "v": 4
    },
    "org_host": "unh.edu",
    "state": "NH",
@@ -6555,10 +6611,13 @@
    "hints": [],
    "institution": "New Mexico Institute of Mining and Technology",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The Intelligent Energetic Systems Engineering (INTENSE) REU at New Mexico Tech will",
+    "url": "https://www.nmt.edu/academics/mecheng/intense/",
+    "v": 4
    },
    "org_host": "nmt.edu",
    "state": "NM",
@@ -6609,10 +6668,13 @@
    "hints": [],
    "institution": "University of North Carolina Greensboro",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Complex Data Analysis Using Statistical and Machine Learning Tools",
+    "url": "https://mathstats.uncg.edu/statistics-reu/reu-2026/",
+    "v": 4
    },
    "org_host": "uncg.edu",
    "state": "NC",
@@ -6681,15 +6743,16 @@
    "institution": "University of Houston - Downtown",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-03-15",
      "quote": "REU opportunity and apply before March 15, 2026."
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "Page for Research Experiences in Computational Sciences and Engineering, to provide information about the program, requirements and who to contact",
     "url": "https://www.uhd.edu/academics/sciences/computer-science-engineering-technology/reu.html",
-    "v": 3
+    "v": 4
    },
    "org_host": "uhd.edu",
    "state": "TX",
@@ -6721,11 +6784,13 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "REU Site: Nanomanufacturing of Emerging 2D Materials and Devices",
+    "url": "https://www.mri.psu.edu/core-research-facilities/2d-crystal-consortium/education-training/2dccnanofab-undergraduate-summer",
+    "v": 4
    },
    "org_host": "psu.edu",
    "state": "PA",
@@ -6792,10 +6857,13 @@
    "hints": [],
    "institution": "University of California-Berkeley",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Advancing Space Science through Undergraduate Research Experience (ASSURE) is an NSF-funded REU program run by the Space Sciences Laboratory (SSL) at the University of California, Berkeley, a",
+    "url": "https://www.ssl.berkeley.edu/assure/",
+    "v": 4
    },
    "org_host": "ssl.berkeley.edu",
    "state": "CA",
@@ -6858,10 +6926,13 @@
    "hints": [],
    "institution": "Texas Christian University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "As a participant in the TCU Physics & Astronomy REU program, you will:",
+    "url": "https://cse.tcu.edu/physics-astronomy/research/reu.php",
+    "v": 4
    },
    "org_host": "tcu.edu",
    "state": "TX",
@@ -6930,10 +7001,13 @@
    "hints": [],
    "institution": "University of Texas at Austin",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "UT Austin Astronomy NSF REU Program",
+    "url": "https://astronomy.utexas.edu/research/student-research-opportunities/ut-austin-astronomy-nsf-reu-program",
+    "v": 4
    },
    "org_host": "astro.as.utexas.edu",
    "state": "TX",
@@ -6980,11 +7054,13 @@
    "hints": [],
    "institution": "Oklahoma State University",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The main goal of the National Science Foundation (NSF) funded Collaborative Research Experience for Undergraduates (REU) site is to increase undergraduate participation in research projects on",
+    "url": "https://sites.google.com/uah.edu/uah-reu/home",
+    "v": 4
    },
    "org_host": "okstate.edu",
    "state": "OK",
@@ -7089,10 +7165,13 @@
    "hints": [],
    "institution": "Carnegie Mellon University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Materials for Future Computing REU",
+    "url": "https://www.materials.cmu.edu/education/undergraduate/reu.html",
+    "v": 4
    },
    "org_host": "andrew.cmu.edu",
    "state": "PA",
@@ -7194,10 +7273,13 @@
    "hints": [],
    "institution": "Western Michigan University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The R-SEEDS Site at Western Michigan University, supported by the REU Program of the National Science Foundation, aims to engage undergraduate students in energy-efficient technology research,",
+    "url": "https://sites.google.com/wmich.edu/r-seeds/home",
+    "v": 4
    },
    "org_host": "wmich.edu",
    "state": "MI",
@@ -7232,10 +7314,13 @@
    "hints": [],
    "institution": "Georgia Tech Research Corporation",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Georgia Tech Physics REU",
+    "url": "https://physicsreu.gatech.edu/",
+    "v": 4
    },
    "org_host": "physics.gatech.edu",
    "state": "GA",
@@ -7248,10 +7333,13 @@
    "hints": [],
    "institution": "University of North Carolina at Charlotte",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "6th Site Award, NSF #2244424 \u2013 REU Site: Smart and Secure Future Computing",
+    "url": "https://reu.charlotte.edu/",
+    "v": 4
    },
    "org_host": "uncc.edu",
    "state": "NC",
@@ -7379,10 +7467,13 @@
    "hints": [],
    "institution": "Southern Illinois University at Edwardsville",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Water Quality in the Yucatan Peninsula",
+    "url": "https://www.niu.edu/clas/ese/reu/",
+    "v": 4
    },
    "org_host": "siue.edu",
    "state": "IL",
@@ -7395,10 +7486,13 @@
    "hints": [],
    "institution": "Northeastern Illinois University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Water Quality in the Yucatan Peninsula",
+    "url": "https://www.niu.edu/clas/ese/reu/",
+    "v": 4
    },
    "org_host": "neiu.edu",
    "state": "IL",
@@ -7459,10 +7553,13 @@
    "hints": [],
    "institution": "University of South Florida",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The NSF Research Experiences for Undergraduates (REU) Site in Cryptography, Coding Theory and Quantum Computing",
+    "url": "https://usf-crypto.org/reu.html",
+    "v": 4
    },
    "org_host": "usf.edu",
    "state": "FL",
@@ -7475,11 +7572,13 @@
    "hints": [],
    "institution": "Texas A&M University",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Experiences for Undergraduates (REU) program in Construction Science at Texas A&M University \u2013 \u201cSmart and Sustainable Construction in the Digital Era\u201d.",
+    "url": "https://www.arch.tamu.edu/reu/",
+    "v": 4
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -7615,10 +7714,13 @@
    "hints": [],
    "institution": "University of Colorado at Boulder",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "NSF REU Site: Engineered Materials for a Healthy World",
+    "url": "https://www.colorado.edu/mse/academics/research-experience-undergraduates",
+    "v": 4
    },
    "org_host": "colorado.edu",
    "state": "CO",
@@ -7727,11 +7829,13 @@
    "hints": [],
    "institution": "University of North Florida",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Starting in 2013, the University of North Florida became one of the newest host sites for the National Science Foundation\u2019s Research Experiences for Undergraduates (REU) Program.",
+    "url": "https://www.unf.edu/coas/biology/coastal-biology/reu.html",
+    "v": 4
    },
    "org_host": "unf.edu",
    "state": "FL",
@@ -7850,10 +7954,13 @@
    "hints": [],
    "institution": "West Virginia University Research Corporation",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Undergraduate Robotics Research for Rural Appalachia",
+    "url": "https://robotics.wvu.edu/nsf-reu-site",
+    "v": 4
    },
    "org_host": "wvu.edu",
    "state": "WV",
@@ -7921,10 +8028,13 @@
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Experience for Undergraduates (REU) is a 10-week program that provides a working research environment for undergraduates.",
+    "url": "https://cse.umn.edu/physics/reu-program",
+    "v": 4
    },
    "org_host": "physics.umn.edu",
    "state": "MN",
@@ -7937,11 +8047,13 @@
    "hints": [],
    "institution": "University of North Carolina at Chapel Hill",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "REU Site: Multidisciplinary and Engaged Approaches to Youth and Community Well-Being",
+    "url": "https://medal.unc.edu/",
+    "v": 4
    },
    "org_host": "live.unc.edu",
    "state": "NC",
@@ -7986,10 +8098,13 @@
    "hints": [],
    "institution": "Mississippi State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "summer REU (Research Experiences for Undergraduates) program during May 26 - July 31, 2026",
+    "url": "https://www.ccs.msstate.edu/conferences/REU2026/overview.php",
+    "v": 4
    },
    "org_host": "msstate.edu",
    "state": "MS",
@@ -8036,10 +8151,13 @@
    "hints": [],
    "institution": "West Virginia University Research Corporation",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Astrophysics & Plasma Physics REU",
+    "url": "https://gwac.wvu.edu/reu",
+    "v": 4
    },
    "org_host": "wvu.edu",
    "state": "WV",
@@ -8116,10 +8234,13 @@
    "hints": [],
    "institution": "Vanderbilt University Medical Center",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Program for Access to Training in Health Informatics, or PATHI, will provide 10 undergraduate students with the opportunity to conduct meaningful health informatics research for a period of 10",
+    "url": "https://www.vumc.org/reu-pathi/welcome",
+    "v": 4
    },
    "org_host": "vanderbilt.edu",
    "state": "TN",
@@ -8164,10 +8285,13 @@
    "hints": [],
    "institution": "University of Colorado at Boulder",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Young Scholars Summer Research Program (YSSRP) is a nine-week summer undergraduate research program hosted by the Department of Chemical and Biological Engineering at the University of Colorado",
+    "url": "https://www.colorado.edu/chbe/yssrp",
+    "v": 4
    },
    "org_host": "colorado.edu",
    "state": "CO",
@@ -8231,15 +8355,16 @@
    "institution": "North Dakota State University Fargo",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-02-17",
      "quote": "Completed applications are due February 17, 2026."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "We are excited to announce our 12 th summer of undergraduate research in discipline-based education at North Dakota State University. The CiDER REU program is for any undergraduate interested in exploring the learning and teaching of STEM at the undergraduate level. Join us for an immersive, 10-week",
     "url": "https://www.ndsu.edu/dber/reu-program",
-    "v": 3
+    "v": 4
    },
    "org_host": "ndsu.edu",
    "state": "ND",
@@ -8302,10 +8427,13 @@
    "hints": [],
    "institution": "University of Florida",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The focus of the UF\u2019s International REU program is in Gravitational Physics.",
+    "url": "https://ireu.phys.ufl.edu/",
+    "v": 4
    },
    "org_host": "ufl.edu",
    "state": "FL",
@@ -8334,10 +8462,13 @@
    "hints": [],
    "institution": "Harvard University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The Harvard Forest Summer Research Program in Ecology is an 11-week immersive research experience connecting undergraduate students to mentors and researchers in the pursuit of scientific inquiry.",
+    "url": "https://harvardforest.fas.harvard.edu/education-opportunities/undergraduate-students/summer-research-program/",
+    "v": 4
    },
    "org_host": "fas.harvard.edu",
    "state": "MA",
@@ -8350,10 +8481,13 @@
    "hints": [],
    "institution": "Northern Arizona University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Research Experience for Undergraduates in Environmental Sciences: Ecology, Genetics, and Adaptation on the Colorado Plateau is an intensive 10-week research experience that take place each summer and",
+    "url": "https://cawl.nau.edu/reu/",
+    "v": 4
    },
    "org_host": "nau.edu",
    "state": "AZ",
@@ -8437,11 +8571,12 @@
    "institution": "Cal Poly Pomona Foundation, Inc.",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Summer Computational and Applied Mathematics Program (CAMP) REU",
     "url": "https://www.cpp.edu/camp-reu/index.shtml",
-    "v": 3
+    "v": 4
    },
    "org_host": "cpp.edu",
    "state": "CA",
@@ -8454,10 +8589,13 @@
    "hints": [],
    "institution": "Mote Marine Laboratory",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "This program offers a residential research experience for undergraduates and is designed to provide hands-on opportunities to participate in scientific research under the mentorship of Mote",
+    "url": "https://mote.org/internships/research-experiences/nsf/",
+    "v": 4
    },
    "org_host": "mote.org",
    "state": "FL",
@@ -8470,10 +8608,13 @@
    "hints": [],
    "institution": "Wayne State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "NSF REU Site: Summer Academy in Sustainable Manufacturing",
+    "url": "https://advancedmaterials.wayne.edu/summer-academy",
+    "v": 4
    },
    "org_host": "wayne.edu",
    "state": "MI",
@@ -8551,10 +8692,13 @@
    "hints": [],
    "institution": "Association of Universities for Research in Astronomy, Inc.",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "NSF NOIRLab's REU Chile Program",
+    "url": "https://noirlab.edu/science/resources/REU-PIA/REU-Chile",
+    "v": 4
    },
    "org_host": "noirlab.edu",
    "state": "AZ",
@@ -8586,15 +8730,16 @@
    "institution": "West Virginia University Research Corporation",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-02-15",
      "quote": "Application Deadline:: February 15, 2026"
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Applied Analysis REU | School of Mathematical and Data Sciences | West Virginia University",
     "url": "https://mathanddata.wvu.edu/applied-analysis-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "wvu.edu",
    "state": "WV",
@@ -8655,10 +8800,13 @@
    "hints": [],
    "institution": "Georgia Tech Research Corporation",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Georgia Tech Broadening Participation in Atmospheric Science, Oceanography, and Geosciences",
+    "url": "https://easreu.eas.gatech.edu/",
+    "v": 4
    },
    "org_host": "eas.gatech.edu",
    "state": "GA",
@@ -8671,10 +8819,13 @@
    "hints": [],
    "institution": "University of Alaska Anchorage Campus",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "REU Site: Research Experience in Cold Climate Engineering and Science",
+    "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+    "v": 4
    },
    "org_host": "alaska.edu",
    "state": "AK",
@@ -8738,10 +8889,13 @@
    "hints": [],
    "institution": "University of South Florida",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Welcome to the Research Experience for Undergraduates (REU) Site in Functional Materials at the Chemistry Department of the University of South Florida! We invite undergraduates majoring in",
+    "url": "https://sites.google.com/view/functionalmaterialsreu",
+    "v": 4
    },
    "org_host": "usf.edu",
    "state": "FL",
@@ -8754,10 +8908,13 @@
    "hints": [],
    "institution": "University of California-Riverside",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "MacREU R'side is an NSF-funded project that provides research opportunities for undergraduate students from Community and 4-year colleges as well as research universities each summer at UC Riverside.",
+    "url": "https://macreu.ucr.edu/",
+    "v": 4
    },
    "org_host": "ucr.edu",
    "state": "CA",
@@ -8840,10 +8997,13 @@
    "hints": [],
    "institution": "University of Texas at Austin",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "REU Site: Undergraduate Research in Population Studies and the Legal System",
+    "url": "https://liberalarts.utexas.edu/prc/training/reu-site-undergraduate-research-in-population-studies-and-the-legal-system.html",
+    "v": 4
    },
    "org_host": "utexas.edu",
    "state": "TX",
@@ -8878,10 +9038,13 @@
    "hints": [],
    "institution": "Montana State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Microbiology of Low Oxygen Ecosystems (MLOxE) at Montana State is a summer research",
+    "url": "https://www.montana.edu/mbi/reu/",
+    "v": 4
    },
    "org_host": "biology.gatech.edu",
    "state": "MT",
@@ -8911,11 +9074,13 @@
    "hints": [],
    "institution": "University of Utah",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Join undergraduate students from colleges and universities from across the United States in the Electrical and Computer Engineering Department at the University of Utah for a 10-week Research",
+    "url": "https://www.ece.utah.edu/reu-site-program/",
+    "v": 4
    },
    "org_host": "utah.edu",
    "state": "UT",
@@ -8928,10 +9093,13 @@
    "hints": [],
    "institution": "Arizona State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Since the inception of our REU program in 1991, ASU BIOS has enabled over 250 students to undertake independent research projects in Bermuda.",
+    "url": "https://bios.asu.edu/education/nsf-reu",
+    "v": 4
    },
    "org_host": "bios.asu.edu",
    "state": "AZ",
@@ -8944,10 +9112,13 @@
    "hints": [],
    "institution": "Western Washington University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Since 1990, The Shannon Point Marine Center has received funding from the National Science Foundation for the Research Experiences for Undergraduates (REU) program to support undergraduate students",
+    "url": "https://spmc.wwu.edu/reu",
+    "v": 4
    },
    "org_host": "wwu.edu",
    "state": "WA",
@@ -8976,10 +9147,13 @@
    "hints": [],
    "institution": "Catholic University of America",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Summer Undergraduate Research Experience (REU) In Physics at",
+    "url": "https://sites.google.com/cua.edu/cua-physreu",
+    "v": 4
    },
    "org_host": "cua.edu",
    "state": "DC",
@@ -8992,11 +9166,13 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Physics research from subatomic to the cosmos (REU)",
+    "url": "https://sites.psu.edu/physicsreu/",
+    "v": 4
    },
    "org_host": "psu.edu",
    "state": "PA",
@@ -9009,10 +9185,13 @@
    "hints": [],
    "institution": "University of Puerto Rico-Rio Piedras",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The PR-CLIMB REU Site is designed to provide undergraduate students with high caliber interdisciplinary research experiences that will inspire interest in Chemistry graduate programs and also in the",
+    "url": "https://pr-climb.uprrp.edu/program/",
+    "v": 4
    },
    "state": "PR",
    "title": "REU Site: Puerto Rico-Chemical Learning Integrated in Materials and Biomolecular applications (PR-CLIMB)"
@@ -9153,10 +9332,13 @@
    "hints": [],
    "institution": "University of New Mexico",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The University of New Mexico Physics and Astronomy REU Program",
+    "url": "https://physics.unm.edu/undergraduate/reu-program.html",
+    "v": 4
    },
    "org_host": "unm.edu",
    "state": "NM",
@@ -9169,10 +9351,13 @@
    "hints": [],
    "institution": "Kettering University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The objective of this REU Site is to expose students to interdisciplinary research in the broad area of autonomous vehicles, utilizing the expertise of Kettering University faculty members as well as",
+    "url": "https://www.kettering.edu/reu-grant",
+    "v": 4
    },
    "org_host": "kettering.edu",
    "state": "MI",
@@ -9201,10 +9386,11 @@
    "hints": [],
    "institution": "Parkland College",
    "official": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "reviewed_miss": "https://publish.illinois.edu/micro-ccs/",
+    "v": 4
    },
    "org_host": "parkland.edu",
    "state": "IL",
@@ -9217,10 +9403,13 @@
    "hints": [],
    "institution": "The University of Central Florida Board of Trustees",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Experience in Pediatric Prosthetics",
+    "url": "https://limbitless-solutions.org/reu",
+    "v": 4
    },
    "org_host": "ucf.edu",
    "state": "FL",
@@ -9233,10 +9422,13 @@
    "hints": [],
    "institution": "Louisiana State University Health Sciences Center",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Experiences for Undergraduates in the Basic Sciences, Genomics & Neuroscience",
+    "url": "https://www.medschool.lsuhsc.edu/mgi/reu.aspx",
+    "v": 4
    },
    "org_host": "lsuhsc.edu",
    "state": "LA",
@@ -9267,10 +9459,17 @@
    "hints": [],
    "institution": "University of Massachusetts Boston",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "organiser_domain",
+    "checked_at": "2026-12-25",
+    "deadline": {
+     "date": "2027-02-15",
+     "quote": "Applications are due Feb 15, 2027."
+    },
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Research Experiences for Undergraduates in Integrative & Evolutionary Biology",
+    "url": "https://www.umb.edu/science-mathematics/academic-departments/biology/student-resources/research-experiences-for-undergraduates/",
+    "v": 4
    },
    "org_host": "umb.edu",
    "state": "MA",
@@ -9338,11 +9537,12 @@
    "institution": "Clarkson University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "The REU Site: Undergraduate Research in Sensor Development (Design, Manufacture, Analysis) and Implementation Pipeline (SDIP), funded by the NSF Engineering Education and Centers Division (Award no 2349238), is a 10-week immersive research experience program that annually exposes ten undergraduate s",
     "url": "https://www.clarkson.edu/index%2ephp/academics/research/research-experience-undergraduate-students/sdip-research-experiences-undergraduates-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "clarkson.edu",
    "state": "NY",
@@ -9355,10 +9555,13 @@
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The University of Minnesota offers a 10-week summer REU program for undergraduate students focusing on human-centered computing for social good.",
+    "url": "https://reu.cs.umn.edu/",
+    "v": 4
    },
    "org_host": "umn.edu",
    "state": "MN",
@@ -9387,10 +9590,13 @@
    "hints": [],
    "institution": "University of Colorado at Denver",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Our REU Site in RNA and Genome Biology (REU-RGB) is a collaboration between CU-Anschutz and MSU Denver.",
+    "url": "https://medschool.cuanschutz.edu/biochemistry/reu-rgb",
+    "v": 4
    },
    "org_host": "cuanschutz.edu",
    "state": "CO",
@@ -9403,10 +9609,13 @@
    "hints": [],
    "institution": "Metropolitan State University of Denver",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Our REU Site in RNA and Genome Biology (REU-RGB) is a collaboration between CU-Anschutz and MSU Denver.",
+    "url": "https://medschool.cuanschutz.edu/biochemistry/reu-rgb",
+    "v": 4
    },
    "org_host": "msudenver.edu",
    "state": "CO",
@@ -9419,10 +9628,13 @@
    "hints": [],
    "institution": "Montana State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The MSU Extreme Biofilms Research Experience for Undergraduates (EB-REU) is a 10-week",
+    "url": "https://tbi.montana.edu/undergraduate-research-fellowship/",
+    "v": 4
    },
    "org_host": "montana.edu",
    "state": "MT",
@@ -9435,10 +9647,13 @@
    "hints": [],
    "institution": "University of Kentucky Research Foundation",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "You are invited to apply for an NSF-funded 10-week summer Research Experience for Undergraduates program for 10 participants from May 24 to July 30, 2027, at the University of Kentucky Department of",
+    "url": "https://pa.as.uky.edu/reu",
+    "v": 4
    },
    "org_host": "pa.uky.edu",
    "state": "KY",
@@ -9451,11 +9666,13 @@
    "hints": [],
    "institution": "New Jersey Institute of Technology",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Optics and Photonics: Technologies, Systems, and Devices",
+    "url": "https://web.njit.edu/~dmisra/reu/NSF_REU_Site/index.htm",
+    "v": 4
    },
    "org_host": "njit.edu",
    "state": "NJ",
@@ -9468,10 +9685,13 @@
    "hints": [],
    "institution": "Salish Kootenai College",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Sustainable Land and Water Resources Research Experience for Undergraduates (SLAWR REU) is a summer program that explores the interactions between physical, natural, and social processes through",
+    "url": "https://slawr.umn.edu/about-slawr-reu",
+    "v": 4
    },
    "org_host": "skc.edu",
    "state": "MT",
@@ -9502,11 +9722,13 @@
    "hints": [],
    "institution": "University of Tennessee Knoxville",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The goals of the program are to provide research experiences for Deaf and hard of hearing (D/hh) students, to improve awareness of Deaf culture, and to provide training in deaf education practices to",
+    "url": "https://bcmb.utk.edu/research/summer-research-opportunities/reu/",
+    "v": 4
    },
    "org_host": "utk.edu",
    "state": "TN",
@@ -9522,15 +9744,16 @@
    "institution": "Marshall University Research Corporation",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-06-01",
      "quote": "Dates, eligibility, and deadlines: Dates of REU : 1 June 2026 - 24 July 2026"
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU Site: Appalachian Mathematics and Physics Site",
     "url": "http://amps.marshall.edu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "marshall.edu",
    "state": "WV",
@@ -9577,10 +9800,13 @@
    "hints": [],
    "institution": "University of South Dakota Main Campus",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Welcome to the Collaboration to Combat Crime (C3) NSF REU site",
+    "url": "https://www.sdstate.edu/chemistry-biochemistry-physics/willand-charnley-lab/collaboration-combat-crime-c3-nsf-research",
+    "v": 4
    },
    "org_host": "usd.edu",
    "state": "SD",
@@ -9593,10 +9819,13 @@
    "hints": [],
    "institution": "South Dakota School of Mines and Technology",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Welcome to the Collaboration to Combat Crime (C3) NSF REU site",
+    "url": "https://www.sdstate.edu/chemistry-biochemistry-physics/willand-charnley-lab/collaboration-combat-crime-c3-nsf-research",
+    "v": 4
    },
    "org_host": "sdsmt.edu",
    "state": "SD",
@@ -9627,11 +9856,13 @@
    "hints": [],
    "institution": "University of California-Santa Cruz",
    "official": {
-    "checked_at": "2026-12-22",
-    "fail_count": 3,
-    "outcome": "fetch_failed",
-    "retry_after": "2026-12-26",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The UCSC Research Experiences for Undergraduates (REU) summer program provides undergraduate students with the opportunity of engage in research in physics, chemistry, and engineering related to the",
+    "url": "https://materials.ucsc.edu/research-experiences-for-undergraduates-reu/",
+    "v": 4
    },
    "org_host": "ucsc.edu",
    "state": "CA",
@@ -9644,10 +9875,13 @@
    "hints": [],
    "institution": "Emory University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Participants in the Catalyzing Chemistry Careers (CCC) REU will travel to Atlanta, GA to conduct research with a faculty member in the Emory University Department of Chemistry.",
+    "url": "https://reu.emorychem.science/",
+    "v": 4
    },
    "org_host": "emory.edu",
    "state": "GA",
@@ -9660,10 +9894,13 @@
    "hints": [],
    "institution": "Cornell University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The award is supporting Research Experiences for Undergraduates (REU) at Cornell University & the Massachusetts Institute of Technology from 2025 through 2027 by establishing the new REU Site: Summer",
+    "url": "https://supreme.cornell.edu/reu-site-summer-at-supreme/",
+    "v": 4
    },
    "org_host": "cornell.edu",
    "state": "NY",
@@ -9692,10 +9929,13 @@
    "hints": [],
    "institution": "South Dakota School of Mines and Technology",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Black Hills Applied Ceramic Engineering (BACE)",
+    "url": "https://sites.google.com/sdsmt.edu/bace/home",
+    "v": 4
    },
    "org_host": "sdsmt.edu",
    "state": "SD",
@@ -9759,10 +9999,13 @@
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Program Title: A Summer Experience for Undergraduates Integrating Research, Education, and Career Development in an Interdisciplinary Environment",
+    "url": "https://chemreu.ku.edu/",
+    "v": 4
    },
    "org_host": "ku.edu",
    "state": "KS",
@@ -9823,10 +10066,13 @@
    "hints": [],
    "institution": "Sea Research Foundation",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Our REU program offers a unique collaboration between the renowned Mystic Aquarium and a leading institute of higher education, the University of Connecticut, Avery Point, located on Long Island",
+    "url": "https://www.mysticaquarium.org/research-and-conservation/research-experiences-for-undergraduates-2/",
+    "v": 4
    },
    "org_host": "mysticaquarium.org",
    "state": "CT",
@@ -9839,10 +10085,13 @@
    "hints": [],
    "institution": "University of Connecticut",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Our REU program offers a unique collaboration between the renowned Mystic Aquarium and a leading institute of higher education, the University of Connecticut, Avery Point, located on Long Island",
+    "url": "https://www.mysticaquarium.org/research-and-conservation/research-experiences-for-undergraduates-2/",
+    "v": 4
    },
    "org_host": "uconn.edu",
    "state": "CT",
@@ -9948,10 +10197,13 @@
    "hints": [],
    "institution": "Montana State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Socioecological Systems (SES) in the American West REU at Montana State",
+    "url": "https://animalrange.montana.edu/reu.html",
+    "v": 4
    },
    "org_host": "montana.edu",
    "state": "MT",
@@ -9981,11 +10233,12 @@
    "institution": "The University of Central Florida Board of Trustees",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "le medical device to nationwide electric grids. The overall vision is that IoT can transform the systems in which it is deployed into systems that perform at higher performance, more reliably, adapt better to changing conditions and provide a friendlier user interface than their traditional counterp",
     "url": "https://iotreu.cs.ucf.edu/about-reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "crcv.ucf.edu",
    "state": "FL",
@@ -9999,15 +10252,16 @@
    "institution": "Georgetown University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2025-02-20",
      "quote": "For full consideration, application materials must be received by February 20."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Welcome to the Georgetown REU Site in Materials Physics! Undergraduate students are invited to apply for a 10-week summer research program to engage in a focused research project in materials physics, working closely with a faculty mentor and other researchers. Taking advantage of Georgetown\u2019s locat",
     "url": "https://physics.georgetown.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "georgetown.edu",
    "state": "DC",
@@ -10021,11 +10275,12 @@
    "institution": "Hobart and William Smith Colleges",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "The Research Experiences for Undergraduates (REU) on Microplastic Sources, Sinks Transport and Environmental Impacts across the Finger Lakes Watershed is funded by a grant from the National Science Foundation.",
     "url": "https://www.hws.edu/academics/microplastic-reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "hws.edu",
    "state": "NY",
@@ -10038,10 +10293,10 @@
    "hints": [],
    "institution": "CUNY City College",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "robots_blocked",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "colgate.edu",
    "state": "NY",
@@ -10054,10 +10309,13 @@
    "hints": [],
    "institution": "Texas A&M AgriLife Research",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "NSF-SURGe",
+    "url": "https://genetics.tamu.edu/summer-undergraduate-research-program/",
+    "v": 4
    },
    "org_host": "cvm.tamu.edu",
    "state": "TX",
@@ -10070,10 +10328,13 @@
    "hints": [],
    "institution": "Iowa State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Biological Materials and Processes Research Experience for Undergraduates (BioMaP REU)",
+    "url": "https://www.cbe.iastate.edu/biomap-reu/",
+    "v": 4
    },
    "org_host": "iastate.edu",
    "state": "IA",
@@ -10086,10 +10347,10 @@
    "hints": [],
    "institution": "Washington State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "wsu.edu",
    "state": "WA",
@@ -10105,11 +10366,12 @@
    "institution": "University of Connecticut",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "We conduct research projects on a range of topics, including fractals, stochastics, and education.",
     "url": "https://mathreu.uconn.edu",
-    "v": 3
+    "v": 4
    },
    "org_host": "math.uconn.edu",
    "state": "CT",
@@ -10123,11 +10385,12 @@
    "institution": "Columbia University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "Nevis Labs REU Program",
     "url": "https://www.nevis.columbia.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "nevis.columbia.edu",
    "state": "NY",
@@ -10141,11 +10404,12 @@
    "institution": "The University of Central Florida Board of Trustees",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "Building the Future of Laser Technologies",
     "url": "https://creol.ucf.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "creol.ucf.edu",
    "state": "FL",
@@ -10158,10 +10422,13 @@
    "hints": [],
    "institution": "Boyce Thompson Institute Plant Research",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Plant Genome Research Program",
+    "url": "https://btiscience.org/education-and-outreach/research-experiences/undergraduate-research-experience/",
+    "v": 4
    },
    "org_host": "cornell.edu",
    "state": "NY",
@@ -10174,10 +10441,10 @@
    "hints": [],
    "institution": "University of Colorado at Colorado Springs",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "uccs.edu",
    "state": "CO",
@@ -10225,15 +10492,16 @@
    "institution": "University of Virginia Main Campus",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-02-12",
      "quote": "Applications Open: January 1 Application Deadline: February 12"
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "REU Site Program: Ecology, Evolution, and Behavior Field Research at Mountain Lake Biological Station Applications Open: January 1Application Deadline",
     "url": "https://mlbs.virginia.edu/reu-program-student-application",
-    "v": 3
+    "v": 4
    },
    "org_host": "virginia.edu",
    "state": "VA",
@@ -10246,10 +10514,13 @@
    "hints": [],
    "institution": "Florida International University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "AI-ReHaB NSF REU site focuses on developing and improving AI and sensor technology for the betterment of healthcare.",
+    "url": "https://airehab.fiu.edu/",
+    "v": 4
    },
    "org_host": "fiu.edu",
    "state": "FL",
@@ -10262,10 +10533,10 @@
    "hints": [],
    "institution": "Miami University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "miamioh.edu",
    "state": "OH",
@@ -10278,10 +10549,10 @@
    "hints": [],
    "institution": "Georgia State University Research Foundation, Inc.",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "gsu.edu",
    "state": "GA",
@@ -10294,10 +10565,10 @@
    "hints": [],
    "institution": "Washington State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "wsu.edu",
    "state": "WA",
@@ -10311,11 +10582,12 @@
    "institution": "Vanderbilt University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Vanderbilt Summer Undergraduate Research in Chemical Biology",
     "url": "https://www.vanderbilt.edu/reu/index.php",
-    "v": 3
+    "v": 4
    },
    "org_host": "vanderbilt.edu",
    "state": "TN",
@@ -10328,10 +10600,13 @@
    "hints": [],
    "institution": "Georgia Tech Research Corporation",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Summer 2025 Internship Program \u2013 Applications Now Accepted",
+    "url": "https://senic.gatech.edu/education-and-outreach/reu-program/",
+    "v": 4
    },
    "org_host": "ien.gatech.edu",
    "state": "GA",
@@ -10345,15 +10620,16 @@
    "institution": "East Texas A&m University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-01-22",
      "quote": "The deadline to apply for the 2027 program is January 22, 2027 ."
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "REU Application Form Application Process Applicants for this program must currently be attending a 2-year community college and majoring in a natural",
     "url": "https://www.etamu.edu/reu-program-information/",
-    "v": 3
+    "v": 4
    },
    "org_host": "tamuc.edu",
    "state": "TX",
@@ -10366,10 +10642,10 @@
    "hints": [],
    "institution": "Rochester Institute of Tech",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "astro.rit.edu",
    "state": "NY",
@@ -10385,15 +10661,16 @@
    "institution": "Emory University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-03-01",
      "quote": "We will review applications starting on February 1, and the application deadline is March 1."
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Emory REU Computational Mathematics for Data Science",
     "url": "http://www.math.emory.edu/site/cmds-reuret/",
-    "v": 3
+    "v": 4
    },
    "org_host": "emory.edu",
    "state": "GA",
@@ -10407,15 +10684,16 @@
    "institution": "University of Maryland Baltimore County",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-02-12",
      "quote": "Deadline for Application: February 12, 2027."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "EXPeriments in Earth and Atmospheric Science: Learning Opportunities and Research Experience (EXPLORE) research internship is 10-week program focused on a wide range of scientific and networking activities within the field of Earth and Atmospheric Science. Students contribute meaningfully to researc",
     "url": "https://explore.umbc.edu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "umbc.edu",
    "state": "MD",
@@ -10429,11 +10707,12 @@
    "institution": "SUNY at Binghamton",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Research Experiences for Undergraduates (REU) in Renewable Energy Generation and Storage",
     "url": "https://www.binghamton.edu/physics/undergraduate/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "binghamton.edu",
    "state": "NY",
@@ -10446,10 +10725,10 @@
    "hints": [],
    "institution": "Marine Biological Laboratory",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "d.umn.edu",
    "state": "MA",
@@ -10462,10 +10741,10 @@
    "hints": [],
    "institution": "Furman University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "furman.edu",
    "state": "SC",
@@ -10478,10 +10757,13 @@
    "hints": [],
    "institution": "Carnegie Mellon University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "This Research Experience for Undergraduates in Human-Computer Interaction program is an opportunity for undergraduate students to spend a summer with us at Carnegie Mellon University in Pittsburgh.",
+    "url": "https://www.hcii.cmu.edu/summer-research-program",
+    "v": 4
    },
    "org_host": "cmu.edu",
    "state": "PA",
@@ -10494,10 +10776,10 @@
    "hints": [],
    "institution": "Florida State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "eng.famu.fsu.edu",
    "state": "FL",
@@ -10510,10 +10792,13 @@
    "hints": [],
    "institution": "Arizona State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "ASU SenSIP REU Site: Quantum Machine Learning Algorithm Design and Implementation",
+    "url": "https://sensip.engineering.asu.edu/sensip-quantum-dsp-ai-reu/",
+    "v": 4
    },
    "org_host": "asu.edu",
    "state": "AZ",
@@ -10526,10 +10811,13 @@
    "hints": [],
    "institution": "Cornell University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Summer Research Experience for Undergraduates (REU) Program (MBG-REU), titled \u201cMolecular Biology and Genetics of Cell Signaling\u201d, is an NSF-funded, intensive ten-week summer program with a goal",
+    "url": "https://cals.cornell.edu/molecular-biology-genetics/academics/undergraduate/summer-research-experience-for-undergraduates-reu-program",
+    "v": 4
    },
    "org_host": "cornell.edu",
    "state": "NY",
@@ -10542,10 +10830,10 @@
    "hints": [],
    "institution": "University of Cincinnati",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ucmail.uc.edu",
    "state": "OH",
@@ -10558,11 +10846,13 @@
    "hints": [],
    "institution": "Oklahoma State University",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "2026 Multidisciplinary Undergraduate Research Experience in Physics",
+    "url": "https://physicsreu.okstate.edu/",
+    "v": 4
    },
    "org_host": "okstate.edu",
    "state": "OK",
@@ -10576,11 +10866,12 @@
    "institution": "University of Toledo",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Research Experiences for Undergraduates: NSF Summer 2026 Research Program : Department of Physics and Astronomy : The University of Toledo",
     "url": "https://www.utoledo.edu/nsm/physast/programs/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "utnet.utoledo.edu",
    "state": "OH",
@@ -10596,15 +10887,16 @@
    "institution": "James Madison University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-02-20",
      "quote": "Application deadline is February 20, 2026."
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "mes Madison University (JMU) has been chosen for a National Science Foundation Research Experiences for Undergraduates (REU) site in mathematics. We are looking for exceptional students (who are US citizens or permanent residents) who want to explore mathematical research to help them decide whether",
     "url": "https://www.jmu.edu/mathstat/reu/index.shtml",
-    "v": 3
+    "v": 4
    },
    "org_host": "jmu.edu",
    "state": "VA",
@@ -10620,11 +10912,12 @@
    "institution": "North Carolina State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "urated with data, undergraduate students in mathematics and statistics are in high demand by both industry and graduate programs. Students from these fields possess the tools needed to extract meaningful information from noisy data and make fundamental contributions to many scientific fields and asp",
     "url": "https://drums.wordpress.ncsu.edu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -10637,10 +10930,13 @@
    "hints": [],
    "institution": "University of Nevada Las Vegas",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "UNLV NSF REU: Smart Cities",
+    "url": "https://smartcities.sites.unlv.edu/",
+    "v": 4
    },
    "org_host": "unlv.edu",
    "state": "NV",
@@ -10653,10 +10949,10 @@
    "hints": [],
    "institution": "University of California-Los Angeles",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ucla.edu",
    "state": "CA",
@@ -10669,10 +10965,10 @@
    "hints": [],
    "institution": "Columbia University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ldeo.columbia.edu",
    "state": "NY",
@@ -10686,15 +10982,16 @@
    "institution": "University of Southern Mississippi",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-02-22",
      "quote": "22 February 2027 \u2013 Applications are due by 11:59 pm Eastern Time"
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU - Gulf Coastal Plain Ecology | The University of Southern Mississippi",
     "url": "https://www.usm.edu/biological-environmental-earth-sciences/reu-gulf-coastal-plain/index.php",
-    "v": 3
+    "v": 4
    },
    "org_host": "usm.edu",
    "state": "MS",
@@ -10707,10 +11004,13 @@
    "hints": [],
    "institution": "Wright State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The summer Research Experiences for Undergraduates (REU) program, funded by the NSF Division of Computer and Network Systems, focuses on Training Research for Undergraduate Students in Secure and",
+    "url": "https://engineering-computer-science.wright.edu/research/nsf-research-experiences-for-undergraduates",
+    "v": 4
    },
    "org_host": "wright.edu",
    "state": "OH",
@@ -10723,10 +11023,13 @@
    "hints": [],
    "institution": "University of Kansas Center for Research Inc",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The summer Research Experiences for Undergraduates (REU) program, funded by the NSF Division of Computer and Network Systems, focuses on Training Research for Undergraduate Students in Secure and",
+    "url": "https://engineering-computer-science.wright.edu/research/nsf-research-experiences-for-undergraduates",
+    "v": 4
    },
    "org_host": "ku.edu",
    "state": "KS",
@@ -10739,10 +11042,13 @@
    "hints": [],
    "institution": "Air Force Institute of Tech",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The summer Research Experiences for Undergraduates (REU) program, funded by the NSF Division of Computer and Network Systems, focuses on Training Research for Undergraduate Students in Secure and",
+    "url": "https://engineering-computer-science.wright.edu/research/nsf-research-experiences-for-undergraduates",
+    "v": 4
    },
    "org_host": "afit.edu",
    "state": "OH",
@@ -10755,10 +11061,13 @@
    "hints": [],
    "institution": "Columbia University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "NANO-NY Research Experience for Undergraduates (REU)",
+    "url": "https://cni.columbia.edu/nano-reu",
+    "v": 4
    },
    "org_host": "ee.columbia.edu",
    "state": "NY",
@@ -10771,11 +11080,13 @@
    "hints": [],
    "institution": "Research Foundation CUNY - Advanced Science Research Center",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "NANO-NY Research Experience for Undergraduates (REU)",
+    "url": "https://cni.columbia.edu/nano-reu",
+    "v": 4
    },
    "org_host": "gc.cuny.edu",
    "state": "NY",
@@ -10788,10 +11099,10 @@
    "hints": [],
    "institution": "Auburn University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "auburn.edu",
    "state": "AL",
@@ -10804,10 +11115,10 @@
    "hints": [],
    "institution": "University of Texas at El Paso",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "utep.edu",
    "state": "TX",
@@ -10820,10 +11131,10 @@
    "hints": [],
    "institution": "University of Houston",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "uh.edu",
    "state": "TX",
@@ -10836,10 +11147,13 @@
    "hints": [],
    "institution": "Oakland University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The Computer Science and Engineering Department at Oakland University invites students to apply to its thirteenth summer of an NSF-funded Research Experience for Undergraduate students.",
+    "url": "https://cse-reu.secs.oakland.edu/index.php?site=about",
+    "v": 4
    },
    "org_host": "oakland.edu",
    "state": "MI",
@@ -10852,10 +11166,10 @@
    "hints": [],
    "institution": "University of California-Santa Barbara",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ccs.ucsb.edu",
    "state": "CA",
@@ -10868,10 +11182,10 @@
    "hints": [],
    "institution": "Louisiana State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "lsu.edu",
    "state": "LA",
@@ -10887,15 +11201,16 @@
    "institution": "University of Arkansas",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-02-15",
      "quote": "Deadline: Feb 15, 2026, 5:00 PM."
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "Assessment and Sustainable Management of Ecosystem Services (EcoREU)",
     "url": "https://biology.uark.edu/academics/undergraduate/eco-reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "uark.edu",
    "state": "AR",
@@ -10927,10 +11242,10 @@
    "hints": [],
    "institution": "CUNY Brooklyn College",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "brooklyn.cuny.edu",
    "state": "NY",
@@ -10943,10 +11258,10 @@
    "hints": [],
    "institution": "Virginia Commonwealth University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "vcu.edu",
    "state": "VA",
@@ -10959,10 +11274,10 @@
    "hints": [],
    "institution": "Kansas State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ksu.edu",
    "state": "KS",
@@ -10975,10 +11290,13 @@
    "hints": [],
    "institution": "Texas A&M Engineering Experiment Station",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The National Science Foundation (NSF) funded \u2013 Multifunctional Materials REU provides an immersive summer research experience focused on the design, processing, characterization, and modeling of",
+    "url": "https://engineering.tamu.edu/materials/undergraduate-research/multifunctional-materials.html",
+    "v": 4
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -10991,10 +11309,10 @@
    "hints": [],
    "institution": "University of Texas at Arlington",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "uta.edu",
    "state": "TX",
@@ -11008,11 +11326,12 @@
    "institution": "The University of Texas Rio Grande Valley",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "College of Engineering and Computer Science",
     "url": "https://www.utrgv.edu/railwaysafety/education/summer-exp/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "utrgv.edu",
    "state": "TX",
@@ -11026,15 +11345,16 @@
    "institution": "William Marsh Rice University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-03-01",
      "quote": "Application Deadline: March 1, 2027"
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "ENGMED (Engineering and Medicine) | Research Experiences for Undergrads | Rice University",
     "url": "https://reu.rice.edu/engmed",
-    "v": 3
+    "v": 4
    },
    "org_host": "rice.edu",
    "state": "TX",
@@ -11047,10 +11367,10 @@
    "hints": [],
    "institution": "Oregon State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "oregonstate.edu",
    "state": "OR",
@@ -11064,15 +11384,16 @@
    "institution": "Montana State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-02-01",
      "quote": "The deadline is February 1, 2027 ."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "research. The theme of the research in this program is Elevating Culturally Relevant Chemistry . Possible research topics within this theme are diverse and include biocatalysis",
     "url": "https://chemistry.montana.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "montana.edu",
    "state": "MT",
@@ -11085,10 +11406,10 @@
    "hints": [],
    "institution": "Oregon State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "oregonstate.edu",
    "state": "OR",
@@ -11101,10 +11422,10 @@
    "hints": [],
    "institution": "University of California - Merced",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ucmerced.edu",
    "state": "CA",
@@ -11117,10 +11438,10 @@
    "hints": [],
    "institution": "University of Wyoming",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "uwyo.edu",
    "state": "WY",
@@ -11134,15 +11455,16 @@
    "institution": "University of Wyoming",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2025-04-01",
      "quote": "Applications are due April 1st, 2025."
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Controlled Environment Agriculture Research Experiences for Undergraduates (CEAfREU)",
     "url": "https://www.uwyo.edu/research/si/centers/cea/",
-    "v": 3
+    "v": 4
    },
    "org_host": "uwyo.edu",
    "state": "WY",
@@ -11173,10 +11495,13 @@
    "hints": [],
    "institution": "University of California-San Diego Scripps Inst of Oceanography",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Jane Teranes - Scripps Undergraduate Research Fellowship (JT-SURF)",
+    "url": "https://scripps.ucsd.edu/undergrad/surf",
+    "v": 4
    },
    "org_host": "ucsd.edu",
    "state": "CA",
@@ -11189,10 +11514,10 @@
    "hints": [],
    "institution": "University of Wyoming",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "uwyo.edu",
    "state": "WY",
@@ -11205,10 +11530,13 @@
    "hints": [],
    "institution": "Northern Arizona University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Northern Arizona University (NAU) in Flagstaff, Arizona, has been a Research Experiences for Undergraduates site sponsored by the National Science Foundation since 1991.",
+    "url": "https://in.nau.edu/astro-reu/",
+    "v": 4
    },
    "org_host": "nau.edu",
    "state": "AZ",
@@ -11221,10 +11549,10 @@
    "hints": [],
    "institution": "University of Nebraska-Lincoln",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "unl.edu",
    "state": "NE",
@@ -11237,10 +11565,10 @@
    "hints": [],
    "institution": "University of Nebraska-Lincoln",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "unl.edu",
    "state": "NE",
@@ -11253,10 +11581,11 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Flint",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "checked_at": "2026-12-25",
+    "fail_count": 1,
+    "outcome": "fetch_failed",
+    "retry_after": "2026-12-26",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -11269,10 +11598,10 @@
    "hints": [],
    "institution": "Purdue University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "purdue.edu",
    "state": "IN",
@@ -11286,11 +11615,12 @@
    "institution": "Kent State University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Math REU at Kent State University",
     "url": "https://www.math.kent.edu/~soprunova/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "kent.edu",
    "state": "OH",
@@ -11303,10 +11633,10 @@
    "hints": [],
    "institution": "Colorado State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "colostate.edu",
    "state": "CO",
@@ -11320,11 +11650,12 @@
    "institution": "Washington University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Plant and Microbial Bioscience for a Sustainable Future: NSF-REU at WashU | Department of Biology",
     "url": "https://biology.washu.edu/plant-and-microbial-bioscience-sustainable-future-nsf-reu-washu",
-    "v": 3
+    "v": 4
    },
    "org_host": "wustl.edu",
    "state": "MO",
@@ -11338,11 +11669,12 @@
    "institution": "Rochester Institute of Tech",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "Welcome to the NSF Research Experiences for Undergraduates in Computational Sensing for Human-centered AI site at RIT!",
     "url": "https://www.rit.edu/computing/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "cs.rit.edu",
    "state": "NY",
@@ -11355,10 +11687,10 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -11371,10 +11703,13 @@
    "hints": [],
    "institution": "University of South Florida",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "REU Site on Hardware Security",
+    "url": "https://www.usf.edu/ai-cybersecurity-computing/research/sees_reu.aspx",
+    "v": 4
    },
    "org_host": "cse.usf.edu",
    "state": "FL",
@@ -11387,10 +11722,10 @@
    "hints": [],
    "institution": "Boise State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "boisestate.edu",
    "state": "ID",
@@ -11403,10 +11738,13 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Dearborn",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "REU Site: Urban Watershed Science",
+    "url": "https://sites.google.com/umich.edu/reusiteurbanwatershedscience/overview",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -11419,10 +11757,10 @@
    "hints": [],
    "institution": "University of Washington",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "u.washington.edu",
    "state": "WA",
@@ -11435,10 +11773,13 @@
    "hints": [],
    "institution": "The Children's Hospital of Philadelphia",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Injury Science Research Experiences for Undergraduates (REU)",
+    "url": "https://injury.research.chop.edu/training-opportunities/research-experiences-undergraduates",
+    "v": 4
    },
    "org_host": "chop.edu",
    "state": "PA",
@@ -11452,11 +11793,12 @@
    "institution": "University of Rochester",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "Research Experiences for Undergraduates (REU) : Undergraduate Program : The Institute of Optics : University of Rochester",
     "url": "https://hajim.rochester.edu/optics/undergraduate/reu.html",
-    "v": 3
+    "v": 4
    },
    "org_host": "rochester.edu",
    "state": "NY",
@@ -11469,10 +11811,10 @@
    "hints": [],
    "institution": "University of Wisconsin-Stout",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "uwstout.edu",
    "state": "WI",
@@ -11485,10 +11827,10 @@
    "hints": [],
    "institution": "Tuskegee University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "tuskegee.edu",
    "state": "AL",
@@ -11501,10 +11843,13 @@
    "hints": [],
    "institution": "Lehigh University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Summer 2027 Lehigh Physics REU program",
+    "url": "https://physics.cas.lehigh.edu/undergraduate/reu-program",
+    "v": 4
    },
    "org_host": "lehigh.edu",
    "state": "PA",
@@ -11517,10 +11862,10 @@
    "hints": [],
    "institution": "Wake Forest University School of Medicine",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "wakehealth.edu",
    "state": "NC",
@@ -11533,10 +11878,10 @@
    "hints": [],
    "institution": "University of Pennsylvania",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ling.upenn.edu",
    "state": "PA",
@@ -11549,10 +11894,13 @@
    "hints": [],
    "institution": "Clemson University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "DESSA: Deep Eutectic Solvents, from Synthesis to Applications",
+    "url": "https://scienceweb.clemson.edu/uacl/projects/reu/",
+    "v": 4
    },
    "org_host": "clemson.edu",
    "state": "SC",
@@ -11565,10 +11913,10 @@
    "hints": [],
    "institution": "University of Southern California",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "ict.usc.edu",
    "state": "CA",
@@ -11581,10 +11929,10 @@
    "hints": [],
    "institution": "Michigan State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "pa.msu.edu",
    "state": "MI",
@@ -11597,10 +11945,10 @@
    "hints": [],
    "institution": "University of Washington",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "cs.washington.edu",
    "state": "WA",
@@ -11613,10 +11961,10 @@
    "hints": [],
    "institution": "Yale University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "yale.edu",
    "state": "CT",
@@ -11629,10 +11977,10 @@
    "hints": [],
    "institution": "Northwestern University at Chicago",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "northwestern.edu",
    "state": "IL",
@@ -11645,10 +11993,13 @@
    "hints": [],
    "institution": "Middle Tennessee State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "REU: Advancing InterDisciplinary Education Research in STEM",
+    "url": "https://urc.mtsu.edu/raider-reu/",
+    "v": 4
    },
    "org_host": "mtsu.edu",
    "state": "TN",
@@ -11661,10 +12012,13 @@
    "hints": [],
    "institution": "University of Florida",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The REU Site: Engineering for Healthcare provides experiential learning to participants on critical engineering challenges in healthcare.",
+    "url": "https://mae.ufl.edu/research/research-opportunities/reu-program-information/",
+    "v": 4
    },
    "org_host": "ufl.edu",
    "state": "FL",
@@ -11677,10 +12031,10 @@
    "hints": [],
    "institution": "University of Denver",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "du.edu",
    "state": "CO",
@@ -11693,10 +12047,10 @@
    "hints": [],
    "institution": "Salisbury University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "salisbury.edu",
    "state": "MD",
@@ -11710,15 +12064,16 @@
    "institution": "Worcester Polytechnic Institute",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2026-11-01",
      "quote": "When are WPI's application deadlines?: Nov 1, Jan 5, or Feb 1: pick your round"
     },
+    "fit": 0,
     "outcome": "confirmed",
     "quote": "The STEM Education Center",
     "url": "https://www.wpi.edu/academics/departments/chemistry-biochemistry/undergraduate/reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "wpi.edu",
    "state": "MA",
@@ -11731,10 +12086,13 @@
    "hints": [],
    "institution": "Purdue University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Experience for Undergraduates (REU) - Genetic and Biochemical Analysis of Proteins",
+    "url": "https://ag.purdue.edu/department/biochem/research/reu-program-information.html",
+    "v": 4
    },
    "org_host": "purdue.edu",
    "state": "IN",
@@ -11747,10 +12105,10 @@
    "hints": [],
    "institution": "Columbia University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "columbia.edu",
    "state": "NY",
@@ -11763,10 +12121,13 @@
    "hints": [],
    "institution": "South Dakota State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "acronym_on_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "POWER-UP REU for Undergraduate Research | South Dakota State University South Dakota State University POWER-UP REU for Undergraduate Research",
+    "url": "https://www.sdstate.edu/mechanical-engineering/power-reu-undergraduate-research",
+    "v": 4
    },
    "org_host": "sdstate.edu",
    "state": "SD",
@@ -11779,10 +12140,10 @@
    "hints": [],
    "institution": "Northwestern University at Chicago",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "northwestern.edu",
    "state": "IL",
@@ -11795,10 +12156,10 @@
    "hints": [],
    "institution": "University of Hawaii",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "hawaii.edu",
    "state": "HI",
@@ -11812,11 +12173,12 @@
    "institution": "University of Massachusetts, Dartmouth",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU Site: Advanced Interdisciplinary Materials Research for Maritime Applications | Research | UMass Dartmouth",
     "url": "https://www.umassd.edu/research/research-awards/reu-site-advanced-interdisciplinary-materials-research-for-maritime-applications.html",
-    "v": 3
+    "v": 4
    },
    "org_host": "umassd.edu",
    "state": "MA",
@@ -11829,10 +12191,13 @@
    "hints": [],
    "institution": "Brown University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Brown Computer Science is proud to present \"Artificial Intelligence for Computational Creativity,\" an NSF Summer REU Site.",
+    "url": "https://aireu.cs.brown.edu/",
+    "v": 4
    },
    "org_host": "brown.edu",
    "state": "RI",
@@ -11845,10 +12210,10 @@
    "hints": [],
    "institution": "Trustees of Boston University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "bu.edu",
    "state": "MA",
@@ -11861,11 +12226,13 @@
    "hints": [],
    "institution": "Pennsylvania State Univ University Park",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "An NSF REU Site operated by the Penn State Center for Gas Turbine Research, Education, and Outreach",
+    "url": "https://sites.psu.edu/powerpropulsionreu/",
+    "v": 4
    },
    "org_host": "psu.edu",
    "state": "PA",
@@ -11879,15 +12246,16 @@
    "institution": "West Virginia University Research Corporation",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-02-15",
      "quote": "Application Deadline: February 15, 2027"
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "NSF REU Site: Translational Research in Behavior Science",
     "url": "https://psychology.wvu.edu/behavior-science-reu",
-    "v": 3
+    "v": 4
    },
    "org_host": "wvu.edu",
    "state": "WV",
@@ -11903,15 +12271,16 @@
    "institution": "Texas State University - San Marcos",
    "official": {
     "basis": "organiser_in_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-03-02",
      "quote": "Application Deadline:: March 2, 2027"
     },
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU Site: Algebra, Combinatorics, and Statistics",
     "url": "https://summerreu.wp.txstate.edu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "txstate.edu",
    "state": "TX",
@@ -11924,10 +12293,10 @@
    "hints": [],
    "institution": "Regents of the University of Idaho",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "uidaho.edu",
    "state": "ID",
@@ -11940,10 +12309,10 @@
    "hints": [],
    "institution": "Mississippi State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "msstate.edu",
    "state": "MS",
@@ -11956,10 +12325,10 @@
    "hints": [],
    "institution": "University of Nebraska at Omaha",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "unomaha.edu",
    "state": "NE",
@@ -11972,10 +12341,10 @@
    "hints": [],
    "institution": "Michigan State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "msu.edu",
    "state": "MI",
@@ -12004,10 +12373,13 @@
    "hints": [],
    "institution": "Texas A&M University-San Antonio",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "INSPIRE aims to develop a summer REU site in the newly formed Department of Natural Sciences in the College of Arts and Sciences at Texas A&M University-San Antonio (A&M-SA)",
+    "url": "https://www.tamusa.edu/student-research/reu-inspire/index.html",
+    "v": 4
    },
    "org_host": "tamusa.edu",
    "state": "TX",
@@ -12020,10 +12392,13 @@
    "hints": [],
    "institution": "Brigham Young University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "REU/RET/FRI Program",
+    "url": "https://reu.byu.edu/",
+    "v": 4
    },
    "state": "UT",
    "title": "REU Site: Robotic Pioneers--Empowering Undergraduates to Conquer Extreme Environments"
@@ -12035,10 +12410,13 @@
    "hints": [],
    "institution": "University of Chicago",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Data Science Institute Summer Lab program (launched in 2018 as the Data & Computing Summer Lab) is an immersive 8-week paid summer research program at the University of Chicago.",
+    "url": "https://datascience.uchicago.edu/education/summerlab/program-details/",
+    "v": 4
    },
    "org_host": "uchicago.edu",
    "state": "IL",
@@ -12051,10 +12429,11 @@
    "hints": [],
    "institution": "Woods Hole Oceanographic Institution",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "reviewed_miss": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+    "v": 4
    },
    "org_host": "whoi.edu",
    "state": "MA",
@@ -12085,10 +12464,13 @@
    "hints": [],
    "institution": "Marist College",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Marist REU Site: Statistical Mathematics and Research Training (SMART)",
+    "url": "https://sites.google.com/view/marist-reu/",
+    "v": 4
    },
    "org_host": "marist.edu",
    "state": "NY",
@@ -12173,10 +12555,13 @@
    "hints": [],
    "institution": "University of California-Riverside",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The NSF-funded Research Experience for Undergraduates (REU) Site, funded since 2002, is geared towards providing opportunities to students interested in the cellular and molecular biology of plants",
+    "url": "https://cepceb.ucr.edu/research-training/reu",
+    "v": 4
    },
    "org_host": "ucr.edu",
    "state": "CA",
@@ -12246,11 +12631,12 @@
    "institution": "Miami University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "REU \u201cEcology in Human Dominated Landscapes\u201d - Ecology REU Program | Miami University",
     "url": "https://sites.miamioh.edu/ecologyreu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "miamioh.edu",
    "state": "OH",
@@ -12263,10 +12649,13 @@
    "hints": [],
    "institution": "University of California-Irvine",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The Chemistry Summer Undergraduate Research Fellowship (Chem-SURF) at the University of California, Irvine (UCI), is a Research Experience for Undergraduates (REU) summer research opportunity for",
+    "url": "https://sites.uci.edu/chemsurf/",
+    "v": 4
    },
    "org_host": "uci.edu",
    "state": "CA",
@@ -12279,10 +12668,13 @@
    "hints": [],
    "institution": "Chicago Horticultural Society",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Chicago Botanic Garden hosts a full-time ten week (mid-June to mid-August) NSF-funded Research Experiences for Undergraduates (REU) program.",
+    "url": "https://pbcinternships.org/opportunities",
+    "v": 4
    },
    "org_host": "chicagobotanic.org",
    "state": "IL",
@@ -12375,15 +12767,16 @@
    "institution": "George Mason University",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "deadline": {
      "date": "2027-01-15",
      "quote": "The deadline to apply is January 15, 2027 ."
     },
+    "fit": 1,
     "outcome": "confirmed",
     "quote": "The Smithsonian-Mason School of Conservation (SMSC) is seeking to fill 10 REU positions for Summer 2027 at our NSF-funded REU site \u201c Saving Endangered Species and Habitats: Next-generation Education, Research, and Training for Conservation Biologists .\u201d This 10-week REU, held from May 24 to July 30,",
     "url": "https://smconservation.gmu.edu/nsf-reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "gmu.edu",
    "state": "VA",
@@ -12446,10 +12839,13 @@
    "hints": [],
    "institution": "University of Maryland, College Park",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Experience for Undergraduates (REU) Combinatorics, Algorithms, and AI for Real Problems (CAAR)",
+    "url": "https://www.cs.umd.edu/projects/reucaar/index.html",
+    "v": 4
    },
    "org_host": "umd.edu",
    "state": "MD",
@@ -12562,10 +12958,13 @@
    "hints": [],
    "institution": "University of Florida",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "REU Site: Assured Autonomy and Networking",
+    "url": "https://faculty.eng.ufl.edu/assured-autonomy-networking/",
+    "v": 4
    },
    "org_host": "ece.ufl.edu",
    "state": "FL",
@@ -12611,10 +13010,13 @@
    "hints": [],
    "institution": "Purdue University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "REU Site: Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)",
+    "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+    "v": 4
    },
    "org_host": "purdue.edu",
    "state": "IN",
@@ -12627,10 +13029,13 @@
    "hints": [],
    "institution": "University of Tulsa",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Materials for Energy Transition Research Experience for Undergraduates at the University of Tulsa will host students in research with energy storage, energy production, energy-efficient methods",
+    "url": "https://sites.utulsa.edu/ford-lab/met-reu/",
+    "v": 4
    },
    "org_host": "utulsa.edu",
    "state": "OK",
@@ -12697,10 +13102,13 @@
    "hints": [],
    "institution": "Texas A&M University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "NSF-REU Site: Chemistry for a Changing Gulf Coast",
+    "url": "https://artsci.tamu.edu/chemistry/academics/reu.html",
+    "v": 4
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -12815,10 +13223,13 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The summer REU (Research Experience for Undergraduates) program offers research opportunities for undergraduate students interested in textiles.",
+    "url": "https://tecsreu.textiles.ncsu.edu/",
+    "v": 4
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -12928,10 +13339,13 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "This \u201cComputer Science and Artificial Intelligence Education\u201d Research Experiences for Undergraduates Site (CSAIED-REU) will immerse a diverse group of undergraduate and community college students in",
+    "url": "https://sites.google.com/ncsu.edu/csaied-reu",
+    "v": 4
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -12944,10 +13358,13 @@
    "hints": [],
    "institution": "Washington University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Opportunities in Rock Deformation (R.O.R.D.) is a paid REU (Research Experiences for Undergraduates) internship program that provides laboratory and field-based research experience in rock",
+    "url": "https://sites.wustl.edu/rord/",
+    "v": 4
    },
    "org_host": "wustl.edu",
    "state": "MO",
@@ -12960,10 +13377,13 @@
    "hints": [],
    "institution": "University of California-Santa Cruz",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Opportunities in Rock Deformation (R.O.R.D.) is a paid REU (Research Experiences for Undergraduates) internship program that provides laboratory and field-based research experience in rock",
+    "url": "https://sites.wustl.edu/rord/",
+    "v": 4
    },
    "org_host": "ucsc.edu",
    "state": "CA",
@@ -12976,10 +13396,13 @@
    "hints": [],
    "institution": "University of Minnesota-Twin Cities",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Research Opportunities in Rock Deformation (R.O.R.D.) is a paid REU (Research Experiences for Undergraduates) internship program that provides laboratory and field-based research experience in rock",
+    "url": "https://sites.wustl.edu/rord/",
+    "v": 4
    },
    "org_host": "umn.edu",
    "state": "MN",
@@ -13008,10 +13431,13 @@
    "hints": [],
    "institution": "University of Delaware",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Marine Sciences Summer REU Program",
+    "url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-sciences-summer-program/",
+    "v": 4
    },
    "org_host": "udel.edu",
    "state": "DE",
@@ -13040,10 +13466,13 @@
    "hints": [],
    "institution": "South Dakota School of Mines and Technology",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Back to the Future at the South Dakota Mines offers a unique 10-week summer research program in the focus area of Metallurgical and Materials Engineering involving projects that focus on metals,",
+    "url": "https://www.sdsmt.edu/academics/academic-departments/materials-and-metallurgical-engineering/back-to-the-future.html",
+    "v": 4
    },
    "org_host": "sdsmt.edu",
    "state": "SD",
@@ -13278,10 +13707,13 @@
    "hints": [],
    "institution": "Regents of the University of Idaho",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The three-year REU Site: Intelligent Manufacturing for a Sustainable Energy Future Research Experiences for Undergraduates is hosted by the University of Idaho and partners with the Idaho National",
+    "url": "https://imsef.org/",
+    "v": 4
    },
    "org_host": "uidaho.edu",
    "state": "ID",
@@ -13352,11 +13784,12 @@
    "institution": "University of Wisconsin-Milwaukee",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "UWM REU: AIM UP! | Access to Inquiry in Mathematics Undergraduate Program",
     "url": "https://sites.uwm.edu/reu/",
-    "v": 3
+    "v": 4
    },
    "org_host": "uwm.edu",
    "state": "WI",
@@ -13407,10 +13840,13 @@
    "hints": [],
    "institution": "University of California-Berkeley",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "How Robustness and Resilience in Response to Biotic and Abiotic Stressors Shape Biological Processes",
+    "url": "https://mcb.berkeley.edu/nsfreu/",
+    "v": 4
    },
    "org_host": "berkeley.edu",
    "state": "CA",
@@ -13439,10 +13875,13 @@
    "hints": [],
    "institution": "University of Wisconsin-Eau Claire",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "We are excited to continue the Summer REU Site under the NSF Grant titled \u201cAdvancing high-performance computing opportunities in undergraduate research at UW-Eau Claire to meet challenges of",
+    "url": "https://hpc.uwec.edu/explore-opportunities/nsf-reu/",
+    "v": 4
    },
    "org_host": "uwec.edu",
    "state": "WI",
@@ -13591,10 +14030,13 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "There are three objectives for this REU program: (1) To provide a hands-on research experience in hybrid perovskite materials that reinforces student knowledge of cutting-edge characterization",
+    "url": "https://rtnn.ncsu.edu/reu/",
+    "v": 4
    },
    "state": "NC",
    "title": "Collaborative Research: REU SITE: Nanoscale Detectives -- Elucidating the Structure and Dynamics of Hybrid Perovskite Systems"
@@ -13606,11 +14048,13 @@
    "hints": [],
    "institution": "University of North Carolina at Chapel Hill",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "There are three objectives for this REU program: (1) To provide a hands-on research experience in hybrid perovskite materials that reinforces student knowledge of cutting-edge characterization",
+    "url": "https://rtnn.ncsu.edu/reu/",
+    "v": 4
    },
    "org_host": "unc.edu",
    "state": "NC",
@@ -13623,10 +14067,13 @@
    "hints": [],
    "institution": "Duke University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "There are three objectives for this REU program: (1) To provide a hands-on research experience in hybrid perovskite materials that reinforces student knowledge of cutting-edge characterization",
+    "url": "https://rtnn.ncsu.edu/reu/",
+    "v": 4
    },
    "org_host": "duke.edu",
    "state": "NC",
@@ -13687,11 +14134,13 @@
    "hints": [],
    "institution": "University of Illinois at Urbana-Champaign",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "FoDOMMaT (The Future of Discovery: Training Students to Build and Apply Open Source Machine Learning Models and Tools) is a 10-week on-site summer Research Experience for Undergraduates (REU) program",
+    "url": "https://reu.ncsa.illinois.edu/",
+    "v": 4
    },
    "org_host": "illinois.edu",
    "state": "IL",
@@ -13720,10 +14169,13 @@
    "hints": [],
    "institution": "Oklahoma State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The Chemistry Department at Oklahoma State University will host 10 undergraduate students for a 10-week summer program that will provide the students with an interdisciplinary research experience.",
+    "url": "https://chemistryreu.okstate.edu/",
+    "v": 4
    },
    "org_host": "okstate.edu",
    "state": "OK",
@@ -13948,10 +14400,13 @@
    "hints": [],
    "institution": "University of Hawaii",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Funding for this REU site is provided by the National Science Foundation\u2019s Division of Earth Sciences located in Alexandria, VA. (EAR-2447896)",
+    "url": "https://www.soest.hawaii.edu/earthsciences/research/reu/",
+    "v": 4
    },
    "org_host": "hawaii.edu",
    "state": "HI",
@@ -13964,10 +14419,13 @@
    "hints": [],
    "institution": "Texas A&M AgriLife Research",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The Summer 2027 NSF REU Site in Biochemistry program will run from Tuesday June 1\u2014 Thursday, August 5, 2027.",
+    "url": "https://bcbp.tamu.edu/reu-program/",
+    "v": 4
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -13996,10 +14454,13 @@
    "hints": [],
    "institution": "North Carolina State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The AERIS Lab hosts an NSF-funded Research Experiences for Undergraduates (REU) site focused on unmanned systems foundations and applications.",
+    "url": "https://research.csc.ncsu.edu/aerislab/reu/",
+    "v": 4
    },
    "org_host": "ncsu.edu",
    "state": "NC",
@@ -14012,11 +14473,13 @@
    "hints": [],
    "institution": "University of North Florida",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "UNF Research Experiences for Undergraduates (REU) Program in Coastal Biology",
+    "url": "https://www.unf.edu/coas/biology/coastal-biology/reu.html",
+    "v": 4
    },
    "org_host": "unf.edu",
    "state": "FL",
@@ -14161,10 +14624,13 @@
    "hints": [],
    "institution": "College of William & Mary Virginia Institute of Marine Science",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Each year the Summer Intern Program - Research Experiences for Undergraduates at the Virginia Institute of Marine Science (VIMS) places up to 10 undergraduates with faculty mentors for a summer",
+    "url": "https://www.vims.edu/engage/college/summer_intern/",
+    "v": 4
    },
    "org_host": "vims.edu",
    "state": "VA",
@@ -14177,10 +14643,13 @@
    "hints": [],
    "institution": "University of California-Berkeley",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Breakthrough Listen summer internships are sponsored by the National Science Foundation under the Berkeley SETI Research Center REU Site Grant No.",
+    "url": "https://seti.berkeley.edu/Internship.html",
+    "v": 4
    },
    "org_host": "astro.berkeley.edu",
    "state": "CA",
@@ -14211,10 +14680,13 @@
    "hints": [],
    "institution": "Trustees of Boston University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The SURF/NSF-REU Program is open to non-BU students who are rising juniors or rising seniors, and wish to conduct research in the sciences or technology fields.",
+    "url": "https://www.bu.edu/surf/",
+    "v": 4
    },
    "org_host": "bu.edu",
    "state": "MA",
@@ -14332,10 +14804,13 @@
    "hints": [],
    "institution": "Macalester College",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Funding for this REU site is provided by the Hanrahan/Maxwell Foundation and the National Science Foundation\u2019s Division of Earth Sciences (NSF Award 2547795). to the Keck Geology Consortium.",
+    "url": "https://keckgeology.org/",
+    "v": 4
    },
    "org_host": "macalester.edu",
    "state": "MN",
@@ -14364,10 +14839,13 @@
    "hints": [],
    "institution": "Tufts University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "DIAMONDS: Summer Research in Data Science for Undergraduates",
+    "url": "https://sites.tufts.edu/diamondsreu/",
+    "v": 4
    },
    "org_host": "tufts.edu",
    "state": "MA",
@@ -14397,10 +14875,13 @@
    "hints": [],
    "institution": "University of Mississippi",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Welcome to the Ole Miss Nanoengineering Summer Research Experience for Undergraduates (REU) program!",
+    "url": "https://engineering.olemiss.edu/research-and-impact/undergraduate-research/nanoengineering-summer-reu/",
+    "v": 4
    },
    "org_host": "olemiss.edu",
    "state": "MS",
@@ -14462,11 +14943,13 @@
    "hints": [],
    "institution": "University of Oklahoma Norman Campus",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The Earth and Sky REU is funded by the National Science Foundation. Other NSF-funded can be found using NSF\u2019s ETAP. Our NSF award ID is 2547890.",
+    "url": "https://ou.edu/ags/reu",
+    "v": 4
    },
    "org_host": "ou.edu",
    "state": "OK",
@@ -14527,10 +15010,13 @@
    "hints": [],
    "institution": "Bowie State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "NSF: Bowie State University Global Experience in Research For Undergraduates in Food Security at Egerton University Kenya, Africa.",
+    "url": "https://bowiestate.edu/academics/colleges/college-of-arts-and-sciences/departments/natural-sciences/student-opportunities/global-research-experiences/food-security/",
+    "v": 4
    },
    "org_host": "bowiestate.edu",
    "state": "MD",
@@ -14663,10 +15149,13 @@
    "hints": [],
    "institution": "Pepperdine University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "Please note that we have applied for funding from the National Science Foundation",
+    "url": "https://seaver.pepperdine.edu/surb/",
+    "v": 4
    },
    "org_host": "pepperdine.edu",
    "state": "CA",
@@ -14697,10 +15186,13 @@
    "hints": [],
    "institution": "University of Hawaii",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "2027 Program Dates: June 5 \u2013 August 14",
+    "url": "https://student.ifa.hawaii.edu/reu/",
+    "v": 4
    },
    "org_host": "hawaii.edu",
    "state": "HI",
@@ -14713,10 +15205,13 @@
    "hints": [],
    "institution": "Texas A&M University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "REU - Research Experience for Undergraduates",
+    "url": "https://artsci.tamu.edu/mathematics/academics/undergraduate/reu-index.html",
+    "v": 4
    },
    "org_host": "tamu.edu",
    "state": "TX",
@@ -14761,11 +15256,13 @@
    "hints": [],
    "institution": "University of Illinois at Urbana-Champaign",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Spend 10 weeks exploring biological collections and their data through REU-EXTEND (EXTENded Data & Biological Collections).",
+    "url": "https://www.prairie.illinois.edu/about/internships/reu-extend/",
+    "v": 4
    },
    "org_host": "illinois.edu",
    "state": "IL",
@@ -14810,10 +15307,13 @@
    "hints": [],
    "institution": "University of New Mexico",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "The Sevilleta REU program has been running since 2008 through independent funding provided by the National Science Foundation, as well as through supplements to the LTER awards.",
+    "url": "https://sevlter.unm.edu/sevilleta-reu-program/",
+    "v": 4
    },
    "org_host": "unm.edu",
    "state": "NM",
@@ -14826,10 +15326,13 @@
    "hints": [],
    "institution": "University of California-Berkeley",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Advancing Space Science through Undergraduate Research Experience (ASSURE) is an NSF-funded REU program run by the Space Sciences Laboratory (SSL) at the University of California, Berkeley, a",
+    "url": "https://www.ssl.berkeley.edu/assure/",
+    "v": 4
    },
    "org_host": "berkeley.edu",
    "state": "CA",
@@ -14858,10 +15361,13 @@
    "hints": [],
    "institution": "University of Tennessee Knoxville",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Quantum Algorithms and Optimization (QAO) Research Experience for Undergraduates (REU) program at the University of Tennessee is a unique opportunity for students to conduct quantum computing",
+    "url": "https://tickle.utk.edu/ise/research/research-experience-for-undergraduates/",
+    "v": 4
    },
    "org_host": "utk.edu",
    "state": "TN",
@@ -14892,10 +15398,13 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Dearborn",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "University of Michigan-Dearborn REU Site in Mathematical Analysis and Applications",
+    "url": "https://sites.google.com/a/umich.edu/math-reu/home",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -15043,11 +15552,12 @@
    "institution": "University of Iowa",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Interdisciplinary Evolutionary Sciences Research Experiences | Biology - College of Liberal Arts and Sciences | The University of Iowa",
     "url": "https://biology.uiowa.edu/interdisciplinary-evolutionary-sciences-research-experiences",
-    "v": 3
+    "v": 4
    },
    "org_host": "uiowa.edu",
    "state": "IA",
@@ -15060,10 +15570,13 @@
    "hints": [],
    "institution": "Regents of the University of Michigan - Ann Arbor",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The 10-week REU projects will focus on research enabled by the Lurie Nanofabrication Facility at the University of Michigan (U-M).",
+    "url": "https://shorereu.engin.umich.edu/",
+    "v": 4
    },
    "org_host": "umich.edu",
    "state": "MI",
@@ -15076,10 +15589,13 @@
    "hints": [],
    "institution": "The University of Central Florida Board of Trustees",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "NSF Research Experiences for Undergraduates Site: Advanced Technologies for Hypersonic, Propulsive, Energetic, and Reusable Platforms (NSF Award No. 1852130). This site is co-funded by the U.S.",
+    "url": "https://cater.cecs.ucf.edu/hyper/",
+    "v": 4
    },
    "org_host": "ucf.edu",
    "state": "FL",
@@ -15092,10 +15608,13 @@
    "hints": [],
    "institution": "The Ohio State University",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The spectroscopy REU program at Ohio State is supported by the National Science Foundation",
+    "url": "https://spectroscopy-reu.osu.edu/",
+    "v": 4
    },
    "org_host": "chemistry.ohio-state.edu",
    "state": "OH",
@@ -15127,11 +15646,12 @@
    "institution": "CUNY Brooklyn College",
    "official": {
     "basis": "organiser_in_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Brooklyn Urban Ecology and Environment Program (BUEE) \u2013 A NSF-Supported Research Experiences for Undergraduates Site",
     "url": "https://buee.blog.brooklyn.edu",
-    "v": 3
+    "v": 4
    },
    "org_host": "brooklyn.cuny.edu",
    "state": "NY",
@@ -15264,10 +15784,13 @@
    ],
    "institution": "University of Iowa",
    "official": {
-    "checked_at": "2026-12-18",
-    "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "basis": "site_name_on_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "Summer Research Experience for Undergraduates (REU) in Microbiology at the Host-Pathogen Interface",
+    "url": "https://microbiology.medicine.uiowa.edu/undergraduate-education/research-opportunities/summer-undergraduate-research",
+    "v": 4
    },
    "org_host": "uiowa.edu",
    "state": "IA",
@@ -15280,10 +15803,11 @@
    "hints": [],
    "institution": "Jackson Laboratory",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "no_candidate",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "reviewed_miss": "https://www.jax.org/education-and-learning/high-school-students-and-undergraduates/learn-earn-and-explore",
+    "v": 4
    },
    "org_host": "jax.org",
    "state": "ME",
@@ -15299,11 +15823,12 @@
    "institution": "University of Alabama Tuscaloosa",
    "official": {
     "basis": "organiser_domain",
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
+    "fit": 2,
     "outcome": "confirmed",
     "quote": "Summer REU Program: Summer Undergraduate Research Experience in Integrative Biology and Ecology \u2013 Department of Biological Sciences",
     "url": "https://bsc.ua.edu/undergraduate/reu-program/",
-    "v": 3
+    "v": 4
    },
    "org_host": "as.ua.edu",
    "state": "AL",
@@ -15436,11 +15961,13 @@
    "hints": [],
    "institution": "University of Oklahoma Norman Campus",
    "official": {
+    "basis": "reviewed_page",
     "checked_at": "2026-12-25",
-    "fail_count": 4,
-    "outcome": "fetch_failed",
-    "retry_after": "2027-01-02",
-    "v": 3
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The OU-REU is funded by the National Science Foundation and the University of Oklahoma.",
+    "url": "https://www.ou.edu/cas/physics-astronomy/students/undergraduate/research/reu",
+    "v": 4
    },
    "org_host": "ou.edu",
    "state": "OK",
@@ -15503,10 +16030,13 @@
    "hints": [],
    "institution": "Simmons University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Simmons University Research Experience for Undergraduates (Simmons-REU) will provide a unique opportunity for 6 undergraduates per year to do research in Boston in the multidisciplinary field of",
+    "url": "https://sites.google.com/simmons.edu/reu-simmons-edu/home",
+    "v": 4
    },
    "org_host": "simmons.edu",
    "state": "MA",
@@ -15535,10 +16065,13 @@
    "hints": [],
    "institution": "The Scripps Research Institute",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "REU Site: Scripps Structure and Function Summer Institute (SFSI)",
+    "url": "https://education.scripps.edu/undergraduate/summer-research/",
+    "v": 4
    },
    "org_host": "scripps.edu",
    "state": "CA",
@@ -15639,10 +16172,13 @@
    "hints": [],
    "institution": "Texas Christian University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "As a participant in the TCU Physics & Astronomy REU program, you will:",
+    "url": "https://cse.tcu.edu/physics-astronomy/research/reu.php",
+    "v": 4
    },
    "org_host": "tcu.edu",
    "state": "TX",
@@ -15786,10 +16322,13 @@
    "hints": [],
    "institution": "Smithsonian Institution Astrophysical Observatory",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 0,
+    "outcome": "confirmed",
+    "quote": "SAO/NSF Solar REU Program",
+    "url": "https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/heassp-solar-physics-reu-program",
+    "v": 4
    },
    "org_host": "cfa.harvard.edu",
    "state": "MA",
@@ -15964,10 +16503,13 @@
    "hints": [],
    "institution": "University of Delaware",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Center for Biomechanical Engineering Research (CBER) at the University of Delaware offers a comprehensive Research Experience for Undergraduates who \u201cDare to BE FIRST\u201d which will establish",
+    "url": "https://sites.udel.edu/cber-reu/",
+    "v": 4
    },
    "org_host": "udel.edu",
    "state": "DE",
@@ -16075,10 +16617,13 @@
    "hints": [],
    "institution": "Montana State University",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "The Montana State University Algorithms Research Experience for Undergraduates (REU) is an eight-week residential summer program focused on collaborative algorithm development and problem-solving in",
+    "url": "https://www.cs.montana.edu/REU/",
+    "v": 4
    },
    "org_host": "montana.edu",
    "state": "MT",
@@ -16093,10 +16638,10 @@
    ],
    "institution": "Utah State University",
    "official": {
-    "checked_at": "2026-12-18",
+    "checked_at": "2026-12-25",
     "outcome": "not_confirmed",
-    "retry_after": "2027-01-17",
-    "v": 3
+    "retry_after": "2027-01-24",
+    "v": 4
    },
    "org_host": "usu.edu",
    "state": "UT",
@@ -16109,10 +16654,13 @@
    "hints": [],
    "institution": "Wistar Institute",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 1,
+    "outcome": "confirmed",
+    "quote": "The Molecular Basis of Cellular Phenotypes (MBCP) Program is organized around one of the National Science Foundation\u2019s 10 Big Ideas, \u201cUnderstanding the Rules of Life.\u201d",
+    "url": "https://www.wistar.org/education-training/undergraduate-programs/wistar-research-experiences-for-undergraduates-reu-program/",
+    "v": 4
    },
    "org_host": "wistar.org",
    "state": "PA",
@@ -16189,10 +16737,13 @@
    "hints": [],
    "institution": "University of California-San Diego",
    "official": {
-    "checked_at": "2026-12-19",
-    "outcome": "no_candidate",
-    "retry_after": "2027-01-18",
-    "v": 3
+    "basis": "reviewed_page",
+    "checked_at": "2026-12-25",
+    "fit": 2,
+    "outcome": "confirmed",
+    "quote": "Applications are open for UC San Diego\u2019s 2027 Engineers for Exploration (E4E) Summer Research Program.",
+    "url": "https://e4e.ucsd.edu/",
+    "v": 4
    },
    "org_host": "ucsd.edu",
    "state": "CA",
