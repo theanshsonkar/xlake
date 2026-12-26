@@ -271,6 +271,17 @@ def _key(entry):
     return (entry.get("platform"), entry.get("token"))
 
 
+# A board named for the employer's own staff, or for trying the system out ("acmeinternal",
+# "acme-private", "acme_sandbox"): a person decides whether its jobs are open to everyone.
+_RESTRICTED_BOARD = re.compile(
+    r"internal(?:s|jobs|careers|only)?$|(?:^|[-_.])(?:internal|private|sandbox|demo|test)(?:[-_.]|$)", re.I)
+
+
+def is_restricted_board(token):
+    """True when a part of the board's token (a site name after "|" included) says it is not public."""
+    return any(_RESTRICTED_BOARD.search(part) for part in (token or "").split("|"))
+
+
 def is_agency(token, company):
     hay = "{} {}".format(token or "", company or "").lower()
     return any(p in hay for p in AGENCY_PATTERNS)
@@ -527,6 +538,8 @@ def _check_platform(run, out, tokens, cap):
                 reasons.append("outlier_count>={}".format(run.outlier))
             if is_agency(t, company):
                 reasons.append("agency_pattern")
+            if is_restricted_board(t):
+                reasons.append("restricted_board_pattern")
             if reasons:
                 r["flagged"] += 1
                 out.checks[board] = board_checks.FLAGGED

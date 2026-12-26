@@ -657,5 +657,17 @@ class OnlyPlatformsTest(unittest.TestCase):
         self.assertEqual(admit_boards.only_platforms(self.CACHES, None), self.CACHES)
 
 
+class RestrictedBoards(unittest.TestCase):
+    def test_boards_named_for_staff_or_trials(self):
+        for token in ("acmeinternal", "acme-private", "acme_sandbox", "test-acme",
+                      "acme.wd1.myworkdayjobs.com|acme|Internal", "acmeinternalcareers"):
+            self.assertTrue(admit_boards.is_restricted_board(token), token)
+
+    def test_ordinary_names_pass(self):
+        for token in ("sandboxaq", "democracy-alliance", "testnisc", "internalmedicine",
+                      "acmeprivatelimited", "latest", "acme.wd1.myworkdayjobs.com|acme|External", "", None):
+            self.assertFalse(admit_boards.is_restricted_board(token), token)
+
+
 if __name__ == "__main__":
     unittest.main()
