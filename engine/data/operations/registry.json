@@ -13192,7 +13192,7 @@
   "source": "discovery",
   "evidence": "apply.workable.com/livedata (discovery-cache boards_workable.json, verified 3 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "workable",
@@ -13812,7 +13812,7 @@
   "source": "discovery",
   "evidence": "kpgroup.keka.com (discovery-cache boards_keka.json, verified 918 live jobs) (approved from review)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "workable",
@@ -26242,7 +26242,7 @@
   "source": "discovery",
   "evidence": "healthasyst.keka.com (discovery-cache boards_keka.json, verified 7 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "lever",
@@ -26290,7 +26290,9 @@
   "company": "Flex",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.lever.co/Flex (discovery-cache boards_lever.json, verified 33 live jobs)"
+  "evidence": "jobs.lever.co/Flex (discovery-cache boards_lever.json, verified 33 live jobs)",
+  "name_source": "lever-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "lever",
@@ -26328,7 +26330,9 @@
   "company": "Zanskar",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.lever.co/Zanskar (discovery-cache boards_lever.json, verified 13 live jobs)"
+  "evidence": "jobs.lever.co/Zanskar (discovery-cache boards_lever.json, verified 13 live jobs)",
+  "name_source": "lever-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "lever",
@@ -27771,7 +27775,7 @@
   "source": "discovery",
   "evidence": "zomint.keka.com (discovery-cache boards_keka.json, verified 13 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "lever",
@@ -28502,7 +28506,7 @@
   "evidence": "loop.keka.com (company-list:yc via https://www.loophealth.com/careers, verified 29 live jobs)",
   "company_domain": "loophealth.com",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "lever",
@@ -28592,7 +28596,7 @@
   "source": "discovery",
   "evidence": "peoplebox.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 6 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28602,7 +28606,7 @@
   "source": "discovery",
   "evidence": "asteria.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 3 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28612,7 +28616,7 @@
   "source": "discovery",
   "evidence": "eyerov.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 19 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28622,7 +28626,7 @@
   "source": "discovery",
   "evidence": "teachmint.keka.com (re-admitted: in the registry until 2026-09-05 (USA-first change), verified 41 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "workable",
@@ -28678,7 +28682,7 @@
   "source": "discovery",
   "evidence": "cybernetyxtechnik.keka.com (discovery-cache boards_keka.json, verified 13 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28688,7 +28692,7 @@
   "source": "discovery",
   "evidence": "digitalapicraft.keka.com (discovery-cache boards_keka.json, verified 4 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28698,7 +28702,7 @@
   "source": "discovery",
   "evidence": "flpl.keka.com (discovery-cache boards_keka.json, verified 21 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28728,7 +28732,7 @@
   "source": "discovery",
   "evidence": "sarlaaviation.keka.com (discovery-cache boards_keka.json, verified 8 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28738,7 +28742,7 @@
   "source": "discovery",
   "evidence": "urbanpiper.keka.com (discovery-cache boards_keka.json, verified 2 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "keka",
@@ -28758,7 +28762,7 @@
   "source": "discovery",
   "evidence": "vecmocon.keka.com (discovery-cache boards_keka.json, verified 28 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-15"
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "kula",
@@ -34121,10 +34125,12 @@
  {
   "platform": "lever",
   "token": "Kyverna",
-  "company": "Kyverna",
+  "company": "Kyverna Therapeutics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.lever.co/Kyverna (discovery-cache boards_lever.json, verified 8 live jobs)"
+  "evidence": "jobs.lever.co/Kyverna (discovery-cache boards_lever.json, verified 8 live jobs)",
+  "name_source": "lever-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -34559,7 +34565,9 @@
   "company": "Relling",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/Relling (company-list:yc via https://rellingsystems.com/about/careers, verified 13 live jobs)"
+  "evidence": "jobs.ashbyhq.com/Relling (company-list:yc via https://rellingsystems.com/about/careers, verified 13 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -34567,7 +34575,9 @@
   "company": "Ambral",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/Ambral (company-list:yc via https://measuredintelligence.ai/, verified 3 live jobs)"
+  "evidence": "jobs.ashbyhq.com/Ambral (company-list:yc via https://measuredintelligence.ai/, verified 3 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36173,11 +36183,13 @@
  {
   "platform": "ashby",
   "token": "hedge",
-  "company": "Hedge",
+  "company": "Hedge Specialty",
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/hedge (company-list:yc via https://www.hedgespecialty.com/careers, verified 19 live jobs)",
-  "company_domain": "hedgespecialty.com"
+  "company_domain": "hedgespecialty.com",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36186,7 +36198,9 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/AfterQuery (company-list:yc via https://www.afterquery.com/careers, verified 41 live jobs)",
-  "company_domain": "afterquery.com"
+  "company_domain": "afterquery.com",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "phenom",
@@ -36266,7 +36280,9 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/anthrogen (company-list:yc via https://www.anthrogen.com/join, verified 8 live jobs)",
-  "company_domain": "anthrogen.com"
+  "company_domain": "anthrogen.com",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "phenom",
@@ -36287,10 +36303,12 @@
  {
   "platform": "workable",
   "token": "laterite",
-  "company": "laterite",
+  "company": "Laterite",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "apply.workable.com/laterite (discovery-cache boards_workable.json, verified 6 live jobs)"
+  "evidence": "apply.workable.com/laterite (discovery-cache boards_workable.json, verified 6 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "gem",
@@ -36816,7 +36834,9 @@
   "company": "Almetra",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/almetra (discovery-cache boards_ashby.json, verified 20 live jobs)"
+  "evidence": "jobs.ashbyhq.com/almetra (discovery-cache boards_ashby.json, verified 20 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36824,7 +36844,9 @@
   "company": "American Turbines",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/american-turbines (discovery-cache boards_ashby.json, verified 12 live jobs)"
+  "evidence": "jobs.ashbyhq.com/american-turbines (discovery-cache boards_ashby.json, verified 12 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36832,7 +36854,9 @@
   "company": "Amplitude",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/amplitude (discovery-cache boards_ashby.json, verified 47 live jobs)"
+  "evidence": "jobs.ashbyhq.com/amplitude (discovery-cache boards_ashby.json, verified 47 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36840,23 +36864,29 @@
   "company": "Anvil Robotics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/anvil-robotics (discovery-cache boards_ashby.json, verified 11 live jobs)"
+  "evidence": "jobs.ashbyhq.com/anvil-robotics (discovery-cache boards_ashby.json, verified 11 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "bidgely-inc",
-  "company": "Bidgely",
+  "company": "Bidgely, Inc",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/bidgely-inc (discovery-cache boards_ashby.json, verified 17 live jobs)"
+  "evidence": "jobs.ashbyhq.com/bidgely-inc (discovery-cache boards_ashby.json, verified 17 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "blocktech",
-  "company": "Blocktech",
+  "company": "BlockTech",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/blocktech (discovery-cache boards_ashby.json, verified 15 live jobs)"
+  "evidence": "jobs.ashbyhq.com/blocktech (discovery-cache boards_ashby.json, verified 15 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36864,7 +36894,9 @@
   "company": "Brooklinen",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/brooklinen (discovery-cache boards_ashby.json, verified 7 live jobs)"
+  "evidence": "jobs.ashbyhq.com/brooklinen (discovery-cache boards_ashby.json, verified 7 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36872,15 +36904,19 @@
   "company": "Cypherpunk",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/cypherpunk (discovery-cache boards_ashby.json, verified 5 live jobs)"
+  "evidence": "jobs.ashbyhq.com/cypherpunk (discovery-cache boards_ashby.json, verified 5 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "differential.bio",
-  "company": "Differential.bio",
+  "company": "Differential Bio",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/differential.bio (discovery-cache boards_ashby.json, verified 2 live jobs)"
+  "evidence": "jobs.ashbyhq.com/differential.bio (discovery-cache boards_ashby.json, verified 2 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36888,7 +36924,9 @@
   "company": "Doctolib",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/doctolib (discovery-cache boards_ashby.json, verified 117 live jobs)"
+  "evidence": "jobs.ashbyhq.com/doctolib (discovery-cache boards_ashby.json, verified 117 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36896,15 +36934,19 @@
   "company": "Eneba",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/eneba (discovery-cache boards_ashby.json, verified 26 live jobs)"
+  "evidence": "jobs.ashbyhq.com/eneba (discovery-cache boards_ashby.json, verified 26 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "eradrive",
-  "company": "Eradrive",
+  "company": "EraDrive",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/eradrive (discovery-cache boards_ashby.json, verified 5 live jobs)"
+  "evidence": "jobs.ashbyhq.com/eradrive (discovery-cache boards_ashby.json, verified 5 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36912,23 +36954,29 @@
   "company": "Kijimea",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/kijimea (discovery-cache boards_ashby.json, verified 29 live jobs)"
+  "evidence": "jobs.ashbyhq.com/kijimea (discovery-cache boards_ashby.json, verified 29 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "knowunity",
-  "company": "Knowunity",
+  "company": "Knowunity GmbH",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/knowunity (discovery-cache boards_ashby.json, verified 6 live jobs)"
+  "evidence": "jobs.ashbyhq.com/knowunity (discovery-cache boards_ashby.json, verified 6 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "koro",
-  "company": "Koro",
+  "company": "KoRo",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/koro (discovery-cache boards_ashby.json, verified 20 live jobs)"
+  "evidence": "jobs.ashbyhq.com/koro (discovery-cache boards_ashby.json, verified 20 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36936,7 +36984,9 @@
   "company": "Lemrock",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/lemrock (discovery-cache boards_ashby.json, verified 9 live jobs)"
+  "evidence": "jobs.ashbyhq.com/lemrock (discovery-cache boards_ashby.json, verified 9 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36944,7 +36994,9 @@
   "company": "Limetax",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/limetax (discovery-cache boards_ashby.json, verified 18 live jobs)"
+  "evidence": "jobs.ashbyhq.com/limetax (discovery-cache boards_ashby.json, verified 18 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36952,7 +37004,9 @@
   "company": "Linro",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/linro (discovery-cache boards_ashby.json, verified 4 live jobs)"
+  "evidence": "jobs.ashbyhq.com/linro (discovery-cache boards_ashby.json, verified 4 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36960,15 +37014,19 @@
   "company": "Lyceum",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/lyceum (discovery-cache boards_ashby.json, verified 22 live jobs)"
+  "evidence": "jobs.ashbyhq.com/lyceum (discovery-cache boards_ashby.json, verified 22 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "partisiablockchain",
-  "company": "Partisiablockchain",
+  "company": "Partisia Blockchain Applications",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/partisiablockchain (discovery-cache boards_ashby.json, verified 9 live jobs)"
+  "evidence": "jobs.ashbyhq.com/partisiablockchain (discovery-cache boards_ashby.json, verified 9 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36976,15 +37034,19 @@
   "company": "Pilgrim",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/pilgrim (discovery-cache boards_ashby.json, verified 15 live jobs)"
+  "evidence": "jobs.ashbyhq.com/pilgrim (discovery-cache boards_ashby.json, verified 15 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "quantumdiamonds",
-  "company": "Quantumdiamonds",
+  "company": "QuantumDiamonds",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/quantumdiamonds (discovery-cache boards_ashby.json, verified 23 live jobs)"
+  "evidence": "jobs.ashbyhq.com/quantumdiamonds (discovery-cache boards_ashby.json, verified 23 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -36992,15 +37054,19 @@
   "company": "Radical Numerics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/radical-numerics (discovery-cache boards_ashby.json, verified 18 live jobs)"
+  "evidence": "jobs.ashbyhq.com/radical-numerics (discovery-cache boards_ashby.json, verified 18 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "redwoodresearch",
-  "company": "Redwoodresearch",
+  "company": "Redwood Research",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/redwoodresearch (discovery-cache boards_ashby.json, verified 4 live jobs)"
+  "evidence": "jobs.ashbyhq.com/redwoodresearch (discovery-cache boards_ashby.json, verified 4 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -37008,7 +37074,9 @@
   "company": "Samet Corporation",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/samet-corporation (discovery-cache boards_ashby.json, verified 51 live jobs)"
+  "evidence": "jobs.ashbyhq.com/samet-corporation (discovery-cache boards_ashby.json, verified 51 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -37016,7 +37084,9 @@
   "company": "Sensmore",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/sensmore (discovery-cache boards_ashby.json, verified 6 live jobs)"
+  "evidence": "jobs.ashbyhq.com/sensmore (discovery-cache boards_ashby.json, verified 6 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -37024,15 +37094,19 @@
   "company": "Sophos",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/sophos (discovery-cache boards_ashby.json, verified 108 live jobs)"
+  "evidence": "jobs.ashbyhq.com/sophos (discovery-cache boards_ashby.json, verified 108 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "spinorenergy",
-  "company": "Spinorenergy",
+  "company": "Spinor Energy Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/spinorenergy (discovery-cache boards_ashby.json, verified 8 live jobs)"
+  "evidence": "jobs.ashbyhq.com/spinorenergy (discovery-cache boards_ashby.json, verified 8 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -37040,31 +37114,39 @@
   "company": "Tailor",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/tailor (discovery-cache boards_ashby.json, verified 54 live jobs)"
+  "evidence": "jobs.ashbyhq.com/tailor (discovery-cache boards_ashby.json, verified 54 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "terrestrialbio",
-  "company": "Terrestrialbio",
+  "company": "Terrestrial Bio",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/terrestrialbio (discovery-cache boards_ashby.json, verified 12 live jobs)"
+  "evidence": "jobs.ashbyhq.com/terrestrialbio (discovery-cache boards_ashby.json, verified 12 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "thatgamecompany",
-  "company": "Thatgamecompany",
+  "company": "thatgamecompany",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/thatgamecompany (discovery-cache boards_ashby.json, verified 39 live jobs)"
+  "evidence": "jobs.ashbyhq.com/thatgamecompany (discovery-cache boards_ashby.json, verified 39 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "westmag",
-  "company": "Westmag",
+  "company": "Western Magnetics Company",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "jobs.ashbyhq.com/westmag (discovery-cache boards_ashby.json, verified 11 live jobs)"
+  "evidence": "jobs.ashbyhq.com/westmag (discovery-cache boards_ashby.json, verified 11 live jobs)",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37072,7 +37154,9 @@
   "company": "Boosta",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/boosta (discovery-cache boards_greenhouse.json, verified 37 live jobs)"
+  "evidence": "job-boards.greenhouse.io/boosta (discovery-cache boards_greenhouse.json, verified 37 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37080,7 +37164,9 @@
   "company": "Burgess & Niple",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/burgessniple (discovery-cache boards_greenhouse.json, verified 56 live jobs)"
+  "evidence": "job-boards.greenhouse.io/burgessniple (discovery-cache boards_greenhouse.json, verified 56 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37088,7 +37174,9 @@
   "company": "C5MI Insight",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/c5miinsightllc (discovery-cache boards_greenhouse.json, verified 33 live jobs)"
+  "evidence": "job-boards.greenhouse.io/c5miinsightllc (discovery-cache boards_greenhouse.json, verified 33 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37096,7 +37184,9 @@
   "company": "Capgemini Invent",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/capgeminideutschlandgmbh (discovery-cache boards_greenhouse.json, verified 115 live jobs)"
+  "evidence": "job-boards.greenhouse.io/capgeminideutschlandgmbh (discovery-cache boards_greenhouse.json, verified 115 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37104,7 +37194,9 @@
   "company": "CarOnSale",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/caronsale (discovery-cache boards_greenhouse.json, verified 91 live jobs)"
+  "evidence": "job-boards.greenhouse.io/caronsale (discovery-cache boards_greenhouse.json, verified 91 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37112,7 +37204,9 @@
   "company": "Climate First Bank",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/climatefirstbank (discovery-cache boards_greenhouse.json, verified 33 live jobs)"
+  "evidence": "job-boards.greenhouse.io/climatefirstbank (discovery-cache boards_greenhouse.json, verified 33 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37120,7 +37214,9 @@
   "company": "ClinChoice",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/clinchoice (discovery-cache boards_greenhouse.json, verified 66 live jobs)"
+  "evidence": "job-boards.greenhouse.io/clinchoice (discovery-cache boards_greenhouse.json, verified 66 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37128,7 +37224,9 @@
   "company": "Constellr GmbH",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/constellrgmbh (discovery-cache boards_greenhouse.json, verified 35 live jobs)"
+  "evidence": "job-boards.greenhouse.io/constellrgmbh (discovery-cache boards_greenhouse.json, verified 35 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37136,7 +37234,9 @@
   "company": "ELEVI Associates",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/eleviassociates (discovery-cache boards_greenhouse.json, verified 36 live jobs)"
+  "evidence": "job-boards.greenhouse.io/eleviassociates (discovery-cache boards_greenhouse.json, verified 36 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37144,7 +37244,9 @@
   "company": "EnSafe Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ensafeinc (discovery-cache boards_greenhouse.json, verified 39 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ensafeinc (discovery-cache boards_greenhouse.json, verified 39 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37152,7 +37254,9 @@
   "company": "EVYD Technology",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/evydtech (discovery-cache boards_greenhouse.json, verified 5 live jobs)"
+  "evidence": "job-boards.greenhouse.io/evydtech (discovery-cache boards_greenhouse.json, verified 5 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37160,7 +37264,9 @@
   "company": "FFE Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ffeinc (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ffeinc (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37168,7 +37274,9 @@
   "company": "GigFinesse",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/gigfinesse (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/gigfinesse (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37176,7 +37284,9 @@
   "company": "Greenland Investment Management",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/greenlandinvestmentmanagement (discovery-cache boards_greenhouse.json, verified 5 live jobs)"
+  "evidence": "job-boards.greenhouse.io/greenlandinvestmentmanagement (discovery-cache boards_greenhouse.json, verified 5 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37184,7 +37294,9 @@
   "company": "HexArmor",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/hexarmor (discovery-cache boards_greenhouse.json, verified 20 live jobs)"
+  "evidence": "job-boards.greenhouse.io/hexarmor (discovery-cache boards_greenhouse.json, verified 20 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37192,7 +37304,9 @@
   "company": "Hydrite",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/hydritechemicalco (discovery-cache boards_greenhouse.json, verified 64 live jobs)"
+  "evidence": "job-boards.greenhouse.io/hydritechemicalco (discovery-cache boards_greenhouse.json, verified 64 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37200,7 +37314,9 @@
   "company": "InterWorks",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/interworks (discovery-cache boards_greenhouse.json, verified 8 live jobs)"
+  "evidence": "job-boards.greenhouse.io/interworks (discovery-cache boards_greenhouse.json, verified 8 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37208,7 +37324,9 @@
   "company": "IPX Power USA, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ipxpower (discovery-cache boards_greenhouse.json, verified 4 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ipxpower (discovery-cache boards_greenhouse.json, verified 4 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37216,7 +37334,9 @@
   "company": "IronMountain Solutions",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ironmountainsolutions (discovery-cache boards_greenhouse.json, verified 31 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ironmountainsolutions (discovery-cache boards_greenhouse.json, verified 31 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37224,7 +37344,9 @@
   "company": "Intelligent Technical Solutions",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/its (discovery-cache boards_greenhouse.json, verified 12 live jobs)"
+  "evidence": "job-boards.greenhouse.io/its (discovery-cache boards_greenhouse.json, verified 12 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37232,7 +37354,9 @@
   "company": "JazzX AI",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/jazzx-ai (discovery-cache boards_greenhouse.json, verified 23 live jobs)"
+  "evidence": "job-boards.greenhouse.io/jazzx-ai (discovery-cache boards_greenhouse.json, verified 23 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37240,7 +37364,9 @@
   "company": "Katalyst Space Technologies",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/katalyst (discovery-cache boards_greenhouse.json, verified 38 live jobs)"
+  "evidence": "job-boards.greenhouse.io/katalyst (discovery-cache boards_greenhouse.json, verified 38 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37248,7 +37374,9 @@
   "company": "Kerv",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/kerv (discovery-cache boards_greenhouse.json, verified 6 live jobs)"
+  "evidence": "job-boards.greenhouse.io/kerv (discovery-cache boards_greenhouse.json, verified 6 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37256,7 +37384,9 @@
   "company": "KiwiCo Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/kiwicoinc (discovery-cache boards_greenhouse.json, verified 5 live jobs)"
+  "evidence": "job-boards.greenhouse.io/kiwicoinc (discovery-cache boards_greenhouse.json, verified 5 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37264,7 +37394,9 @@
   "company": "KRAFTON",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/krafton (discovery-cache boards_greenhouse.json, verified 60 live jobs)"
+  "evidence": "job-boards.greenhouse.io/krafton (discovery-cache boards_greenhouse.json, verified 60 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37272,7 +37404,9 @@
   "company": "LG Energy Solution Arizona",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/lgenergyaz (discovery-cache boards_greenhouse.json, verified 56 live jobs)"
+  "evidence": "job-boards.greenhouse.io/lgenergyaz (discovery-cache boards_greenhouse.json, verified 56 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37280,7 +37414,9 @@
   "company": "LotusWorks",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/lotusworks (discovery-cache boards_greenhouse.json, verified 98 live jobs)"
+  "evidence": "job-boards.greenhouse.io/lotusworks (discovery-cache boards_greenhouse.json, verified 98 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37288,7 +37424,9 @@
   "company": "Mantari",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/mantari (discovery-cache boards_greenhouse.json, verified 7 live jobs)"
+  "evidence": "job-boards.greenhouse.io/mantari (discovery-cache boards_greenhouse.json, verified 7 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37296,7 +37434,9 @@
   "company": "Marvel Fusion",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/marvelfusion (discovery-cache boards_greenhouse.json, verified 20 live jobs)"
+  "evidence": "job-boards.greenhouse.io/marvelfusion (discovery-cache boards_greenhouse.json, verified 20 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37304,7 +37444,9 @@
   "company": "Mitsubishi Motors North America, Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/mitsubishimotorsna (discovery-cache boards_greenhouse.json, verified 9 live jobs)"
+  "evidence": "job-boards.greenhouse.io/mitsubishimotorsna (discovery-cache boards_greenhouse.json, verified 9 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37312,7 +37454,9 @@
   "company": "NT Concepts",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ntconcepts (discovery-cache boards_greenhouse.json, verified 13 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ntconcepts (discovery-cache boards_greenhouse.json, verified 13 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37320,7 +37464,9 @@
   "company": "Nurix",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/nurix (discovery-cache boards_greenhouse.json, verified 14 live jobs)"
+  "evidence": "job-boards.greenhouse.io/nurix (discovery-cache boards_greenhouse.json, verified 14 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37328,7 +37474,9 @@
   "company": "OGT",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/ogt (discovery-cache boards_greenhouse.json, verified 7 live jobs)"
+  "evidence": "job-boards.greenhouse.io/ogt (discovery-cache boards_greenhouse.json, verified 7 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37336,7 +37484,9 @@
   "company": "ON.energy",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/onenergy (discovery-cache boards_greenhouse.json, verified 34 live jobs)"
+  "evidence": "job-boards.greenhouse.io/onenergy (discovery-cache boards_greenhouse.json, verified 34 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37344,15 +37494,19 @@
   "company": "Orderly",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/orderly (discovery-cache boards_greenhouse.json, verified 14 live jobs)"
+  "evidence": "job-boards.greenhouse.io/orderly (discovery-cache boards_greenhouse.json, verified 14 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
   "token": "privategdcareers",
-  "company": "GiveDirectly",
+  "company": "GiveDirectly [Private]",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/privategdcareers (discovery-cache boards_greenhouse.json, verified 4 live jobs)"
+  "evidence": "job-boards.greenhouse.io/privategdcareers (discovery-cache boards_greenhouse.json, verified 4 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37360,7 +37514,9 @@
   "company": "PVM, Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/pvminc (discovery-cache boards_greenhouse.json, verified 15 live jobs)"
+  "evidence": "job-boards.greenhouse.io/pvminc (discovery-cache boards_greenhouse.json, verified 15 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37368,7 +37524,9 @@
   "company": "Questrade",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/questrade (discovery-cache boards_greenhouse.json, verified 74 live jobs)"
+  "evidence": "job-boards.greenhouse.io/questrade (discovery-cache boards_greenhouse.json, verified 74 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37376,7 +37534,9 @@
   "company": "Reachdesk Ltd",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/reachdesk (discovery-cache boards_greenhouse.json, verified 31 live jobs)"
+  "evidence": "job-boards.greenhouse.io/reachdesk (discovery-cache boards_greenhouse.json, verified 31 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37384,7 +37544,9 @@
   "company": "RIVA Solutions, Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/rivasolutionsinc (discovery-cache boards_greenhouse.json, verified 31 live jobs)"
+  "evidence": "job-boards.greenhouse.io/rivasolutionsinc (discovery-cache boards_greenhouse.json, verified 31 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37392,7 +37554,9 @@
   "company": "Rocket Factory Augsburg AG",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/rocketfactoryaugsburgag (discovery-cache boards_greenhouse.json, verified 72 live jobs)"
+  "evidence": "job-boards.greenhouse.io/rocketfactoryaugsburgag (discovery-cache boards_greenhouse.json, verified 72 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37400,7 +37564,9 @@
   "company": "*SCAPE SG",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/scapesg (discovery-cache boards_greenhouse.json, verified 1 live jobs)"
+  "evidence": "job-boards.greenhouse.io/scapesg (discovery-cache boards_greenhouse.json, verified 1 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37408,7 +37574,9 @@
   "company": "Second Foundation Germany GmbH",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/secondfoundationgermany (discovery-cache boards_greenhouse.json, verified 8 live jobs)"
+  "evidence": "job-boards.greenhouse.io/secondfoundationgermany (discovery-cache boards_greenhouse.json, verified 8 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37416,7 +37584,9 @@
   "company": "Simula Research Laboratory",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/simula (discovery-cache boards_greenhouse.json, verified 3 live jobs)"
+  "evidence": "job-boards.greenhouse.io/simula (discovery-cache boards_greenhouse.json, verified 3 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37424,7 +37594,9 @@
   "company": "Strivacity",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/strivacity (discovery-cache boards_greenhouse.json, verified 10 live jobs)"
+  "evidence": "job-boards.greenhouse.io/strivacity (discovery-cache boards_greenhouse.json, verified 10 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37432,7 +37604,9 @@
   "company": "tastylive",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/tastylive (discovery-cache boards_greenhouse.json, verified 19 live jobs)"
+  "evidence": "job-boards.greenhouse.io/tastylive (discovery-cache boards_greenhouse.json, verified 19 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37440,7 +37614,9 @@
   "company": "Twenty One Capital",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/twentyonecapital (discovery-cache boards_greenhouse.json, verified 5 live jobs)"
+  "evidence": "job-boards.greenhouse.io/twentyonecapital (discovery-cache boards_greenhouse.json, verified 5 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37448,7 +37624,9 @@
   "company": "Wildlife Studios",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/wildlifestudios (discovery-cache boards_greenhouse.json, verified 9 live jobs)"
+  "evidence": "job-boards.greenhouse.io/wildlifestudios (discovery-cache boards_greenhouse.json, verified 9 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37456,7 +37634,9 @@
   "company": "Zafin",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/zafinlabsamericasinc (discovery-cache boards_greenhouse.json, verified 30 live jobs)"
+  "evidence": "job-boards.greenhouse.io/zafinlabsamericasinc (discovery-cache boards_greenhouse.json, verified 30 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -37464,7 +37644,9 @@
   "company": "Zynga",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "job-boards.greenhouse.io/zyngacareers (discovery-cache boards_greenhouse.json, verified 31 live jobs)"
+  "evidence": "job-boards.greenhouse.io/zyngacareers (discovery-cache boards_greenhouse.json, verified 31 live jobs)",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "teamtailor",
@@ -37904,7 +38086,9 @@
   "company": "ICAO",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 104 live jobs)"
+  "evidence": "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 104 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -37912,7 +38096,9 @@
   "company": "Intertek Global",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcog.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 342 live jobs) (large board, reviewed)"
+  "evidence": "https://hcog.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 342 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -37920,15 +38106,19 @@
   "company": "ELCA Global",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://iaaras.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4/ (discovery-cache boards_oracle.json, verified 61 live jobs)"
+  "evidence": "https://iaaras.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4/ (discovery-cache boards_oracle.json, verified 61 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "hcwp.fa.us2.oraclecloud.com|CX_2004",
-  "company": "II-VI Aerospace & Defense",
+  "company": "II-VI Aerospace & Defense | Coherent",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcwp.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2004/ (discovery-cache boards_oracle.json, verified 858 live jobs) (large board, reviewed)"
+  "evidence": "https://hcwp.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2004/ (discovery-cache boards_oracle.json, verified 858 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -37936,15 +38126,19 @@
   "company": "Fanatics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-exki-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 15 live jobs)"
+  "evidence": "https://fa-exki-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 15 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-espx-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
-  "company": "Cummins",
+  "company": "Cummins Talent Acquisition",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1043 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1043 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -37952,7 +38146,9 @@
   "company": "Tulane",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 188 live jobs)"
+  "evidence": "https://tulane-ibqejb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 188 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -37960,15 +38156,19 @@
   "company": "Sundt",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eewl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 368 live jobs) (large board, reviewed)"
+  "evidence": "https://eewl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 368 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-esiu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
-  "company": "SAFE",
+  "company": "SAFE Co-op Program Site",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-esiu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 4 live jobs)"
+  "evidence": "https://fa-esiu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 4 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -37976,7 +38176,9 @@
   "company": "GM Financial United States",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 117 live jobs)"
+  "evidence": "https://fa-exvu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 117 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -37984,15 +38186,19 @@
   "company": "BET Software",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://iagjme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 19 live jobs)"
+  "evidence": "https://iagjme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 19 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "ejko.fa.us2.oraclecloud.com|CX_3",
-  "company": "BCBSM",
+  "company": "BCBSM Career Section",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ejko.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 38 live jobs)"
+  "evidence": "https://ejko.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 38 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38000,7 +38206,9 @@
   "company": "Summit Fire National Consulting",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-exxm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 2 live jobs)"
+  "evidence": "https://fa-exxm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 2 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38008,7 +38216,9 @@
   "company": "Southern Company",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://emje.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 94 live jobs)"
+  "evidence": "https://emje.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 94 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38016,7 +38226,9 @@
   "company": "Novotech Global",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 87 live jobs)"
+  "evidence": "https://fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 87 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38024,7 +38236,9 @@
   "company": "Novotech China",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4/ (discovery-cache boards_oracle.json, verified 56 live jobs)"
+  "evidence": "https://fa-euzi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4/ (discovery-cache boards_oracle.json, verified 56 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38032,7 +38246,9 @@
   "company": "Pella Windows & Doors",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ebgj.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 108 live jobs)"
+  "evidence": "https://ebgj.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 108 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38040,7 +38256,9 @@
   "company": "Avient",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eqzh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 211 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-eqzh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 211 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38048,23 +38266,29 @@
   "company": "University of Edinburgh",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://elxw.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 51 live jobs)"
+  "evidence": "https://elxw.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 51 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-eups-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
-  "company": "UL Solutions",
+  "company": "UL Solutions External",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eups-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 418 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-eups-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 418 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "ejzg.fa.us6.oraclecloud.com|CX_1",
-  "company": "Travelport",
+  "company": "Travelport Candidate Experience site",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ejzg.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 26 live jobs)"
+  "evidence": "https://ejzg.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 26 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38072,7 +38296,9 @@
   "company": "Trail King",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcre.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 34 live jobs)"
+  "evidence": "https://hcre.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 34 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38080,7 +38306,9 @@
   "company": "SCOR",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 170 live jobs)"
+  "evidence": "https://fa-errt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 170 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38088,7 +38316,9 @@
   "company": "Resideo",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ehtl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 37 live jobs)"
+  "evidence": "https://ehtl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 37 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38096,7 +38326,9 @@
   "company": "Ford Global",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 808 live jobs) (large board, reviewed)"
+  "evidence": "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 808 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38104,7 +38336,9 @@
   "company": "Navy Federal Credit Union",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 135 live jobs)"
+  "evidence": "https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 135 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38112,7 +38346,9 @@
   "company": "Cantor Fitzgerald/BGC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdow.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/ (discovery-cache boards_oracle.json, verified 112 live jobs)"
+  "evidence": "https://hdow.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/ (discovery-cache boards_oracle.json, verified 112 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38120,23 +38356,29 @@
   "company": "Hoffman Construction Company",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://efsp.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 114 live jobs)"
+  "evidence": "https://efsp.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 114 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com|CX",
-  "company": "Mapei",
+  "company": "Mapei Candidate Experience Site",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 212 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-elhu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 212 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
-  "company": "First Solar",
+  "company": "First Solar (US)",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 271 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 271 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38144,7 +38386,9 @@
   "company": "WSP",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 4422 live jobs) (large board, reviewed)"
+  "evidence": "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 4422 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38152,15 +38396,19 @@
   "company": "Arconic",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdnn.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 188 live jobs)"
+  "evidence": "https://hdnn.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 188 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "egmk.fa.us6.oraclecloud.com|CX",
-  "company": "Calderys",
+  "company": "Calderys Career Opportunities",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://egmk.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 157 live jobs)"
+  "evidence": "https://egmk.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 157 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38168,7 +38416,9 @@
   "company": "NOV",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://egay.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/ (discovery-cache boards_oracle.json, verified 702 live jobs) (large board, reviewed)"
+  "evidence": "https://egay.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_4001/ (discovery-cache boards_oracle.json, verified 702 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38176,7 +38426,9 @@
   "company": "Michael Baker International",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ebxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 272 live jobs) (large board, reviewed)"
+  "evidence": "https://ebxs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 272 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38184,7 +38436,9 @@
   "company": "Overhead Door",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcas.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 178 live jobs)"
+  "evidence": "https://hcas.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 178 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38192,7 +38446,9 @@
   "company": "Inspira Health",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ernh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 337 live jobs) (large board, reviewed)"
+  "evidence": "https://ernh.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 337 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38200,7 +38456,9 @@
   "company": "Frontgrade",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://exzj.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 87 live jobs)"
+  "evidence": "https://exzj.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 87 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38208,7 +38466,9 @@
   "company": "Duracell",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-ewub-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_26/ (discovery-cache boards_oracle.json, verified 27 live jobs)"
+  "evidence": "https://fa-ewub-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_26/ (discovery-cache boards_oracle.json, verified 27 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38216,7 +38476,9 @@
   "company": "Virtuos",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 69 live jobs)"
+  "evidence": "https://fa-exhj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 69 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38224,7 +38486,9 @@
   "company": "SI Group",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hccg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 33 live jobs)"
+  "evidence": "https://hccg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 33 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38232,7 +38496,9 @@
   "company": "GCI",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://edqv.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 56 live jobs)"
+  "evidence": "https://edqv.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 56 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38240,7 +38506,9 @@
   "company": "Socomec",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://iahxgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 173 live jobs)"
+  "evidence": "https://iahxgs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 173 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38248,7 +38516,9 @@
   "company": "Glens Falls Hospital",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdbg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 148 live jobs)"
+  "evidence": "https://hdbg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 148 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38256,7 +38526,9 @@
   "company": "CooperCompanies",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcjy.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 174 live jobs)"
+  "evidence": "https://hcjy.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 174 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38264,7 +38536,9 @@
   "company": "OPEX",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://cbcz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 53 live jobs)"
+  "evidence": "https://cbcz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 53 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38272,7 +38546,9 @@
   "company": "Nahdi",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://efan.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 29 live jobs)"
+  "evidence": "https://efan.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 29 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38280,7 +38556,9 @@
   "company": "The Hackett Group",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eeih.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/ (discovery-cache boards_oracle.json, verified 410 live jobs) (large board, reviewed)"
+  "evidence": "https://eeih.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6/ (discovery-cache boards_oracle.json, verified 410 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38288,15 +38566,19 @@
   "company": "Heriot-Watt University",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://enzj.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 15 live jobs)"
+  "evidence": "https://enzj.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 15 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "hcgi.fa.us2.oraclecloud.com|CX_2",
-  "company": "Cheniere",
+  "company": "Cheniere Candidate Experience External Site",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcgi.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 24 live jobs)"
+  "evidence": "https://hcgi.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 24 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38304,7 +38586,9 @@
   "company": "Louisville Water",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ibrojb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 6 live jobs)"
+  "evidence": "https://ibrojb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 6 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38312,23 +38596,29 @@
   "company": "NMT",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ejvr.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 31 live jobs)"
+  "evidence": "https://ejvr.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2/ (discovery-cache boards_oracle.json, verified 31 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "hcwt.fa.us2.oraclecloud.com|CX",
-  "company": "DENSO",
+  "company": "DENSO Career Connection",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcwt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 107 live jobs)"
+  "evidence": "https://hcwt.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 107 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "hcmn.fa.ap1.oraclecloud.com|CX_1001",
-  "company": "MUFG Pension & Market Services",
+  "company": "Careers @ MUFG Pension & Market Services",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcmn.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 115 live jobs)"
+  "evidence": "https://hcmn.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 115 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38336,15 +38626,19 @@
   "company": "Cedars-Sinai",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdkk.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 917 live jobs) (large board, reviewed)"
+  "evidence": "https://hdkk.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 917 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "elrj.fa.us2.oraclecloud.com|CX_9001",
-  "company": "Omnicell",
+  "company": "Omnicell (temp)",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://elrj.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_9001/ (discovery-cache boards_oracle.json, verified 43 live jobs)"
+  "evidence": "https://elrj.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_9001/ (discovery-cache boards_oracle.json, verified 43 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38352,7 +38646,9 @@
   "company": "SAIC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 987 live jobs) (large board, reviewed)"
+  "evidence": "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 987 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38360,7 +38656,9 @@
   "company": "Malomatia",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eyhb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 50 live jobs)"
+  "evidence": "https://fa-eyhb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 50 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38368,7 +38666,9 @@
   "company": "ICU Med",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eduu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 103 live jobs)"
+  "evidence": "https://eduu.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 103 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38376,7 +38676,9 @@
   "company": "Rockland Trust",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 141 live jobs)"
+  "evidence": "https://eehb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 141 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38384,7 +38686,9 @@
   "company": "Ralliant",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ibwujb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 339 live jobs) (large board, reviewed)"
+  "evidence": "https://ibwujb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 339 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38392,7 +38696,9 @@
   "company": "Albertsons Companies",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eofd.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 4999 live jobs) (large board, reviewed)"
+  "evidence": "https://eofd.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 4999 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38400,15 +38706,19 @@
   "company": "CECONY",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ejcu.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1033/ (discovery-cache boards_oracle.json, verified 62 live jobs)"
+  "evidence": "https://ejcu.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1033/ (discovery-cache boards_oracle.json, verified 62 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-epuh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
-  "company": "Yanfeng",
+  "company": "Yanfeng Human Resources",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-epuh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 2113 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-epuh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 2113 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38416,7 +38726,9 @@
   "company": "StandardAero",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://cva.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 283 live jobs) (large board, reviewed)"
+  "evidence": "https://cva.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3/ (discovery-cache boards_oracle.json, verified 283 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38424,7 +38736,9 @@
   "company": "Verint",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-epcb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 18 live jobs)"
+  "evidence": "https://fa-epcb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 18 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38432,7 +38746,9 @@
   "company": "Dalmia Bharat Group",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-ekwr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 200 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-ekwr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 200 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38440,7 +38756,9 @@
   "company": "Hologic",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ebwb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 224 live jobs) (large board, reviewed)"
+  "evidence": "https://ebwb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 224 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38448,7 +38766,9 @@
   "company": "IP Global",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://iazbqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 199 live jobs)"
+  "evidence": "https://iazbqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 199 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38456,7 +38776,9 @@
   "company": "Brembo",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eonj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 148 live jobs)"
+  "evidence": "https://fa-eonj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 148 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38464,7 +38786,9 @@
   "company": "Jefferies",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdid.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 173 live jobs)"
+  "evidence": "https://hdid.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 173 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38472,7 +38796,9 @@
   "company": "IBS Software",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-etbm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 88 live jobs)"
+  "evidence": "https://fa-etbm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 88 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38480,7 +38806,9 @@
   "company": "Oxford Nanopore Technologies",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ejnh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 46 live jobs)"
+  "evidence": "https://ejnh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 46 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38488,7 +38816,9 @@
   "company": "Garrett Advancing Motion",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ehth.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 76 live jobs)"
+  "evidence": "https://ehth.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 76 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38496,15 +38826,19 @@
   "company": "Alkermes",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hbap.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 72 live jobs)"
+  "evidence": "https://hbap.fa.us1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 72 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
-  "company": "Mortenson",
+  "company": "Mortenson External",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 787 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 787 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38512,15 +38846,19 @@
   "company": "K&S",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://etyy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 96 live jobs)"
+  "evidence": "https://etyy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 96 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "iadugs.fa.ocs.oraclecloud.com|CX_1001",
-  "company": "Legrand",
+  "company": "Legrand Group Opportunities - Join us",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 429 live jobs) (large board, reviewed)"
+  "evidence": "https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 429 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38528,7 +38866,9 @@
   "company": "Metropolitan St Louis Sewer District",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eudi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 9 live jobs)"
+  "evidence": "https://fa-eudi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 9 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38536,7 +38876,9 @@
   "company": "Wells Enterprises",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcsb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 77 live jobs)"
+  "evidence": "https://hcsb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 77 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38544,7 +38886,9 @@
   "company": "Creighton University",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcps.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 53 live jobs)"
+  "evidence": "https://hcps.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 53 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38552,7 +38896,9 @@
   "company": "DTU",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 123 live jobs)"
+  "evidence": "https://efzu.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 123 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38560,7 +38906,9 @@
   "company": "Digital Realty Global",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 188 live jobs)"
+  "evidence": "https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 188 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38568,39 +38916,49 @@
   "company": "American Bureau of Shipping",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hbbq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 153 live jobs)"
+  "evidence": "https://hbbq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 153 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com|CX_1",
-  "company": "Verisk",
+  "company": "Verisk Careers | Verisk",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 110 live jobs)"
+  "evidence": "https://fa-ewmy-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 110 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com|CX_1002",
-  "company": "UT Health San Antonio",
+  "company": "UT Health San Antonio Staff Positions",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1002/ (discovery-cache boards_oracle.json, verified 264 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-eomf-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1002/ (discovery-cache boards_oracle.json, verified 264 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "ebwg.fa.us2.oraclecloud.com|CX",
-  "company": "ACI Worldwide",
+  "company": "ACI Worldwide Job Opportunities",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 112 live jobs)"
+  "evidence": "https://ebwg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 112 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com|CX_3001",
-  "company": "Linamar",
+  "company": "Linamar Career Site - New",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 226 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-epmd-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 226 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38608,7 +38966,9 @@
   "company": "Savannah River National Laboratory",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ewvl.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 15 live jobs)"
+  "evidence": "https://ewvl.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 15 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38616,7 +38976,9 @@
   "company": "Terracon",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ibspjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1204 live jobs) (large board, reviewed)"
+  "evidence": "https://ibspjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1204 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38624,7 +38986,9 @@
   "company": "NMDC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-evft-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 220 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-evft-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 220 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38632,7 +38996,9 @@
   "company": "Nokia",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 658 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 658 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38640,7 +39006,9 @@
   "company": "Arcadis",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1191 live jobs) (large board, reviewed)"
+  "evidence": "https://ebcs.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1191 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38648,7 +39016,9 @@
   "company": "Sumitomo SHI FW",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eiox.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 9 live jobs)"
+  "evidence": "https://eiox.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 9 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38656,7 +39026,9 @@
   "company": "ITC Holdings",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://edqo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 25 live jobs)"
+  "evidence": "https://edqo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 25 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38664,7 +39036,9 @@
   "company": "Tata Capital",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eofh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 599 live jobs) (large board, reviewed)"
+  "evidence": "https://eofh.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 599 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38672,7 +39046,9 @@
   "company": "Stantec",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdhl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1612 live jobs) (large board, reviewed)"
+  "evidence": "https://hdhl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 1612 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38680,15 +39056,19 @@
   "company": "CORSAIR",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://edix.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 102 live jobs)"
+  "evidence": "https://edix.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 102 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-emfh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1007",
-  "company": "AzerConnect",
+  "company": "AzerConnect External",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-emfh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1007/ (discovery-cache boards_oracle.json, verified 6 live jobs)"
+  "evidence": "https://fa-emfh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1007/ (discovery-cache boards_oracle.json, verified 6 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38696,7 +39076,9 @@
   "company": "Akamai",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 267 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-extu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 267 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38704,7 +39086,9 @@
   "company": "Fortive",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ejta.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 318 live jobs) (large board, reviewed)"
+  "evidence": "https://ejta.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 318 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38712,7 +39096,9 @@
   "company": "Texas Instruments",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 782 live jobs) (large board, reviewed)"
+  "evidence": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 782 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38720,7 +39106,9 @@
   "company": "Euroclear",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://don.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/ (discovery-cache boards_oracle.json, verified 82 live jobs)"
+  "evidence": "https://don.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/ (discovery-cache boards_oracle.json, verified 82 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38728,15 +39116,19 @@
   "company": "Vertiv",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 2379 live jobs) (large board, reviewed)"
+  "evidence": "https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/ (discovery-cache boards_oracle.json, verified 2379 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "fa-eovh-saasfaprod1.fa.ocs.oraclecloud.com|CX_1001",
-  "company": "Ichor",
+  "company": "ICHOR Candidate Experience",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eovh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 132 live jobs)"
+  "evidence": "https://fa-eovh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 132 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38744,7 +39136,9 @@
   "company": "Quest Diagnostics",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hdox.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 2075 live jobs) (large board, reviewed)"
+  "evidence": "https://hdox.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 2075 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38752,7 +39146,9 @@
   "company": "University of Tennessee",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-ewlq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 459 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-ewlq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 459 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38760,7 +39156,9 @@
   "company": "DNV",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 232 live jobs) (large board, reviewed)"
+  "evidence": "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 232 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38768,7 +39166,9 @@
   "company": "Cohu",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 221 live jobs) (large board, reviewed)"
+  "evidence": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 221 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38776,15 +39176,19 @@
   "company": "Virgin Media O2",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-evwi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 437 live jobs) (large board, reviewed)"
+  "evidence": "https://fa-evwi-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 437 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
   "token": "hctz.fa.us2.oraclecloud.com|CX_1001",
-  "company": "onsemi",
+  "company": "Jobs onsemi",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://hctz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 648 live jobs) (large board, reviewed)"
+  "evidence": "https://hctz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 648 live jobs) (large board, reviewed)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38792,7 +39196,9 @@
   "company": "University of Salford",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://iahgme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 8 live jobs)"
+  "evidence": "https://iahgme.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_3001/ (discovery-cache boards_oracle.json, verified 8 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38800,7 +39206,9 @@
   "company": "Worthington Enterprises",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://fa-eygo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 70 live jobs)"
+  "evidence": "https://fa-eygo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/ (discovery-cache boards_oracle.json, verified 70 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "oracle",
@@ -38808,7 +39216,9 @@
   "company": "Mouser",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 93 live jobs)"
+  "evidence": "https://eabw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/ (discovery-cache boards_oracle.json, verified 93 live jobs)",
+  "name_source": "oracle-site-name",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -38817,7 +39227,9 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/comena (company-list:yc via https://jobs.ashbyhq.com/comena, verified 8 live jobs)",
-  "company_domain": "comena.ai"
+  "company_domain": "comena.ai",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -38826,16 +39238,20 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/complif (company-list:yc via https://jobs.ashbyhq.com/complif, verified 7 live jobs)",
-  "company_domain": "complif.com"
+  "company_domain": "complif.com",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
   "token": "escape",
-  "company": "Escape",
+  "company": "Escape Technologies",
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/escape (company-list:yc via https://escape.tech/careers, verified 8 live jobs)",
-  "company_domain": "escape.tech"
+  "company_domain": "escape.tech",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "ashby",
@@ -38844,7 +39260,9 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "jobs.ashbyhq.com/fours (company-list:yc via https://www.fours.com/careers/, verified 6 live jobs)",
-  "company_domain": "fours.com"
+  "company_domain": "fours.com",
+  "name_source": "ashby-board-title",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -38853,7 +39271,9 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "job-boards.greenhouse.io/bitmovin (company-list:yc via https://bitmovin.com/careers/8972349002?gh_jid=8972349002, verified 10 live jobs)",
-  "company_domain": "bitmovin.com"
+  "company_domain": "bitmovin.com",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -38862,7 +39282,9 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "job-boards.greenhouse.io/orbitaloperations (company-list:yc via https://orbitalops.tech/careers, verified 5 live jobs)",
-  "company_domain": "orbitalops.tech"
+  "company_domain": "orbitalops.tech",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "greenhouse",
@@ -38871,7 +39293,9 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "job-boards.greenhouse.io/saltsecurity (company-list:yc via https://salt.security/careers, verified 13 live jobs)",
-  "company_domain": "salt.security"
+  "company_domain": "salt.security",
+  "name_source": "greenhouse-api",
+  "name_checked": "2026-12-26"
  },
  {
   "platform": "zohorecruit",
