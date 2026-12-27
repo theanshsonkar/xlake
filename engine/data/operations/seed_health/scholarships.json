@@ -3,14 +3,6 @@
   "dead_strikes": 0,
   "last_confirmed": null
  },
- "http://astronautscholarship.org/": {
-  "dead_strikes": 0,
-  "last_confirmed": null
- },
- "http://hsf.net/": {
-  "dead_strikes": 0,
-  "last_confirmed": "2026-12-26T19:30:38+00:00"
- },
  "http://northcarolina.apwa.net/PageDetails/1020": {
   "dead_strikes": 0,
   "last_confirmed": null
@@ -19,13 +11,29 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "http://smart.asee.org/": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
+ "http://societyofwomenengineers.swe.org/swe-scholarships": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "http://thielfellowship.org/": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "http://trianglecf.org/scholarships-awards-parent/scholarships-awards": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "http://wtp.mit.edu/": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
+ },
+ "http://www.acb.org/scholarship": {
+  "dead_strikes": 1,
+  "last_confirmed": null
  },
  "http://www.acs.org/content/acs/en/funding-and-awards/scholarships.html": {
   "dead_strikes": 0,
@@ -75,13 +83,21 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "http://www.awma.org/resources/students/scholarships": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
+ "http://www.code2040.org/fellows-program": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "http://www.cpasfoundation.org/": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
  "http://www.daad.org/": {
   "dead_strikes": 0,
-  "last_confirmed": "2026-12-26T13:49:15+00:00"
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
  },
  "http://www.dandavidprize.org/about/about-the-prize": {
   "dead_strikes": 0,
@@ -95,9 +111,17 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "http://www.gammamufoundation.org/grant_scholarships/scholarships.asp": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "http://www.gograd.org/financial-aid/scholarships": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
+ },
+ "http://www.hsf.net/": {
+  "dead_strikes": 0,
+  "last_confirmed": null
  },
  "http://www.itcnet.org/about_us/scholarships.html": {
   "dead_strikes": 0,
@@ -149,6 +173,10 @@
  },
  "http://www.outlawstudent.com/college-scholarships/dale-fridell-scholarship": {
   "dead_strikes": 0,
+  "last_confirmed": null
+ },
+ "http://www.overseaspressclubfoundation.org/scholarships.html": {
+  "dead_strikes": 1,
   "last_confirmed": null
  },
  "http://www.paralegals.org/": {
@@ -263,6 +291,10 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
  },
+ "https://cffound.org/investing-for-impact/scholarships": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://cfgreateratlanta.org/scholarships": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
@@ -273,7 +305,11 @@
  },
  "https://clscholarship.org/applicants": {
   "dead_strikes": 0,
-  "last_confirmed": "2026-12-26T19:30:38+00:00"
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
+ },
+ "https://clscholarship.org/apply": {
+  "dead_strikes": 1,
+  "last_confirmed": null
  },
  "https://connect.wooster.edu/register?id=4371ab01-f453-45c9-931b-45ba6acd16e7": {
   "dead_strikes": 0,
@@ -293,6 +329,10 @@
  },
  "https://cra.org/ccc/leadership-development/cifellows": {
   "dead_strikes": 0,
+  "last_confirmed": null
+ },
+ "https://croucher.org.hk/en/scholarships-scholarships": {
+  "dead_strikes": 1,
   "last_confirmed": null
  },
  "https://eatcs.org/index.php/dissertation-award": {
@@ -331,6 +371,10 @@
   "dead_strikes": 0,
   "last_confirmed": null
  },
+ "https://gogetolive.com/scholarship-page": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://hertogfoundation.org/programs/war-studies": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
@@ -338,6 +382,10 @@
  "https://ieee-itss.org/awards/best-dissertation": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
+ },
+ "https://in.udacity.com/google-india-scholarships": {
+  "dead_strikes": 1,
+  "last_confirmed": null
  },
  "https://inquiry.vba.va.gov/weamspub/buildSearchCountryCriteria.do": {
   "dead_strikes": 0,
@@ -425,10 +473,18 @@
  },
  "https://pridefoundation.org/find-funding/scholarships": {
   "dead_strikes": 0,
-  "last_confirmed": "2026-12-26T10:21:29+00:00"
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
  },
  "https://redcap.link/HAPPEN22": {
   "dead_strikes": 0,
+  "last_confirmed": null
+ },
+ "https://research.adobe.com/adobe-india-women-in-technology-scholarship": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
+ "https://research.adobe.com/scholarship": {
+  "dead_strikes": 1,
   "last_confirmed": null
  },
  "https://rfkhumanrights.org/our-impact/education/john-lewis-young-leaders": {
@@ -447,12 +503,20 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "https://scholarships.uncf.org/Program/Details/9eb15008-3567-45ed-b62f-aa14c784b09a": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://season.kde.org/?prg=46&q=program_home": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
  },
  "https://sfsu.co1.qualtrics.com/jfe/form/SV_bwHK09YqxI1qkOG": {
   "dead_strikes": 0,
+  "last_confirmed": null
+ },
+ "https://smartscholarshipprod.service-now.com/smart": {
+  "dead_strikes": 1,
   "last_confirmed": null
  },
  "https://smartscholarshipprod.servicenowservices.com/smart": {
@@ -511,6 +575,10 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
  },
+ "https://wiki.lfnetworking.org/display/LN/LF+Networking+Internships": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://wiki.linuxfoundation.org/lkmp": {
   "dead_strikes": 0,
   "last_confirmed": null
@@ -542,6 +610,10 @@
  "https://www.aeaweb.org/about-aea/committees/aeasp": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
+ },
+ "https://www.astronautscholarship.org/": {
+  "dead_strikes": 0,
+  "last_confirmed": null
  },
  "https://www.awma.org/content.asp?contentid=265": {
   "dead_strikes": 0,
@@ -585,11 +657,11 @@
  },
  "https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships": {
   "dead_strikes": 0,
-  "last_confirmed": null
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
  },
  "https://www.daad.de/go/en/stipa50015295": {
   "dead_strikes": 0,
-  "last_confirmed": "2026-12-25T23:11:25+00:00"
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
  },
  "https://www.daad.de/rise/en/rise-germany": {
   "dead_strikes": 0,
@@ -597,7 +669,7 @@
  },
  "https://www.daad.org/en/find-funding/graduate-opportunities/study-scholarship": {
   "dead_strikes": 0,
-  "last_confirmed": "2026-12-25T16:07:53+00:00"
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
  },
  "https://www.daad.org/en/find-funding/undergraduate-opportunities/gilman-daad-germany-scholarships": {
   "dead_strikes": 0,
@@ -647,6 +719,10 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "https://www.gracehopper-gitusc.com/": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://www.hluce.org/programs/luce-scholars": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
@@ -663,13 +739,17 @@
   "dead_strikes": 0,
   "last_confirmed": null
  },
+ "https://www.iusstf.org/program/sn-bose-scholars-program": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://www.jackierobinson.org/apply": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
  },
  "https://www.jkcf.org/cooke-scholar-community/graduate-scholarship": {
   "dead_strikes": 0,
-  "last_confirmed": "2026-12-22T16:53:11+00:00"
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
  },
  "https://www.joh.cam.ac.uk/davies-jackson-scholarship": {
   "dead_strikes": 0,
@@ -677,7 +757,7 @@
  },
  "https://www.kanthari.org/admissions": {
   "dead_strikes": 0,
-  "last_confirmed": "2026-12-24T20:44:32+00:00"
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
  },
  "https://www.kasf.org/scholarships": {
   "dead_strikes": 0,
@@ -799,6 +879,10 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-22T16:53:11+00:00"
  },
+ "https://www.salliemae.com/college-planning/college-scholarships": {
+  "dead_strikes": 0,
+  "last_confirmed": "2026-12-27T10:32:05+00:00"
+ },
  "https://www.salliemae.com/college-planning/tools/scholarship-search?dtd_cell=SMPLSHDCOTDOWBOTOTHOTHRR010005": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
@@ -847,6 +931,10 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "https://www.ssrc.org/programs/data-fluencies/data-fluencies-dissertation-grants": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://www.stdcheck.com/scholarship-application.php": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
@@ -887,6 +975,10 @@
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
  },
+ "https://www.udall.gov/ourprograms/scholarship/scholarship.aspx": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
  "https://www.us-irelandalliance.org/mitchellscholarship": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
@@ -894,6 +986,14 @@
  "https://www.us-irelandalliance.org/scholarships": {
   "dead_strikes": 0,
   "last_confirmed": "2026-12-26T19:30:38+00:00"
+ },
+ "https://www.usip.org/grants-fellowships/fellowships/jennings-randolph-peace-dissertation-program-introduction": {
+  "dead_strikes": 1,
+  "last_confirmed": null
+ },
+ "https://www.wisegeek.com/easy-scholarships.htm": {
+  "dead_strikes": 1,
+  "last_confirmed": null
  },
  "https://www.wit.university/": {
   "dead_strikes": 0,

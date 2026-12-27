@@ -675,10 +675,10 @@
  },
  "scholarship-clarendon": {
   "outcome": "blocked",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-29",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-cls": {
   "outcome": "not_found",
@@ -941,6 +941,30 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "scholarship-daad-becal": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-becal-master": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-colfuturo-ma": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-colfuturo-phd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
  "scholarship-daad-country-related-cooperation-programme-with-argentina-alearg": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -951,6 +975,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "scholarship-daad-daad-tev-master-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
   "method": 2
  },
  "scholarship-daad-epos": {
@@ -965,6 +995,18 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "scholarship-daad-government-scholarships-programme-mexico-comecyt-daad-master": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-government-scholarships-programme-mexico-comecyt-daad-promot": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
  "scholarship-daad-government-scholarships-programme-oman": {
   "outcome": "not_found",
   "checked_on": "2026-12-14",
@@ -977,10 +1019,22 @@
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "scholarship-daad-helmut-schmidt-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
  "scholarship-daad-iaeste-incoming": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
+  "method": 2
+ },
+ "scholarship-daad-in-country-in-region-programme-sub-saharan-africa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
   "method": 2
  },
  "scholarship-daad-india": {
@@ -989,16 +1043,52 @@
   "retry_after": "2027-01-05",
   "method": 2
  },
+ "scholarship-daad-kospie-icetex": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
  "scholarship-daad-kospie-mexico": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
   "retry_after": "2027-01-01",
   "method": 2
  },
+ "scholarship-daad-pea": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-regierungsstip-pakistan-daad-hec-overseas": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-research-grants-bi-nationally-supervised-doctoral-degrees-co": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
  "scholarship-daad-research-grants-doctoral-degree-in-germany": {
   "outcome": "not_found",
   "checked_on": "2026-12-24",
   "retry_after": "2027-01-07",
+  "method": 2
+ },
+ "scholarship-daad-research-grants-doctoral-programmes-in-germany": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-rise-professional": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
   "method": 2
  },
  "scholarship-daad-scholarships-art-music-design-architecture": {
@@ -1017,6 +1107,48 @@
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "scholarship-daad-study-scholarships-for-stem-disciplines": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-study-scholarships-master-studies-for-all-academic-disciplin": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-arch": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-musi": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-study-scholarships-postgraduate-studies-in-the-field-of-the": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-study-scholarships-postgraduate-studies-in-the-fields-of-fin": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
+ "scholarship-daad-taiwan-summer-institute-programme": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
   "method": 2
  },
  "scholarship-dalhousie-faculty-of-computer-science-undergraduate-entrance-scholarship": {
@@ -1610,8 +1742,8 @@
  },
  "scholarship-emjm-eph-plus": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://www.europubhealth.org/application-procedure/"
  },
@@ -3025,6 +3157,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-20",
   "retry_after": "2027-01-03",
+  "method": 2
+ },
+ "scholarship-indiana-student-teaching-scholarship-for-high-need-fields": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
   "method": 2
  },
  "scholarship-indiana-tech-nsf-scholarship-in-computing": {
@@ -6915,6 +7053,12 @@
   "method": 2,
   "url": "https://www.cumberlandcf.org/scholarships/timeline.html"
  },
+ "scholarships-hub-www-daad-de-en-studying-in-germany-2506ba": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
+  "method": 2
+ },
  "scholarships-hub-www-daad-de-go-en-1f41a3": {
   "outcome": "not_found",
   "checked_on": "2026-12-22",
@@ -7252,6 +7396,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-25",
   "retry_after": "2027-01-08",
+  "method": 2
+ },
+ "scholarships-hub-www-salliemae-com-college-planning-college-scholarships-e18de8": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
   "method": 2
  },
  "scholarships-hub-www-salliemae-com-college-planning-tools-8b6f6b": {
@@ -11668,10 +11818,10 @@
  },
  "scholarships-list-award-sydney-the-university-of-sydney-inspired-by-bus-5c2ed05b": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-04",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "scholarships-list-award-sydney-the-university-of-sydney-law-school-dean-5c0c3c35": {
   "outcome": "not_found",
@@ -15685,8 +15835,8 @@
  },
  "scholarships-list-daad-10000133": {
   "outcome": "found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-17",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/hezekiah-wardwell-fellowship"
  },

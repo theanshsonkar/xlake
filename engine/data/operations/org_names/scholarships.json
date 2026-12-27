@@ -252,9 +252,9 @@
    "url": "https://acis.pamplin.vt.edu/"
   },
   "acm.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-27",
+   "fail_count": 3,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://acm.org/"
   },
@@ -2242,9 +2242,9 @@
    "url": "https://www.coasthazar.eu/"
   },
   "cobellscholar.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://cobellscholar.org/"
   },
@@ -3012,10 +3012,18 @@
    "url": "https://www.dellscholars.org/"
   },
   "densys.univ-lorraine.fr": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-27",
+   "logo": {
+    "checked_at": "2026-12-27",
+    "px": 1819,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://densys.univ-lorraine.fr/wp-content/uploads/2019/09/Logo-DENSYSblanc-sur-bleu.png"
+   },
+   "name": "DENSYS",
+   "retry_after": "2027-06-25",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://densys.univ-lorraine.fr/"
   },
   "denverfoundation.org": {
@@ -5492,9 +5500,9 @@
    "url": "https://www.hedenielsensfond.dk/"
   },
   "hesaa.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "http://hesaa.org/Pages/Default.aspx"
   },
@@ -8955,9 +8963,9 @@
    "url": "https://nhs.principals.org/"
   },
   "niaf.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://niaf.org/"
   },
@@ -11650,9 +11658,9 @@
    "url": "https://www.stdcheck.com/"
   },
   "stipendienstiftung-rlp.de": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-27",
+   "fail_count": 3,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://stipendienstiftung-rlp.de/"
   },
@@ -12089,9 +12097,9 @@
    "url": "https://www.surrey.ac.uk/"
   },
   "sustagri-em.eu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-27",
+   "fail_count": 3,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://sustagri-em.eu/"
   },
@@ -12212,9 +12220,9 @@
    "url": "https://tatatrusts.org/"
   },
   "technion.ac.il": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-27",
+   "fail_count": 3,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://technion.ac.il/"
   },
@@ -12404,11 +12412,11 @@
    "url": "https://tmcf.org/"
   },
   "tn.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-27",
+   "fail_count": 3,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
-   "url": "https://tn.gov/"
+   "url": "https://www.tn.gov/"
   },
   "tntech.edu": {
    "checked_at": "2026-12-25",
