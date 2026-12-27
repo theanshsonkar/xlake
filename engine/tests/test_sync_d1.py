@@ -335,6 +335,14 @@ class SyncD1Test(unittest.TestCase):
                      "write_ratio_internships=1.00"):
             self.assertIn(part, line.split())
 
+    def test_a_live_run_that_ran_out_of_budget_warns(self):
+        rows = [job(1), job(2, is_internship=True), job(3)]
+        warned = self.run_sync(rows, max_writes=0, max_internship_writes=100).left_over(JSHARD)
+        self.assertTrue(warned.startswith("::warning::"))
+        self.assertIn("2 planned rows not written", warned)
+        done = self.run_sync(rows, max_writes=100, max_internship_writes=100)
+        self.assertIsNone(done.left_over(JSHARD))
+
     def test_default_internship_budget_is_conservative(self):
         self.assertEqual(sync_d1.DEFAULT_MAX_INTERNSHIP_WRITES, 2000)
         s = self.run_sync([job(1, is_internship=True)])

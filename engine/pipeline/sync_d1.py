@@ -226,6 +226,16 @@ class Stats:
         obs = p.observed() if p else None
         return "%.2f" % (obs if obs is not None else (p.prior if p else write_budget.PRIOR_RATIO))
 
+    def left_over(self, shard: str) -> Optional[str]:
+        """A workflow warning when a live run left planned rows unwritten for want of budget, else None.
+
+        The leg stays green (the rows wait for a later run), so without it a save that wrote nothing looks done."""
+        n = self.c["skipped_budget"] + self.c["skipped_budget_internships"]
+        if self.dry or not n:
+            return None
+        return ("::warning::d1 sync %s: %d planned rows not written, the write budget is spent (inserted %d, updated %d "
+                "this run); they wait for the next run with budget" % (shard, n, self.c["inserted"], self.c["updated"]))
+
     def line(self, shard: str) -> str:
         out = ("d1 sync %s: %s est_writes=%d est_writes_internships=%d budget=%d budget_internships=%d "
                "reported_writes=%d reported_writes_internships=%d write_ratio=%s write_ratio_internships=%s "
@@ -1245,6 +1255,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         aborted = True
         print("::%s::d1 sync %s aborted: %s" % ("error" if a.dry_run else "warning", a.shard, e))
     print(st.line(a.shard))
+    if st.left_over(a.shard):
+        print(st.left_over(a.shard))
     if getattr(client, "paced_s", 0):
         print("d1 sync %s: waited %.0f s in all between Turso requests (pacing, pipeline.turso)"
               % (a.shard, client.paced_s))
