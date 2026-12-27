@@ -8,9 +8,7 @@ location, runs the hygiene layer, and writes the canonical lake stores under
 This does not sweep the raw Common Crawl discovery universe. Every row traces
 back to a company someone or the resolver actually looked up.
 
-The board-scoped liveness behavior supersedes the historical implementation
-preserved in `archive/opportunity-lake-oldengine-2026-08-16/`; uncertain reads
-never establish closure.
+Liveness is judged per board: uncertain reads never establish closure.
 
 No AI in this file.
 

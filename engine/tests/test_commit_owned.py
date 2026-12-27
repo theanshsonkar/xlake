@@ -179,6 +179,12 @@ class CommitOwnedTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(self.on_origin(SEEDS), _seeds(882, "fresh"))
 
+    def test_contact_addresses_are_never_committed(self):
+        clone = self.clone("a")
+        self.write(clone, {OBS: '{"quote": "Ask\\njane@uni.edu"}'})
+        self.assertEqual(self.run_owned(clone, "category", "fellowships")[0], 0)
+        self.assertEqual(self.on_origin(OBS), '{"quote": "Ask\\n[removed]"}')
+
     def test_bot_identity_and_message(self):
         hub = self.clone("hub")
         self._hub_run(hub)

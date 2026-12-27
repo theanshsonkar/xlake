@@ -2,8 +2,8 @@
 
 Each question (``data/measure/agent_eval/queries.json``) names a tool, its arguments and what a good
 answer needs (``need``: allowed ``types``, a ``country``, on-topic ``terms_any``, ``deadline``). The
-top results of the answer are checked row by row for things an agent (and Firecrawl's success-rate
-benchmark) would count as a failure:
+top results of the answer are checked row by row for things an agent would count as
+a failure:
 
 - ``empty``: no results;
 - ``off_type`` / ``off_country`` / ``off_topic``: the row does not answer the question;

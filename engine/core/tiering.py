@@ -27,10 +27,7 @@ technical), anywhere in the world — plain job count is not the measure. A boar
 with 500 senior roles and 0 early-career roles is COLD, not hot, no matter how
 big it looks.
 
-THE NUMBER THAT MUST NOT BE ASSUMED: historical measurements in
-`engine/data/measure/` describe the board set preserved in
-`archive/opportunity-lake-oldengine-2026-08-16/`, not the current company-scoped
-registry at `data/operations/registry.json`.
+THE NUMBER THAT MUST NOT BE ASSUMED: how many qualifying roles a board yields.
 This module refuses to fabricate that number: per_board_yield() computes it
 from whatever history is actually passed in, and tier_for() falls back to
 'cold' — never 'hot' — for a board with no measurement yet, so an unmeasured

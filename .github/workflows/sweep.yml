@@ -10,9 +10,6 @@ name: sweep
 # Manual "run all" = workflow_dispatch with platform=all (the default).
 # Schedule: the daily 06:47 IST run sweeps every leg; the page-reader pass is
 # the separate second schedule.
-#
-# GitHub only reads workflows from the repo ROOT (.github/workflows/). The
-# archived legacy workflow lives under archive/opportunity-lake-oldengine-2026-08-16/.
 on:
   schedule:
     - cron: "17 1 * * *"     # 06:47 IST - the board sweep, once daily

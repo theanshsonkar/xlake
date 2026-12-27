@@ -8,6 +8,7 @@ then, up to 5 times: fetch ``origin <ref>``, check it out fresh, put back only t
 push ``HEAD:<ref>``. A file the run did not change is never written, so a run that checked out before another
 writer's push can no longer put an old copy back. Changed files the owner does not own are left out with a
 warning; with ``--path``, a listed changed file the owner does not own is refused (exit 2).
+The repo is public: contact addresses are taken out of every file on the way (``core.public_text``).
 
 Exit 0: pushed, or nothing to commit. 1: every push attempt failed. 2: refused or bad arguments.
 Run from anywhere inside the repo; ``--path`` values are relative to the current directory.
@@ -25,6 +26,7 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from core import file_owners  # noqa: E402
+from core.public_text import without_emails  # noqa: E402
 
 BOT_NAME = "opportunity-lake-bot"
 BOT_EMAIL = "bot@users.noreply.github.com"
@@ -124,6 +126,14 @@ def parse_status(porcelain_z: str) -> List[file_owners.Change]:
     return changes
 
 
+def _public(data: bytes) -> bytes:
+    """The file as it may be published; a file that is not text goes through unchanged."""
+    try:
+        return without_emails(data.decode("utf-8")).encode("utf-8")
+    except UnicodeDecodeError:
+        return data
+
+
 def _save(root: str, commit: Sequence[file_owners.Change]) -> Dict[str, Optional[Tuple[bytes, int]]]:
     """path -> (bytes, mode) for files to write, None for files to delete."""
     saved: Dict[str, Optional[Tuple[bytes, int]]] = {}
@@ -133,7 +143,7 @@ def _save(root: str, commit: Sequence[file_owners.Change]) -> Dict[str, Optional
             continue
         full = os.path.join(root, path)
         with open(full, "rb") as handle:
-            saved[path] = (handle.read(), os.stat(full).st_mode & 0o777)
+            saved[path] = (_public(handle.read()), os.stat(full).st_mode & 0o777)
     return saved
 
 
