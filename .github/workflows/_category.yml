@@ -362,6 +362,13 @@ jobs:
       # verifications, org names, seed health) and only those it changed, re-applied on a fresh origin/main.
       # The hub seed files are hub-seeds' alone (one writer per file).
       - name: Commit operational files
+        id: commit
         if: ${{ !cancelled() && !inputs.dry_run && steps.s3.outcome == 'success' }}
         run: |
           python3 -m pipeline.commit_owned --owner category --category "$CAT" -m "$CAT: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+
+      # This run's programme reads, also in private S3 (core/programme_reads), compared with the repo file.
+      # After the commit, so both places hold the same runs; a difference or a failed read fails the run.
+      - name: Save programme reads to S3
+        if: ${{ !cancelled() && inputs.category != 'hackathons' && steps.finalize.outcome == 'success' && (inputs.dry_run || steps.commit.outcome == 'success') }}
+        run: python3 -u -m pipeline.programme_reads_store save --category "$CAT" ${{ inputs.dry_run && '--dry-run' || '' }}

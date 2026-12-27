@@ -88,29 +88,33 @@ def _record(observation: Dict[str, Any], state: str) -> Dict[str, Any]:
             "source_id": observation.get("source_id"), "official_url": observation.get("official_url")}
 
 
-def latest(observations: Iterable[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
-    """The state record of the newest classifiable observation (later in the list wins a tie)."""
-    best = None
+def source_key(observation: Dict[str, Any]) -> Optional[str]:
+    return str(observation["source_id"]) if observation.get("source_id") else None
+
+
+def newest_by(observations: Iterable[Dict[str, Any]], key) -> Dict[str, Dict[str, Any]]:
+    """``{key(observation): its newest classifiable observation}`` (later in the list wins a tie;
+    ``key`` returns ``None``/'' to skip an observation)."""
+    best: Dict[str, Dict[str, Any]] = {}
     for observation in observations:
-        state = classify_observation(observation)
-        if state is None:
+        k = key(observation)
+        if not k or classify_observation(observation) is None:
             continue
-        if best is None or str(observation.get("checked_at") or "") >= best["checked_at"]:
-            best = _record(observation, state)
+        if k not in best or str(observation.get("checked_at") or "") >= str(best[k].get("checked_at") or ""):
+            best[k] = observation
     return best
 
 
+def latest(observations: Iterable[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The state record of the newest classifiable observation."""
+    return latest_by(observations, lambda o: "all").get("all")
+
+
 def latest_by(observations: Iterable[Dict[str, Any]], key) -> Dict[str, Dict[str, Any]]:
-    """``{key(observation): state record}`` for every key with a classifiable observation
-    (``key`` returns ``None``/'' to skip an observation)."""
-    grouped: Dict[str, list] = {}
-    for observation in observations:
-        k = key(observation)
-        if k:
-            grouped.setdefault(k, []).append(observation)
-    return {k: record for k, obs in grouped.items() if (record := latest(obs))}
+    """``{key(observation): state record}`` for every key with a classifiable observation."""
+    return {k: _record(o, classify_observation(o)) for k, o in newest_by(observations, key).items()}
 
 
 def latest_by_source(observations: Iterable[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """``{source_id: state record}``."""
-    return latest_by(observations, lambda o: str(o["source_id"]) if o.get("source_id") else None)
+    return latest_by(observations, source_key)

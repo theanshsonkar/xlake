@@ -41,6 +41,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Reads that are no longer in the repo (core/programme_reads). The only step here with storage keys.
+      - name: Download private programme reads
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+          LAKE_S3_READ_ONLY: "1"
+        run: python3 -u -m pipeline.programme_reads_store fetch
       - name: Find programme pages and regenerate benchmark seeds
         run: |
           set -euo pipefail

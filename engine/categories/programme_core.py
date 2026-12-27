@@ -26,7 +26,7 @@ from core import cycles, date_source, evidence_page, fact_owner, fact_quotes, li
 from categories import programme_enrich as enrich
 from categories.stem import is_junk_title, is_stem_programme, is_vacancy_text
 from core.paths import OPPORTUNITIES_PATH, OPERATIONS_DIR
-from core import applicant_countries, apply_label, listed_page, read_state, seed_health, serving_quality, similar_pairs
+from core import applicant_countries, apply_label, listed_page, programme_reads, read_state, seed_health, serving_quality, similar_pairs
 from core import audience as audience_rules
 from core.seed_filters import _merge_seed_filter_reason, heal_seed_urls, non_page_host_reason
 from core.award_db import is_missing_page
@@ -3390,8 +3390,7 @@ def merge_programmes(records: Iterable[Dict], observations: Iterable[Dict], lake
     policies = {r.get("programme_id"): r.get(strong_facts.FIELD) for r in records}
     merged = jobs + [strong_facts.apply(row, policy=policies.get(key)) for key, row in programme_rows.items()]
     _atomic_json(lake_path, merged)
-    prior = _load_json(observations_path, [])
-    _atomic_json(observations_path, prior + observed)
+    programme_reads.record(observations_path, observed)
     return merged
 
 

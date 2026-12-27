@@ -9,6 +9,8 @@
 #   lake_s3.sh copy <key> <new key>     byte-for-byte copy inside the bucket, checked; never over an existing object
 #   lake_s3.sh folder <prefix> <dir>    download every object under a prefix as it is
 #
+# With LAKE_S3_READ_ONLY=1, save and copy refuse before they touch S3 (jobs that only need to read).
+#
 # <file> is replaced only by a complete, checked download. Compress and upload are separate steps on purpose: a broken
 # pipe into `aws s3 cp -` can leave a short object that still looks valid. Needs AWS_S3_BUCKET.
 set -euo pipefail
@@ -78,6 +80,10 @@ folder() {
   mkdir -p "$2"
   aws s3 cp "s3://$AWS_S3_BUCKET/$1" "$2" --recursive --only-show-errors
 }
+
+case "${LAKE_S3_READ_ONLY:-}:${1:-}" in
+  1:save | 1:copy) echo "read only: $1 refused" >&2; exit 3 ;;
+esac
 
 case "${1:-}:$#" in
   get:3) get "$2" "$3" ;;

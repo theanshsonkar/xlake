@@ -55,6 +55,14 @@ jobs:
               || echo "::warning::shard $CAT download failed"
           done
 
+      # Reads that are no longer in the repo (core/programme_reads); a failure is raised in the last step.
+      - name: Download private programme reads
+        id: reads
+        continue-on-error: true
+        env:
+          LAKE_S3_READ_ONLY: "1"
+        run: python3 -u -m pipeline.programme_reads_store fetch
+
       # Where the D1 read budget goes (free plan: 5M rows/day for the account; when it runs out the
       # API fails until 00:00 UTC). Cloudflare analytics, not D1: costs no D1 reads. Report only.
       - name: D1 usage
@@ -89,7 +97,7 @@ jobs:
 
 
       - name: Fail on problems
-        if: ${{ steps.report.outcome == 'failure' }}
+        if: ${{ steps.report.outcome == 'failure' || steps.reads.outcome == 'failure' }}
         run: |
           echo "::error::data health checks failed - see the job summary"
           exit 1

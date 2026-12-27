@@ -1,0 +1,49 @@
+name: reads-check
+
+# Do the private copies of the programme reads (S3) still hold exactly what the repo files hold, and does
+# each `latest` give the same answers (core/programme_reads)? Fails, so GitHub emails the owner, on any
+# difference or failed read. Reads S3 only, unless a new whole copy is asked for by hand.
+on:
+  schedule:
+    - cron: "41 20 * * *"   # after the daily category runs
+  workflow_dispatch:
+    inputs:
+      whole:
+        description: "First store the repo file again as a new whole copy: a category or all (blank = check only)"
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xlake-reads-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: engine
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+      AWS_DEFAULT_REGION: ap-south-1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Store a new whole copy
+        if: ${{ inputs.whole }}
+        env:
+          WHOLE: ${{ inputs.whole }}
+        run: python3 -u -m pipeline.programme_reads_store whole --category "$WHOLE"
+      - name: Compare both places
+        env:
+          LAKE_S3_READ_ONLY: "1"
+        run: python3 -u -m pipeline.programme_reads_store check --wait 180
