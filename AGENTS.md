@@ -52,7 +52,7 @@ with what is active now and lists known traps, then `README.md`, `DECISIONS.md`,
 - A source returning 0 rows, or a sharp drop, is treated as failed.
 - Never bypass bot protection or robots.txt. Be polite (delays, caps).
 - Never access or republish LinkedIn or Naukri. Never show a full description; link to the official source.
-- Never create a second database for a category. The canonical lake lives in S3; Turso (and legacy Supabase) are serving projections; D1 holds keys, usage and the write ledger.
+- Never create a second database for a category. The canonical lake lives in S3; Turso (and legacy Supabase) are serving projections; D1 (`xlake-community`) holds keys, usage, Offices, the write ledger, crawled pages and the community category.
 - On divergence use `git pull --rebase` to keep the daily bot's data commits. Never `merge -s ours`, never force-push.
 
 ## Layout
