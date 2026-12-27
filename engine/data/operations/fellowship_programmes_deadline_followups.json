@@ -150,6 +150,13 @@
   "retry_after": "2026-12-31",
   "method": 2
  },
+ "fellowship-berkeley-fellowships": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
+  "method": 2,
+  "fail_count": 1
+ },
  "fellowship-berkeley-lab-alvarez-fellowship-in-computing-sciences": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
@@ -874,8 +881,8 @@
  },
  "fellowship-john-s-knight-journalism-fellowships": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://jsk.stanford.edu/become-a-fellow/faq"
  },
@@ -970,8 +977,8 @@
  },
  "fellowship-mats": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://www.matsprogram.org/program/summer-2027"
  },
@@ -2788,8 +2795,8 @@
  },
  "fellowships-hub-leakeyfoundation-org-grants-30d20c": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://leakeyfoundation.org/grant/research/"
  },
@@ -3103,8 +3110,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://sloan.org/fellowships/faq"
  },
@@ -4099,10 +4106,10 @@
  },
  "fellowships-hub-www-mathunion-org-cdc-grants-be7021": {
   "outcome": "blocked",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-04",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-hub-www-matsprogram-org-apply-2890bf": {
   "outcome": "not_found",

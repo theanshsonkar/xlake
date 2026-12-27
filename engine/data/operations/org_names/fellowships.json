@@ -63,9 +63,9 @@
    "url": "https://aaai.org/"
   },
   "aaas.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://www.aaas.org/"
   },
@@ -759,9 +759,9 @@
    "url": "https://www.amii.ca/"
   },
   "amphilsoc.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://amphilsoc.org/"
   },
@@ -2720,9 +2720,9 @@
    "url": "https://www.damonrunyon.org/"
   },
   "dartmouth.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://home.dartmouth.edu/"
   },
@@ -3920,16 +3920,16 @@
    "url": "https://gmsp.org/"
   },
   "go.kr": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://go.kr/"
   },
   "gob.es": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://gob.es/"
   },
@@ -6639,9 +6639,9 @@
    "url": "https://mo.ibrahim.foundation/"
   },
   "moe.gov.tw": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://moe.gov.tw/"
   },
@@ -7518,9 +7518,9 @@
    "url": "https://online-inspire.gov.in/"
   },
   "onr.navy.mil": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-27",
+   "fail_count": 3,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://onr.navy.mil/"
   },
@@ -7610,9 +7610,9 @@
    "url": "https://www.optiver.com/"
   },
   "or.kr": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://or.kr/"
   },
@@ -7838,9 +7838,9 @@
    "url": "https://www.pearson.com/en-us"
   },
   "perplexity.ai": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://www.perplexity.ai/"
   },
@@ -8856,18 +8856,18 @@
    "url": "https://servicenow.swoogo.com/"
   },
   "sfdhr.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
+   "checked_at": "2026-12-27",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-27",
     "px": 256,
     "source": "plain_icon",
     "state": "crisp",
     "url": "https://www.sf.gov/icon.ico"
    },
-   "retry_after": "2026-12-27",
-   "state": "fetch_failed",
-   "url": "https://www.sf.gov/departments/human-resources"
+   "retry_after": "2027-02-25",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.sf.gov/departments--human-resources"
   },
   "sfp.caltech.edu": {
    "checked_at": "2026-12-20",
@@ -9144,9 +9144,9 @@
    "url": "https://www.spencer.org/"
   },
   "splashthat.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-21",
-   "retry_after": "2026-12-23",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://splashthat.com/"
   },
