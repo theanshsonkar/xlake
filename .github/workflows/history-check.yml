@@ -3,6 +3,8 @@ name: history-check
 # Was the previous UTC day's history saved for every shard (core/history_check)? Fails, so GitHub emails
 # the owner, when a day is missing or incomplete, or when S3 could not be read. Reads S3 only.
 on:
+  schedule:
+    - cron: "23 3 * * *"   # after midnight UTC, when a run that crossed it has finished uploading
   workflow_dispatch:
     inputs:
       day:

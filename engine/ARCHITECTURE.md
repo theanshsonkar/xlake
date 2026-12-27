@@ -343,6 +343,8 @@ Lifecycle transitions (`core/lifecycle.TRANSITIONS`; "live" = open or upcoming f
 | `preview.yml` | manual | read-only serving preview of one shard or all on any branch (`-f category=...`): what would change if this code served today's data; use for rule, quality and projection changes instead of a collector dry run |
 | `tests.yml` | push to `main` and PRs touching `engine/` code, and manual | offline unit tests |
 | `fetch-pages.yml`, `open-dataset.yml` | manual | read official pages from a runner for hand verification; build the open directory files (artifact only) |
+| `history-check.yml` | daily 03:23 and manual | fails when the previous UTC day's history is missing or incomplete for any shard (`pipeline.history_check`, rules in `core/history_check`); reads S3 only. Manual: `-f day=YYYY-MM-DD` |
+| `restore-shard.yml` | manual | puts one shard back to a dated copy (`pipeline.restore_shard`). No `backup`: lists the copies. `mode=practice` (default) shows counts and a code, writes nothing; `copy` does it all under `restore-copy/`; `restore` writes the lake with that code, from `main`, after the owner's approval, and first keeps the current data in `archive/before-restore/` (restorable the same way). Serving stores follow with the shard's next live run |
 | `migrate-shards.yml`, `diagnose-fellowships.yml`, `archive-run-artifacts.yml` | manual | shard migration, diagnostics, one-off check of archived shard copies |
 
 ## Tests
