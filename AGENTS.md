@@ -20,9 +20,9 @@ phase in `ROADMAP.md`). Never copy plans, audits, strategy or known weaknesses i
   data and the code). Don't break anything on the way: migrate in steps, keep old fields until readers move.
 
 ### Orchestration (rule 4)
-- The main model (Opus) plans, researches and reviews. It does not write large changes itself.
-- At most 3 subagents at the same time, effort medium. Pick the model per task: Opus for hard engine or trust logic,
-  Sonnet for normal coding, Haiku for simple reading, searching and summarising.
+- The main model (Opus) plans and reviews. Subagents do the coding, reading and checking.
+- Up to 5 subagents at once, Sonnet or Haiku, effort medium: Sonnet for coding and checking, Haiku for simple
+  reading, searching and summarising. Goal, task board and roles: `../xlake-frontend/notes/ORCHESTRATION.md`.
 - A good default split: one agent writes the code, one writes or runs the tests, one reviews the diff.
 - The main model reads every diff and the test result before anything is pushed.
 

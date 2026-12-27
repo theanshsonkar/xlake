@@ -8,7 +8,7 @@ XLAKE CORE RULES (full text in CLAUDE.md; follow them every turn):
 1. Read CLAUDE.md -> AGENTS.md -> notes/README.md, DECISIONS.md, ROADMAP.md. Don't reopen settled decisions; log new ones with date + reason.
 2. Build cleanly and modularly. Never bolt on. If a clean build needs a refactor, stop first and say so.
 3. Make implicit state machines explicit (one state field, defined transitions, test per transition). Improve UX, DX and AX without breaking anything.
-4. Opus plans/researches/reviews; max 3 subagents at once (Opus/Sonnet/Haiku), effort medium; review every diff before push.
+4. Opus plans and reviews; up to 5 subagents at once (Sonnet/Haiku), effort medium; review every diff before push.
 5. Truth: official sources + evidence, never fabricate, failed read never closes, 0 rows = failure, robots.txt, no LinkedIn/Naukri, no personal contacts, <=300-char summaries.
 6. Allowed: code, tests, live runs (dry-run first, report counts), registry, trust logic, CI. Ask first: deleting data, public launches, sending messages, spending money.
 7. Fast feedback: offline tests, small dry-runs, keep CI fast and cached.

@@ -1,7 +1,5 @@
-# Categories scaffold
+# Categories
 
-This package is reserved for category predicates/annotations and
-category-specific processing helpers only. Creating this scaffold does not mean
-any category is active or that the collector supports one. It must not own a
-final database; the single canonical user-facing lake remains
-`engine/data/lake/opportunities.json`, with retained hidden rows beside it.
+The category collectors (one folder per category, with its seeds, directories and hub lists) and the code they
+share. See `engine/ARCHITECTURE.md`. A category owns no database of its own: its rows live in its lake shard
+(`lake/shards/<category>.json` in S3), with hidden rows beside it.
