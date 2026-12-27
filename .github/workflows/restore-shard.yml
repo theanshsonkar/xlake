@@ -1,0 +1,76 @@
+name: restore-shard
+
+# Put one shard back to a dated copy (pipeline/restore_shard). Practice by default: writes nothing.
+# `restore` changes the lake: only from main, only with the code its practice run printed, and only
+# after the owner approved that restore. It takes the shard's own writer group, so it never runs beside
+# a live run of the shard; GitHub keeps one waiting run per group, so start it when none is waiting.
+on:
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: "The shard (category) to put back"
+        required: true
+        type: choice
+        options: [hackathons, fellowships, scholarships, grants, research, open_source, startup, community, internship_programmes, jobs-greenhouse, jobs-lever, jobs-ashby, jobs-workable, jobs-workday, jobs-keka, jobs-careersite, jobs-internships, jobs-other]
+      backup:
+        description: "Time of the copy, e.g. 20261227T112247Z (blank = list the copies)"
+        required: false
+        type: string
+        default: ''
+      mode:
+        description: "practice: show only. copy: do it all on a copy. restore: change the lake (owner's approval first)"
+        required: true
+        type: choice
+        options: [practice, copy, restore]
+        default: practice
+      code:
+        description: "restore only: the code from the practice run"
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ inputs.mode != 'restore' && format('xlake-restore-{0}', github.run_id) || startsWith(inputs.shard, 'jobs-') && 'xlake-lake-writer' || format('xlake-cat-{0}', inputs.shard) }}
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: engine
+    env:
+      SHARD: ${{ inputs.shard }}
+      BACKUP: ${{ inputs.backup }}
+      MODE: ${{ inputs.mode }}
+      CODE: ${{ inputs.code }}
+    steps:
+      - name: A real restore runs from main, with a copy and its code
+        if: ${{ inputs.mode == 'restore' && (github.ref != 'refs/heads/main' || inputs.backup == '' || inputs.code == '') }}
+        working-directory: .
+        run: |
+          echo "::error::restore needs main, a backup and the code from its practice run"
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: |
+          set -o pipefail
+          ARGS=("$SHARD")
+          [ -z "$BACKUP" ] || ARGS+=(--backup "$BACKUP")
+          case "$MODE" in
+            copy) ARGS+=(--copy) ;;
+            restore) ARGS+=(--execute "$CODE") ;;
+          esac
+          python3 -u -m pipeline.restore_shard "${ARGS[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

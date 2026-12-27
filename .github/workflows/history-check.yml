@@ -1,0 +1,40 @@
+name: history-check
+
+# Was the previous UTC day's history saved for every shard (core/history_check)? Fails, so GitHub emails
+# the owner, when a day is missing or incomplete, or when S3 could not be read. Reads S3 only.
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "UTC day to check, YYYY-MM-DD (blank = yesterday)"
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xlake-history-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the day's history
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+          DAY: ${{ inputs.day }}
+        run: python3 -u -m pipeline.history_check ${DAY:+--day "$DAY"}
