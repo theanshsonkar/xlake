@@ -66128,5 +66128,91 @@
   "evidence": "https://www.phonepe.com/apollo/job-postings/latest.json",
   "company_domain": "phonepe.com",
   "added_at": "2026-12-27"
+ },
+ {
+  "platform": "teamtailor",
+  "token": "career.teamtailor.com",
+  "company": "Teamtailor",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://career.teamtailor.com/jobs (discovery-cache boards_teamtailor.json, verified 13 live jobs)"
+ },
+ {
+  "platform": "teamtailor",
+  "token": "deezer.teamtailor.com",
+  "company": "Deezer",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://deezer.teamtailor.com/jobs (discovery-cache boards_teamtailor.json, verified 8 live jobs)"
+ },
+ {
+  "platform": "workable",
+  "token": "displayr",
+  "company": "Displayr",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/displayr (discovery-cache boards_workable.json, verified 1 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "workable",
+  "token": "massachusetts-life-sciences-center",
+  "company": "Massachusetts Life Sciences Center",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/massachusetts-life-sciences-center (discovery-cache boards_workable.json, verified 3 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "workable",
+  "token": "centrapay",
+  "company": "Centrapay",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/centrapay (discovery-cache boards_workable.json, verified 10 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "workable",
+  "token": "climateworks-foundation-1",
+  "company": "ClimateWorks Foundation",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/climateworks-foundation-1 (discovery-cache boards_workable.json, verified 2 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "workable",
+  "token": "hicx-solutions",
+  "company": "HICX",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/hicx-solutions (discovery-cache boards_workable.json, verified 1 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "workable",
+  "token": "carnallfarrar",
+  "company": "Carnall Farrar",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/carnallfarrar (discovery-cache boards_workable.json, verified 14 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "workable",
+  "token": "cuberm",
+  "company": "Cube RM",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/cuberm (discovery-cache boards_workable.json, verified 1 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-27"
  }
 ]

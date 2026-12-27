@@ -1363,5 +1363,12 @@
   "company": "Stone - Indeed",
   "count": 0,
   "reason": "feed_board_pattern"
+ },
+ {
+  "platform": "oracle",
+  "token": "jpmc.fa.oraclecloud.com|CX_1002",
+  "company": "Chase- Candidate Experience page",
+  "count": 6247,
+  "reason": "outlier_count>=200"
  }
 ]
