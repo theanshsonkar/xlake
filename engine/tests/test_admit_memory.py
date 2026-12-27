@@ -149,7 +149,8 @@ class MainTest(unittest.TestCase):
         admit_boards._write_json(paths["REGISTRY_PATH"], [])
         board_checks.save(paths["CHECKS_PATH"], {"lever:good": {"state": "empty", "checked_at": "2000-01-01"}})
         caches = {"lever": ["good", "dead"]}
-        with mock.patch.multiple(admit_boards, list_board=verify, _load_caches=lambda: dict(caches), **paths), \
+        with mock.patch.multiple(admit_boards, list_board=verify, _load_caches=lambda: dict(caches),
+                                 resolve_display_name=lambda p, t: (None, "unresolved"), **paths), \
                 mock.patch.object(board_access, "load", return_value={}), \
                 mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": ""}), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
