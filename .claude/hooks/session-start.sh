@@ -5,7 +5,7 @@ DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 ROADMAP_CANDIDATES=("$DIR/notes/ROADMAP.md" "$DIR/../xlake-frontend/notes/ROADMAP.md")
 cat <<'RULES'
 XLAKE CORE RULES (full text in CLAUDE.md; follow them every turn):
-1. Read CLAUDE.md -> AGENTS.md -> notes/README.md, DECISIONS.md, ROADMAP.md. Don't reopen settled decisions; log new ones with date + reason.
+1. Read CLAUDE.md -> AGENTS.md -> notes/ORCHESTRATION.md (active now, traps), README.md, DECISIONS.md, ROADMAP.md. Don't reopen settled decisions; log new ones with date + reason.
 2. Build cleanly and modularly. Never bolt on. If a clean build needs a refactor, stop first and say so.
 3. Make implicit state machines explicit (one state field, defined transitions, test per transition). Improve UX, DX and AX without breaking anything.
 4. Opus plans and reviews; up to 5 subagents at once (Sonnet/Haiku), effort medium; review every diff before push.

@@ -3,8 +3,8 @@
 Rules for any AI working in this repo. `CLAUDE.md` has the 11 core rules; this file explains how to apply them.
 How the engine is built: `engine/ARCHITECTURE.md`.
 
-Private design docs and plans live in `../xlake-frontend/notes/` (read `README.md`, `DECISIONS.md`, and the current
-phase in `ROADMAP.md`). Never copy plans, audits, strategy or known weaknesses into this public repo.
+Private design docs and plans live in `../xlake-frontend/notes/` (read `ORCHESTRATION.md`, which starts
+with what is active now and lists known traps, then `README.md`, `DECISIONS.md`, and the current phase in `ROADMAP.md`). Never copy plans, audits, strategy or known weaknesses into this public repo.
 
 ## How to work
 

@@ -3,7 +3,7 @@
 Read this whole file first. It is short on purpose. Then read `AGENTS.md`.
 
 ## Core rules (the same in every Xlake repo)
-1. **Read order:** CLAUDE.md → AGENTS.md → private notes (`xlake-frontend/notes/README.md`, `DECISIONS.md`, `ROADMAP.md` current phase). Settled decisions in DECISIONS.md are not reopened unless the user asks. Record new decisions there with date and reason.
+1. **Read order:** CLAUDE.md → AGENTS.md → private notes in `xlake-frontend/notes/`: `ORCHESTRATION.md` (starts with what is active now), `README.md`, `DECISIONS.md`, `ROADMAP.md` current phase. Settled decisions in DECISIONS.md are not reopened unless the user asks. Record new decisions there with date and reason.
 2. **Build cleanly.** "Always build code cleanly, modularly, and with proper architecture and separation of concerns. Never simply bolt on a feature because I asked for it. If you can't find an easy way to build it naturally, and you'd recommend a refactor to make the whole thing clean, stop your work ahead of time and say so."
 3. **Explicit state machines.** "Find all of the implicit state machines in my app. Make the best decision that will elevate all three: the user experience (UX), developer experience (DX), and agent experience (AX) always, without breaking anything." Standing rule: status tracked by several loose flags becomes one explicit state field with defined transitions and a test per transition.
 4. **Orchestration:** the main model (Opus) plans and reviews every change before it is pushed; up to 5 subagents at once do the coding, reading and checking (Sonnet or Haiku, effort medium). Goal, task board and roles: `xlake-frontend/notes/ORCHESTRATION.md`, read it first in every session and after every context summary, and keep it up to date.
@@ -20,7 +20,7 @@ Read this whole file first. It is short on purpose. Then read `AGENTS.md`.
 - S3 holds the canonical lake (one shard per category). Turso serves the 9 opportunity databases (list: `engine/config/turso_dbs.txt`); the Cloudflare D1 database `xlake-community` holds API keys, usage, Offices, the write ledger, crawled pages and the community category. Supabase (`opportunities` table) is the legacy serving projection.
 - How it is built: `engine/ARCHITECTURE.md`.
 - Tests (offline): `cd engine && python3 -m unittest discover -s tests`
-- Category workflows: `hackathons` (every 6h); `fellowships`, `scholarships`, `research` (twice daily); `grants`, `open-source`, `startup`, `community`, `internships-programmes` (daily). Dispatch: `gh workflow run <name>.yml -R theanshsonkar/xlake -f dry_run=true|false` (the default is false, a live run). All workflows: the table in `engine/ARCHITECTURE.md`.
+- Category workflows: `hackathons` (every 6h); `fellowships`, `scholarships`, `research` (twice daily); `grants`, `open-source`, `startup`, `community`, `internships-programmes` (daily). Dispatch: `gh workflow run <name>.yml -R theanshsonkar/xlake -f dry_run=true|false` (the default is false, a live run). For a rule or quality change use the read-only preview instead: `gh workflow run preview.yml -R theanshsonkar/xlake --ref <branch> -f category=<shard>|all`. All workflows: the table in `engine/ARCHITECTURE.md`.
 - Jobs and internships: `sweep.yml` (matrix legs, `-f platform=<leg>|all`). Only ONE sweep run at a time: a new dispatch waits for the running one, and a newer dispatch cancels the one waiting.
 - General crawler: `crawl.yml` (every 6h).
 
