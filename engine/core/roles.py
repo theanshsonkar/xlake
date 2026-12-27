@@ -520,7 +520,10 @@ def row_family(row: dict) -> str:
     return family_of(row.get("title") or "", row.get("team") or row.get("department"))
 
 
-_NOT_A_POSTING = _rx(_APPLICATION_POOL)
+# A posting an employer left on its board while trying out its hiring system.
+_TRIAL_POSTING = (r"^\W*test(?:\W*\d+)?\W*$|"
+                  r"^\W*test\s+(?:employee|job|posting|requisition|vacancy|candidate)\b(?!\s+(?:engineer|analyst))")
+_NOT_A_POSTING = _rx(_APPLICATION_POOL + "|" + _TRIAL_POSTING)
 # Titles with an intern word that are no internship: a pool, a board seat, or the staff job of running
 # or recruiting for an internship programme.
 _NOT_AN_INTERNSHIP = _rx(
@@ -535,7 +538,7 @@ _NOT_AN_INTERNSHIP = _rx(
 def served_family(family: Optional[str], internship: bool = False, title: Optional[str] = None) -> bool:
     """Whether a posting of this family is served. Full-time jobs: a tech family, or no family named.
     Internships: every family (tech is ranked first by the readers), unless ``title`` is no internship.
-    A talent pool or general application is never served (``_NOT_A_POSTING``)."""
+    A talent pool, general application or trial posting is never served (``_NOT_A_POSTING``)."""
     t = fold(title or "")
     if _NOT_A_POSTING.search(t):
         return False

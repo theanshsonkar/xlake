@@ -3,7 +3,7 @@
 Rules (the "never retire on a failed fetch" invariant is the first one):
 
 * a row on a board that was attempted but NOT read cleanly (failed, partial,
-  truncated) is never retired, however old it is; when the failure says the site
+  truncated, or a sharp drop: ``sharp_drop``) is never retired, however old it is; when the failure says the site
   refused us (``core.read_state``: HTTP 401/403/429, robots, a bot challenge) the row
   is labelled ``read_blocked`` (a label only, as on programme rows), so its
   confirmation lapses as ``blocked`` rather than ``not_confirmed_recently``;
@@ -31,11 +31,17 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from typing import Dict, Iterable, Optional, Set, Tuple
 
-from core import front_replace, lifecycle, read_scope, read_state
+from core import front_replace, lifecycle, read_scope, read_state, shards
 
 RETIRE_DAYS = 21
 # Platforms whose rows are refreshed by their own collector, not by board sweeps.
 SELF_MANAGED_PLATFORMS = frozenset({"zshah101-list"})
+
+
+def sharp_drop(before: int, listed: int) -> bool:
+    """A read that lists far fewer postings than the board's live rows (the shard drop guard's
+    thresholds): taken as cut off, so it closes nothing. Small boards are not judged."""
+    return before >= shards.DROP_GUARD_MIN_ROWS and listed < before * shards.DROP_GUARD_RATIO
 
 
 def _parse(ts) -> Optional[datetime]:

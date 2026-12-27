@@ -66098,5 +66098,35 @@
   "evidence": "(discovery-cache boards_workday.json, verified 13 live jobs)",
   "name_source": "workday-hiring-org",
   "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "employerfeed",
+  "token": "google.com",
+  "company": "Google",
+  "segment": "big_tech",
+  "source": "manual",
+  "evidence": "https://www.google.com/about/careers/applications/jobs/feed.xml",
+  "company_domain": "google.com",
+  "added_at": "2026-12-27"
+ },
+ {
+  "platform": "employerfeed",
+  "token": "swiggy.com",
+  "company": "Swiggy",
+  "segment": "big_tech",
+  "source": "manual",
+  "evidence": "https://careers.swiggy.in/api/jobs.json",
+  "company_domain": "swiggy.com",
+  "added_at": "2026-12-27"
+ },
+ {
+  "platform": "employerfeed",
+  "token": "phonepe.com",
+  "company": "PhonePe",
+  "segment": "big_tech",
+  "source": "manual",
+  "evidence": "https://www.phonepe.com/apollo/job-postings/latest.json",
+  "company_domain": "phonepe.com",
+  "added_at": "2026-12-27"
  }
 ]

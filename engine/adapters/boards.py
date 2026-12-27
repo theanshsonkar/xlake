@@ -72,6 +72,7 @@ PLATFORMS = (
     "breezy",
     "teamtailor",
     "careersite",
+    "employerfeed",
 )
 
 # Platforms whose public API robots.txt forbids. Measured live 2026-07-31 —
@@ -147,6 +148,7 @@ def _request(
     retries: int = 3,
     user_agent: Optional[str] = None,
     wait_for_cooldown: bool = False,
+    max_bytes: Optional[int] = None,
 ) -> Tuple[Optional[int], object, Optional[str]]:
     """Return (http_status, parsed_body_or_text, error_string).
 
@@ -164,6 +166,9 @@ def _request(
       4. offline    — LAKE_OFFLINE=1 forbids the network entirely
 
     Retries cover genuinely transient failures (timeouts, resets, 502/503/504).
+    ``max_bytes``: a larger response is the error ``response_too_large``, never a
+    cut-off body.
+
     429 is NOT among them: it is consent being withdrawn, so the host goes into
     back-off and the call returns immediately. On a paced service with
     ``wait_for_cooldown`` (a board's listing pages) a plain 429 instead cools the
@@ -235,7 +240,10 @@ def _request(
             try:
                 with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
                     status = resp.getcode()
-                    raw = resp.read().decode("utf-8", errors="replace")
+                    data = resp.read() if max_bytes is None else resp.read(max_bytes + 1)
+                if max_bytes is not None and len(data) > max_bytes:
+                    return status, None, "response_too_large"
+                raw = data.decode("utf-8", errors="replace")
             except urllib.error.HTTPError as e:
                 if e.code == 429:
                     retry_after = e.headers.get("Retry-After") if e.headers else None
@@ -1841,7 +1849,13 @@ def _eightfold(token: str) -> BoardResult:
         r = BoardResult("eightfold", token)
         ok = _eightfold_collect(r, flavour, base)
         if ok:
+            if not r.postings:
+                r.extra["no_jobs_input"] = True  # an empty answer closes nothing
             r.extra["endpoint"] = flavour
+            return r
+        if r.postings or "rate_limited" in (r.error or ""):
+            # A read cut off part way keeps what it listed, and a site that said stop is
+            # not asked again through the other endpoint.
             return r
         last_err = r.error
     r = BoardResult("eightfold", token, error=last_err or "eightfold_unreadable")
@@ -1851,6 +1865,9 @@ def _eightfold(token: str) -> BoardResult:
 def _eightfold_collect(r: BoardResult, flavour: str, base: str) -> bool:
     """Page one Eightfold endpoint into `r`. True if it answered."""
     start = 0
+    # The list can shift while it is paged: a repeated posting means another was skipped,
+    # so it is counted once and the read comes out short of the site's count (truncated).
+    seen: set = set()
     while True:
         url = "{}&start={}&num={}".format(base, start, EIGHTFOLD_PAGE)
         if EIGHTFOLD_LOCATION:
@@ -1889,6 +1906,9 @@ def _eightfold_collect(r: BoardResult, flavour: str, base: str) -> bool:
             else:
                 loc = str(locs or "")
             jid = str(j.get("id") or j.get("atsJobId") or "")
+            if jid and jid in seen:
+                continue
+            seen.add(jid)
             # postedTs is a real epoch, so the posting age is a fact here rather
             # than an inference. Emitted as ISO for consistency with the others.
             posted = ""
@@ -3977,6 +3997,12 @@ def _teamtailor_pay(salary) -> Dict:
         salary.get("currency"), jobmeta.norm_interval(value.get("unitText")))
 
 
+def _employerfeed(token: str) -> BoardResult:
+    """An employer's own JSON or XML job list (adapters.employer_feed)."""
+    from adapters.employer_feed import list_employer_feed
+    return list_employer_feed(token)
+
+
 def _careersite(token: str) -> BoardResult:
     """An employer's own careers site read from its sitemap (adapters.careersite)."""
     from adapters.careersite import list_careersite
@@ -3985,6 +4011,7 @@ def _careersite(token: str) -> BoardResult:
 
 _ADAPTERS = {
     "careersite": _careersite,
+    "employerfeed": _employerfeed,
     "greenhouse": _greenhouse,
     "lever": _lever,
     "ashby": _ashby,

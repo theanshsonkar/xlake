@@ -117,6 +117,20 @@ class TalentPools(unittest.TestCase):
         self.assertFalse(roles._NOT_A_POSTING.search(roles.fold("Talent Community Manager")))
 
 
+class TrialPostings(unittest.TestCase):
+    def test_never_served(self):
+        for title in ("test", "Test", "TEST 2", "Test Employee - Executive", "Test Job", "Test Requisition - Do Not Apply"):
+            for internship in (False, True):
+                with self.subTest(title=title, internship=internship):
+                    self.assertFalse(served(title, internship))
+
+    def test_testing_jobs_are_jobs(self):
+        for title in ("Test Engineer", "Test Engineer II", "Test Lead", "Software Engineer in Test", "Test Automation Engineer",
+                      "Test & Reliability Engineer", "Test Job Engineer"):
+            with self.subTest(title=title):
+                self.assertFalse(roles._NOT_A_POSTING.search(roles.fold(title)))
+
+
 class NamedDeskTitles(unittest.TestCase):
     """Non-tech desks a title names outright are no longer left unnamed."""
 

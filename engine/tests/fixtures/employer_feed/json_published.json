@@ -1,0 +1,33 @@
+{
+ "totalCount": 3,
+ "fetchedAt": "x",
+ "results": [
+  {
+   "status": "PUBLIC",
+   "applyUrl": "https://jobs.example.com/ACME/1001-backend",
+   "type": "Full-time",
+   "title": "Backend Engineer",
+   "department": "Engineering",
+   "location": "Bengaluru",
+   "updatedAt": "/Date(1788134400000)/"
+  },
+  {
+   "status": "PUBLIC",
+   "applyUrl": "https://jobs.example.com/ACME/1002-intern",
+   "type": "Intern",
+   "title": "Data Intern",
+   "department": "Analytics",
+   "location": "Pune",
+   "updatedAt": "/Date(1788134400000)/"
+  },
+  {
+   "status": "INTERNAL",
+   "applyUrl": "https://jobs.example.com/ACME/1003-x",
+   "type": "Full-time",
+   "title": "Hidden Role",
+   "department": "Engineering",
+   "location": "Pune",
+   "updatedAt": "/Date(1788134400000)/"
+  }
+ ]
+}

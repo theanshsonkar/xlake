@@ -441,6 +441,7 @@ PAY_PLATFORMS = frozenset((
     "greenhouse", "lever", "ashby", "workable", "workday", "smartrecruiters", "personio",
     "recruitee", "keka", "amazon", "eightfold", "successfactors", "phenom", "zohorecruit",
     "darwinbox", "kula", "oracle", "careersite", "gem", "breezy", "teamtailor",
+    "employerfeed",
 ))
 # Rough units per US dollar. Used only to judge whether an amount is plausible for its
 # period; no converted amount is ever served. A currency not listed here is not known.

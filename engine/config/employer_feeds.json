@@ -1,0 +1,52 @@
+{
+ "google.com": {
+  "url": "https://www.google.com/about/careers/applications/jobs/feed.xml",
+  "format": "xml",
+  "max_bytes": 48000000,
+  "records": "job",
+  "fields": {
+   "id": "jobid",
+   "title": "title",
+   "link": "url",
+   "posted": "published",
+   "description": "description",
+   "employment_type": "jobtype",
+   "team": "categories/category",
+   "workplace": "remote"
+  },
+  "hybrid": {"field": "isHybrid", "value": "Yes"},
+  "locations": {"each": "locations/location", "parts": ["city", "state", "country"]}
+ },
+ "swiggy.com": {
+  "url": "https://careers.swiggy.in/api/jobs.json",
+  "format": "json",
+  "max_bytes": 8000000,
+  "records": "jobs",
+  "total": "total",
+  "fields": {
+   "title": "t",
+   "link": "u",
+   "location": "l",
+   "employment_type": "e",
+   "team": "b",
+   "posted": "d"
+  },
+  "drop_link_query": true
+ },
+ "phonepe.com": {
+  "url": "https://www.phonepe.com/apollo/job-postings/latest.json",
+  "format": "json",
+  "max_bytes": 8000000,
+  "records": "results",
+  "total": "totalCount",
+  "only": {"field": "status", "value": "PUBLIC"},
+  "fields": {
+   "title": "title",
+   "link": "applyUrl",
+   "location": "location",
+   "employment_type": "type",
+   "team": "department"
+  },
+  "drop_link_query": true
+ }
+}

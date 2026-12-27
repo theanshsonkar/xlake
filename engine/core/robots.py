@@ -83,6 +83,10 @@ HOST_DELAY_OVERRIDES = {
     # Company-list discovery (pipeline.discover_companies) reads category and
     # article pages; Wikipedia asks bots to go slowly and answers 429 otherwise.
     "en.wikipedia.org": 2.0,
+    # Employers' own job lists: at most one request per 2 s.
+    "www.google.com": 2.0,
+    "careers.swiggy.in": 2.0,
+    "www.phonepe.com": 2.0,
 }
 
 # Minimum delays for every tenant host under a service domain (suffix match).

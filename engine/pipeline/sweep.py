@@ -61,6 +61,9 @@ SWEEP_BUDGET_MIN = float(os.environ.get("LAKE_SWEEP_BUDGET_MIN", "0"))
 # a board (e.g. a big-tech Workday tenant) that posts hundreds of roles.
 COMPANY_CAP = int(os.environ.get("LAKE_COMPANY_CAP", "10"))
 INDIA_SOURCE_PLATFORMS = {"unstop", "keka", "darwinbox"}
+# Large employers' own job lists: a read with under half the board's live rows closes nothing
+# (retire.sharp_drop).
+SHARP_DROP_PLATFORMS = {"eightfold", "employerfeed"}
 
 # Structured fields copied from Posting.meta onto lake rows (published as
 # extra.* by pipeline.publish_supabase).
@@ -468,6 +471,23 @@ def _described_rows() -> Dict[str, Dict]:
         return {}
 
 
+def _live_rows(paths) -> Dict[Tuple[str, str], int]:
+    """Live postings per board of the SHARP_DROP_PLATFORMS across the job stores."""
+    found: Dict[Tuple[str, str], Set[str]] = collections.defaultdict(set)
+    for path in paths:
+        if not os.path.exists(path):
+            continue
+        try:
+            rows = shards.read_rows(path)
+        except Exception:  # noqa: BLE001  (_merge_store rebuilds a corrupt store: nothing to close)
+            continue
+        for r in rows:
+            if (not r.get("record_type") and r.get("platform") in SHARP_DROP_PLATFORMS
+                    and lifecycle.is_live_state(r)):
+                found[(r.get("platform"), r.get("token"))].add(_key(r))
+    return {board: len(keys) for board, keys in found.items()}
+
+
 def restore_detail(p, stored: Optional[Dict]) -> None:
     """A detail is read once; the listing alone says less. Give the posting back what its
     detail read found, so later runs judge it on the same facts."""
@@ -554,6 +574,8 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
     described = _described_rows() if any(
         e["platform"] in DETAIL_PLATFORMS for e in entries) else {}
     details = DetailAllowance(DETAIL_PER_BOARD, DETAIL_BUDGET_MIN * 60)
+    live_before = _live_rows((OUT_JOBS, OUT_HIDDEN)) if any(
+        e["platform"] in SHARP_DROP_PLATFORMS for e in entries) else {}
 
     def _fetch(entry: Dict):
         return list_board(entry["platform"], entry["token"])
@@ -585,6 +607,10 @@ def sweep(entries: List[Dict], workers: int = WORKERS,
         # the completely read scopes (countries) of a scoped read, else nothing. A
         # failed, partial or truncated read covers nothing, so it never closes a row;
         # a scoped read closes only rows inside the scopes it read completely.
+        if not r.error and retire.sharp_drop(live_before.get(board, 0), r.count):
+            r.truncated = True
+            print("   sharp drop: {}:{} listed {} of {} live rows; closes nothing".format(
+                board[0], board[1], r.count, live_before[board]))
         covered = r.coverage()
         if covered:
             boards_read[board] = covered
