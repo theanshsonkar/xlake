@@ -14,7 +14,7 @@ name: crawl
 #   saved frontier. Stage 2 "legs": 8 machines, each crawls one frontier part (hash of
 #   the registered domain), so a site lives in exactly one leg and a crash loses one
 #   leg only. Stage 3 "merge": combine whatever leg artifacts exist.
-# - Daily at 20:23 UTC, plus manual dispatch. The crawler has MEMORY: the merged
+# - Every 6 hours, plus manual dispatch. The crawler has MEMORY: the merged
 #   frontier is saved in the actions cache (engine/out/memory, key crawl-memory-<run>)
 #   and restored by the next run's seeds stage, which re-queues feeds, budget-skipped
 #   items and stale opportunity pages (liveness re-check), then spreads to new sites

@@ -1,14 +1,14 @@
 name: university-programmes
 
-# Three runs a day (owner 2026-12-19, every field allowed): universities and research institutes (ROR, CC0) -> programme pages open to external applicants
+# Manual only for now (the three-runs-a-day schedule below is held). Universities and research institutes (ROR, CC0) -> programme pages open to external applicants
 # (scholarships, fellowships, summer research) -> generated seeds. Commits data/operations/university_scan.json and
 # generated_seeds/uni_<category>.json (append-only); the category workflows read the seeds and decide status
 # and deadlines from each page. The ROR institution list is a cache (actions/cache), never committed.
 on:
-  # HELD until the first dry run is reviewed: schedule:
+  # HELD by decision (2026-12-19): schedule:
     # 40 institutions a run take ~60 min (host politeness unchanged), so volume comes from three runs a day,
     # round-robin over ROR; the three runs share one concurrency group and never overlap.
-    # HELD until the first dry run is reviewed: - cron: "51 6,14,22 * * *"
+    # HELD by decision (2026-12-19): - cron: "51 6,14,22 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

@@ -2,9 +2,9 @@ name: sweep
 
 # Jobs + internships are swept as a MATRIX BY ATS PLATFORM. Each leg restores
 # only its own shard (lake/shards/jobs-<platform>.json + .hidden.json), sweeps
-# only that platform's registry boards, writes the shard back and publishes
-# only that shard to Supabase (scoped soft-retire). Legs run in parallel with a
-# 30 minute cap each (the old single job took ~60 min of a 90 min cap). The store
+# only that platform's registry boards and writes the shard back. The legacy Supabase
+# publish (scoped soft-retire) runs only when SUPABASE_PUBLISH_JOBS is true. Legs run in
+# parallel, each with its own cap of 30 to 80 minutes (`timeout-minutes` below). The store
 # sync (D1/Turso) runs after the legs, in the sync job, one leg at a time.
 #
 # Manual "run all" = workflow_dispatch with platform=all (the default).
@@ -504,10 +504,8 @@ jobs:
 
       # read_pages.py is mechanism 2 (the AI page reader) — see adapters/extractors.py.
       # It needs an LLM configured via XLAKE_LLM_API_KEY / XLAKE_LLM_MODEL /
-      # XLAKE_LLM_ENDPOINT. None of those secrets exist in this repo yet
-      # (engine currently runs in fixture/test mode only, per README.md), so
-      # this job is wired up and scheduled but will no-op or fall back to
-      # fixtures until those secrets are added — that is expected, not a bug.
+      # XLAKE_LLM_ENDPOINT. By decision the engine uses no LLM: no key is set and
+      # this dormant step skips (exit 0). Do not add a key or build on it.
       - name: Read queued company pages
         env:
           LAKE_LIMIT: ${{ github.event.inputs.limit || '0' }}

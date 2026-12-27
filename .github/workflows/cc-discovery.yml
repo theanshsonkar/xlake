@@ -1,12 +1,12 @@
 name: cc-discovery
 
-# Daily (owner 2026-12-19: every field allowed, grow programmes; replaces "stays manual"). Common Crawl's URL index (byte-range reads of the
+# Manual only for now (the daily schedule below is held). Common Crawl's URL index (byte-range reads of the
 # latest crawl's index files on data.commoncrawl.org) -> URL pre-filter -> each page read politely and judged by
 # the shared admission gate -> generated_seeds/cc_<category>.json. Commits the seeds and
 # data/operations/cc_discovery_cache.json (scan progress, queue and every verdict, so later runs judge only new URLs).
 on:
-  # HELD until the first dry run is reviewed: schedule:
-    # HELD until the first dry run is reviewed: - cron: "13 0 * * *"    # daily, before the 03:11-04:53 category runs read the seeds; no lake write, so no xlake-lake-writer
+  # HELD by decision (2026-12-19): schedule:
+    # HELD by decision (2026-12-19): - cron: "13 0 * * *"    # daily, before the 03:11-04:53 category runs read the seeds; no lake write, so no xlake-lake-writer
   workflow_dispatch:
     inputs:
       dry_run:

@@ -12,7 +12,7 @@ writes, and stores the result in that same DB:
 ``open_source``, ...). The counts use the API's own serving rule (mcp/src/query.ts), so
 the total is exactly what a reader can be served on that UTC day: status open, upcoming,
 listed or recheck_due (or the pre-split ``unverified`` a row not rewritten yet still
-holds), no deadline before today, and in the jobs and internships DBs only the
+holds), no deadline before today, and in the jobs DB (``TECH_ONLY_DBS``) only the
 tech families (``roles.TECH_FAMILIES``, ``other`` and no family yet; servedFamilyTerm).
 ``india`` / ``us`` count served rows whose ``country`` is ``IN`` / ``US``. ``listed`` /
 ``recheck_due`` count those statuses (a legacy ``unverified`` row counts as recheck_due, as

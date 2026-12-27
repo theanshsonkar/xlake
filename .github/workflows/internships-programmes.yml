@@ -1,8 +1,8 @@
 name: internships-programmes
 
 # Internship programmes (category internship, shard internship_programmes): schemes with an
-# application window. Served as type internship in the internships D1 DB, beside the board
-# sweep's postings, from the internships write pool (1,000 real D1 writes/day, 15,000 Turso rows/day). No Supabase publish.
+# application window. Served as type internship in the internships serving DB (Turso), beside the board
+# sweep's postings, from the internships write pool (15,000 Turso rows/day; 1,000 a day if D1 serves it). No Supabase publish.
 on:
   schedule:
     - cron: "53 4 * * *"

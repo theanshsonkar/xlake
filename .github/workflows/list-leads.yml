@@ -7,7 +7,7 @@ name: list-leads
 # read the seeds. Also refreshes data/operations/company_tags.json weekly (pipeline.company_tags).
 on:
   schedule:
-    - cron: "47 0 * * *"     # daily, after cc-discovery starts (00:13) and before the category runs (03:11+); seeds only, no lake write
+    - cron: "47 0 * * *"     # daily, before the category runs (03:11+); seeds only, no lake write
   workflow_dispatch:
     inputs:
       dry_run:

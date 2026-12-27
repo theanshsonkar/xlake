@@ -2,7 +2,7 @@ name: categories
 
 # MANUAL "run all" dispatcher. There is no schedule here any more: each
 # category has its own scheduled workflow (hackathons.yml, fellowships.yml,
-# ...) that calls _category.yml. Weekly hub seeds live in hub-seeds.yml.
+# ...) that calls _category.yml. Daily hub seeds live in hub-seeds.yml.
 on:
   workflow_dispatch:
     inputs:

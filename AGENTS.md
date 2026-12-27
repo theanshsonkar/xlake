@@ -1,6 +1,6 @@
 # AGENTS.md — Xlake engine
 
-Rules for any AI working in this repo. `CLAUDE.md` has the 10 core rules; this file explains how to apply them.
+Rules for any AI working in this repo. `CLAUDE.md` has the 11 core rules; this file explains how to apply them.
 How the engine is built: `engine/ARCHITECTURE.md`.
 
 Private design docs and plans live in `../xlake-frontend/notes/` (read `README.md`, `DECISIONS.md`, and the current
