@@ -2,6 +2,8 @@
 
 ``<lake>/history/<kind>/day=YYYY-MM-DD/<shard>-<HHMMSS>.jsonl.gz``, one new file per run
 (never rewritten), S3 ``history/`` with the same layout. ``kind``: ``boards`` or ``changes``.
+A run that found no change writes an empty file, so "nothing changed" is never mistaken for
+"not saved" (``core.history_check`` relies on it).
 Nothing here raises: a failure is printed as a warning and in the run's step summary. Only
 counts and byte sizes are ever printed.
 """
@@ -32,9 +34,7 @@ def _say(text: str, warning: bool = False) -> None:
 
 
 def write(kind: str, shard: str, records: List[Dict], now: datetime, root: str = HISTORY_DIR) -> int:
-    """Write one run's records; returns the compressed bytes (0: nothing to write)."""
-    if not records:
-        return 0
+    """Write one run's records (none: an empty file); returns the compressed bytes."""
     folder = os.path.join(root, kind, "day=" + now.strftime("%Y-%m-%d"))
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "{}-{}.jsonl.gz".format(shard, now.strftime("%H%M%S")))

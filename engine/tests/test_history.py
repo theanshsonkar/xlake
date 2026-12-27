@@ -233,6 +233,13 @@ class ProgrammeChanges(unittest.TestCase):
 
 
 class SaveChanges(unittest.TestCase):
+    def test_a_run_without_changes_leaves_an_empty_file(self):
+        with tempfile.TemporaryDirectory() as root:
+            history_files.save_changes("community", lambda: [job()], [job()], NOW, root)
+            (path,) = glob.glob(os.path.join(root, "changes", "day=*", "community-*.jsonl.gz"))
+            with gzip.open(path, "rt") as fh:
+                self.assertEqual(fh.read(), "")
+
     def test_writes_and_reports_and_never_raises(self):
         with tempfile.TemporaryDirectory() as root, contextlib.redirect_stdout(io.StringIO()) as out:
             history_files.save_changes("jobs-lever", lambda: [job()], [job(title="New")], NOW, root)
