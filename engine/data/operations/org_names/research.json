@@ -1798,9 +1798,9 @@
    "url": "https://careers.cern/"
   },
   "carnegiescience.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://carnegiescience.edu/"
   },
@@ -2976,9 +2976,9 @@
    "url": "https://crtc.wustl.edu/"
   },
   "cs.montana.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://cs.montana.edu/"
   },
@@ -7341,10 +7341,17 @@
    "url": "https://lar.wsu.edu/"
   },
   "lasbest.usc.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-27",
+   "logo": {
+    "checked_at": "2026-12-27",
+    "rejected": {
+     "https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/c/1/files/2026/09/usc_32x32@1x.png": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-25",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://lasbest.usc.edu/"
   },
   "laseagrant.org": {
@@ -9016,9 +9023,9 @@
    "url": "https://mtts.org.in/"
   },
   "murap.unc.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://www.murap.unc.edu/"
   },
@@ -9625,11 +9632,11 @@
    "url": "https://www.nyit.edu/"
   },
   "nyu.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
-   "url": "https://www.nyu.edu/?challenge=d06e90d7-4d8f-4b88-9d8c-10b73beb60f1"
+   "url": "https://www.nyu.edu/"
   },
   "nyuad.nyu.edu": {
    "checked_at": "2026-12-18",
@@ -9856,10 +9863,18 @@
    "url": "https://pbcinternships.org/"
   },
   "pd28.blogs.rice.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-27",
+   "logo": {
+    "checked_at": "2026-12-27",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-e1.wpmucdn.com/blogs.rice.edu/dist/2/9017/files/2018/04/cropped-nsf-2fsnyem-180x180.png"
+   },
+   "name": "Rice NSF REU",
+   "retry_after": "2027-06-25",
+   "source": "home_title",
+   "state": "named",
    "url": "https://pd28.blogs.rice.edu/"
   },
   "pediatrics.pitt.edu": {
@@ -10651,9 +10666,9 @@
    "url": "https://reeu.utk.edu/"
   },
   "res.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://res.in/"
   },
@@ -11811,9 +11826,9 @@
    "url": "https://simr.stanford.edu/"
   },
   "sinica.edu.tw": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://sinica.edu.tw/"
   },
@@ -13063,9 +13078,9 @@
    "url": "https://tusur.ru/ru"
   },
   "u-tokyo.ac.jp": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://u-tokyo.ac.jp/"
   },
@@ -13160,10 +13175,18 @@
    "url": "https://www.cudenver.edu/"
   },
   "uchicagomedicine.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-27",
+   "logo": {
+    "checked_at": "2026-12-27",
+    "rejected": {
+     "https://www.uchicagomedicine.org/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "UChicago Medicine",
+   "retry_after": "2027-06-25",
+   "source": "home_title",
+   "state": "named",
    "url": "https://www.uchicagomedicine.org/"
   },
   "ucla.edu": {
@@ -13405,10 +13428,18 @@
    "url": "https://www.umt.edu/"
   },
   "unc.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-27",
+   "logo": {
+    "checked_at": "2026-12-27",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.unc.edu/wp-content/themes/unc/assets/images/favicon/apple-touch-icon.png?v=jwLzlQrBRl"
+   },
+   "name": "The University of North Carolina at Chapel Hill",
+   "retry_after": "2027-06-25",
+   "source": "home_copyright",
+   "state": "named",
    "url": "https://www.unc.edu/"
   },
   "undergrad-language-research.org": {
@@ -14170,9 +14201,9 @@
    "url": "https://ist.njit.edu/"
   },
   "webguru.neu.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://webguru.neu.edu/"
   },
