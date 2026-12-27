@@ -34,9 +34,9 @@
    "url": "https://aaas.stanford.edu/"
   },
   "aei.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://www.aei.org/"
   },
@@ -230,9 +230,9 @@
    "url": "https://aqua.org/"
   },
   "artic.edu": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://www.artic.edu/"
   },
@@ -1644,9 +1644,9 @@
    "url": "https://www.getty.edu/"
   },
   "giss.nasa.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://giss.nasa.gov/"
   },
@@ -1681,10 +1681,18 @@
    "url": "https://www.goldmansachs.com/"
   },
   "gov.texas.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-27",
+   "logo": {
+    "checked_at": "2026-12-27",
+    "px": 600,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://gov.texas.gov/uploads/images/general/TEXAS_USA250_year_aniversary.png"
+   },
+   "name": "Office of the Texas Governor",
+   "retry_after": "2027-06-25",
+   "source": "home_title",
+   "state": "named",
    "url": "https://gov.texas.gov/"
   },
   "governor.alabama.gov": {
@@ -2152,9 +2160,9 @@
    "url": "https://iquist.illinois.edu/"
   },
   "isec.ac.in": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://isec.ac.in/"
   },
@@ -3574,9 +3582,9 @@
    "url": "https://roundhousetheatre.org/"
   },
   "sac.gov.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://sac.gov.in/"
   },
@@ -3674,9 +3682,9 @@
    "url": "https://scspacegrant.charleston.edu/"
   },
   "sdcda.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://sdcda.org/"
   },
@@ -4105,9 +4113,9 @@
    "url": "https://treasury.tn.gov/"
   },
   "tri.global": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://www.tri.global/"
   },
@@ -4202,9 +4210,9 @@
    "url": "https://www.unm.edu/"
   },
   "ursc.gov.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-27",
+   "fail_count": 4,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://ursc.gov.in/"
   },
@@ -4244,9 +4252,9 @@
    "url": "https://www.uvm.edu/"
   },
   "vanhollen.senate.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://vanhollen.senate.gov/"
   },
@@ -4449,9 +4457,9 @@
    "url": "https://wyomingspacegrant.org/"
   },
   "young.senate.gov": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-27",
+   "fail_count": 2,
+   "last_attempt": "2026-12-27",
+   "retry_after": "2026-12-29",
    "state": "fetch_failed",
    "url": "https://young.senate.gov/"
   },
