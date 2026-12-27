@@ -24,6 +24,42 @@ PAGE = """<html><meta property="og:title" content="Security Analyst - Cloud" />
 <p>Join us.</p></span></html>"""
 
 
+def field(text, attrs=""):
+    return '<span lang="en-US"{} class="rtltextaligneligible">{} </span>'.format(attrs, text)
+
+
+def plain_page(*country, city=""):
+    title = field("Platform Engineer I", ' itemprop="title"')
+    return title + "".join(map(field, country)) + title + field(city) + (
+        '<span itemprop="description" class="rtltextaligneligible"><p>Write Java, in India, daily.</p></span>')
+
+
+class PlaceUnderTheTitle(unittest.TestCase):
+    def place(self, *country, **kw):
+        return boards.successfactors_page(plain_page(*country, **kw)).get("location")
+
+    def test_country_and_city(self):
+        self.assertEqual(self.place("India", city="Gautam Buddha Nagar, Uttar Pradesh"),
+                         "Gautam Buddha Nagar, Uttar Pradesh, India")
+        self.assertEqual(self.place("Singapore", city="Singapore, Singapore"), "Singapore, Singapore")
+        self.assertEqual(self.place("India"), "India")
+
+    def test_nothing_is_guessed_without_a_country(self):
+        self.assertIsNone(self.place("Full time", city="Python, Java"))
+        self.assertIsNone(self.place())
+
+    def test_microdata_wins(self):
+        self.assertEqual(boards.successfactors_page(PAGE + field("France"))["location"], "Diegem, BE; Pune, MH, India")
+
+    def test_a_described_posting_without_a_place_is_read_once_more(self):
+        def posting(location="", **meta):
+            return boards.Posting("successfactors", "h", "1", "Analyst", location=location, url="u",
+                                  description="Text.", meta={"_slug": True, **meta})
+        self.assertTrue(boards.wants_detail(posting()))
+        self.assertFalse(boards.wants_detail(posting(place_read=True)))
+        self.assertFalse(boards.wants_detail(posting("Pune")))
+
+
 class PageTest(unittest.TestCase):
     def test_reads_title_places_date_and_text(self):
         d = boards.successfactors_page(PAGE)

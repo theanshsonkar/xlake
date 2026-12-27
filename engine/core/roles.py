@@ -1054,6 +1054,11 @@ def _part_country(raw: str) -> Optional[str]:
     return city_cc
 
 
+def is_country_name(text: Optional[str]) -> bool:
+    """Whether the whole text is a country's name."""
+    return fold(text or "") in _COUNTRY_NAMES
+
+
 def country_of(location: Optional[str]) -> Optional[str]:
     """ISO-2 country named by a location, or None (see the rules above)."""
     found = {c for c in (_part_country(p) for p in _PART_SPLIT.split(str(location or ""))) if c}

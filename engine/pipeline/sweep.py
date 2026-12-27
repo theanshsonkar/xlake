@@ -73,7 +73,7 @@ META_KEYS = (
     "company_display_name", "company_domain", "logo_url",
     "skills", "gender", "eligibility", "openings", "funding", "source_kind",
     "listed_on", "official_url", "description", "views", "participants",
-    "registration_start", "festival", "requisition", "page_read", "detail_read",
+    "registration_start", "festival", "requisition", "page_read", "detail_read", "place_read",
 )
 # Workable boards come from discovery (unclassified): a posting needs real
 # content to be admitted. Thin postings go to the hidden store, not the feed.
@@ -463,7 +463,7 @@ def _described_rows() -> Dict[str, Dict]:
     if not os.path.exists(OUT_JOBS):
         return {}
     try:
-        return {_key(r): {k: r.get(k) for k in ("description", "title", "location", "page_read", "detail_read")}
+        return {_key(r): {k: r.get(k) for k in ("description", "title", "location", "page_read", "detail_read", "place_read")}
                 for r in shards.read_rows(OUT_JOBS)
                 if not r.get("record_type") and r.get("description")
                 and r.get("platform") in DETAIL_PLATFORMS}
@@ -499,6 +499,8 @@ def restore_detail(p, stored: Optional[Dict]) -> None:
     if stored.get("page_read"):
         p.title = stored.get("title") or p.title
         p.location = stored.get("location") or p.location
+    if stored.get("place_read"):
+        p.meta["place_read"] = True
 
 
 def coverage(rows: List[Dict]) -> Dict:

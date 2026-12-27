@@ -224,7 +224,7 @@ def _lost_part(old: Any, new: Any) -> bool:
 
 def _job_changes(old: Dict, new: Dict) -> List[Dict]:
     # The first read of a posting's own page replaces what the list said: our reading, not an edit.
-    if any(new.get(k) and not old.get(k) for k in ("page_read", "detail_read")):
+    if any(new.get(k) and not old.get(k) for k in ("page_read", "detail_read", "place_read")):
         return []
     out = []
     for field, get in _JOB_FIELDS.items():

@@ -2234,6 +2234,34 @@ def _sf_address(chunk: str) -> str:
     return ", ".join(x for x in parts if x)
 
 
+# The plain text fields of a page laid out without microdata places, in page order.
+_SF_FIELD_RE = re.compile(r'<span([^>]*\bclass="rtltextaligneligible"[^>]*)>([^<]*)</span>')
+
+
+def _sf_heading_place(page: str) -> str:
+    """The place a page prints right under its title when it carries no address microdata: a
+    country's name alone, and "City, Region" under the title's repeat. "" unless a country
+    is named there, so no other field is ever taken for a place."""
+    import html as _html
+
+    under: List[str] = []
+    after_title = False
+    for attrs, text in _SF_FIELD_RE.findall(page):
+        text = " ".join(_html.unescape(text).split())
+        if "itemprop=" in attrs:
+            after_title = 'itemprop="title"' in attrs
+        elif after_title and text:
+            under.append(text)
+            after_title = False
+    country = next((t for t in under if roles.is_country_name(t)), "")
+    if not country:
+        return ""
+    city = next((t for t in under if "," in t and len(t) <= 80), "")
+    if city.rsplit(",", 1)[-1].strip() == country:
+        return city
+    return ", ".join(x for x in (city, country) if x)
+
+
 def _sf_element(page: str, start: int, tag: str) -> str:
     """The inner HTML of the element opened just before ``start``."""
     depth = 1
@@ -2262,7 +2290,8 @@ def successfactors_page(page: str) -> Dict:
             except ValueError:
                 pass
     text = " ".join(_sf_element(page, d.end(), d.group(1)) for d in _SF_DESC_RE.finditer(page))
-    return _meta(title=title, location="; ".join(dict.fromkeys(x for x in places if x)), posted_at=posted,
+    location = "; ".join(dict.fromkeys(x for x in places if x)) or _sf_heading_place(page)
+    return _meta(title=title, location=location, posted_at=posted, place_read=True,
                  description=jobmeta.clean_text(text) or None)
 
 
@@ -3072,14 +3101,15 @@ def wants_detail(p: "Posting") -> bool:
     """True when a detail read could add this posting's description."""
     if p.platform == "oracle":  # the listing's short summary is no description
         return bool(p.url) and not p.meta.get("detail_read")
+    if p.platform == "successfactors":  # read again only when no read has looked for the place
+        return bool(p.url and p.meta.get("_slug")
+                    and (not p.description or not (p.location or p.meta.get("place_read"))))
     if p.description:
         return False
     if p.platform == "workday":
         return bool(p.meta.get("_path"))
     if p.platform == "phenom":
         return bool(p.url)
-    if p.platform == "successfactors":
-        return bool(p.url and p.meta.get("_slug"))
     return False
 
 
