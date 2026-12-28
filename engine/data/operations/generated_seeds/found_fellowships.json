@@ -60,6 +60,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-greentown-org-9f65381a",
+  "programme_id": "fellowships-found-greentown-org-9f65381a",
+  "programme_name": "First Valley Fellowship",
+  "organizer": "Greentown Labs",
+  "official_url": "https://greentown.org/first-valley-fellowship",
+  "allowed_path_hints": [
+   "first-valley-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-halcyonaccelerator-org-3ceb267d",
+  "programme_id": "fellowships-found-halcyonaccelerator-org-3ceb267d",
+  "programme_name": "Halcyon Fellowships",
+  "organizer": "Halcyon",
+  "official_url": "https://halcyonaccelerator.org/applicants/",
+  "allowed_path_hints": [
+   "applicants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-ichr-ac-in-34ebc1d7",
   "programme_id": "fellowships-found-ichr-ac-in-34ebc1d7",
   "programme_name": "ICHR Gurukul Fellowship",
@@ -135,6 +165,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-ladytatatrust-tatatrusts-org-e6e115c4",
+  "programme_id": "fellowships-found-ladytatatrust-tatatrusts-org-e6e115c4",
+  "programme_name": "Lady Tata Memorial Trust Junior Scholarship",
+  "organizer": "Lady Tata Memorial Trust",
+  "official_url": "https://ladytatatrust.tatatrusts.org/StaticPageIndia/Awards/7",
+  "allowed_path_hints": [
+   "StaticPageIndia/Awards/7"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-larta-org-4c061874",
+  "programme_id": "fellowships-found-larta-org-4c061874",
+  "programme_name": "Larta Venture Fellows",
+  "organizer": "Larta Institute",
+  "official_url": "https://larta.org/venture-fellows/",
+  "allowed_path_hints": [
+   "venture-fellows"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-nd-jpf-go-jp-aca6359f",
   "programme_id": "fellowships-found-nd-jpf-go-jp-aca6359f",
   "programme_name": "Japan Foundation Japanese Studies Fellowship",
@@ -180,6 +240,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-robinhood-org-9bd8d81c",
+  "programme_id": "fellowships-found-robinhood-org-9bd8d81c",
+  "programme_name": "Blue Ridge Labs Founder Fellowship",
+  "organizer": "Robin Hood",
+  "official_url": "https://robinhood.org/our-work/blue-ridge-labs/founder-fellowship",
+  "allowed_path_hints": [
+   "our-work/blue-ridge-labs/founder-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_name": "MOFA Taiwan Fellowship",
@@ -190,6 +265,51 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-venturewell-org-04ece7bd",
+  "programme_id": "fellowships-found-venturewell-org-04ece7bd",
+  "programme_name": "Ecosystem Futures Fellowship",
+  "organizer": "VentureWell",
+  "official_url": "https://venturewell.org/ecosystem-futures-fellowship/",
+  "allowed_path_hints": [
+   "ecosystem-futures-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-visiblehands-vc-d6beb9d1",
+  "programme_id": "fellowships-found-visiblehands-vc-d6beb9d1",
+  "programme_name": "Visible Hands Boston Founder Fellowship (VHBOS)",
+  "organizer": "Visible Hands",
+  "official_url": "https://visiblehands.vc/program-vhbos",
+  "allowed_path_hints": [
+   "program-vhbos"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-visiblehands-vc-de3b7104",
+  "programme_id": "fellowships-found-visiblehands-vc-de3b7104",
+  "programme_name": "Visible Hands NYC Founder Fellowship (VHNYC)",
+  "organizer": "Visible Hands",
+  "official_url": "https://visiblehands.vc/program-vhnyc",
+  "allowed_path_hints": [
+   "program-vhnyc"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -535,21 +655,6 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
-  "seed_origin": "research_found",
-  "source_kind": "official",
-  "fact_policy": "strong"
- },
- {
-  "source_id": "fellowships-found-ladytatatrust-tatatrusts-org-e6e115c4",
-  "programme_id": "fellowships-found-ladytatatrust-tatatrusts-org-e6e115c4",
-  "programme_name": "Lady Tata Memorial Trust Junior Scholarship",
-  "organizer": "Lady Tata Memorial Trust",
-  "official_url": "https://ladytatatrust.tatatrusts.org/StaticPageIndia/Awards/7",
-  "allowed_path_hints": [
-   "StaticPageIndia/Awards/7"
-  ],
-  "check_cadence": "monthly",
-  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

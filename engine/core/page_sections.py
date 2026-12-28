@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 from html.parser import HTMLParser
 from typing import List, Optional, Tuple
+from urllib.parse import urljoin, urlsplit
 
 from core import applicant_countries, name_match, page_subject
 
@@ -132,3 +133,101 @@ def other_award_section(html: str, quote: object, name: object, org: object = No
     return bool(found) and all(
         set(name_match.tokens(h)) & _AWARD_NOUNS and page_subject.name_words(h)
         and not own & set(name_match.tokens(h)) for h in found)
+
+
+_VOID = frozenset(("area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"))
+
+
+class _Cards(HTMLParser):
+    """Blocks that open with a link to another page: [(title, path, text)]. A card is one of two or more neighbours
+    of the same tag and class."""
+
+    def __init__(self, own: str):
+        super().__init__(convert_charrefs=True)
+        self.own = own
+        self.cards: List[Tuple[str, str, str]] = []
+        self._stack: List[dict] = [self._node("", "")]
+        self._skip = 0
+
+    @staticmethod
+    def _node(tag: str, kind: str) -> dict:
+        return {"tag": tag, "kind": kind, "text": "", "title": "", "path": None, "href": None, "children": []}
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _SKIP_TAGS:
+            self._skip += 1
+        if tag in _VOID or self._skip:
+            return
+        a = dict(attrs)
+        node = self._node(tag, "{}.{}".format(tag, a.get("class") or ""))
+        node["href"] = a.get("href") if tag == "a" else None
+        self._stack.append(node)
+
+    def handle_data(self, data):
+        if self._skip or not data.strip():
+            return
+        href = next((n["href"] for n in reversed(self._stack) if n["href"]), None)
+        for node in self._stack:
+            if not node["text"]:  # the block's first words: its title when they are a link
+                node["path"], node["title"] = href, data.strip()
+            node["text"] += " " + data.strip()
+
+    def handle_endtag(self, tag):
+        if tag in _SKIP_TAGS:
+            self._skip = max(0, self._skip - 1)
+            return
+        if self._skip or not any(n["tag"] == tag for n in self._stack[1:]):
+            return
+        while len(self._stack) > 1:
+            node = self._stack.pop()
+            self._close(node)
+            self._stack[-1]["children"].append(node)
+            if node["tag"] == tag:
+                break
+
+    def finish(self):
+        while len(self._stack) > 1:
+            node = self._stack.pop()
+            self._close(node)
+            self._stack[-1]["children"].append(node)
+        self._close(self._stack[0])
+
+    def _close(self, node: dict) -> None:
+        kinds = [c["kind"] for c in node["children"]]
+        for child in node["children"]:
+            if child["path"] and kinds.count(child["kind"]) > 1 and self._elsewhere(child["path"]):
+                self.cards.append((child["title"], child["path"], child["text"]))
+        node["children"] = []
+
+    def _elsewhere(self, href: str) -> bool:
+        """Another page of this site that is not beneath this one: "/amplify/how-to-apply" and an outside application
+        portal are still the page's own programme."""
+        target, own = urlsplit(urljoin(self.own, href)), urlsplit(self.own)
+        return target.netloc == own.netloc and not (target.path.rstrip("/") + "/").startswith(own.path.rstrip("/") + "/")
+
+
+def other_programme_card(html: str, quote: object, name: object, url: str, org: object = None) -> bool:
+    """A page ends with cards of other programmes, each a linked title and that programme's deadline. True when
+    every place ``quote`` appears is inside such a card, whose title shares no distinctive word with ``name``."""
+    needle = _key(quote)[:60]
+    own = set(page_subject.name_words(name)) - set(name_match.tokens(org))
+    if len(needle) < 12 or not own or not html:
+        return False
+    parser = _Cards(url)
+    try:
+        parser.feed(html)
+        parser.close()
+        parser.finish()
+    except (TypeError, ValueError):
+        return False
+    whole = _key("".join(text for _, text in _items(html)))
+    held = [title for title, _, text in parser.cards
+            if needle in _key(text) and page_subject.name_words(title) and not own & set(name_match.tokens(title))]
+    return bool(held) and whole.count(needle) <= len(held)
+
+
+def _items(html: str) -> List[Tuple[bool, str]]:
+    stream = _Stream()
+    stream.feed(html)
+    stream.close()
+    return stream.items

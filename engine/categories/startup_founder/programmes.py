@@ -60,6 +60,7 @@ STARTUP_FOUNDER_CONFIG = ProgrammeConfig(
     observations_path=OBSERVATIONS_PATH,
     verifications_path=VERIFICATIONS_PATH,
     needs_confirmation_floor=True,
+    next_cycle=True,
 )
 
 

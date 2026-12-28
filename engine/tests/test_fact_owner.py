@@ -75,5 +75,12 @@ class OtherSteps(unittest.TestCase):
         self.assertTrue(self.other("Pre-registration closes: March 23, 2027.", date(2027, 3, 23)))
         self.assertFalse(self.other("Registration closes: March 23, 2027.", date(2027, 3, 23)))
 
+    def test_the_day_the_money_must_be_spent(self):
+        day = date(2027, 4, 23)
+        self.assertTrue(self.other("All grant funds must be spent and documentation submitted before April 23, 2027.", day))
+        self.assertFalse(self.other("Apply for grant funds before April 23, 2027.", day))
+        self.assertFalse(self.other("Funds are spent on travel. Apply by April 23, 2027.", day))
+
+
 if __name__ == "__main__":
     unittest.main()

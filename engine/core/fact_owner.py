@@ -98,6 +98,9 @@ _AFTER_BEHIND = re.compile(r"^[^.;]{0,20}?:\s*" + _AFTER_APPLYING, re.I)
 _NOT_THE_STEP = r"(?:pre-?registration|register(?:ing)?\s+(?:your\s+)?interest|interest\s+form)\s+(?:deadline|closes?(?:\s+on)?|ends?)"
 # "you should hear from us before 1st of February": when the answer comes.
 _STEP_BEFORE = re.compile(_NOT_THE_STEP + r"\s*:?\s*$|\bhear\s+(?:back\s+)?from\s+(?:us|the\s+\w+)\s+(?:before|by)(?:\s+the)?\s*$", re.I)
+# "All grant funds must be spent and documentation submitted before April 23": the end of the money, not of applying.
+_SPEND_BEFORE = re.compile(r"\b(?:funds?|funding|money|grants?|awards?)\b[^.;:]{0,40}\b(?:spent|expended|used)\b[^.;:]{0,50}\b"
+                           r"(?:before|by|until)(?:\s+the)?\s*$", re.I)
 # Somebody else's applications, unless the programme's name is about them. "faculty" only on a student programme's page.
 _ROLE = r"(team[\s-]+leaders?|staff|judges?|mentors?|faculty)\s+(?:applications?|components?|openings?|positions?|recruitment)\b"
 _ROLE_BEFORE = re.compile(r"\b" + _ROLE + r"[^.;:]{0,40}$", re.I)
@@ -120,7 +123,8 @@ def after_applying(quote: str, day: date, url: Optional[str], title: Optional[st
              if (d["start"].month, d["start"].day) == (day.month, day.day)]
     def labelled(d: dict) -> bool:
         before, behind = quote[:d["span"][0]], quote[d["span"][1]:]
-        if _AFTER_BEFORE.search(before) or _AFTER_BEHIND.search(behind) or _STEP_BEFORE.search(before):
+        if _AFTER_BEFORE.search(before) or _AFTER_BEHIND.search(behind) or _STEP_BEFORE.search(before) \
+                or _SPEND_BEFORE.search(before):
             return True
         return title is not None and (_other_role(_ROLE_BEFORE.search(before), title)
                                       or _other_role(_ROLE_BEHIND.search(behind), title))
