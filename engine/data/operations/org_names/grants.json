@@ -604,6 +604,22 @@
    "state": "named",
    "url": "https://bssw.io/"
   },
+  "build.avax.network": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://build.avax.network/apple-touch-icon.png": "http_404",
+     "https://build.avax.network/favicon.ico": "small_32",
+     "https://build.avax.network/favicon.ico?favicon.408m9560wulql.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://build.avax.network/"
+  },
   "builders.mozilla.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -879,6 +895,22 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://cop-pilot.eu/"
+  },
+  "cosmosgrants.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://cosmos-institute.org/icons/favicon.svg": "http_404",
+     "https://www.cosmos-institute.org/icons/favicon.svg": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Cosmos",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cosmos-institute.org/grants"
   },
   "cost.eu": {
    "checked_at": "2026-12-22",
@@ -2057,6 +2089,21 @@
    "state": "named",
    "url": "https://www.icmr.gov.in/"
   },
+  "idea.gov.bd": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://idea.gov.bd/apple-touch-icon.png": "type",
+     "https://idea.gov.bd/favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://idea.gov.bd/"
+  },
   "idrc-crdi.ca": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2332,6 +2379,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://mammalsociety.org/"
+  },
+  "mass-ventures.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/OzfsuWEBzh4MgdtlUUprpw6YGTM.png"
+   },
+   "name": "MassVentures",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.mass-ventures.com/"
   },
   "mathunion.org": {
    "checked_at": "2026-12-19",
@@ -2703,6 +2765,21 @@
    "state": "named",
    "url": "https://researchmethodscommunity.sagepub.com/"
   },
+  "oedit.colorado.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://oedit.colorado.gov/sites/g/files/lrnvjt4431/files/logo.svg"
+   },
+   "name": "Colorado Office of Economic Development and International Trade",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://oedit.colorado.gov/"
+  },
   "openphilanthropy.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2892,6 +2969,20 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.python.org/"
+  },
+  "qusafechallenge.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/7837dc_30b299c58d6d45948dd2dd2b417a6ee0%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/7837dc_30b299c58d6d45948dd2dd2b417a6ee0%7Emv2.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.qusafechallenge.com/"
   },
   "r-consortium.org": {
    "checked_at": "2026-12-19",
@@ -3435,6 +3526,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.speciesconservation.org/"
+  },
+  "spiral.xyz": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://spiral.xyz/icon.svg?icon.231bb864.svg"
+   },
+   "name": "Spiral",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://spiral.xyz/"
   },
   "sshrc-crsh.canada.ca": {
    "checked_at": "2026-12-20",
