@@ -109,6 +109,10 @@ class ListingTests(unittest.TestCase):
 
 
 class NameTests(unittest.TestCase):
+    def test_a_lead_in_is_not_part_of_the_name(self):
+        for text in ("Funding competition Smart Grants: Round 2", "Learn more about the Smart Grants: Round 2"):
+            self.assertEqual(ad.clean_name(text), "Smart Grants: Round 2")
+
     def test_h1_first_then_title_then_listing_link(self):
         self.assertEqual(ad.award_name(_award("Smith Engineering Award", ""), ENTRY, "Listing"),
                          "Smith Engineering Award")

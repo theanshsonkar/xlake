@@ -126,10 +126,10 @@ def _text(value: Any) -> str:
 
 
 def clean_name(value: Any) -> str:
-    """A listing or page name without its database code ("[E1088]") or a "Learn more about the" lead-in."""
+    """A listing or page name without its database code ("[E1088]") or a lead-in ("Learn more about the", "Funding competition")."""
     name = _text(value)
     name = re.sub(r"\s*\[[A-Z]{0,3}\d{2,6}\]\s*$", "", name)
-    name = re.sub(r"^(?:learn more about (?:the )?|view details|read more)\s*", "", name, flags=re.I)
+    name = re.sub(r"^(?:learn more about (?:the )?|view details|read more|funding competition)\s*", "", name, flags=re.I)
     return name.strip(" -|:")[:ll.MAX_NAME]
 
 
