@@ -2096,6 +2096,24 @@
   "retry_after": "2027-01-11",
   "method": 2
  },
+ "fellowships-found-dogpatchlabs-com-d6a979dd": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
+ },
+ "fellowships-found-encode-pillar-vc-ad608037": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
+ },
+ "fellowships-found-hrf-org-ba88f294": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
+ },
  "fellowships-found-ichr-ac-in-34ebc1d7": {
   "outcome": "not_found",
   "checked_on": "2026-12-25",
@@ -2643,6 +2661,13 @@
   "checked_on": "2026-12-19",
   "retry_after": "2027-01-02",
   "method": 2
+ },
+ "fellowships-hub-frontera-portal-tacc-utexas-edu-fellowship-d3eb7a": {
+  "outcome": "found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
+  "method": 2,
+  "url": "https://frontera-portal.tacc.utexas.edu/fellowship/application"
  },
  "fellowships-hub-fsr-cvmailuk-com-rpc-main-cfm-57a980": {
   "outcome": "not_found",

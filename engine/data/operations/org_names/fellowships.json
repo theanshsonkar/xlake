@@ -1650,6 +1650,21 @@
    "state": "no_name",
    "url": "https://www.cam.ac.uk/"
   },
+  "camelbackventures.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 274,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.camelbackventures.org/wp-content/uploads/2024/10/camelback_logo_color_transp.png"
+   },
+   "name": "Camelback Ventures",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.camelbackventures.org/"
+  },
   "cancer.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2907,6 +2922,22 @@
    "state": "no_name",
    "url": "https://digitalswarajfellowship.org/"
   },
+  "dogpatchlabs.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://dogpatchlabs.com/wp-content/themes/dogpatchlabs/assets/favicon.ico": "http_404",
+     "https://dogpatchlabs.com/wp-content/uploads/2016/10/favicon.png": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Dogpatch Labs",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://dogpatchlabs.com/"
+  },
   "dot.gov": {
    "fail_count": 3,
    "last_attempt": "2026-12-26",
@@ -3144,6 +3175,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.emersoncollective.com/"
+  },
+  "encode.pillar.vc": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/677c56e2ede7b98f6686f00f/67922d55c6c6d3dac5406013_Webclip.png"
+   },
+   "name": "Encode",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://encode.pillar.vc/"
   },
   "energy.gov": {
    "checked_at": "2026-12-19",
@@ -5550,6 +5596,21 @@
    "state": "named",
    "url": "https://iswn.grainger.illinois.edu/"
   },
+  "iterative.vc": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/60b1bd0542d31f178d12f8e5/61624b2ca356d85c6ece3a4c_256.png"
+   },
+   "name": "Iterative",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.iterative.vc/"
+  },
   "itri.org.tw": {
    "fail_count": 4,
    "last_attempt": "2026-12-25",
@@ -7310,6 +7371,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.gendigital.com/us/en/"
+  },
+  "novagamesfoundation.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://novagamesfoundation.org/favicon.svg"
+   },
+   "name": "Nova Games Foundation",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://novagamesfoundation.org/"
   },
   "novartis.com": {
    "fail_count": 4,
