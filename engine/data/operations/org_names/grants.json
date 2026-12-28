@@ -116,6 +116,21 @@
    "state": "named",
    "url": "https://agro-boost.eu/"
   },
+  "ahrq.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 815,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.ahrq.gov/themes/custom/ahrq_bootstrap_barrio/pattern-lab/source/images/theme_core/logo-ahrq.png"
+   },
+   "name": "Agency for Healthcare Research and Quality",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ahrq.gov:443/"
+  },
   "aigrant.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -544,6 +559,20 @@
    "state": "named",
    "url": "https://birac.nic.in/"
   },
+  "blueoceancompetition.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://blueoceancompetition.org/wp-content/uploads/2022/08/logo-favicon-300x300.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://blueoceancompetition.org/"
+  },
   "botany.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -713,6 +742,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://cfhfoundation.grantsmanagement08.com/"
+  },
+  "changemakers.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.changemakers.com/themes/custom/cmlight/favicon.ico"
+   },
+   "name": "Changemakers",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.changemakers.com/en"
   },
   "chanzuckerberg.com": {
    "checked_at": "2026-12-18",
@@ -896,6 +940,22 @@
    "state": "named",
    "url": "https://cop-pilot.eu/"
   },
+  "cosmos-institute.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://cosmos-institute.org/icons/favicon.svg": "http_404",
+     "https://www.cosmos-institute.org/icons/favicon.svg": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Cosmos",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cosmos-institute.org/"
+  },
   "cosmosgrants.org": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -963,6 +1023,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://culture.ec.europa.eu/"
+  },
+  "d-prize.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 127,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/58cdcd1f197aea52163b1b51/1497890314542-HTLHYH3PEE791LJI4OPR/favicon.ico?format=100w"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://d-prize.org/"
   },
   "darpa.mil": {
    "checked_at": "2026-12-18",
@@ -1831,6 +1905,13 @@
    "state": "named",
    "url": "https://grail-robotics.ai/"
   },
+  "grants.draknek.org": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2026-12-29",
+   "state": "fetch_failed",
+   "url": "https://grants.draknek.org/"
+  },
   "grants.gov": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1892,6 +1973,36 @@
    "state": "named",
    "url": "https://www.plrd.org/"
   },
+  "graphql.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://graphql.org/icon.svg"
+   },
+   "name": "GraphQL",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://graphql.org/"
+  },
+  "gruendungsstipendium.nrw": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://gruendungsstipendium.nrw/apple-touch-icon.png": "http_404",
+     "https://gruendungsstipendium.nrw/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://gruendungsstipendium.nrw/"
+  },
   "gyti.techpedia.in": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1921,6 +2032,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://handbook.gnome.org/"
+  },
+  "herodevs.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/62865614b39c464b76d339aa/668c0ec8bc50d24d58a40475_Logo%20Gradient%20Darkmode.svg"
+   },
+   "name": "HeroDevs",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.herodevs.com/"
   },
   "hfg.org": {
    "checked_at": "2026-12-19",
@@ -2134,6 +2260,13 @@
    "state": "named",
    "url": "https://www.immunology.org/"
   },
+  "indie-fund.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2026-12-29",
+   "state": "fetch_failed",
+   "url": "https://indie-fund.com/"
+  },
   "informs.org": {
    "checked_at": "2026-12-25",
    "logo": {
@@ -2145,6 +2278,24 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.informs.org/"
+  },
+  "innovx.eu": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 1100,
+    "rejected": {
+     "https://www.innovx.eu/footer/InnovX_FT_Logo_Black_1.png": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.innovx.eu/logo/innovx.png"
+   },
+   "name": "InnovX",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.innovx.eu/"
   },
   "interledger.org": {
    "checked_at": "2026-12-18",
@@ -2175,6 +2326,35 @@
    "state": "no_name",
    "url": "https://investigativejournalismforeu.net/"
   },
+  "investottawa.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.investottawa.ca/wp-content/uploads/2019/06/Logo_InvestOttawa.png"
+   },
+   "name": "Invest Ottawa",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.investottawa.ca/"
+  },
+  "ised-isde.canada.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://ised-isde.canada.ca/site/ised/libraries/theme-gcweb/assets/sig-spl.svg"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ised-isde.canada.ca/site/ised/"
+  },
   "isocfoundation.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2190,6 +2370,21 @@
    "state": "named",
    "url": "https://www.isocfoundation.org/"
   },
+  "itvs.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://itvs.org/wp-content/themes/ITVS/assets/favicons/favicon.svg"
+   },
+   "name": "ITVS",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://itvs.org/"
+  },
   "iwmf.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2204,6 +2399,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.iwmf.org/"
+  },
+  "journalismfund.eu": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.journalismfund.eu/themes/custom/epsenkaas_theme/images/favicons/favicon.svg"
+   },
+   "name": "Journalismfund Europe",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.journalismfund.eu/"
   },
   "jsps.go.jp": {
    "fail_count": 2,
@@ -2226,6 +2436,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.kauffman.org/"
+  },
+  "kiwinet.org.nz": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 200,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://kiwinet.org.nz/images/KiwiNet-logo-2023.png"
+   },
+   "name": "KiwiNet",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://kiwinet.org.nz/"
   },
   "koneensaatio.fi": {
    "checked_at": "2026-12-22",
@@ -2334,6 +2559,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://leakeyfoundation.org/"
+  },
+  "learn.gamesforchange.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6880b7bfda6519f232c26284/6880be918050371346abca65_games-for-change-webclip.png"
+   },
+   "name": "G4C Learn",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://learn.gamesforchange.org/"
   },
   "lms.ac.uk": {
    "checked_at": "2026-12-18",
@@ -2467,6 +2707,21 @@
    "state": "no_name",
    "url": "https://metamaskgrants.org/"
   },
+  "miamifilmfestival.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://miamifilmfestival.com/wp-content/themes/mff/assets/favicon.svg"
+   },
+   "name": "Miami Film Festival",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://miamifilmfestival.com/"
+  },
   "microbiologysociety.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2595,6 +2850,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.neh.gov/"
+  },
+  "newmusicusa.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://newmusicusa.org/wp-content/uploads/2026/05/NMUSA-logo-LF-purple-transparent.svg"
+   },
+   "name": "New Music USA",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://newmusicusa.org/"
   },
   "nidhi.dst.gov.in": {
    "checked_at": "2026-12-20",
@@ -2779,6 +3049,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://oedit.colorado.gov/"
+  },
+  "ontario.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.ontario.ca/themes/ontario_2021/assets/favicon/favicon.svg"
+   },
+   "name": "Government of Ontario",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ontario.ca/"
   },
   "openphilanthropy.org": {
    "checked_at": "2026-12-20",
@@ -3283,6 +3568,21 @@
    "state": "fetch_failed",
    "url": "https://serb.gov.in/"
   },
+  "setsquared.co.uk": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.setsquared.co.uk/wp-content/uploads/2018/10/logo.svg"
+   },
+   "name": "SETsquared",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.setsquared.co.uk/"
+  },
   "sfari.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3703,6 +4003,21 @@
    "state": "named",
    "url": "https://tac.apache.org/"
   },
+  "tehnopol.ee": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 152,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.tehnopol.ee/wp-content/themes/tehnopol/assets/favicons/apple-touch-icon-152x152.png"
+   },
+   "name": "Tehnopol",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.tehnopol.ee/"
+  },
   "templeton.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3732,6 +4047,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://tezos.foundation/"
+  },
+  "the-sse.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 696,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.the-sse.org/wp-content/uploads/2025/11/SSE_YoastLogoSquare.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.the-sse.org/"
   },
   "thehabitatstrust.org": {
    "fail_count": 2,
@@ -3789,6 +4118,21 @@
    "state": "named",
    "url": "https://thielfellowship.org/"
   },
+  "tihiitb.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 227,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://tihiitb.org/assets/iitb-logo-x6czHQKC.png"
+   },
+   "name": "TIH Foundation for IoT & IoE",
+   "retry_after": "2027-06-26",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://tihiitb.org/"
+  },
   "together.ai": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3833,6 +4177,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://trelis.com/"
+  },
+  "tribecafilm.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://tribecafilm.com/images/logo-meta.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Tribeca",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://tribecafilm.com/"
   },
   "trumanlibraryinstitute.org": {
    "checked_at": "2026-12-22",
@@ -3923,6 +4282,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://unitary.foundation/"
+  },
+  "unity.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 1192,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://unity.com/unity-logo-2024.png"
+   },
+   "name": "Unity",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://unity.com/"
   },
   "unltd.org.uk": {
    "checked_at": "2026-12-22",
