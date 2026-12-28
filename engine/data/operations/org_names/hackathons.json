@@ -913,6 +913,24 @@
    "state": "fetch_failed",
    "url": "https://ds3ucsd.com/"
   },
+  "duhacks6.tech": {
+   "checked_at": "2026-12-27",
+   "logo": {
+    "checked_at": "2026-12-27",
+    "px": 170,
+    "rejected": {
+     "https://duhacks6.tech/favicon.ico?favicon.25os-8zdzkgnj.ico": "too_large"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://duhacks6.tech/_next/image?url=%2Fgdg-logo.png&w=384&q=75"
+   },
+   "name": "DUHacks 6.0",
+   "retry_after": "2027-06-25",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://duhacks6.tech/"
+  },
   "duq.edu": {
    "checked_at": "2026-12-20",
    "logo": {
