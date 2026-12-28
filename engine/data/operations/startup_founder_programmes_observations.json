@@ -260733,5 +260733,4597 @@
     "basis": "list"
    }
   }
+ },
+ {
+  "source_id": "startup-techstars",
+  "programme_id": "startup-techstars",
+  "official_url": "https://www.techstars.com/accelerators",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "startup-axilor",
+  "programme_id": "startup-axilor",
+  "official_url": "https://www.axilor.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup-seedcamp",
+  "programme_id": "startup-seedcamp",
+  "official_url": "https://seedcamp.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup-masschallenge",
+  "programme_id": "startup-masschallenge",
+  "official_url": "https://masschallenge.org/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "startup-sine-iitb",
+  "programme_id": "startup-sine-iitb",
+  "official_url": "https://www.sineiitb.org/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-siic-iitk",
+  "programme_id": "startup-siic-iitk",
+  "official_url": "https://siicincubator.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-startuptn",
+  "programme_id": "startup-startuptn",
+  "official_url": "https://startuptn.in/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-startup-bihar",
+  "programme_id": "startup-startup-bihar",
+  "official_url": "https://startup.bihar.gov.in/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-msins",
+  "programme_id": "startup-msins",
+  "official_url": "https://msins.in/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup-founders-factory-africa",
+  "programme_id": "startup-founders-factory-africa",
+  "official_url": "https://foundersfactory.africa/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup-mahe-incubator",
+  "programme_id": "startup-mahe-incubator",
+  "official_url": "https://manipal.edu/mu/research-and-innovation/incubator.html",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response: too little page text"
+ },
+ {
+  "source_id": "startup-meity-startup-hub",
+  "programme_id": "startup-meity-startup-hub",
+  "official_url": "https://msh.meity.gov.in/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-startup_founder-accelerator-london-com-8de612",
+  "programme_id": "startup_founder-hub-accelerator-london-com-8de612",
+  "official_url": "http://accelerator-london.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-acceleratoracademy-com-7c8916",
+  "programme_id": "startup_founder-hub-acceleratoracademy-com-7c8916",
+  "official_url": "http://acceleratoracademy.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-startup_founder-www-acceleratorcorp-com-adfc80",
+  "programme_id": "startup_founder-hub-www-acceleratorcorp-com-adfc80",
+  "official_url": "http://www.acceleratorcorp.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-aka-ms-startuphelp-12b40c",
+  "programme_id": "startup_founder-hub-aka-ms-startuphelp-12b40c",
+  "official_url": "https://aka.ms/startuphelp",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-austintexas-gov-soulyatx-ec17a6",
+  "programme_id": "startup_founder-hub-austintexas-gov-soulyatx-ec17a6",
+  "official_url": "https://austintexas.gov/soulyatx",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-berlinstartupacademy-com-b9ca3c",
+  "programme_id": "startup_founder-hub-berlinstartupacademy-com-b9ca3c",
+  "official_url": "http://berlinstartupacademy.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-betakit-com-resources-canadian-accelerator-programs-e189fb",
+  "programme_id": "startup_founder-hub-betakit-com-resources-canadian-accelerator-programs-e189fb",
+  "official_url": "http://betakit.com/resources/canadian-accelerator-programs/name/entrepreneurshipalacrity",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-boomtownaccelerator-com-5cab5a",
+  "programme_id": "startup_founder-hub-www-boomtownaccelerator-com-5cab5a",
+  "official_url": "http://www.boomtownaccelerator.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-startup_founder-cfda-com-programs-designers-d7b551",
+  "programme_id": "startup_founder-hub-cfda-com-programs-designers-d7b551",
+  "official_url": "https://cfda.com/programs/designers/cfda-fashion-incubator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-www-city-ac-uk-business-services-research-and-consultancy-00a597",
+  "programme_id": "startup_founder-hub-www-city-ac-uk-business-services-research-and-consultancy-00a597",
+  "official_url": "http://www.city.ac.uk/business-services/research-and-consultancy/incubation/london-incubator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-www-codeforamerica-org-dfd5a9",
+  "programme_id": "startup_founder-hub-www-codeforamerica-org-dfd5a9",
+  "official_url": "https://www.codeforamerica.org/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-d1-awsstatic-com-onedam-marketing-channels-e576ef",
+  "programme_id": "startup_founder-hub-d1-awsstatic-com-onedam-marketing-channels-e576ef",
+  "official_url": "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/product-categories/ai-ml/artificial-intelligence/approved/documents/aws-readiness-v13-final.pdf",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-dallasventurepartners-com-community-b84db5",
+  "programme_id": "startup_founder-hub-dallasventurepartners-com-community-b84db5",
+  "official_url": "http://dallasventurepartners.com/community",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-downtown-vegas-tech-coaccelerator-las-vegas-4703af",
+  "programme_id": "startup_founder-hub-downtown-vegas-tech-coaccelerator-las-vegas-4703af",
+  "official_url": "http://downtown.vegas/tech-coaccelerator-las-vegas",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-dreamit-com-66c7ce",
+  "programme_id": "startup_founder-hub-www-dreamit-com-66c7ce",
+  "official_url": "http://www.dreamit.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-ecomachinesventures-com-dae2cf",
+  "programme_id": "startup_founder-hub-ecomachinesventures-com-dae2cf",
+  "official_url": "http://ecomachinesventures.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-entrepreneurship-mit-edu-accelerator-d3e514",
+  "programme_id": "startup_founder-hub-entrepreneurship-mit-edu-accelerator-d3e514",
+  "official_url": "http://entrepreneurship.mit.edu/accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-eonetwork-org-germany-berlin-fc4dbe",
+  "programme_id": "startup_founder-hub-www-eonetwork-org-germany-berlin-fc4dbe",
+  "official_url": "https://www.eonetwork.org/germany-berlin",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-www-eonetwork-org-seattle-63b256",
+  "programme_id": "startup_founder-hub-www-eonetwork-org-seattle-63b256",
+  "official_url": "https://www.eonetwork.org/seattle",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-executivebusinessaccelerator-com-executive-business-accelera-3b968f",
+  "programme_id": "startup_founder-hub-executivebusinessaccelerator-com-executive-business-accelera-3b968f",
+  "official_url": "http://executivebusinessaccelerator.com/executive-business-accelerator-en",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-www-fashionincubator-com-47a6d3",
+  "programme_id": "startup_founder-hub-www-fashionincubator-com-47a6d3",
+  "official_url": "http://www.fashionincubator.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-founderfuel-com-71c023",
+  "programme_id": "startup_founder-hub-founderfuel-com-71c023",
+  "official_url": "http://founderfuel.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-startup_founder-www-founderlabs-org-354b0e",
+  "programme_id": "startup_founder-hub-www-founderlabs-org-354b0e",
+  "official_url": "https://www.founderlabs.org/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-startup_founder-www-gaminginc-ca-c9a785",
+  "programme_id": "startup_founder-hub-www-gaminginc-ca-c9a785",
+  "official_url": "http://www.gaminginc.ca/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_5xx"
+ },
+ {
+  "source_id": "hub-startup_founder-www-googleforentrepreneurs-com-startup-communities-notman-ho-fadc1c",
+  "programme_id": "startup_founder-hub-www-googleforentrepreneurs-com-startup-communities-notman-ho-fadc1c",
+  "official_url": "https://www.googleforentrepreneurs.com/startup-communities/notman-house",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-hhaccelerator-com-c6f072",
+  "programme_id": "startup_founder-hub-www-hhaccelerator-com-c6f072",
+  "official_url": "http://www.hhaccelerator.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-hubraum-com-programs-incubator-berlin-960af5",
+  "programme_id": "startup_founder-hub-www-hubraum-com-programs-incubator-berlin-960af5",
+  "official_url": "https://www.hubraum.com/programs/incubator-berlin",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-inc39-com-c87980",
+  "programme_id": "startup_founder-hub-www-inc39-com-c87980",
+  "official_url": "http://www.inc39.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-startup_founder-insightpd-com-accelerator-insight-accelerator-labs-4c60ac",
+  "programme_id": "startup_founder-hub-insightpd-com-accelerator-insight-accelerator-labs-4c60ac",
+  "official_url": "http://insightpd.com/accelerator/insight-accelerator-labs",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-startup_founder-ironyardventures-com-current-programs-dd973d",
+  "programme_id": "startup_founder-hub-ironyardventures-com-current-programs-dd973d",
+  "official_url": "http://ironyardventures.com/current-programs",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-kaplanedtechaccelerator-com-s3-website-us-east-1-amazona-a9f4a2",
+  "programme_id": "startup_founder-hub-www-kaplanedtechaccelerator-com-s3-website-us-east-1-amazona-a9f4a2",
+  "official_url": "http://www.kaplanedtechaccelerator.com.s3-website-us-east-1.amazonaws.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno 104] Connection reset by peer>"
+ },
+ {
+  "source_id": "hub-startup_founder-launchdfw-com-startup-resources-accelerators-8425dc",
+  "programme_id": "startup_founder-hub-launchdfw-com-startup-resources-accelerators-8425dc",
+  "official_url": "http://launchdfw.com/startup-resources/accelerators",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-madronavl-com-2ae970",
+  "programme_id": "startup_founder-hub-madronavl-com-2ae970",
+  "official_url": "http://madronavl.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-www-marsdd-com-bap-b24158",
+  "programme_id": "startup_founder-hub-www-marsdd-com-bap-b24158",
+  "official_url": "https://www.marsdd.com/bap",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-mewe360-com-home-d26edb",
+  "programme_id": "startup_founder-hub-mewe360-com-home-d26edb",
+  "official_url": "http://mewe360.com/home",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-mognodb-com-startup-accelerator-628b96",
+  "programme_id": "startup_founder-hub-mognodb-com-startup-accelerator-628b96",
+  "official_url": "http://mognodb.com/startup-accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-www-newme-in-87378b",
+  "programme_id": "startup_founder-hub-www-newme-in-87378b",
+  "official_url": "http://www.newme.in/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-startup_founder-www-notion-so-notion-for-startup-terms-936b74c0323745a186b14-b118d3",
+  "programme_id": "startup_founder-hub-www-notion-so-notion-for-startup-terms-936b74c0323745a186b14-b118d3",
+  "official_url": "https://www.notion.so/Notion-for-Startup-Terms-936b74c0323745a186b1497747074020",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-paris-numa-co-startups-fe95d1",
+  "programme_id": "startup_founder-hub-paris-numa-co-startups-fe95d1",
+  "official_url": "https://paris.numa.co/startups",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-paypal-incubator-com-fea1d0",
+  "programme_id": "startup_founder-hub-www-paypal-incubator-com-fea1d0",
+  "official_url": "https://www.paypal-incubator.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-pdx-edu-impactentrepreneurs-incubator-126cae",
+  "programme_id": "startup_founder-hub-www-pdx-edu-impactentrepreneurs-incubator-126cae",
+  "official_url": "https://www.pdx.edu/impactentrepreneurs/incubator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-projectstartups-com-d62e60",
+  "programme_id": "startup_founder-hub-projectstartups-com-d62e60",
+  "official_url": "http://projectstartups.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-rencenter-org-ea3e5e",
+  "programme_id": "startup_founder-hub-www-rencenter-org-ea3e5e",
+  "official_url": "http://www.rencenter.org/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-revtechaccelerator-com-0b5507",
+  "programme_id": "startup_founder-hub-www-revtechaccelerator-com-0b5507",
+  "official_url": "http://www.revtechaccelerator.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-rgaaccelerator-com-connecteddevices-2d1f84",
+  "programme_id": "startup_founder-hub-rgaaccelerator-com-connecteddevices-2d1f84",
+  "official_url": "http://rgaaccelerator.com/connecteddevices",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+ },
+ {
+  "source_id": "hub-startup_founder-springu-is-home-seattle-188054",
+  "programme_id": "startup_founder-hub-springu-is-home-seattle-188054",
+  "official_url": "http://springu.is/home/seattle",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-startl-org-accelerator-65fcc7",
+  "programme_id": "startup_founder-hub-startl-org-accelerator-65fcc7",
+  "official_url": "http://startl.org/accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-startupnext-co-d1f4d3",
+  "programme_id": "startup_founder-hub-www-startupnext-co-d1f4d3",
+  "official_url": "http://www.startupnext.co/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-startups-aws-com-learn-made-in-boston-home-grown-talent-insp-2e7ad1",
+  "programme_id": "startup_founder-hub-startups-aws-com-learn-made-in-boston-home-grown-talent-insp-2e7ad1",
+  "official_url": "https://startups.aws.com/learn/made-in-boston-home-grown-talent-inspires-world-changing-innovations",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: malformed_title"
+ },
+ {
+  "source_id": "hub-startup_founder-startupsafaryberlin2016-sched-org-event-6q8h-c2a2ec",
+  "programme_id": "startup_founder-hub-startupsafaryberlin2016-sched-org-event-6q8h-c2a2ec",
+  "official_url": "https://startupsafaryberlin2016.sched.org/event/6q8h/you-is-now-meet-the-startup-accelerator-of-the-scout24-portals",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-www-thedec-co-dee55f",
+  "programme_id": "startup_founder-hub-www-thedec-co-dee55f",
+  "official_url": "http://www.thedec.co/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-ucdenver-edu-academics-colleges-0d3190",
+  "programme_id": "startup_founder-hub-www-ucdenver-edu-academics-colleges-0d3190",
+  "official_url": "http://www.ucdenver.edu/academics/colleges/business/about/Centers/bard/incubator/Pages/Incubator.aspx",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-umassd-edu-innovate-809534",
+  "programme_id": "startup_founder-hub-www-umassd-edu-innovate-809534",
+  "official_url": "https://www.umassd.edu/innovate",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-urbanchamber-org-pages-servicesandprograms-7f1442",
+  "programme_id": "startup_founder-hub-www-urbanchamber-org-pages-servicesandprograms-7f1442",
+  "official_url": "http://www.urbanchamber.org/pages/ServicesandPrograms",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "http_404"
+ },
+ {
+  "source_id": "hub-startup_founder-www-usbusinessincubator-com-about-0325dc",
+  "programme_id": "startup_founder-hub-www-usbusinessincubator-com-about-0325dc",
+  "official_url": "http://www.usbusinessincubator.com/about",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "dead",
+  "reason": "dns"
+ },
+ {
+  "source_id": "hub-startup_founder-www-venturelabs-ca-ab5d31",
+  "programme_id": "startup_founder-hub-www-venturelabs-ca-ab5d31",
+  "official_url": "http://www.venturelabs.ca/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-ventureshot-com-c740fb",
+  "programme_id": "startup_founder-hub-ventureshot-com-c740fb",
+  "official_url": "http://ventureshot.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-startup_founder-vimeo-com-1115290416-6ad4e5",
+  "programme_id": "startup_founder-hub-vimeo-com-1115290416-6ad4e5",
+  "official_url": "https://vimeo.com/1115290416",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-vmsaccelerators-com-f0131e",
+  "programme_id": "startup_founder-hub-www-vmsaccelerators-com-f0131e",
+  "official_url": "http://www.vmsaccelerators.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-startup_founder-www-wcti-org-d80178",
+  "programme_id": "startup_founder-hub-www-wcti-org-d80178",
+  "official_url": "http://www.wcti.org/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+ },
+ {
+  "source_id": "hub-startup_founder-web-unlv-edu-accelerator-c066c8",
+  "programme_id": "startup_founder-hub-web-unlv-edu-accelerator-c066c8",
+  "official_url": "http://web.unlv.edu/accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "hub-startup_founder-www-zahncenternyc-com-930d75",
+  "programme_id": "startup_founder-hub-www-zahncenternyc-com-930d75",
+  "official_url": "http://www.zahncenternyc.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "generated seed rejected: missing_programme_noun"
+ },
+ {
+  "source_id": "startup_founder-list-hub-techstars-accelerators-abn-amro-techstars-future-of-finance-acc-682a2cdb",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-abn-amro-techstars-future-of-finance-acc-682a2cdb",
+  "official_url": "https://www.techstars.com/accelerators/abn-amro-techstars-future-of-finance-accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "startup_founder-list-hub-techstars-accelerators-northwestern-medicine-techstars-healthca-4d62e248",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-northwestern-medicine-techstars-healthca-4d62e248",
+  "official_url": "https://www.techstars.com/accelerators/northwestern-medicine-healthcare",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "startup_founder-list-hub-techstars-accelerators-techstars-ai-health-baltimore-9c42e35f",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-techstars-ai-health-baltimore-9c42e35f",
+  "official_url": "https://www.techstars.com/accelerators/baltimore-ai-health",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "startup_founder-list-hub-techstars-accelerators-techstars-healthcare-accelerator-powered-fa0e5b4c",
+  "programme_id": "startup_founder-list-hub-techstars-accelerators-techstars-healthcare-accelerator-powered-fa0e5b4c",
+  "official_url": "https://www.techstars.com/accelerators/permanente-medicine",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "startup_founder-found-28digital-eu-c0916cbb",
+  "programme_id": "startup_founder-found-28digital-eu-c0916cbb",
+  "official_url": "https://28digital.eu/venture-incubation-program/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Complete the application form. Application period is closed.. 3. Application deadline. Applications closing on 9 June 2026 at 17:00 (Brussels time)..",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   },
+   "last_deadline": {
+    "quote": "Complete the application form. Application period is closed.. 3. Application deadline. Applications closing on 9 June 2026 at 17:00 (Brussels time)..",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   },
+   "programme_name": {
+    "quote": "28DIGITAL Venture Incubation Program",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   },
+   "organizer": {
+    "quote": "28DIGITAL (formerly EIT Digital)",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   },
+   "official_url": {
+    "quote": "https://28digital.eu/venture-incubation-program/",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   },
+   "funding": {
+    "quote": "Selected teams receive a \u20ac5,000 Growth Package Prize.",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   },
+   "duration": {
+    "quote": "Get access to a \u20ac5,000 Growth Package Prize and expert support during the 12-week incubation phase.",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   },
+   "eligibility": {
+    "quote": "The 28DIGITAL Venture Incubation Program 2026 is open to multidisciplinary teams (minimum two members) and early-stage startups incorporated in 2025 or later who reside in or are established in one of the following eligible locations; Startups incorporated before 1 January 2025 are not eligible",
+    "url": "https://28digital.eu/venture-incubation-program/",
+    "basis": "list"
+   },
+   "location": {
+    "quote": "The entire program is delivered fully online, enabling broad accessibility while ensuring high-quality mentorship, training, and peer learning.",
+    "url": "https://28digital.eu/venture-incubation-program/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-500-co-868df52d",
+  "programme_id": "startup_founder-found-500-co-868df52d",
+  "official_url": "https://500.co/founders/mena/seed-accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "startup_founder-found-aicbimtech-com-0b68cbee",
+  "programme_id": "startup_founder-found-aicbimtech-com-0b68cbee",
+  "official_url": "https://aicbimtech.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://aicbimtech.com/program",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Cohort Applications Open.",
+    "url": "https://aicbimtech.com/program"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "location": {},
+   "remote": {},
+   "eligibility": {
+    "quote": "Startup should have (or be eligible to obtain) official DPIIT registration under Startup India.",
+    "url": "https://aicbimtech.com/program"
+   },
+   "funding": {
+    "quote": "SISFS seed grant access (up to \u20b950 Lakhs).",
+    "url": "https://aicbimtech.com/program"
+   },
+   "experience": {
+    "quote": "Whether you are an ambitious startup founder seeking seed incubation, an angel investor exploring deal flow, an industry mentor, or an enterprise seeking innovation alliances \u2014 we'd love to connect..",
+    "url": "https://aicbimtech.com/contact"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-aicisb-org-8bf43233",
+  "programme_id": "startup_founder-found-aicisb-org-8bf43233",
+  "official_url": "https://aicisb.org/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "AIC ISB partners with corporates to co-create innovation-led programs and identify startups working on solutions addressing specific challenges.",
+    "url": "https://aicisb.org/"
+   },
+   "programme_name": {
+    "quote": "AIC-ISB Incubation and Acceleration",
+    "url": "https://aicisb.org/"
+   },
+   "organizer": {
+    "quote": "Atal Incubation Centre at the Indian School of Business",
+    "url": "https://aicisb.org/"
+   },
+   "official_url": {
+    "quote": "https://aicisb.org/",
+    "url": "https://aicisb.org/"
+   },
+   "funding": {
+    "quote": "Call for Application: MeitY GENESIS Pilot 2.0 (Open) Eligible startups can access funding support of up to \u20b940 lakh per startup against eligible Pilot Purchase Orders (POs) / Work Orders (WOs), helping innovative solutions move closer to real-world deployment and adoption.",
+    "url": "https://aicisb.org/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-aicnitte-com-7fcc2320",
+  "programme_id": "startup_founder-found-aicnitte-com-7fcc2320",
+  "official_url": "https://aicnitte.com/pre-incubation-program-2027/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Registrations close on 16 January 2027.",
+    "url": "https://aicnitte.com/pre-incubation-program-2027/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Registrations close on 16 January 2027.",
+    "url": "https://aicnitte.com/pre-incubation-program-2027/"
+   },
+   "deadline": {
+    "quote": "Registrations close on 16 January 2027.",
+    "url": "https://aicnitte.com/pre-incubation-program-2027/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Your technology must be at Technology Readiness Level (TRL) 3 or 4.",
+    "url": "https://aicnitte.com/pre-incubation-program-2027/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-baselarea-swiss-0140adf6",
+  "programme_id": "startup_founder-found-baselarea-swiss-0140adf6",
+  "official_url": "https://baselarea.swiss/program/innojura-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "We are currently not accepting applications for the InnoJura Accelerator.",
+    "url": "https://baselarea.swiss/program/innojura-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-bioenterprise-ca-8d1540a4",
+  "programme_id": "startup_founder-found-bioenterprise-ca-8d1540a4",
+  "official_url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The current call for applications closes on March 10, 2025, 11:59pm.",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/"
+   },
+   "last_deadline": {
+    "quote": "The current call for applications closes on March 10, 2025, 11:59pm.",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/"
+   },
+   "programme_name": {
+    "quote": "Grow Ontario Accelerator Hub (GOAH)",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/"
+   },
+   "organizer": {
+    "quote": "Bioenterprise Canada",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/"
+   },
+   "official_url": {
+    "quote": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/"
+   },
+   "eligibility": {
+    "quote": "Be a for-profit SME incorporated in Canada; Have fewer than 50 employees; Be located and operating in Ontario; Have a technology at or beyond TRL-3; Operate in the agriculture, agri-food, or agri-based products sectors; and more conditions on the page",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/",
+    "basis": "list"
+   },
+   "location": {
+    "quote": "This program is fully remote and is available when you need it.",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://bioenterprise.ca/innovators/grow-ontario-accelerator-hub-goah/grow-ontario-accelerator-hub-goah-expression-of-interest/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-business-gov-au-67c3235a",
+  "programme_id": "startup_founder-found-business-gov-au-67c3235a",
+  "official_url": "https://business.gov.au/grants-and-programs/act-social-enterprise-grant-program",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ACT Social Enterprise Grant Program.",
+    "url": "https://business.gov.au/grants-and-programs/act-social-enterprise-grant-program"
+   },
+   "programme_name": {
+    "quote": "ACT Social Enterprise Grant Program",
+    "url": "https://business.gov.au/grants-and-programs/act-social-enterprise-grant-program"
+   },
+   "organizer": {
+    "quote": "ACT Government",
+    "url": "https://business.gov.au/grants-and-programs/act-social-enterprise-grant-program"
+   },
+   "official_url": {
+    "quote": "https://business.gov.au/grants-and-programs/act-social-enterprise-grant-program",
+    "url": "https://business.gov.au/grants-and-programs/act-social-enterprise-grant-program"
+   },
+   "funding": {
+    "quote": "Funding of between $10,000 and $30,000.",
+    "url": "https://business.gov.au/grants-and-programs/act-social-enterprise-grant-program"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-business-sa-gov-au-62ca3b2f",
+  "programme_id": "startup_founder-found-business-sa-gov-au-62ca3b2f",
+  "official_url": "https://business.sa.gov.au/programs/women-in-business/foundher",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the 2026 FoundHer Grant Program have now closed.",
+    "url": "https://business.sa.gov.au/programs/women-in-business/foundher"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-cchub-africa-0351bf42",
+  "programme_id": "startup_founder-found-cchub-africa-0351bf42",
+  "official_url": "https://cchub.africa/startups/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "One of the ways we have done this is through the programs in our incubation unit.",
+    "url": "https://cchub.africa/startups/"
+   },
+   "programme_name": {
+    "quote": "CcHUB Pre-Incubation and Accelerator",
+    "url": "https://cchub.africa/startups/"
+   },
+   "organizer": {
+    "quote": "Co-creation Hub (CcHUB)",
+    "url": "https://cchub.africa/startups/"
+   },
+   "official_url": {
+    "quote": "https://cchub.africa/startups/",
+    "url": "https://cchub.africa/startups/"
+   },
+   "funding": {
+    "quote": "Startups will access up to $25k during the program and have direct access to follow-on funding of up to $250k from Growth Capital, free office space for the team, free credits for partner products, business support and access to a network of partners and more.",
+    "url": "https://cchub.africa/startups/"
+   },
+   "eligibility": {
+    "quote": "Have a revenue model and be generating revenue; Have a functional product that leverages technology; Have a management team consisting of up to 3 members which include a technical lead and founder(s) that are fully committed to the business; and more conditions on the page",
+    "url": "https://cchub.africa/startups/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-cesah-com-943f5766",
+  "programme_id": "startup_founder-found-cesah-com-943f5766",
+  "official_url": "https://cesah.com/index.php/gruenderinnen/esa-business-incubation-centre",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {},
+   "application": {
+    "quote": "Start Application",
+    "url": "https://cesah.com/index.php/start-application"
+   },
+   "application_url": {
+    "quote": "Start Application",
+    "url": "https://cesah.com/index.php/start-application"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "startup_founder-found-creativehq-co-nz-3a8c1c99",
+  "programme_id": "startup_founder-found-creativehq-co-nz-3a8c1c99",
+  "official_url": "https://creativehq.co.nz/build-for-founders/fintech-activate/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "2 September: Applications close.",
+    "url": "https://creativehq.co.nz/build-for-founders/fintech-activate/"
+   },
+   "last_deadline": {
+    "quote": "2 September: Applications close.",
+    "url": "https://creativehq.co.nz/build-for-founders/fintech-activate/"
+   },
+   "programme_name": {
+    "quote": "Fintech Activate",
+    "url": "https://creativehq.co.nz/build-for-founders/fintech-activate/"
+   },
+   "organizer": {
+    "quote": "Creative HQ",
+    "url": "https://creativehq.co.nz/build-for-founders/fintech-activate/"
+   },
+   "official_url": {
+    "quote": "https://creativehq.co.nz/build-for-founders/fintech-activate/",
+    "url": "https://creativehq.co.nz/build-for-founders/fintech-activate/"
+   },
+   "funding": {
+    "quote": "This programme is FREE (valued at $5,000 per participant) thanks to support from Wellington NZ and the Ministry of Business, Innovation and Employment.",
+    "url": "https://creativehq.co.nz/build-for-founders/fintech-activate/"
+   },
+   "duration": {
+    "quote": "Over 10 weeks, Fintech Activate takes place in a hybrid format with flexible online sessions \u2013 so you can join from anywhere in Aotearoa.",
+    "url": "https://creativehq.co.nz/build-for-founders/fintech-activate/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-creativehq-co-nz-96768c38",
+  "programme_id": "startup_founder-found-creativehq-co-nz-96768c38",
+  "official_url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "9 February: Applications close.",
+    "url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/"
+   },
+   "application": {
+    "quote": "Apply here",
+    "url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/"
+   },
+   "opening_date": {
+    "quote": "9 February: Applications close.",
+    "url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/"
+   },
+   "deadline": {
+    "quote": "9 February: Applications close.",
+    "url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/"
+   },
+   "funding": {
+    "quote": "Participation is completely free (valued at $5,000 per participant) thanks to support from WellingtonNZ and the Ministry of Business, Innovation and Employment.",
+    "url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "duration": {
+    "quote": "Designed for teams at the idea stage, this 10-week pre-accelerator programme supports founders to validate their concept, build an early prototype and/or actionable technology roadmap, connect with first customers and partners, and learn how to build a scalable business using proven startup tools.",
+    "url": "https://creativehq.co.nz/build-for-founders/creative-tech-activate/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-creativehq-co-nz-c15be281",
+  "programme_id": "startup_founder-found-creativehq-co-nz-c15be281",
+  "official_url": "https://creativehq.co.nz/build-for-founders/govtech-activate/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "GovTech Activate is a 10-week pre-accelerator for founders building technology that solves a public sector problem.",
+    "url": "https://creativehq.co.nz/build-for-founders/govtech-activate/"
+   },
+   "programme_name": {
+    "quote": "GovTech Activate",
+    "url": "https://creativehq.co.nz/build-for-founders/govtech-activate/"
+   },
+   "organizer": {
+    "quote": "Creative HQ",
+    "url": "https://creativehq.co.nz/build-for-founders/govtech-activate/"
+   },
+   "official_url": {
+    "quote": "https://creativehq.co.nz/build-for-founders/govtech-activate/",
+    "url": "https://creativehq.co.nz/build-for-founders/govtech-activate/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-devigier-ch-2afa39de",
+  "programme_id": "startup_founder-found-devigier-ch-2afa39de",
+  "official_url": "https://devigier.ch/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open: October 1, 2026 \u2013 January 4, 2027.",
+    "url": "https://devigier.ch/"
+   },
+   "application": {
+    "quote": "YOUR APPLICATION",
+    "url": "https://devigier.ch/"
+   },
+   "application_url": {
+    "quote": "YOUR APPLICATION",
+    "url": "https://devigier.ch/"
+   },
+   "opening_date": {
+    "quote": "Applications open: October 1, 2026 \u2013 January 4, 2027.",
+    "url": "https://devigier.ch/"
+   },
+   "deadline": {
+    "quote": "Applications open: October 1, 2026 \u2013 January 4, 2027.",
+    "url": "https://devigier.ch/"
+   },
+   "funding": {
+    "quote": "Every year, the W.A. de Vigier Foundation awards up to five prizes of CHF 100,000.",
+    "url": "https://devigier.ch/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "\u2013 Foundations, associations, cooperatives and subsidiaries of foreign companies are not eligible.",
+    "url": "https://devigier.ch/"
+   },
+   "applicants": {
+    "quote": "Residence: Applicants must have their registered residence in Switzerland, or strong, established links to Switzerland.",
+    "url": "https://devigier.ch/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-dmz-torontomu-ca-47e1fb03",
+  "programme_id": "startup_founder-found-dmz-torontomu-ca-47e1fb03",
+  "official_url": "https://dmz.torontomu.ca/basecamp",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply by April 27th, 2026.",
+    "url": "https://dmz.torontomu.ca/basecamp"
+   },
+   "last_deadline": {
+    "quote": "Apply by April 27th, 2026.",
+    "url": "https://dmz.torontomu.ca/basecamp"
+   },
+   "programme_name": {
+    "quote": "DMZ Basecamp",
+    "url": "https://dmz.torontomu.ca/basecamp"
+   },
+   "organizer": {
+    "quote": "DMZ at Toronto Metropolitan University",
+    "url": "https://dmz.torontomu.ca/basecamp"
+   },
+   "official_url": {
+    "quote": "https://dmz.torontomu.ca/basecamp",
+    "url": "https://dmz.torontomu.ca/basecamp"
+   },
+   "funding": {
+    "quote": "Compete for $30K in grant funding.",
+    "url": "https://dmz.torontomu.ca/basecamp"
+   },
+   "level": {
+    "quote": "Eligibility Criteria \u2022 : University students and recent graduates (within the last 8 months)",
+    "url": "https://dmz.torontomu.ca/basecamp",
+    "basis": "list"
+   },
+   "eligibility": {
+    "quote": "Eligibility Criteria \u2022 : University students and recent graduates (within the last 8 months); Mindset \u2022 Students should be coachable, collaborative and driven to build",
+    "url": "https://dmz.torontomu.ca/basecamp",
+    "basis": "list"
+   },
+   "experience": {
+    "quote": "Eva is leader and entrepreneur with over 15 years of experience building teams, launching ventures, and driving strategic growth.",
+    "url": "https://dmz.torontomu.ca/basecamp"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://mydmz.torontomu.ca/portal/apply"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-dmz-torontomu-ca-518056c3",
+  "programme_id": "startup_founder-found-dmz-torontomu-ca-518056c3",
+  "official_url": "https://dmz.torontomu.ca/validator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are now closed.",
+    "url": "https://dmz.torontomu.ca/validator"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-dmz-torontomu-ca-6b449109",
+  "programme_id": "startup_founder-found-dmz-torontomu-ca-6b449109",
+  "official_url": "https://dmz.torontomu.ca/chi",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In his role, Shane oversees DMZ\u2019s ecosystem growth portfolio, spanning a growing network of global and regional hubs, talent development programs for student entrepreneurs and professionals, sector-specific innovation verticals and strategic partnerships.",
+    "url": "https://dmz.torontomu.ca/chi"
+   },
+   "programme_name": {
+    "quote": "DMZ Centre for Housing Innovation Accelerator",
+    "url": "https://dmz.torontomu.ca/chi"
+   },
+   "organizer": {
+    "quote": "DMZ at Toronto Metropolitan University",
+    "url": "https://dmz.torontomu.ca/chi"
+   },
+   "official_url": {
+    "quote": "https://dmz.torontomu.ca/chi",
+    "url": "https://dmz.torontomu.ca/chi"
+   },
+   "duration": {
+    "quote": "Learn More ACCELERATOR A 6-month boost for your housing solution.",
+    "url": "https://dmz.torontomu.ca/chi"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-dmz-torontomu-ca-8d865adf",
+  "programme_id": "startup_founder-found-dmz-torontomu-ca-8d865adf",
+  "official_url": "https://dmz.torontomu.ca/edtech",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are now closed.",
+    "url": "https://dmz.torontomu.ca/edtech"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-dmz-torontomu-ca-d427fd3a",
+  "programme_id": "startup_founder-found-dmz-torontomu-ca-d427fd3a",
+  "official_url": "https://dmz.torontomu.ca/pre-incubator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "We formally onboard Pre-Incubator startups two times per year, with applications open year-round.",
+    "url": "https://dmz.torontomu.ca/pre-incubator"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://mydmz.torontomu.ca/portal/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://mydmz.torontomu.ca/portal/apply"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "If eligible, undergo expedited application review.",
+    "url": "https://dmz.torontomu.ca/pre-incubator"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-dogoodx-org-139307f9",
+  "programme_id": "startup_founder-found-dogoodx-org-139307f9",
+  "official_url": "https://dogoodx.org/pre-accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Important Dates. Application Opens:. Fall 2026. Application Closes: January 29, 2027. Selection Period: February 1 - 5, 2027.",
+    "url": "https://dogoodx.org/pre-accelerator"
+   },
+   "application": {
+    "quote": "START YOUR APPLICATION",
+    "url": "https://dogoodx.org/pre-accelerator"
+   },
+   "application_url": {
+    "quote": "START YOUR APPLICATION",
+    "url": "https://dogoodx.org/pre-accelerator"
+   },
+   "opening_date": {
+    "quote": "Important Dates. Application Opens:. Fall 2026. Application Closes: January 29, 2027. Selection Period: February 1 - 5, 2027.",
+    "url": "https://dogoodx.org/pre-accelerator"
+   },
+   "deadline": {
+    "quote": "Important Dates. Application Opens:. Fall 2026. Application Closes: January 29, 2027. Selection Period: February 1 - 5, 2027.",
+    "url": "https://dogoodx.org/pre-accelerator"
+   },
+   "funding": {
+    "quote": "Over 12 weeks, gain 1-on-1 venture mentorship, pitch-ready messaging, and eligibility for a $10,000 non-dilutive seed grant to take your venture to the next level.",
+    "url": "https://dogoodx.org/pre-accelerator"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Every founder is eligible to receive $10,000, and DO GOOD X takes no equity for it.",
+    "url": "https://dogoodx.org/pre-accelerator"
+   },
+   "duration": {
+    "quote": "What the 12 weeks actually are March to late May 2027.",
+    "url": "https://dogoodx.org/pre-accelerator"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-edmontonunlimited-com-064f8b5c",
+  "programme_id": "startup_founder-found-edmontonunlimited-com-064f8b5c",
+  "official_url": "https://edmontonunlimited.com/programs/deep-tech-foundry/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Innovator Applications Open: Sept 17. Program Kickoff at Startup Week: Oct 6. Innovator Applications Close: Oct 13.",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/"
+   },
+   "last_deadline": {
+    "quote": "Innovator Applications Open: Sept 17. Program Kickoff at Startup Week: Oct 6. Innovator Applications Close: Oct 13.",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/"
+   },
+   "programme_name": {
+    "quote": "Edmonton Unlimited Deep Tech Foundry",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/"
+   },
+   "organizer": {
+    "quote": "Edmonton Unlimited",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/"
+   },
+   "official_url": {
+    "quote": "https://edmontonunlimited.com/programs/deep-tech-foundry/",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/"
+   },
+   "last_opening_date": {
+    "quote": "Innovator Applications Open: Sept 17. Program Kickoff at Startup Week: Oct 6. Innovator Applications Close: Oct 13.",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/"
+   },
+   "application_cost": {
+    "quote": "There is no cost to participate and no equity given up, but founders are expected to fully commit to the process, attend all sessions, and complete the work.",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/"
+   },
+   "eligibility": {
+    "quote": "If you can contribute to building a solution, you\u2019re eligible; Participants must be currently living in Alberta or, if applying as a company, be an Alberta-based company",
+    "url": "https://edmontonunlimited.com/programs/deep-tech-foundry/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-edmontonunlimited-com-383af685",
+  "programme_id": "startup_founder-found-edmontonunlimited-com-383af685",
+  "official_url": "https://edmontonunlimited.com/programs/built-world-challenge/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications open Sept 17 and close Oct 13 at 12pm.",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "last_deadline": {
+    "quote": "Applications open Sept 17 and close Oct 13 at 12pm.",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "programme_name": {
+    "quote": "Edmonton Unlimited Built World Challenge",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "organizer": {
+    "quote": "Edmonton Unlimited",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "official_url": {
+    "quote": "https://edmontonunlimited.com/programs/built-world-challenge/",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "last_opening_date": {
+    "quote": "Applications open Sept 17 and close Oct 13 at 12pm.",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "funding": {
+    "quote": "Prizes for the top teams: $3,000 for the winner, $1,000 for two runner-ups.",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "duration": {
+    "quote": "AN 8-WEEK SPRINT TO SOLVE INDUSTRY'S THORNIEST PROBLEMS.",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/"
+   },
+   "eligibility": {
+    "quote": "No company required, no prior startup experience required, no construction background required; An incorporated company is also eligible to apply",
+    "url": "https://edmontonunlimited.com/programs/built-world-challenge/",
+    "basis": "list"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://airtable.com/app0Hkqq5iRNh3HIC/pagvM6U5FDAP6hVlY/form"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabic-aeroportcastello-com-406fec3d",
+  "programme_id": "startup_founder-found-esabic-aeroportcastello-com-406fec3d",
+  "official_url": "https://esabic.aeroportcastello.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Don\u2019t miss our next application deadline: 18th December 2026 12:00 midday.",
+    "url": "https://esabic.aeroportcastello.com/"
+   },
+   "last_deadline": {
+    "quote": "Don\u2019t miss our next application deadline: 18th December 2026 12:00 midday.",
+    "url": "https://esabic.aeroportcastello.com/"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Valencia Region",
+    "url": "https://esabic.aeroportcastello.com/"
+   },
+   "organizer": {
+    "quote": "ESA BIC Valencia Region",
+    "url": "https://esabic.aeroportcastello.com/"
+   },
+   "official_url": {
+    "quote": "https://esabic.aeroportcastello.com/",
+    "url": "https://esabic.aeroportcastello.com/"
+   },
+   "eligibility": {
+    "quote": "Spanish registered companies, located in the Valencia regions of Castell\u00f3n, Alicante or Valencia; New or existing companies less than 5 years old; Demonstrable space connection; Viable Business Plan",
+    "url": "https://esabic.aeroportcastello.com/",
+    "basis": "list"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://esabic.aeroportcastello.com/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabic-andalusia-com-919b4773",
+  "programme_id": "startup_founder-found-esabic-andalusia-com-919b4773",
+  "official_url": "https://esabic-andalusia.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://esabic-andalusia.com/apply/",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "ESA BIC Andalusia operates under a continuous Open Call system, meaning that applications are accepted year-round.",
+    "url": "https://esabic-andalusia.com/apply/"
+   },
+   "application": {
+    "quote": "Who can apply",
+    "url": "https://esabic-andalusia.com/apply/"
+   },
+   "application_url": {
+    "quote": "Who can apply",
+    "url": "https://esabic-andalusia.com/apply/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "location": {},
+   "remote": {},
+   "eligibility": {
+    "quote": "You are eligible to apply as an informal group of entrepreneurs, provided you commit to legally registering your startup in Andalusia upon acceptance into the programme.",
+    "url": "https://esabic-andalusia.com/apply"
+   },
+   "funding": {
+    "quote": "Financial Support: Startups receive up to \u20ac60,000 in non-equity funding, split equally, \u20ac30,000 from ESA and \u20ac30,000 from the Junta de Andaluc\u00eda.",
+    "url": "https://esabic-andalusia.com/faq/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabic-fi-8cd8f81a",
+  "programme_id": "startup_founder-found-esabic-fi-8cd8f81a",
+  "official_url": "https://esabic.fi",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "We conduct selections twice a year for our incubation program.",
+    "url": "https://esabic.fi"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Finland",
+    "url": "https://esabic.fi"
+   },
+   "organizer": {
+    "quote": "ESA BIC Finland",
+    "url": "https://esabic.fi"
+   },
+   "official_url": {
+    "quote": "https://esabic.fi",
+    "url": "https://esabic.fi"
+   },
+   "eligibility": {
+    "quote": "Your innovative idea utilizes space technology, data or expertise, and targets the non-space market, or you have developed something new and potentially interesting for the space market.",
+    "url": "https://esabic.fi"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabic-lt-6fb237eb",
+  "programme_id": "startup_founder-found-esabic-lt-6fb237eb",
+  "official_url": "https://esabic.lt",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Operated by Visoriai IT Park (VITP) and being a part of the European Space Agency\u2019s global network of over 30 incubators, ESA BIC Lithuania supports startups developing innovative space solutions, both upstream and downstream.",
+    "url": "https://esabic.lt"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Lithuania",
+    "url": "https://esabic.lt"
+   },
+   "organizer": {
+    "quote": "ESA BIC Lithuania",
+    "url": "https://esabic.lt"
+   },
+   "official_url": {
+    "quote": "https://esabic.lt",
+    "url": "https://esabic.lt"
+   },
+   "eligibility": {
+    "quote": "Applicants must be newly established businesses or companies registered within the last 5 years.",
+    "url": "https://esabic.lt"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabic-pl-0f75ec24",
+  "programme_id": "startup_founder-found-esabic-pl-0f75ec24",
+  "official_url": "https://esabic.pl",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "APPLY NOW!. NEED HELP?. Days. Hours. Minutes. Seconds. Apply by the end of 24 April 2027!.",
+    "url": "https://esabic.pl"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "APPLY NOW!. NEED HELP?. Days. Hours. Minutes. Seconds. Apply by the end of 24 April 2027!.",
+    "url": "https://esabic.pl"
+   },
+   "deadline": {
+    "quote": "APPLY NOW!. NEED HELP?. Days. Hours. Minutes. Seconds. Apply by the end of 24 April 2027!.",
+    "url": "https://esabic.pl"
+   },
+   "funding": {
+    "quote": "TatraSpace is the fourth ESA BIC Poland startup selected to receive Incubation BOOST funding of up to EUR 100,000.",
+    "url": "https://esabic.pl"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabic-si-555dec3f",
+  "programme_id": "startup_founder-found-esabic-si-555dec3f",
+  "official_url": "https://esabic.si",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Start-upom, vklju\u010denim v program ESA BIC Slovenia, omogo\u010damo celovito podporo pri razvoju poslovanja in tehnologije.",
+    "url": "https://esabic.si"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Slovenia",
+    "url": "https://esabic.si"
+   },
+   "organizer": {
+    "quote": "ESA BIC Slovenia",
+    "url": "https://esabic.si"
+   },
+   "official_url": {
+    "quote": "https://esabic.si",
+    "url": "https://esabic.si"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabicbarcelona-pmt-es-9b19387d",
+  "programme_id": "startup_founder-found-esabicbarcelona-pmt-es-9b19387d",
+  "official_url": "https://esabicbarcelona.pmt.es/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "New deadline for submitting proposals: 13th november 2026 (23:59 CET).",
+    "url": "https://esabicbarcelona.pmt.es/"
+   },
+   "deadline": {
+    "quote": "New deadline for submitting proposals: 13th november 2026 (23:59 CET).",
+    "url": "https://esabicbarcelona.pmt.es/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-esabichu-designterminal-org-9a42459d",
+  "programme_id": "startup_founder-found-esabichu-designterminal-org-9a42459d",
+  "official_url": "https://esabichu.designterminal.org/en",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The next application deadline is 1 April 2026!",
+    "url": "https://esabichu.designterminal.org/en"
+   },
+   "last_deadline": {
+    "quote": "The next application deadline is 1 April 2026!",
+    "url": "https://esabichu.designterminal.org/en"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Hungary",
+    "url": "https://esabichu.designterminal.org/en"
+   },
+   "organizer": {
+    "quote": "Design Terminal",
+    "url": "https://esabichu.designterminal.org/en"
+   },
+   "official_url": {
+    "quote": "https://esabichu.designterminal.org/en",
+    "url": "https://esabichu.designterminal.org/en"
+   },
+   "funding": {
+    "quote": "Receive incentive funding up to 60.000 euros and reach national and global investors.",
+    "url": "https://esabichu.designterminal.org/en"
+   },
+   "eligibility": {
+    "quote": "You are a natural person / team (if selected you must be able to incorporate your startup) or a company.",
+    "url": "https://esabichu.designterminal.org/en"
+   },
+   "application_url": {
+    "quote": "Download application materials",
+    "url": "https://esabichu.designterminal.org/storage/files/application-process.zip"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-fondzainovacije-me-2d3728b0",
+  "programme_id": "startup_founder-found-fondzainovacije-me-2d3728b0",
+  "official_url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Startup Early-Stage Development Support Programme 2026.",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/"
+   },
+   "programme_name": {
+    "quote": "Montenegro Startup Early-Stage Development Support Programme",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/"
+   },
+   "organizer": {
+    "quote": "Innovation Fund of Montenegro",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/"
+   },
+   "official_url": {
+    "quote": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/"
+   },
+   "duration": {
+    "quote": "In the event of a significant deviation from the original idea or unforeseen circumstances that the Fund may consider to constitute force majeure, the implementation period may be extended by up to 3 months at no additional cost .",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/"
+   },
+   "eligibility": {
+    "quote": "VAT on eligible costs for which the Applicant is unable to recover VAT.",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-the-startup-early-stage-development-support-programme-2026/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-ftbi-nitrkl-ac-in-47a602af",
+  "programme_id": "startup_founder-found-ftbi-nitrkl-ac-in-47a602af",
+  "official_url": "https://ftbi.nitrkl.ac.in/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "22-Jun-2026 Apply for Incubation Assistance Post at FTBI, last date to apply 5th Dec 2025: https://www.ftbi-nitrkl.org/careeers-ftbi.",
+    "url": "https://ftbi.nitrkl.ac.in/"
+   },
+   "last_deadline": {
+    "quote": "22-Jun-2026 Apply for Incubation Assistance Post at FTBI, last date to apply 5th Dec 2025: https://www.ftbi-nitrkl.org/careeers-ftbi.",
+    "url": "https://ftbi.nitrkl.ac.in/"
+   },
+   "programme_name": {
+    "quote": "FTBI NIT Rourkela Incubation and GENESIS Programme",
+    "url": "https://ftbi.nitrkl.ac.in/"
+   },
+   "organizer": {
+    "quote": "FTBI, NIT Rourkela",
+    "url": "https://ftbi.nitrkl.ac.in/"
+   },
+   "official_url": {
+    "quote": "https://ftbi.nitrkl.ac.in/",
+    "url": "https://ftbi.nitrkl.ac.in/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-garagem-bndes-gov-br-65497b75",
+  "programme_id": "startup_founder-found-garagem-bndes-gov-br-65497b75",
+  "official_url": "https://garagem.bndes.gov.br/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "O BNDES Garagem \u00e9 um programa de acelera\u00e7\u00e3o de startups com impacto socioambiental que tem como objetivo apoiar e impulsionar o crescimento desses empreendimentos e prepar\u00e1-los para captar investimentos e escalar solu\u00e7\u00f5es.",
+    "url": "https://garagem.bndes.gov.br/"
+   },
+   "programme_name": {
+    "quote": "BNDES Garagem Acceleration Programme",
+    "url": "https://garagem.bndes.gov.br/"
+   },
+   "organizer": {
+    "quote": "BNDES (BNDESPAR), run by Quintessa",
+    "url": "https://garagem.bndes.gov.br/"
+   },
+   "official_url": {
+    "quote": "https://garagem.bndes.gov.br/",
+    "url": "https://garagem.bndes.gov.br/"
+   },
+   "location": {
+    "quote": "Fase 1, 100% online, com at\u00e9 50 neg\u00f3cios por m\u00f3dulo, entre fevereiro e abril de 2027.",
+    "url": "https://garagem.bndes.gov.br/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-gulleggid-is-bed5eb04",
+  "programme_id": "startup_founder-found-gulleggid-is-bed5eb04",
+  "official_url": "https://gulleggid.is/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup_founder-found-iciitp-com-3112f257",
+  "programme_id": "startup_founder-found-iciitp-com-3112f257",
+  "official_url": "https://iciitp.com/index.php/apply/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Selection for incubation program (12 months,extendable upto 24 months ).",
+    "url": "https://iciitp.com/index.php/apply/"
+   },
+   "programme_name": {
+    "quote": "Incubation Centre IIT Patna Incubation Program",
+    "url": "https://iciitp.com/index.php/apply/"
+   },
+   "organizer": {
+    "quote": "Incubation Centre IIT Patna",
+    "url": "https://iciitp.com/index.php/apply/"
+   },
+   "official_url": {
+    "quote": "https://iciitp.com/index.php/apply/",
+    "url": "https://iciitp.com/index.php/apply/"
+   },
+   "eligibility": {
+    "quote": "Students/ Members of faculty",
+    "url": "https://iciitp.com/index.php/apply/",
+    "basis": "list"
+   },
+   "application_url": {
+    "quote": "APPLY FOR INCUBATION",
+    "url": "https://forms.gle/RkEbQpgcBBE7wX5r5"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-ivmf-syracuse-edu-8e356984",
+  "programme_id": "startup_founder-found-ivmf-syracuse-edu-8e356984",
+  "official_url": "https://ivmf.syracuse.edu/programs/entrepreneurship/mfl",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Start your business journey. Apply Now. Cohort Dates & Application Deadlines. Cohort 27A. Jan 25-April 4, 2027. Applications close Nov 29, 2026.",
+    "url": "https://ivmf.syracuse.edu/programs/entrepreneurship/mfl"
+   },
+   "application": {
+    "quote": "Apply Now",
+    "url": "https://ivmf.syracuse.edu/programs/entrepreneurship/mfl"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://ivmf.syracuse.edu/programs/entrepreneurship/mfl"
+   },
+   "opening_date": {
+    "quote": "Start your business journey. Apply Now. Cohort Dates & Application Deadlines. Cohort 27A. Jan 25-April 4, 2027. Applications close Nov 29, 2026.",
+    "url": "https://ivmf.syracuse.edu/programs/entrepreneurship/mfl"
+   },
+   "deadline": {
+    "quote": "Start your business journey. Apply Now. Cohort Dates & Application Deadlines. Cohort 27A. Jan 25-April 4, 2027. Applications close Nov 29, 2026.",
+    "url": "https://ivmf.syracuse.edu/programs/entrepreneurship/mfl"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "You must be one of the following: active-duty, veteran, reservist, national guard, military or veteran spouse/life partner/adult dependent/caregiver with documentation of honorable service for self, spouse, partner, parent, or veteran receiving care.",
+    "url": "https://ivmf.syracuse.edu/programs/entrepreneurship/mfl"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-lhoft-com-25ce1ab4",
+  "programme_id": "startup_founder-found-lhoft-com-25ce1ab4",
+  "official_url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Deadline: December 10th, 2026.",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/"
+   },
+   "last_deadline": {
+    "quote": "Application Deadline: December 10th, 2026.",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/"
+   },
+   "programme_name": {
+    "quote": "Catapult: Inclusion South East Asia",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/"
+   },
+   "organizer": {
+    "quote": "LHoFT with Asian Development Bank",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/"
+   },
+   "official_url": {
+    "quote": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/"
+   },
+   "funding": {
+    "quote": "Selected fintechs get the chance to access up to $400,000 from NextFin Asia, the new fund created by ADB and the Luxembourg Ministry of Foreign Affairs to help Catapult: Inclusion SE Asia participants scale inclusive finance across ASEAN.",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/"
+   },
+   "duration": {
+    "quote": "A fully funded, 2-weeks training and networking bootcamp delivered in English, focused on Impact, Scaling, and Funding for Southeast Asian Fintech companies.",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/"
+   },
+   "eligibility": {
+    "quote": "The selected firm must guarantee that a founding team member, typically the CEO, will attend the program for the duration of the two weeks if selected to go on to the second week in Luxembourg; and more conditions on the page",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-financial-inclusion/catapult-inclusion-asia/4th-edition-2027-asia/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-lhoft-com-fb46a334",
+  "programme_id": "startup_founder-found-lhoft-com-fb46a334",
+  "official_url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Supported by the Ministry of Finance, Luxembourg Catapult: FundTech is a program that opens doors in one of the world\u2019s leading fund industry hubs while addressing key challenges within Luxembourg\u2019s fund ecosystem.",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/"
+   },
+   "programme_name": {
+    "quote": "Catapult: FundTech",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/"
+   },
+   "organizer": {
+    "quote": "LHoFT (Luxembourg House of Financial Technology)",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/"
+   },
+   "official_url": {
+    "quote": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/"
+   },
+   "duration": {
+    "quote": "Gear up for a transformative 2-week program:.",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/"
+   },
+   "eligibility": {
+    "quote": "Such quarterly reports will include \u2013 but not limited to \u2013 key operational and financial metrics such as revenue, # of clients, # of employees, fund raising; and more conditions on the page",
+    "url": "https://lhoft.com/programs/catapult-acceleration-programs/catapult-traditional-finance/catapult-fundtech-3rd-edition/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-luxinnovation-lu-bc16e45e",
+  "programme_id": "startup_founder-found-luxinnovation-lu-bc16e45e",
+  "official_url": "https://luxinnovation.lu/assess-and-accelerate/fit4start",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The international coaches, high-quality jury members and experts of Fit 4 Start, Luxembourg\u2019s leading startup acceleration programme, offers precisely this.",
+    "url": "https://luxinnovation.lu/assess-and-accelerate/fit4start"
+   },
+   "programme_name": {
+    "quote": "Fit 4 Start",
+    "url": "https://luxinnovation.lu/assess-and-accelerate/fit4start"
+   },
+   "organizer": {
+    "quote": "Luxinnovation",
+    "url": "https://luxinnovation.lu/assess-and-accelerate/fit4start"
+   },
+   "official_url": {
+    "quote": "https://luxinnovation.lu/assess-and-accelerate/fit4start",
+    "url": "https://luxinnovation.lu/assess-and-accelerate/fit4start"
+   },
+   "funding": {
+    "quote": "Up to \u20ac150,000 of equity-free funding.",
+    "url": "https://luxinnovation.lu/assess-and-accelerate/fit4start"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-medtech-stpi-in-130f6c8e",
+  "programme_id": "startup_founder-found-medtech-stpi-in-130f6c8e",
+  "official_url": "https://medtech.stpi.in/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "STPI-MedTech CoE conducted an interactive outreach session at Bansal Institute of Engineering & Technology, Lucknow, highlighting its advanced lab facilities, training programs & opportunities in MedTech innovation.",
+    "url": "https://medtech.stpi.in/"
+   },
+   "programme_name": {
+    "quote": "STPI MedTech Centre of Entrepreneurship (Lucknow)",
+    "url": "https://medtech.stpi.in/"
+   },
+   "organizer": {
+    "quote": "Software Technology Parks of India",
+    "url": "https://medtech.stpi.in/"
+   },
+   "official_url": {
+    "quote": "https://medtech.stpi.in/",
+    "url": "https://medtech.stpi.in/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-medtechinnovator-org-707e3b7f",
+  "programme_id": "startup_founder-found-medtechinnovator-org-707e3b7f",
+  "official_url": "https://medtechinnovator.org/apply/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The fee includes the full five-month curriculum, mentor matching, MedTech Conference and Innovator Summit access, Open Rounds, the Innovator Portal, and eligibility for $700,000+ in prize capital competitions.",
+    "url": "https://medtechinnovator.org/apply/"
+   },
+   "programme_name": {
+    "quote": "MedTech Innovator Accelerator",
+    "url": "https://medtechinnovator.org/apply/"
+   },
+   "organizer": {
+    "quote": "MedTech Innovator",
+    "url": "https://medtechinnovator.org/apply/"
+   },
+   "official_url": {
+    "quote": "https://medtechinnovator.org/apply/",
+    "url": "https://medtechinnovator.org/apply/"
+   },
+   "funding": {
+    "quote": "$700,000+ in prize capital across four competitions.",
+    "url": "https://medtechinnovator.org/apply/"
+   },
+   "application_cost": {
+    "quote": "There is no fee to apply.",
+    "url": "https://medtechinnovator.org/apply/"
+   },
+   "eligibility": {
+    "quote": "Stage \u2014 Early through mid-stage, with clinical validation underway or in sight (see more about what stage companies are eligible).",
+    "url": "https://medtechinnovator.org/apply/"
+   },
+   "applicants": {
+    "quote": "Can companies from any country apply?.",
+    "url": "https://medtechinnovator.org/apply/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-nordicinnovation-org-d2d0fbeb",
+  "programme_id": "startup_founder-found-nordicinnovation-org-d2d0fbeb",
+  "official_url": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "25.08.2026. Updated: 28.08.2026. The first round of the Nordic Ocean Accelerator program is now open for applications. Apply now and join a one week cross-border growth program for ocean economy startups and SMEs..",
+    "url": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications"
+   },
+   "last_deadline": {
+    "quote": "25.08.2026. Updated: 28.08.2026. The first round of the Nordic Ocean Accelerator program is now open for applications. Apply now and join a one week cross-border growth program for ocean economy startups and SMEs..",
+    "url": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications"
+   },
+   "programme_name": {
+    "quote": "Nordic Ocean Accelerator",
+    "url": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications"
+   },
+   "organizer": {
+    "quote": "Nordic Innovation (run by Nordic ocean clusters)",
+    "url": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications"
+   },
+   "official_url": {
+    "quote": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications",
+    "url": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications"
+   },
+   "experience": {
+    "quote": "The Nordic Ocean Economy Programme is an annual one-week development program aimed at ensuring the ocean economy ventures, companies and investors readiness and leadership in the Nordic blue economy transition..",
+    "url": "https://nordicinnovation.org/news/nordic-ocean-accelerator-program-now-open-applications"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-open-startup-org-c763330b",
+  "programme_id": "startup_founder-found-open-startup-org-c763330b",
+  "official_url": "https://open-startup.org/science-road",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are currently closed.",
+    "url": "https://open-startup.org/science-road"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-ore-catapult-org-uk-70778a8e",
+  "programme_id": "startup_founder-found-ore-catapult-org-uk-70778a8e",
+  "official_url": "https://ore.catapult.org.uk/programmes/launch-academy/national-launch-academy",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Developed to bring cutting-edge technology development and business support under one roof, Launch Academy National provides a cohort of ten companies the opportunity to participate in a structured and comprehensive programme that is delivered by our team in partnership with key industry players and external delivery partners over the course of 12 months.",
+    "url": "https://ore.catapult.org.uk/programmes/launch-academy/national-launch-academy"
+   },
+   "programme_name": {
+    "quote": "ORE Catapult Launch Academy",
+    "url": "https://ore.catapult.org.uk/programmes/launch-academy/national-launch-academy"
+   },
+   "organizer": {
+    "quote": "Offshore Renewable Energy (ORE) Catapult",
+    "url": "https://ore.catapult.org.uk/programmes/launch-academy/national-launch-academy"
+   },
+   "official_url": {
+    "quote": "https://ore.catapult.org.uk/programmes/launch-academy/national-launch-academy",
+    "url": "https://ore.catapult.org.uk/programmes/launch-academy/national-launch-academy"
+   },
+   "eligibility": {
+    "quote": "To discover more about programme eligibility, the application process, key dates and for more information about the innovation challenges, please visit the application portal.",
+    "url": "https://ore.catapult.org.uk/programmes/launch-academy/national-launch-academy"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-ormeaulabs-com-d86df558",
+  "programme_id": "startup_founder-found-ormeaulabs-com-d86df558",
+  "official_url": "https://ormeaulabs.com/programs-and-support/founder-labs",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A programme created for founders, by founders.",
+    "url": "https://ormeaulabs.com/programs-and-support/founder-labs"
+   },
+   "programme_name": {
+    "quote": "Founder Labs (Northern Ireland)",
+    "url": "https://ormeaulabs.com/programs-and-support/founder-labs"
+   },
+   "organizer": {
+    "quote": "Ormeau Labs with Dogpatch Labs, Queen's University and The AMP (funded by Invest NI)",
+    "url": "https://ormeaulabs.com/programs-and-support/founder-labs"
+   },
+   "official_url": {
+    "quote": "https://ormeaulabs.com/programs-and-support/founder-labs",
+    "url": "https://ormeaulabs.com/programs-and-support/founder-labs"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-penfedfoundation-org-f4e826b8",
+  "programme_id": "startup_founder-found-penfedfoundation-org-f4e826b8",
+  "official_url": "https://penfedfoundation.org/our-programs/accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Now accepting applications for our 2027 cohorts.",
+    "url": "https://penfedfoundation.org/our-programs/accelerator/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "May be eligible to participate in our exclusive year-end pitch competition.",
+    "url": "https://penfedfoundation.org/our-programs/accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-pionierpreis-ch-ef1aec49",
+  "programme_id": "startup_founder-found-pionierpreis-ch-ef1aec49",
+  "official_url": "https://pionierpreis.ch/pionierpreis/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected; second-hop evidence from https://pionierpreis.ch/",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application. APPLY NOW. The deadline for applying for the ZKB Pionierpreis Technopark 2027 has elapsed on 21 September, 2026. Nominees and Fina",
+    "url": "https://pionierpreis.ch/"
+   },
+   "last_deadline": {
+    "quote": "Application. APPLY NOW. The deadline for applying for the ZKB Pionierpreis Technopark 2027 has elapsed on 21 September, 2026. Nominees and Fina",
+    "url": "https://pionierpreis.ch/"
+   },
+   "programme_name": {
+    "quote": "ZKB Pionierpreis Technopark",
+    "url": "https://pionierpreis.ch/"
+   },
+   "organizer": {
+    "quote": "Z\u00fcrcher Kantonalbank and Technopark Zurich Foundation",
+    "url": "https://pionierpreis.ch/"
+   },
+   "official_url": {
+    "quote": "https://pionierpreis.ch/",
+    "url": "https://pionierpreis.ch/"
+   },
+   "funding": {
+    "quote": "With CHF 100,000 in prize money, the Pionierpreis is a symbol of Switzerland\u2019s lasting commitment to innovation..",
+    "url": "https://pionierpreis.ch/",
+    "basis": "only"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://pionierpreis.ch/"
+   },
+   "eligibility": {
+    "quote": "Furthermore, students, academic assistants, academic staff, and postgraduate students preparing for their doctorate at any University in Switzerland or in Liechtenstein are eligible.",
+    "url": "https://pionierpreis.ch/"
+   },
+   "level": {
+    "quote": "Furthermore, students, academic assistants, academic staff, and postgraduate students preparing for their doctorate at any University in Switzerland or in Liechtenstein are eligible.",
+    "url": "https://pionierpreis.ch/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-planethatch-com-694771a3",
+  "programme_id": "startup_founder-found-planethatch-com-694771a3",
+  "official_url": "https://planethatch.com/merge",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "What is the MERGE Program?",
+    "url": "https://planethatch.com/merge"
+   },
+   "programme_name": {
+    "quote": "MERGE Program",
+    "url": "https://planethatch.com/merge"
+   },
+   "organizer": {
+    "quote": "Ignite with Planet Hatch",
+    "url": "https://planethatch.com/merge"
+   },
+   "official_url": {
+    "quote": "https://planethatch.com/merge",
+    "url": "https://planethatch.com/merge"
+   },
+   "funding": {
+    "quote": "Startups gain the opportunity to validate their products or services in a real-world setting, access mentoring and business development support, and receive funding up to $25,000 to work on their projects.",
+    "url": "https://planethatch.com/merge"
+   },
+   "eligibility": {
+    "quote": "The program is open to municipalities in the Capital Region of NB looking to solve local issues and startups or new businesses seeking to validate and grow their products or services through real-world projects.",
+    "url": "https://planethatch.com/merge"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-prototron-ee-5792c5e1",
+  "programme_id": "startup_founder-found-prototron-ee-5792c5e1",
+  "official_url": "https://prototron.ee/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application round is currently closed.",
+    "url": "https://prototron.ee/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-sb-co-54ecaef6",
+  "programme_id": "startup_founder-found-sb-co-54ecaef6",
+  "official_url": "https://sb.co/programs/retail-tech-program-new-york-fashion-tech-lab/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "New York Fashion Tech Lab (Springboard Retail Tech Program)",
+    "url": "https://sb.co/programs/retail-tech-program-new-york-fashion-tech-lab/"
+   },
+   "organizer": {
+    "quote": "Springboard Enterprises",
+    "url": "https://sb.co/programs/retail-tech-program-new-york-fashion-tech-lab/"
+   },
+   "official_url": {
+    "quote": "https://sb.co/programs/retail-tech-program-new-york-fashion-tech-lab/",
+    "url": "https://sb.co/programs/retail-tech-program-new-york-fashion-tech-lab/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-sb-co-a222e3b9",
+  "programme_id": "startup_founder-found-sb-co-a222e3b9",
+  "official_url": "https://sb.co/programs/longevity-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Springboard\u2019s Longevity Accelerator is a three-part program that puts our network to work for women-led companies at the Seed to Series A range with demonstrated traction (revenue, pilots, users, partnerships) who are innovating across health, care, housing, and financial independence to extend healthspan and improve how people age.",
+    "url": "https://sb.co/programs/longevity-accelerator/"
+   },
+   "programme_name": {
+    "quote": "Springboard Longevity Accelerator",
+    "url": "https://sb.co/programs/longevity-accelerator/"
+   },
+   "organizer": {
+    "quote": "Springboard Enterprises",
+    "url": "https://sb.co/programs/longevity-accelerator/"
+   },
+   "official_url": {
+    "quote": "https://sb.co/programs/longevity-accelerator/",
+    "url": "https://sb.co/programs/longevity-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-selcofoundation-org-0a0fa972",
+  "programme_id": "startup_founder-found-selcofoundation-org-0a0fa972",
+  "official_url": "https://selcofoundation.org/incubation/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "In 2014, SELCO Foundation recognised the need for a niche incubator, adopting a holistic solution approach to incubation.",
+    "url": "https://selcofoundation.org/incubation/"
+   },
+   "programme_name": {
+    "quote": "SELCO Foundation Incubation Program (North East)",
+    "url": "https://selcofoundation.org/incubation/"
+   },
+   "organizer": {
+    "quote": "SELCO Foundation",
+    "url": "https://selcofoundation.org/incubation/"
+   },
+   "official_url": {
+    "quote": "https://selcofoundation.org/incubation/",
+    "url": "https://selcofoundation.org/incubation/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-socialentrepreneurs-ie-8c2c80a1",
+  "programme_id": "startup_founder-found-socialentrepreneurs-ie-8c2c80a1",
+  "official_url": "https://socialentrepreneurs.ie/our-programmes/impact-programme/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Closed",
+    "url": "https://socialentrepreneurs.ie/our-programmes/impact-programme/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-socialentrepreneurs-ie-caa711e1",
+  "programme_id": "startup_founder-found-socialentrepreneurs-ie-caa711e1",
+  "official_url": "https://socialentrepreneurs.ie/our-programmes/ideas-academy/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications Closed",
+    "url": "https://socialentrepreneurs.ie/our-programmes/ideas-academy/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-starterfund-ukgamesfund-com-454dc98f",
+  "programme_id": "startup_founder-found-starterfund-ukgamesfund-com-454dc98f",
+  "official_url": "https://starterfund.ukgamesfund.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are now closed.",
+    "url": "https://starterfund.ukgamesfund.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-thewatercouncil-com-e6546c6f",
+  "programme_id": "startup_founder-found-thewatercouncil-com-e6546c6f",
+  "official_url": "https://thewatercouncil.com/innovation/tech-challenge/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadline: Oct 2, 2026.",
+    "url": "https://thewatercouncil.com/innovation/tech-challenge/"
+   },
+   "last_deadline": {
+    "quote": "Deadline: Oct 2, 2026.",
+    "url": "https://thewatercouncil.com/innovation/tech-challenge/"
+   },
+   "programme_name": {
+    "quote": "The Water Council Tech Challenge",
+    "url": "https://thewatercouncil.com/innovation/tech-challenge/"
+   },
+   "organizer": {
+    "quote": "The Water Council",
+    "url": "https://thewatercouncil.com/innovation/tech-challenge/"
+   },
+   "official_url": {
+    "quote": "https://thewatercouncil.com/innovation/tech-challenge/",
+    "url": "https://thewatercouncil.com/innovation/tech-challenge/"
+   },
+   "funding": {
+    "quote": "Up to $10,000 in Non-Dilutive Funding: Seed money to fuel your next milestone.",
+    "url": "https://thewatercouncil.com/innovation/tech-challenge/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-umanitoba-ca-0a0f9c28",
+  "programme_id": "startup_founder-found-umanitoba-ca-0a0f9c28",
+  "official_url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Important dates. Mar 2, 2027. Deadline to apply (11:59 PM CT): Mar 10, 2027. Teams informed of acceptance (11:59 PM CT).",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships"
+   },
+   "application": {
+    "quote": "How To Apply",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships#how-to-apply"
+   },
+   "application_url": {
+    "quote": "How To Apply",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships#how-to-apply"
+   },
+   "opening_date": {
+    "quote": "Important dates. Mar 2, 2027. Deadline to apply (11:59 PM CT): Mar 10, 2027. Teams informed of acceptance (11:59 PM CT).",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships"
+   },
+   "deadline": {
+    "quote": "Important dates. Mar 2, 2027. Deadline to apply (11:59 PM CT): Mar 10, 2027. Teams informed of acceptance (11:59 PM CT).",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships"
+   },
+   "funding": {
+    "quote": "Compete for over $72,000 in cash prizes, connect with industry leaders, and pitch your big idea on April 28 - April 30, 2027 hosted at the Delta Hotels in Winnipeg, Manitoba.",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Students from all graduate programs (not just MBA's) and PhD's are eligible to participate.",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships"
+   },
+   "level": {
+    "quote": "All applications must be submitted online through the Startup Tree portal by clicking on the corresponding (undergraduate or graduate) button below.",
+    "url": "https://umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-unltd-org-uk-ce44f09a",
+  "programme_id": "startup_founder-found-unltd-org-uk-ce44f09a",
+  "official_url": "https://unltd.org.uk/awards/programmes/community-climate-action/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for this programme are currently closed but will reopen in January 2027.",
+    "url": "https://unltd.org.uk/awards/programmes/community-climate-action/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-usf-com-ua-7db9fffb",
+  "programme_id": "startup_founder-found-usf-com-ua-7db9fffb",
+  "official_url": "https://usf.com.ua/en/programs/innovative-prosthetics",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The \u201cInnovative Prosthetics\u201d grant programme supports Ukrainian technology developers in the field of prosthetics.",
+    "url": "https://usf.com.ua/en/programs/innovative-prosthetics"
+   },
+   "programme_name": {
+    "quote": "USF Innovative Prosthetics grant",
+    "url": "https://usf.com.ua/en/programs/innovative-prosthetics"
+   },
+   "organizer": {
+    "quote": "Ukrainian Startup Fund (Brave1 programme)",
+    "url": "https://usf.com.ua/en/programs/innovative-prosthetics"
+   },
+   "official_url": {
+    "quote": "https://usf.com.ua/en/programs/innovative-prosthetics",
+    "url": "https://usf.com.ua/en/programs/innovative-prosthetics"
+   },
+   "eligibility": {
+    "quote": "Charitable organisations, non-governmental organisations, civil society associations, and state or municipal sector entities are not eligible to apply.",
+    "url": "https://usf.com.ua/en/programs/innovative-prosthetics"
+   },
+   "application_url": {
+    "quote": "Apply here",
+    "url": "https://portal.usf.com.ua/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-vetsintech-co-389ec3a5",
+  "programme_id": "startup_founder-found-vetsintech-co-389ec3a5",
+  "official_url": "https://vetsintech.co/entrepreneurship",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Each year VetsinTech hosts an annual pitch contest, sponsored by JPMorgan, where veteran and military spouse-owned startups compete for up to $25,000 in prizes!",
+    "url": "https://vetsintech.co/entrepreneurship"
+   },
+   "programme_name": {
+    "quote": "VetsinTech Pitch Contest (VIT S.U.N.)",
+    "url": "https://vetsintech.co/entrepreneurship"
+   },
+   "organizer": {
+    "quote": "VetsinTech with JPMorgan",
+    "url": "https://vetsintech.co/entrepreneurship"
+   },
+   "official_url": {
+    "quote": "https://vetsintech.co/entrepreneurship",
+    "url": "https://vetsintech.co/entrepreneurship"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-vilcap-com-22f4ad39",
+  "programme_id": "startup_founder-found-vilcap-com-22f4ad39",
+  "official_url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications Open: November 23, 2026. Applications Close: January 15, 2027.",
+    "url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027"
+   },
+   "opening_date": {
+    "quote": "Applications Open: November 23, 2026.",
+    "url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027"
+   },
+   "deadline": {
+    "quote": "Applications Open: November 23, 2026. Applications Close: January 15, 2027.",
+    "url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027"
+   },
+   "funding": {
+    "quote": "The top two Core Cohort peer-selected startups will receive USD 50K in grant capital, and the next two highest-ranked startups will receive USD 25K each from Sage Foundation to further scale their solutions.",
+    "url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Eligible solutions must have a clear impact focus and include SMBs among their target customers.",
+    "url": "https://vilcap.com/programs/sage-impact-entrepreneurship-united-states-2027"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-wearecatalyst-org-c61c5f3f",
+  "programme_id": "startup_founder-found-wearecatalyst-org-c61c5f3f",
+  "official_url": "https://wearecatalyst.org/programmes/hello-possible/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Hello Possible is a ground-breaking new pilot programme designed to ignite your ambition and guide you through the journey of early business ideation!",
+    "url": "https://wearecatalyst.org/programmes/hello-possible/"
+   },
+   "programme_name": {
+    "quote": "Catalyst Hello Possible",
+    "url": "https://wearecatalyst.org/programmes/hello-possible/"
+   },
+   "organizer": {
+    "quote": "Catalyst (Northern Ireland)",
+    "url": "https://wearecatalyst.org/programmes/hello-possible/"
+   },
+   "official_url": {
+    "quote": "https://wearecatalyst.org/programmes/hello-possible/",
+    "url": "https://wearecatalyst.org/programmes/hello-possible/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-1stround-jp-07e4e251",
+  "programme_id": "startup_founder-found-www-1stround-jp-07e4e251",
+  "official_url": "https://www.1stround.jp/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "1stRound (University Startup Support Programme)",
+    "url": "https://www.1stround.jp/"
+   },
+   "organizer": {
+    "quote": "UTokyo Innovation Platform (UTokyo IPC) and partner universities",
+    "url": "https://www.1stround.jp/"
+   },
+   "official_url": {
+    "quote": "https://www.1stround.jp/",
+    "url": "https://www.1stround.jp/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-amritatbi-com-2260383e",
+  "programme_id": "startup_founder-found-www-amritatbi-com-2260383e",
+  "official_url": "https://www.amritatbi.com/incubation-apply.html",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://www.amritatbi.com/funding.html",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply now for Incubation Testimonials.",
+    "url": "https://www.amritatbi.com/funding.html"
+   },
+   "application": {
+    "quote": "Apply now for Incubation",
+    "url": "https://www.amritatbi.com/funding.html"
+   },
+   "application_url": {
+    "quote": "Apply now for Incubation",
+    "url": "https://www.amritatbi.com/funding.html"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "location": {},
+   "remote": {},
+   "funding": {
+    "quote": "The NIDHI-PRAYAS programme would provide a grant of up to Rs 10 Lakhs to an aspiring innovator or a startup to build their ideas into a prototype.",
+    "url": "https://www.amritatbi.com/apply.html"
+   },
+   "eligibility": {
+    "quote": "Amrita TBI provides funding to the eligible startups through.",
+    "url": "https://www.amritatbi.com/funding.html"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-biotoolsinnovator-org-2e98cc89",
+  "programme_id": "startup_founder-found-www-biotoolsinnovator-org-2e98cc89",
+  "official_url": "https://www.biotoolsinnovator.org/apply",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Preference for accelerator spaces is given to companies with transformative potential that will benefit the most from the BioTools Innovator curriculum and strategic partner mentorship.",
+    "url": "https://www.biotoolsinnovator.org/apply"
+   },
+   "programme_name": {
+    "quote": "BioTools Innovator Accelerator",
+    "url": "https://www.biotoolsinnovator.org/apply"
+   },
+   "organizer": {
+    "quote": "BioTools Innovator",
+    "url": "https://www.biotoolsinnovator.org/apply"
+   },
+   "official_url": {
+    "quote": "https://www.biotoolsinnovator.org/apply",
+    "url": "https://www.biotoolsinnovator.org/apply"
+   },
+   "funding": {
+    "quote": "The fee includes the full five-month curriculum, mentor matching, Capstone and Innovator Summit access, Open Rounds, the Innovator Portal, and eligibility for $300,000+ in prize capital competitions.",
+    "url": "https://www.biotoolsinnovator.org/apply"
+   },
+   "application_cost": {
+    "quote": "There is no fee to apply.",
+    "url": "https://www.biotoolsinnovator.org/apply"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-boldbrain-ch-699a8fdd",
+  "programme_id": "startup_founder-found-www-boldbrain-ch-699a8fdd",
+  "official_url": "https://www.boldbrain.ch/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Boldbrain Startup Challenge \u00e8 un acceleratore rivolto a startup in fase iniziale e imprenditori con idee innovative, pronti a lanciare e sviluppare la propria attivit\u00e0 a partire dal Canton Ticino.",
+    "url": "https://www.boldbrain.ch/"
+   },
+   "programme_name": {
+    "quote": "Boldbrain Startup Challenge",
+    "url": "https://www.boldbrain.ch/"
+   },
+   "organizer": {
+    "quote": "Fondazione AGIRE (Canton Ticino)",
+    "url": "https://www.boldbrain.ch/"
+   },
+   "official_url": {
+    "quote": "https://www.boldbrain.ch/",
+    "url": "https://www.boldbrain.ch/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-businessfinland-fi-108b8578",
+  "programme_id": "startup_founder-found-www-businessfinland-fi-108b8578",
+  "official_url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Deep Tech Accelerator (DTA) funding application is made on the Young Innovative Company (YIC) application template.",
+    "url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/"
+   },
+   "programme_name": {
+    "quote": "Business Finland Deep Tech Accelerator",
+    "url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/"
+   },
+   "organizer": {
+    "quote": "Business Finland",
+    "url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/"
+   },
+   "official_url": {
+    "quote": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/",
+    "url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/"
+   },
+   "funding": {
+    "quote": "The DTA funding package consists of three EUR 400,000 phases, the first two of which are grants and the third is a loan.",
+    "url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/"
+   },
+   "duration": {
+    "quote": "Each phase is estimated to last between 12 and 18 months.",
+    "url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/"
+   },
+   "eligibility": {
+    "quote": "If your company is part of a corporation, all companies in the corporation must be under five years old at the time of the funding decision and under eight years before the end of the funding.",
+    "url": "https://www.businessfinland.fi/en/services/funding/funding-services/deep-tech-accelerator-dta/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-businessfinland-fi-a29ec71f",
+  "programme_id": "startup_founder-found-www-businessfinland-fi-a29ec71f",
+  "official_url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The applicant is a company under five years old and has previously been granted one of the following forms of Business Finland funding: Sprint, Tempo (or equivalent funding for business incubator participation, e.",
+    "url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/"
+   },
+   "programme_name": {
+    "quote": "Business Finland Sprint Grant",
+    "url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/"
+   },
+   "organizer": {
+    "quote": "Business Finland",
+    "url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/"
+   },
+   "official_url": {
+    "quote": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/",
+    "url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/"
+   },
+   "funding": {
+    "quote": "The Funding Agency\u2019s funding covers 75% of the project's eligible costs, meaning that a company can apply for funding of 75,000\u2013100,000 euros.",
+    "url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/"
+   },
+   "eligibility": {
+    "quote": "The Funding Agency\u2019s funding covers 75% of the project's eligible costs, meaning that a company can apply for funding of 75,000\u2013100,000 euros.",
+    "url": "https://www.businessfinland.fi/en/services/funding/calls/2026/ongoing-sprint-grant-funding/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-cietec-org-br-df20f110",
+  "programme_id": "startup_founder-found-www-cietec-org-br-df20f110",
+  "official_url": "https://www.cietec.org.br/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "A Incubadora USP/Ipen desenvolve deep techs, com o Programa DNA e acesso a laborat\u00f3rios multiusu\u00e1rios.",
+    "url": "https://www.cietec.org.br/"
+   },
+   "programme_name": {
+    "quote": "Incubadora USP/Ipen (Programa DNA)",
+    "url": "https://www.cietec.org.br/"
+   },
+   "organizer": {
+    "quote": "CIETEC",
+    "url": "https://www.cietec.org.br/"
+   },
+   "official_url": {
+    "quote": "https://www.cietec.org.br/",
+    "url": "https://www.cietec.org.br/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-dubaifuture-ae-b4081643",
+  "programme_id": "startup_founder-found-www-dubaifuture-ae-b4081643",
+  "official_url": "https://www.dubaifuture.ae/dcai-accelerators/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are open now.",
+    "url": "https://www.dubaifuture.ae/dcai-accelerators/"
+   },
+   "application": {
+    "quote": "APPLY NOW",
+    "url": "https://www.dubaifuture.ae/dcai-accelerators/application/"
+   },
+   "application_url": {
+    "quote": "APPLY NOW",
+    "url": "https://www.dubaifuture.ae/dcai-accelerators/application/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Priority is given to companies holding the Dubai AI Seal, and applications are open to all technology companies.",
+    "url": "https://www.dubaifuture.ae/dcai-accelerators/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-eitfood-eu-380bc998",
+  "programme_id": "startup_founder-found-www-eitfood-eu-380bc998",
+  "official_url": "https://www.eitfood.eu/open-calls/proof-of-concept-co-financing-instrument-2",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Deadline: 30 November 2026.",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-co-financing-instrument-2"
+   },
+   "last_deadline": {
+    "quote": "Deadline: 30 November 2026.",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-co-financing-instrument-2"
+   },
+   "programme_name": {
+    "quote": "EIT Food Proof-of-Concept Co-Financing Instrument",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-co-financing-instrument-2"
+   },
+   "organizer": {
+    "quote": "EIT Food",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-co-financing-instrument-2"
+   },
+   "official_url": {
+    "quote": "https://www.eitfood.eu/open-calls/proof-of-concept-co-financing-instrument-2",
+    "url": "https://www.eitfood.eu/open-calls/proof-of-concept-co-financing-instrument-2"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-eiturbanmobility-eu-5bcb02ea",
+  "programme_id": "startup_founder-found-www-eiturbanmobility-eu-5bcb02ea",
+  "official_url": "https://www.eiturbanmobility.eu/what-we-offer/support-to-startups/accelerate-startup/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "What are the key dates for the programme? Applications Open: June 26, 2026. Applications Close: August 26, 2026.",
+    "url": "https://www.eiturbanmobility.eu/what-we-offer/support-to-startups/accelerate-startup/"
+   },
+   "deadline": {
+    "quote": "What are the key dates for the programme? Applications Open: June 26, 2026. Applications Close: August 26, 2026.",
+    "url": "https://www.eiturbanmobility.eu/what-we-offer/support-to-startups/accelerate-startup/"
+   },
+   "application_window": {
+    "quote": "What are the key dates for the programme? Applications Open: June 26, 2026. Applications Close: August 26, 2026.",
+    "url": "https://www.eiturbanmobility.eu/what-we-offer/support-to-startups/accelerate-startup/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-eiturbanmobility-eu-993e5a28",
+  "programme_id": "startup_founder-found-www-eiturbanmobility-eu-993e5a28",
+  "official_url": "https://www.eiturbanmobility.eu/raptor-2027-launches-in-16-european-cities-inviting-startups-and-smes-to-tackle-urban-mobility-challenges/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Sixteen European cities from fifteen countries join the eighth edition of the Rapid Applications for Transport (RAPTOR) programme by EIT Urban Mobility.",
+    "url": "https://www.eiturbanmobility.eu/raptor-2027-launches-in-16-european-cities-inviting-startups-and-smes-to-tackle-urban-mobility-challenges/"
+   },
+   "programme_name": {
+    "quote": "RAPTOR 2027 (Rapid Applications for Transport)",
+    "url": "https://www.eiturbanmobility.eu/raptor-2027-launches-in-16-european-cities-inviting-startups-and-smes-to-tackle-urban-mobility-challenges/"
+   },
+   "organizer": {
+    "quote": "EIT Urban Mobility",
+    "url": "https://www.eiturbanmobility.eu/raptor-2027-launches-in-16-european-cities-inviting-startups-and-smes-to-tackle-urban-mobility-challenges/"
+   },
+   "official_url": {
+    "quote": "https://www.eiturbanmobility.eu/raptor-2027-launches-in-16-european-cities-inviting-startups-and-smes-to-tackle-urban-mobility-challenges/",
+    "url": "https://www.eiturbanmobility.eu/raptor-2027-launches-in-16-european-cities-inviting-startups-and-smes-to-tackle-urban-mobility-challenges/"
+   },
+   "funding": {
+    "quote": "Winners are awarded \u20ac60,000 in funding to develop and pilot their solution across the six-month project period in the city.",
+    "url": "https://www.eiturbanmobility.eu/raptor-2027-launches-in-16-european-cities-inviting-startups-and-smes-to-tackle-urban-mobility-challenges/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-eonetwork-org-903751c2",
+  "programme_id": "startup_founder-found-www-eonetwork-org-903751c2",
+  "official_url": "https://www.eonetwork.org/gsea",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Global Student Entrepreneur Awards (GSEA) Empowering Student Entrepreneurs.",
+    "url": "https://www.eonetwork.org/gsea"
+   },
+   "programme_name": {
+    "quote": "Global Student Entrepreneur Awards (GSEA)",
+    "url": "https://www.eonetwork.org/gsea"
+   },
+   "organizer": {
+    "quote": "Entrepreneurs' Organization",
+    "url": "https://www.eonetwork.org/gsea"
+   },
+   "official_url": {
+    "quote": "https://www.eonetwork.org/gsea",
+    "url": "https://www.eonetwork.org/gsea"
+   },
+   "eligibility": {
+    "quote": "While we strive to protect proprietary information, public sessions of the competition are open to the public.",
+    "url": "https://www.eonetwork.org/gsea"
+   },
+   "application_url": {
+    "quote": "Students Apply Here",
+    "url": "https://eonetwork.org/GSEA/Apply"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-epfl-ch-914c00ab",
+  "programme_id": "startup_founder-found-www-epfl-ch-914c00ab",
+  "official_url": "https://www.epfl.ch/innovation/startup/programs/musy-award/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Submit your application by 12 February 2027.",
+    "url": "https://www.epfl.ch/innovation/startup/programs/musy-award/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://forms.gle/MEedhTnJNxs5YAsVA"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://forms.gle/MEedhTnJNxs5YAsVA"
+   },
+   "opening_date": {
+    "quote": "Submit your application by 12 February 2027.",
+    "url": "https://www.epfl.ch/innovation/startup/programs/musy-award/"
+   },
+   "deadline": {
+    "quote": "Submit your application by 12 February 2027.",
+    "url": "https://www.epfl.ch/innovation/startup/programs/musy-award/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "No. Applicants from all higher education institutions in French- and Italian-speaking Switzerland are eligible, including universities, federal institutes of technology and universities of applied sciences.",
+    "url": "https://www.epfl.ch/innovation/startup/programs/musy-award/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-esa-bic-bw-de-42ec80d1",
+  "programme_id": "startup_founder-found-www-esa-bic-bw-de-42ec80d1",
+  "official_url": "https://www.esa-bic-bw.de/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "ESA BIC Baden-W\u00fcrttemberg",
+    "url": "https://www.esa-bic-bw.de/"
+   },
+   "organizer": {
+    "quote": "ESA BIC Baden-W\u00fcrttemberg",
+    "url": "https://www.esa-bic-bw.de/"
+   },
+   "official_url": {
+    "quote": "https://www.esa-bic-bw.de/",
+    "url": "https://www.esa-bic-bw.de/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-esabic-brindisi-it-ccd6a175",
+  "programme_id": "startup_founder-found-www-esabic-brindisi-it-ccd6a175",
+  "official_url": "https://www.esabic-brindisi.it/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Next Cut-Off Date: 18 November. Apply Now. Close.",
+    "url": "https://www.esabic-brindisi.it/"
+   },
+   "last_deadline": {
+    "quote": "Next Cut-Off Date: 18 November. Apply Now. Close.",
+    "url": "https://www.esabic-brindisi.it/"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Brindisi",
+    "url": "https://www.esabic-brindisi.it/"
+   },
+   "organizer": {
+    "quote": "DTA (Distretto Tecnologico Aerospaziale)",
+    "url": "https://www.esabic-brindisi.it/"
+   },
+   "official_url": {
+    "quote": "https://www.esabic-brindisi.it/",
+    "url": "https://www.esabic-brindisi.it/"
+   },
+   "funding": {
+    "quote": "We give you \u20ac50,000 in non-dilutive funding, technical and business mentorship and access to the biggest European Space network.",
+    "url": "https://www.esabic-brindisi.it/"
+   },
+   "eligibility": {
+    "quote": "Book an Introductory Call to Assess Eligibility.",
+    "url": "https://www.esabic-brindisi.it/"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://www.esabic-brindisi.it/landing"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-esabic-no-f3a60369",
+  "programme_id": "startup_founder-found-www-esabic-no-f3a60369",
+  "official_url": "https://www.esabic.no",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "ESA BIC Norway is the national incubator for startups and business ideas within spacetechnology.",
+    "url": "https://www.esabic.no"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Norway",
+    "url": "https://www.esabic.no"
+   },
+   "organizer": {
+    "quote": "ESA BIC Norway",
+    "url": "https://www.esabic.no"
+   },
+   "official_url": {
+    "quote": "https://www.esabic.no",
+    "url": "https://www.esabic.no"
+   },
+   "eligibility": {
+    "quote": "*To be eligable for Incubation Boost one must be an ESA BIC incubatee and have passed Mid-Term Review.",
+    "url": "https://www.esabic.no"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-esabic-padua-com-55d0102c",
+  "programme_id": "startup_founder-found-www-esabic-padua-com-55d0102c",
+  "official_url": "https://www.esabic-padua.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Join us for a Q&A session and learn how to apply to the ESA BIC Program successfully.",
+    "url": "https://www.esabic-padua.com/"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Padua",
+    "url": "https://www.esabic-padua.com/"
+   },
+   "organizer": {
+    "quote": "ESA BIC Padua",
+    "url": "https://www.esabic-padua.com/"
+   },
+   "official_url": {
+    "quote": "https://www.esabic-padua.com/",
+    "url": "https://www.esabic-padua.com/"
+   },
+   "duration": {
+    "quote": "PLEASE NOTE: remember to specify the Node you are applying for , Padua Apply Now About the Program The ESA BIC Startups incubation program lasts 2 years and includes: Financial Support Up to 50K Euro zero-equity funding provided By ESA and ESA BIC Padua partners.",
+    "url": "https://www.esabic-padua.com/"
+   },
+   "application_url": {
+    "quote": "Go to the Application procedure",
+    "url": "https://www.esabic-padua.com/apply-to-esabic-padua/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-esabicnord-fr-dd1d7e70",
+  "programme_id": "startup_founder-found-www-esabicnord-fr-dd1d7e70",
+  "official_url": "https://www.esabicnord.fr/les-esa-bic-nord-france-et-sud-france-deviennent-esa-bic-france/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Les programmes ESA BIC Nord France et ESA BIC Sud France se r\u00e9unissent pour devenir ESA BIC France, marquant une nouvelle \u00e9tape dans le d\u00e9veloppement de l\u2019accompagnement des startups innovantes issues du spatial ou d\u00e9veloppant des technologies et applications pour ce secteur.",
+    "url": "https://www.esabicnord.fr/les-esa-bic-nord-france-et-sud-france-deviennent-esa-bic-france/"
+   },
+   "programme_name": {
+    "quote": "ESA BIC France",
+    "url": "https://www.esabicnord.fr/les-esa-bic-nord-france-et-sud-france-deviennent-esa-bic-france/"
+   },
+   "organizer": {
+    "quote": "ESA BIC France (ESA incubation centres Nord and Sud France)",
+    "url": "https://www.esabicnord.fr/les-esa-bic-nord-france-et-sud-france-deviennent-esa-bic-france/"
+   },
+   "official_url": {
+    "quote": "https://www.esabicnord.fr/les-esa-bic-nord-france-et-sud-france-deviennent-esa-bic-france/",
+    "url": "https://www.esabicnord.fr/les-esa-bic-nord-france-et-sud-france-deviennent-esa-bic-france/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-firstport-org-uk-494c14ae",
+  "programme_id": "startup_founder-found-www-firstport-org-uk-494c14ae",
+  "official_url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-build-it/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The next deadline is Thursday 21 January 2027 at 12.00pm.",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-build-it/"
+   },
+   "application": {
+    "quote": "Apply now",
+    "url": "https://community.firstport.org.uk/s/login/SelfRegister?startURL=%2Fs%2F"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://community.firstport.org.uk/s/login/SelfRegister?startURL=%2Fs%2F"
+   },
+   "opening_date": {
+    "quote": "The next deadline is Thursday 21 January 2027 at 12.00pm.",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-build-it/"
+   },
+   "deadline": {
+    "quote": "The next deadline is Thursday 21 January 2027 at 12.00pm.",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-build-it/"
+   },
+   "funding": {
+    "quote": "Grants of up to \u00a340,000 for early-stage social enterprises seeking funding for salary costs.",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-build-it/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Has a registered office in Scotland; Operates primarily for the benefit of people or communities in Scotland; Has a board of directors in place, of whom no more than half are related to one another, or employed by the enterprise; and more conditions on the page",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-build-it/",
+    "basis": "list"
+   },
+   "duration": {
+    "quote": "To successfully secure Build It, we seek evidence that the award will allow your enterprise to establish new, permanent roles while increasing income generation and measurable social impact during the funding period (12 months).",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-build-it/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-firstport-org-uk-4aebc651",
+  "programme_id": "startup_founder-found-www-firstport-org-uk-4aebc651",
+  "official_url": "https://www.firstport.org.uk/funding/social-innovation-challenge/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications are closed.",
+    "url": "https://www.firstport.org.uk/funding/social-innovation-challenge/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-firstport-org-uk-8df740ed",
+  "programme_id": "startup_founder-found-www-firstport-org-uk-8df740ed",
+  "official_url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications for the Social Entrepreneurs Fund will close on Friday 29 January.",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/"
+   },
+   "last_deadline": {
+    "quote": "Applications for the Social Entrepreneurs Fund will close on Friday 29 January.",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/"
+   },
+   "programme_name": {
+    "quote": "Firstport Social Entrepreneurs Fund: Start It",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/"
+   },
+   "organizer": {
+    "quote": "Firstport",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/"
+   },
+   "official_url": {
+    "quote": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/"
+   },
+   "eligibility": {
+    "quote": "You are aged 18 or over; You are a permanent resident of Scotland; Your proposed social enterprise operates primarily for the benefit of people or communities within Scotland; Your proposed social enterprise does not form part of your current employment; and more conditions on the page",
+    "url": "https://www.firstport.org.uk/funding/social-entrepreneurs-fund-start-it/",
+    "basis": "list"
+   },
+   "application_url": {
+    "quote": "online application form",
+    "url": "https://community.firstport.org.uk/s/login/SelfRegister?startURL=%2Fs%2F"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-8b221d3d",
+  "programme_id": "startup_founder-found-www-gener8tor-com-8b221d3d",
+  "official_url": "https://www.gener8tor.com/gbeta/pennsylvania",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-ae299f5e",
+  "programme_id": "startup_founder-found-www-gener8tor-com-ae299f5e",
+  "official_url": "https://www.gener8tor.com/nevada",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Now recruiting for Spring 2027 \u00b7 Early review deadline January 15th \u00b7 Applications close February 28th \u00b7 Program starts March 29th.",
+    "url": "https://www.gener8tor.com/nevada"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Now recruiting for Spring 2027 \u00b7 Early review deadline January 15th \u00b7 Applications close February 28th \u00b7 Program starts March 29th.",
+    "url": "https://www.gener8tor.com/nevada"
+   },
+   "deadline": {
+    "quote": "Now recruiting for Spring 2027 \u00b7 Early review deadline January 15th \u00b7 Applications close February 28th \u00b7 Program starts March 29th.",
+    "url": "https://www.gener8tor.com/nevada"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-cedd4b87",
+  "programme_id": "startup_founder-found-www-gener8tor-com-cedd4b87",
+  "official_url": "https://www.gener8tor.com/northern-michigan-bluetech-accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-eaae9eed",
+  "programme_id": "startup_founder-found-www-gener8tor-com-eaae9eed",
+  "official_url": "https://www.gener8tor.com/greatlakes",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-f2e92b1b",
+  "programme_id": "startup_founder-found-www-gener8tor-com-f2e92b1b",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/uw-green-bay",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed"
+ },
+ {
+  "source_id": "startup_founder-found-www-genesiscentre-ca-ab619161",
+  "programme_id": "startup_founder-found-www-genesiscentre-ca-ab619161",
+  "official_url": "https://www.genesiscentre.ca/residency",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Genesis Residency is the invitation-only founder program inside Genesis Membership.",
+    "url": "https://www.genesiscentre.ca/residency"
+   },
+   "programme_name": {
+    "quote": "Genesis Residency",
+    "url": "https://www.genesiscentre.ca/residency"
+   },
+   "organizer": {
+    "quote": "Genesis Centre",
+    "url": "https://www.genesiscentre.ca/residency"
+   },
+   "official_url": {
+    "quote": "https://www.genesiscentre.ca/residency",
+    "url": "https://www.genesiscentre.ca/residency"
+   },
+   "eligibility": {
+    "quote": "Equity agreements with Genesis are open to Residency companies, but no equity or royalty is required.",
+    "url": "https://www.genesiscentre.ca/residency"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-gruenderland-bayern-4c3623b4",
+  "programme_id": "startup_founder-found-www-gruenderland-bayern-4c3623b4",
+  "official_url": "https://www.gruenderland.bayern/finanzierung-foerderung/startzuschuss/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Grundlage der F\u00f6rderung von Unternehmensneugr\u00fcndungen (Programmname Start?",
+    "url": "https://www.gruenderland.bayern/finanzierung-foerderung/startzuschuss/"
+   },
+   "programme_name": {
+    "quote": "Start?Zuschuss! Bavaria",
+    "url": "https://www.gruenderland.bayern/finanzierung-foerderung/startzuschuss/"
+   },
+   "organizer": {
+    "quote": "Bavarian Ministry for Economic Affairs, Regional Development and Energy",
+    "url": "https://www.gruenderland.bayern/finanzierung-foerderung/startzuschuss/"
+   },
+   "official_url": {
+    "quote": "https://www.gruenderland.bayern/finanzierung-foerderung/startzuschuss/",
+    "url": "https://www.gruenderland.bayern/finanzierung-foerderung/startzuschuss/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-hatch-blue-b7f81f09",
+  "programme_id": "startup_founder-found-www-hatch-blue-b7f81f09",
+  "official_url": "https://www.hatch.blue/programs/7atlantic-canada-aquaculture-studio-2026",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications open in January 2027.",
+    "url": "https://www.hatch.blue/programs/7atlantic-canada-aquaculture-studio-2026"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {
+    "quote": "Participation is fully funded, with no cost and no equity required.",
+    "url": "https://www.hatch.blue/programs/7atlantic-canada-aquaculture-studio-2026"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Yes, companies can still be eligible if they are registered in Atlantic Canada and have significant permanent presence and facilities in the region beyond consulting and sales staff.",
+    "url": "https://www.hatch.blue/programs/7atlantic-canada-aquaculture-studio-2026"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-hbcufi-org-462732e9",
+  "programme_id": "startup_founder-found-www-hbcufi-org-462732e9",
+  "official_url": "https://www.hbcufi.org/pre-accelerator",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Better Futures Pre-Accelerator offers two program tracks: an 8-week Fall cohort and an accelerated 6-week Spring cohort.",
+    "url": "https://www.hbcufi.org/pre-accelerator"
+   },
+   "programme_name": {
+    "quote": "Better Futures Pre-Accelerator",
+    "url": "https://www.hbcufi.org/pre-accelerator"
+   },
+   "organizer": {
+    "quote": "HBCU Founders Initiative",
+    "url": "https://www.hbcufi.org/pre-accelerator"
+   },
+   "official_url": {
+    "quote": "https://www.hbcufi.org/pre-accelerator",
+    "url": "https://www.hbcufi.org/pre-accelerator"
+   },
+   "eligibility": {
+    "quote": "The HBCU Founders Initiative is open to current students and alumni from HBCUs who have a business idea or an early-stage startup.",
+    "url": "https://www.hbcufi.org/pre-accelerator"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-ibb-de-01c27af8",
+  "programme_id": "startup_founder-found-www-ibb-de-01c27af8",
+  "official_url": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The 'Gr\u00fcndungsBONUS Plus' provides a grant to cover the costs incurred in the first one to two years of your company.",
+    "url": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html"
+   },
+   "programme_name": {
+    "quote": "Gr\u00fcndungsBONUS Plus (Berlin)",
+    "url": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html"
+   },
+   "organizer": {
+    "quote": "Investitionsbank Berlin (IBB)",
+    "url": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html"
+   },
+   "official_url": {
+    "quote": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html",
+    "url": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html"
+   },
+   "duration": {
+    "quote": "Gr\u00fcndungsBONUS - Up to EUR 50,000 start-up grant - Investitionsbank Berlin 'Gr\u00fcndungsBONUS Plus' at a glance Start-up allowance Company no more than 18 months in business 50% support for start-up costs up to EUR 50,000 max.",
+    "url": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html"
+   },
+   "eligibility": {
+    "quote": "Eligible expenditure must be incurred within two years of submitting the application.",
+    "url": "https://www.ibb.de/en/foerderprogramme/gruendungsbonus-plus.html"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-ifbhh-de-5df748e3",
+  "programme_id": "startup_founder-found-www-ifbhh-de-5df748e3",
+  "official_url": "https://www.ifbhh.de/foerderprogramm/innofounder",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Das InnoFounder Programm wird durch die IFB Innovationsstarter GmbH umgesetzt, einer hundertprozentigen Tochtergesellschaft der IFB Hamburg.",
+    "url": "https://www.ifbhh.de/foerderprogramm/innofounder"
+   },
+   "programme_name": {
+    "quote": "InnoFounder (Hamburg)",
+    "url": "https://www.ifbhh.de/foerderprogramm/innofounder"
+   },
+   "organizer": {
+    "quote": "IFB Hamburg (IFB Innovationsstarter)",
+    "url": "https://www.ifbhh.de/foerderprogramm/innofounder"
+   },
+   "official_url": {
+    "quote": "https://www.ifbhh.de/foerderprogramm/innofounder",
+    "url": "https://www.ifbhh.de/foerderprogramm/innofounder"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-incubauc-cl-22a6ce65",
+  "programme_id": "startup_founder-found-www-incubauc-cl-22a6ce65",
+  "official_url": "https://www.incubauc.cl/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Es un programa de formaci\u00f3n y acompa\u00f1amiento ejecutado por el Centro de Innovaci\u00f3n UC Anacleto Angelini, con el apoyo de Corfo, orientado a fortalecer las capacidades de al menos 30 emprendedores y emprendedoras de la Regi\u00f3n de La Araucan\u00eda que se encuentren en etapas tempranas de su emprendimiento, ya sea con una idea de negocio o un producto m\u00ednimo viable.",
+    "url": "https://www.incubauc.cl/"
+   },
+   "programme_name": {
+    "quote": "Incuba UC (La Araucan\u00eda programme)",
+    "url": "https://www.incubauc.cl/"
+   },
+   "organizer": {
+    "quote": "Centro de Innovaci\u00f3n UC Anacleto Angelini",
+    "url": "https://www.incubauc.cl/"
+   },
+   "official_url": {
+    "quote": "https://www.incubauc.cl/",
+    "url": "https://www.incubauc.cl/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-inovacionifond-rs-2d151300",
+  "programme_id": "startup_founder-found-www-inovacionifond-rs-2d151300",
+  "official_url": "https://www.inovacionifond.rs/cir/program/smart-start",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Serbia Innovation Fund Smart Start",
+    "url": "https://www.inovacionifond.rs/cir/program/smart-start"
+   },
+   "organizer": {
+    "quote": "Innovation Fund of the Republic of Serbia",
+    "url": "https://www.inovacionifond.rs/cir/program/smart-start"
+   },
+   "official_url": {
+    "quote": "https://www.inovacionifond.rs/cir/program/smart-start",
+    "url": "https://www.inovacionifond.rs/cir/program/smart-start"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-inovacionifond-rs-46ca3d5b",
+  "programme_id": "startup_founder-found-www-inovacionifond-rs-46ca3d5b",
+  "official_url": "https://www.inovacionifond.rs/cir/program/katapult",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Serbia Innovation Fund Katapult Accelerator",
+    "url": "https://www.inovacionifond.rs/cir/program/katapult"
+   },
+   "organizer": {
+    "quote": "Innovation Fund of the Republic of Serbia",
+    "url": "https://www.inovacionifond.rs/cir/program/katapult"
+   },
+   "official_url": {
+    "quote": "https://www.inovacionifond.rs/cir/program/katapult",
+    "url": "https://www.inovacionifond.rs/cir/program/katapult"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-inovacionifond-rs-7f6d7b1e",
+  "programme_id": "startup_founder-found-www-inovacionifond-rs-7f6d7b1e",
+  "official_url": "https://www.inovacionifond.rs/cir/program/mini-grants",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "Serbia Innovation Fund Early Development Programme (Mini Grants)",
+    "url": "https://www.inovacionifond.rs/cir/program/mini-grants"
+   },
+   "organizer": {
+    "quote": "Innovation Fund of the Republic of Serbia",
+    "url": "https://www.inovacionifond.rs/cir/program/mini-grants"
+   },
+   "official_url": {
+    "quote": "https://www.inovacionifond.rs/cir/program/mini-grants",
+    "url": "https://www.inovacionifond.rs/cir/program/mini-grants"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-launchlab-co-za-50b165d5",
+  "programme_id": "startup_founder-found-www-launchlab-co-za-50b165d5",
+  "official_url": "https://www.launchlab.co.za/incubation/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Countdown is an incubation programme for new technology ventures to help them determine if their business idea is both feasible and desirable.",
+    "url": "https://www.launchlab.co.za/incubation/"
+   },
+   "programme_name": {
+    "quote": "LaunchLab Countdown Incubation",
+    "url": "https://www.launchlab.co.za/incubation/"
+   },
+   "organizer": {
+    "quote": "Stellenbosch University LaunchLab",
+    "url": "https://www.launchlab.co.za/incubation/"
+   },
+   "official_url": {
+    "quote": "https://www.launchlab.co.za/incubation/",
+    "url": "https://www.launchlab.co.za/incubation/"
+   },
+   "application_url": {
+    "quote": "Apply now",
+    "url": "https://airtable.com/appXEB66YDqPk37pN/shrmAfITmb1VVlNfx"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-launchvt-com-31bb03f1",
+  "programme_id": "startup_founder-found-www-launchvt-com-31bb03f1",
+  "official_url": "https://www.launchvt.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Hundreds of community members gathered at Hula to support LaunchVT\u2019s 2026 cohort at Demo Night, the program\u2019s annual pitch competition and celebration....",
+    "url": "https://www.launchvt.com/"
+   },
+   "programme_name": {
+    "quote": "LaunchVT",
+    "url": "https://www.launchvt.com/"
+   },
+   "organizer": {
+    "quote": "Lake Champlain Chamber",
+    "url": "https://www.launchvt.com/"
+   },
+   "official_url": {
+    "quote": "https://www.launchvt.com/",
+    "url": "https://www.launchvt.com/"
+   },
+   "funding": {
+    "quote": "The opportunity to pitch at Demo Night, Vermont\u2019s largest pitch competition, where $20k of non-dilutive capital will be awarded to the winners.",
+    "url": "https://www.launchvt.com/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-massbio-org-74839682",
+  "programme_id": "startup_founder-found-www-massbio-org-74839682",
+  "official_url": "https://www.massbio.org/drive/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Apply by January 22, 2027 at 1 1:59 A M ET.",
+    "url": "https://www.massbio.org/drive/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Apply by January 22, 2027 at 1 1:59 A M ET.",
+    "url": "https://www.massbio.org/drive/"
+   },
+   "deadline": {
+    "quote": "Apply by January 22, 2027 at 1 1:59 A M ET.",
+    "url": "https://www.massbio.org/drive/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {},
+   "duration": {
+    "quote": "During each 8-week hybrid program, Drive startups receive:.",
+    "url": "https://www.massbio.org/drive/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-niperguwahati-ac-in-38a5cd1f",
+  "programme_id": "startup_founder-found-www-niperguwahati-ac-in-38a5cd1f",
+  "official_url": "https://www.niperguwahati.ac.in/bionest/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Through the BioNEST scheme, BIRAC has supported 60 bioincubators with the cumulative area of 6,40,349 sq.",
+    "url": "https://www.niperguwahati.ac.in/bionest/"
+   },
+   "programme_name": {
+    "quote": "NIPER Guwahati BioNEST Bioincubator",
+    "url": "https://www.niperguwahati.ac.in/bionest/"
+   },
+   "organizer": {
+    "quote": "NIPER Guwahati",
+    "url": "https://www.niperguwahati.ac.in/bionest/"
+   },
+   "official_url": {
+    "quote": "https://www.niperguwahati.ac.in/bionest/",
+    "url": "https://www.niperguwahati.ac.in/bionest/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-nwo-nl-c612b140",
+  "programme_id": "startup_founder-found-www-nwo-nl-c612b140",
+  "official_url": "https://www.nwo.nl/en/researchprogrammes/take-off",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The programme Take-off bridges this funding gap in the early phase of an undertaking.",
+    "url": "https://www.nwo.nl/en/researchprogrammes/take-off"
+   },
+   "programme_name": {
+    "quote": "NWO Take-off phase 1 (feasibility study)",
+    "url": "https://www.nwo.nl/en/researchprogrammes/take-off"
+   },
+   "organizer": {
+    "quote": "Dutch Research Council (NWO)",
+    "url": "https://www.nwo.nl/en/researchprogrammes/take-off"
+   },
+   "official_url": {
+    "quote": "https://www.nwo.nl/en/researchprogrammes/take-off",
+    "url": "https://www.nwo.nl/en/researchprogrammes/take-off"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-propelict-com-aad3a985",
+  "programme_id": "startup_founder-found-www-propelict-com-aad3a985",
+  "official_url": "https://www.propelict.com/apply",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Once you apply, you'll be invited to take part in our Vision Program, a short and focused experience designed to help us understand your business idea, your goals, and where you are on your entrepreneurial journey.",
+    "url": "https://www.propelict.com/apply"
+   },
+   "programme_name": {
+    "quote": "Propel e-Accelerator",
+    "url": "https://www.propelict.com/apply"
+   },
+   "organizer": {
+    "quote": "Propel",
+    "url": "https://www.propelict.com/apply"
+   },
+   "official_url": {
+    "quote": "https://www.propelict.com/apply",
+    "url": "https://www.propelict.com/apply"
+   },
+   "duration": {
+    "quote": "4 Timeline : The full application process typically takes 3 to 4 weeks .",
+    "url": "https://www.propelict.com/apply"
+   },
+   "application_url": {
+    "quote": "Apply Now",
+    "url": "https://form.typeform.com/to/Dm05UawF"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-sgkb-ch-4cf0caac",
+  "programme_id": "startup_founder-found-www-sgkb-ch-4cf0caac",
+  "official_url": "https://www.sgkb.ch/de/geschaeftskunden/jungunternehmen/startfeld-diamant",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "startup_founder-found-www-spaceventures-dk-b81dd506",
+  "programme_id": "startup_founder-found-www-spaceventures-dk-b81dd506",
+  "official_url": "https://www.spaceventures.dk/esabic",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The incubation program ESA BIC Denmark is managed by teams at DTU, Aarhus University, Aalborg University and SDU.",
+    "url": "https://www.spaceventures.dk/esabic"
+   },
+   "programme_name": {
+    "quote": "ESA BIC Denmark",
+    "url": "https://www.spaceventures.dk/esabic"
+   },
+   "organizer": {
+    "quote": "Space Ventures Denmark",
+    "url": "https://www.spaceventures.dk/esabic"
+   },
+   "official_url": {
+    "quote": "https://www.spaceventures.dk/esabic",
+    "url": "https://www.spaceventures.dk/esabic"
+   },
+   "funding": {
+    "quote": "\u20ac80K in non-equity funding.",
+    "url": "https://www.spaceventures.dk/esabic"
+   },
+   "eligibility": {
+    "quote": "The first (mandatory) step of your application is to book a short meeting with us to assess your eligibility for the programme.",
+    "url": "https://www.spaceventures.dk/esabic"
+   },
+   "application_url": {
+    "quote": "apply now",
+    "url": "https://www.spaceventures.dk/startups/start-up-apply"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-sparkclaw-co-kr-d215f7b6",
+  "programme_id": "startup_founder-found-www-sparkclaw-co-kr-d215f7b6",
+  "official_url": "https://www.sparkclaw.co.kr/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {},
+   "programme_name": {
+    "quote": "SparkClaw AI-Native Solo Founder Programme",
+    "url": "https://www.sparkclaw.co.kr/"
+   },
+   "organizer": {
+    "quote": "SparkLabs",
+    "url": "https://www.sparkclaw.co.kr/"
+   },
+   "official_url": {
+    "quote": "https://www.sparkclaw.co.kr/",
+    "url": "https://www.sparkclaw.co.kr/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-srmbrc-com-221efe0b",
+  "programme_id": "startup_founder-found-www-srmbrc-com-221efe0b",
+  "official_url": "https://www.srmbrc.com/apply/index.html",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The pre-incubation program helps Ideapreneurs discover and refine their innovations, while also providing support to pivot or adjust business ideas when necessary.",
+    "url": "https://www.srmbrc.com/apply/index.html"
+   },
+   "programme_name": {
+    "quote": "SRM Bootstrappers' Research Council Incubation Programs",
+    "url": "https://www.srmbrc.com/apply/index.html"
+   },
+   "organizer": {
+    "quote": "SRM Incubation Centre",
+    "url": "https://www.srmbrc.com/apply/index.html"
+   },
+   "official_url": {
+    "quote": "https://www.srmbrc.com/apply/index.html",
+    "url": "https://www.srmbrc.com/apply/index.html"
+   },
+   "eligibility": {
+    "quote": "Read and understand the incubation program types and details, including duration, eligibility criteria, and applicable sectors.",
+    "url": "https://www.srmbrc.com/apply/index.html"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-startup-salzburg-at-3a17c12a",
+  "programme_id": "startup_founder-found-www-startup-salzburg-at-3a17c12a",
+  "official_url": "https://www.startup-salzburg.at/leistungen/factory/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Die FACTORY ist unser strukturiertes 12-monatiges Incubation Program.",
+    "url": "https://www.startup-salzburg.at/leistungen/factory/"
+   },
+   "programme_name": {
+    "quote": "FACTORY Incubation (Startup Salzburg)",
+    "url": "https://www.startup-salzburg.at/leistungen/factory/"
+   },
+   "organizer": {
+    "quote": "Startup Salzburg",
+    "url": "https://www.startup-salzburg.at/leistungen/factory/"
+   },
+   "official_url": {
+    "quote": "https://www.startup-salzburg.at/leistungen/factory/",
+    "url": "https://www.startup-salzburg.at/leistungen/factory/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-startup-salzburg-at-d2c366a1",
+  "programme_id": "startup_founder-found-www-startup-salzburg-at-d2c366a1",
+  "official_url": "https://www.startup-salzburg.at/leistungen/shape/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Zugang zum Startup-Salzburg-Netzwerk, auch nach dem Programm.",
+    "url": "https://www.startup-salzburg.at/leistungen/shape/"
+   },
+   "programme_name": {
+    "quote": "SHAPE Pre-Incubation (Startup Salzburg)",
+    "url": "https://www.startup-salzburg.at/leistungen/shape/"
+   },
+   "organizer": {
+    "quote": "Startup Salzburg",
+    "url": "https://www.startup-salzburg.at/leistungen/shape/"
+   },
+   "official_url": {
+    "quote": "https://www.startup-salzburg.at/leistungen/shape/",
+    "url": "https://www.startup-salzburg.at/leistungen/shape/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-startup302-com-40d0e234",
+  "programme_id": "startup_founder-found-www-startup302-com-40d0e234",
+  "official_url": "https://www.startup302.com/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Startup302\u2019s goals are to strengthen Delaware\u2019s innovation ecosystem by improving access to funding and mentorship for underrepresented entrepreneurs while fostering diverse perspectives, promoting inclusive and equitable consideration, and attracting diverse communities of founders to the region.",
+    "url": "https://www.startup302.com/"
+   },
+   "programme_name": {
+    "quote": "Startup302",
+    "url": "https://www.startup302.com/"
+   },
+   "organizer": {
+    "quote": "Delaware Prosperity Partnership",
+    "url": "https://www.startup302.com/"
+   },
+   "official_url": {
+    "quote": "https://www.startup302.com/",
+    "url": "https://www.startup302.com/"
+   },
+   "funding": {
+    "quote": "Prizes can be anywhere from $3,000-$25,000.",
+    "url": "https://www.startup302.com/"
+   },
+   "eligibility": {
+    "quote": "Technology startups with at least one founding member from an underrepresented group: women, African Americans, Latinos, Native Americans and LGBTQ+ individuals; Business models with potential for significant regional, national or international impact",
+    "url": "https://www.startup302.com/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-sustainableventures-co-uk-1d8cb035",
+  "programme_id": "startup_founder-found-www-sustainableventures-co-uk-1d8cb035",
+  "official_url": "https://www.sustainableventures.co.uk/spark-rw",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications are now open for a cohort of 10 climate startups ready to make an impact.",
+    "url": "https://www.sustainableventures.co.uk/spark-rw"
+   },
+   "application": {
+    "quote": "Apply now - Richmond",
+    "url": "https://www.sustainableventures.co.uk/spark-rw"
+   },
+   "application_url": {
+    "quote": "Apply now - Richmond",
+    "url": "https://www.sustainableventures.co.uk/spark-rw"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Based in the London Boroughs of Richmond or Wandsworth; Registered at Companies House; Have a business or innovation that has sustainability or climate at its core; Are looking to develop your idea, product or concept to prepare for market entry; Have not raised funds from institutional investors",
+    "url": "https://www.sustainableventures.co.uk/spark-rw",
+    "basis": "list"
+   },
+   "duration": {
+    "quote": "You\u2019ll receive 3 months of full access to a library of tried-and-tested tools, templates, and webinars, combining the expertise and knowledge gathered supporting over 500 climate start-ups.",
+    "url": "https://www.sustainableventures.co.uk/spark-rw"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-sustainableventures-co-uk-7045156c",
+  "programme_id": "startup_founder-found-www-sustainableventures-co-uk-7045156c",
+  "official_url": "https://www.sustainableventures.co.uk/ncta",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Join the virtual accelerator and competition for UK climate tech startups and access a comprehensive suite of services available from Barclays Eagle Labs and Sustainable Ventures.",
+    "url": "https://www.sustainableventures.co.uk/ncta"
+   },
+   "programme_name": {
+    "quote": "National Climate Tech Accelerator (UK)",
+    "url": "https://www.sustainableventures.co.uk/ncta"
+   },
+   "organizer": {
+    "quote": "Sustainable Ventures with Barclays Eagle Labs",
+    "url": "https://www.sustainableventures.co.uk/ncta"
+   },
+   "official_url": {
+    "quote": "https://www.sustainableventures.co.uk/ncta",
+    "url": "https://www.sustainableventures.co.uk/ncta"
+   },
+   "eligibility": {
+    "quote": "*Companies that have participated in prior years of the NCTA are not eligible to apply.",
+    "url": "https://www.sustainableventures.co.uk/ncta"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-t-hub-co-cede3ada",
+  "programme_id": "startup_founder-found-www-t-hub-co-cede3ada",
+  "official_url": "https://www.t-hub.co/healthcare",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications launch: 7th Jul 2026. Applications close: 10th Aug 2026.",
+    "url": "https://www.t-hub.co/healthcare"
+   },
+   "last_deadline": {
+    "quote": "Applications launch: 7th Jul 2026. Applications close: 10th Aug 2026.",
+    "url": "https://www.t-hub.co/healthcare"
+   },
+   "programme_name": {
+    "quote": "AIC T-Hub Healthcare Program",
+    "url": "https://www.t-hub.co/healthcare"
+   },
+   "organizer": {
+    "quote": "AIC T-Hub Foundation",
+    "url": "https://www.t-hub.co/healthcare"
+   },
+   "official_url": {
+    "quote": "https://www.t-hub.co/healthcare",
+    "url": "https://www.t-hub.co/healthcare"
+   },
+   "last_opening_date": {
+    "quote": "Applications launch: 7th Jul 2026. Applications close: 10th Aug 2026.",
+    "url": "https://www.t-hub.co/healthcare"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-taronga-org-au-fe50cd45",
+  "programme_id": "startup_founder-found-www-taronga-org-au-fe50cd45",
+  "official_url": "https://www.taronga.org.au/hatch",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Applications. Applications opening December 2026. Program Starts: April 1st 2027. Weekly Masterclass Sessions. Immersive one. April 1st-3rd 2027. Immersive Two. May 13th",
+    "url": "https://www.taronga.org.au/hatch"
+   },
+   "last_deadline": {
+    "quote": "Applications. Applications opening December 2026. Program Starts: April 1st 2027. Weekly Masterclass Sessions. Immersive one. April 1st-3rd 2027. Immersive Two. May 13th",
+    "url": "https://www.taronga.org.au/hatch"
+   },
+   "programme_name": {
+    "quote": "Hatch: Taronga Accelerator Program",
+    "url": "https://www.taronga.org.au/hatch"
+   },
+   "organizer": {
+    "quote": "Taronga Conservation Society Australia",
+    "url": "https://www.taronga.org.au/hatch"
+   },
+   "official_url": {
+    "quote": "https://www.taronga.org.au/hatch",
+    "url": "https://www.taronga.org.au/hatch"
+   },
+   "funding": {
+    "quote": "And at the end of the program one team will receive the $50,000 Hatch Grant!",
+    "url": "https://www.taronga.org.au/hatch"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tech2b-at-06b10597",
+  "programme_id": "startup_founder-found-www-tech2b-at-06b10597",
+  "official_url": "https://www.tech2b.at/unsere-programme/ideate/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Im kostenlosen Ideate Programm von tech2b erh\u00e4ltst du pers\u00f6nliches Sparring, praxisnahes Startup-Know-how sowie Zugang zu Expert:innen und Netzwerkpartner:innen.",
+    "url": "https://www.tech2b.at/unsere-programme/ideate/"
+   },
+   "programme_name": {
+    "quote": "tech2b IDEATE",
+    "url": "https://www.tech2b.at/unsere-programme/ideate/"
+   },
+   "organizer": {
+    "quote": "tech2b Inkubator (Upper Austria)",
+    "url": "https://www.tech2b.at/unsere-programme/ideate/"
+   },
+   "official_url": {
+    "quote": "https://www.tech2b.at/unsere-programme/ideate/",
+    "url": "https://www.tech2b.at/unsere-programme/ideate/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tech2b-at-41e7920e",
+  "programme_id": "startup_founder-found-www-tech2b-at-41e7920e",
+  "official_url": "https://www.tech2b.at/unsere-programme/incubate/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Das tech2b INCUBATE Programm ist der Boost f\u00fcr alle Startups, die auf einem sicheren Fundament (aus einem validierten Gesch\u00e4ftsmodell, einem stabilen Team, MVP und fr\u00fcher Finanzierung) stehen \u2013 und jetzt bereit zum Abheben & skalieren sind.",
+    "url": "https://www.tech2b.at/unsere-programme/incubate/"
+   },
+   "programme_name": {
+    "quote": "tech2b INCUBATE",
+    "url": "https://www.tech2b.at/unsere-programme/incubate/"
+   },
+   "organizer": {
+    "quote": "tech2b Inkubator (Upper Austria)",
+    "url": "https://www.tech2b.at/unsere-programme/incubate/"
+   },
+   "official_url": {
+    "quote": "https://www.tech2b.at/unsere-programme/incubate/",
+    "url": "https://www.tech2b.at/unsere-programme/incubate/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tech2b-at-59f97a4f",
+  "programme_id": "startup_founder-found-www-tech2b-at-59f97a4f",
+  "official_url": "https://www.tech2b.at/tourismus-inkubator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Du bringst ausreichend Zeit und Engagement f\u00fcr das Programm mit.",
+    "url": "https://www.tech2b.at/tourismus-inkubator/"
+   },
+   "programme_name": {
+    "quote": "tech2b #tourismusinkubator",
+    "url": "https://www.tech2b.at/tourismus-inkubator/"
+   },
+   "organizer": {
+    "quote": "tech2b Inkubator with Upper Austria Tourism",
+    "url": "https://www.tech2b.at/tourismus-inkubator/"
+   },
+   "official_url": {
+    "quote": "https://www.tech2b.at/tourismus-inkubator/",
+    "url": "https://www.tech2b.at/tourismus-inkubator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tech2b-at-b062a0e1",
+  "programme_id": "startup_founder-found-www-tech2b-at-b062a0e1",
+  "official_url": "https://www.tech2b.at/unsere-programme/activate/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "Bei tech2b gibt es kein vorgefertigtes Programm.",
+    "url": "https://www.tech2b.at/unsere-programme/activate/"
+   },
+   "programme_name": {
+    "quote": "tech2b ACTIVATE",
+    "url": "https://www.tech2b.at/unsere-programme/activate/"
+   },
+   "organizer": {
+    "quote": "tech2b Inkubator (Upper Austria)",
+    "url": "https://www.tech2b.at/unsere-programme/activate/"
+   },
+   "official_url": {
+    "quote": "https://www.tech2b.at/unsere-programme/activate/",
+    "url": "https://www.tech2b.at/unsere-programme/activate/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-01a16e83",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-01a16e83",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/the-ai-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The next application round opens on 4 January 2027 and runs until 31 January. Register your interest today to be among the first to receive an official notification once applications open.. When.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-ai-accelerator/"
+   },
+   "application": {
+    "quote": "12.01.2027, 12.00 - 16.30 AI ACCELERATOR: Pre-application masterclass with mentors Saturn, Teaduspargi 6/1, Tehnopol campus Read more",
+    "url": "https://www.tehnopol.ee/en/event/ai-accelerator-pre-application-masterclass-with-mentors-220879/"
+   },
+   "application_url": {
+    "quote": "12.01.2027, 12.00 - 16.30 AI ACCELERATOR: Pre-application masterclass with mentors Saturn, Teaduspargi 6/1, Tehnopol campus Read more",
+    "url": "https://www.tehnopol.ee/en/event/ai-accelerator-pre-application-masterclass-with-mentors-220879/"
+   },
+   "opening_date": {
+    "quote": "The next application round opens on 4 January 2027 and runs until 31 January.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-ai-accelerator/"
+   },
+   "deadline": {
+    "quote": "The next application round opens on 4 January 2027 and runs until 31 January. Register your interest today to be among the first to receive an official notification once applications open.. When.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-ai-accelerator/"
+   },
+   "funding": {
+    "quote": "Demo Day, \u20ac10,000 development grant and participation requirements.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-ai-accelerator/"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Demo Day, \u20ac10,000 development grant and participation requirements.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-ai-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-1954aed6",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-1954aed6",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/the-tehnopol-startup-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "The next round of applications will open in spring 2027.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-tehnopol-startup-accelerator/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "It must also be emphasised that startups participating in the programme must be registered in Estonia.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-tehnopol-startup-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-9446cea3",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-9446cea3",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Open call: 1 October 2026. Application deadline: 8 November 2026.",
+    "url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/"
+   },
+   "last_deadline": {
+    "quote": "Open call: 1 October 2026. Application deadline: 8 November 2026.",
+    "url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/"
+   },
+   "programme_name": {
+    "quote": "Tehnopol DeepTech Accelerator",
+    "url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/"
+   },
+   "organizer": {
+    "quote": "Tehnopol Science Park",
+    "url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/"
+   },
+   "official_url": {
+    "quote": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/",
+    "url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/"
+   },
+   "last_opening_date": {
+    "quote": "Open call: 1 October 2026. Application deadline: 8 November 2026.",
+    "url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/"
+   },
+   "funding": {
+    "quote": "Up to \u20ac170,000 equity-free grant funding.",
+    "url": "https://www.tehnopol.ee/en/accelerator/deeptech-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-99f017c1",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-99f017c1",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/the-defence-pre-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Applications to the Defence Pre-accelerator will open again in spring 2027.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-defence-pre-accelerator/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "The requirements for defence industries, liability processes, and the role of certification in market entry.",
+    "url": "https://www.tehnopol.ee/en/accelerator/the-defence-pre-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-bcc41c29",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-bcc41c29",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/film-and-multimedia-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The activities of the Tehnopol Film & Multimedia Accelerator are funded by the European Union.",
+    "url": "https://www.tehnopol.ee/en/accelerator/film-and-multimedia-accelerator/"
+   },
+   "programme_name": {
+    "quote": "Tehnopol Film and Multimedia Accelerator",
+    "url": "https://www.tehnopol.ee/en/accelerator/film-and-multimedia-accelerator/"
+   },
+   "organizer": {
+    "quote": "Tehnopol Science Park",
+    "url": "https://www.tehnopol.ee/en/accelerator/film-and-multimedia-accelerator/"
+   },
+   "official_url": {
+    "quote": "https://www.tehnopol.ee/en/accelerator/film-and-multimedia-accelerator/",
+    "url": "https://www.tehnopol.ee/en/accelerator/film-and-multimedia-accelerator/"
+   },
+   "funding": {
+    "quote": "The programme is worth approximately \u20ac10,000 and includes training, mentoring and support for business development.",
+    "url": "https://www.tehnopol.ee/en/accelerator/film-and-multimedia-accelerator/"
+   }
+  }
+ },
+ {
+  "source_id": "startup_founder-found-www-venturecenter-co-23196ec6",
+  "programme_id": "startup_founder-found-www-venturecenter-co-23196ec6",
+  "official_url": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/",
+  "checked_at": "2026-12-28T15:42:16+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The Veteran-Owned Small Business Accelerator (VOSBA) is a specialized program in partnership with the Small Business Administration (SBA).",
+    "url": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/"
+   },
+   "programme_name": {
+    "quote": "Veteran-Owned Small Business Accelerator (VOSBA)",
+    "url": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/"
+   },
+   "organizer": {
+    "quote": "The Venture Center with SBA",
+    "url": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/"
+   },
+   "official_url": {
+    "quote": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/",
+    "url": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/"
+   },
+   "duration": {
+    "quote": "Over the course of 12 weeks, participants engage in a structured series of workshops and mentorship sessions, focusing on everything from strategic road-mapping and financial management to marketing and leadership, all tailored to the unique needs of Veteran-owned businesses.",
+    "url": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/"
+   },
+   "eligibility": {
+    "quote": "Military veterans and their spouses who own a small business or are planning to start one are eligible to apply.",
+    "url": "https://www.venturecenter.co/accelerators/veteran-owned-small-business-accelerator/"
+   }
+  }
  }
 ]
