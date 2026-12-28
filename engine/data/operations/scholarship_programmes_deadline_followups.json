@@ -967,8 +967,8 @@
  },
  "scholarship-daad-country-related-cooperation-programme-with-argentina-alearg": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "scholarship-daad-daad-nstc-sandwich-scholarship-programme": {
@@ -987,6 +987,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-22",
   "retry_after": "2027-01-05",
+  "method": 2
+ },
+ "scholarship-daad-erp-study-scholarships-for-graduates-of-economics-and-busine": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "scholarship-daad-german-studies-research-grant": {
@@ -1009,8 +1015,8 @@
  },
  "scholarship-daad-government-scholarships-programme-oman": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "scholarship-daad-government-scholarships-programme-tunisia": {
@@ -1258,8 +1264,8 @@
  },
  "scholarship-de-european-union-erasmus-mobility-programme-for-higher-educati": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "scholarship-de-evangelisches-studienwerk-scholarship-for-doctoral-students": {
@@ -2081,8 +2087,8 @@
  },
  "scholarship-emjm-quanteem-plus": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "scholarship-emjm-relic": {
@@ -5199,10 +5205,10 @@
  },
  "scholarship-unc-schol": {
   "outcome": "blocked",
-  "checked_on": "2026-12-18",
-  "retry_after": "2026-12-26",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "scholarship-undergraduate-engineering-merit-scholarship": {
   "outcome": "not_found",
@@ -5691,6 +5697,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-09",
   "retry_after": "2026-12-23",
+  "method": 2
+ },
+ "scholarship-vidyadhan-scholarship-programmes": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "scholarship-vidyasaarathi": {
@@ -14022,10 +14034,10 @@
  },
  "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-f11b8246": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-01",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-unsw-agsm-alumni-community-leader-scholarship-2164805b": {
   "outcome": "fetch_failed",
@@ -14127,10 +14139,10 @@
  },
  "scholarships-list-award-unsw-scientia-scholarship-term-1-2027-6fa1cfad": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-01",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "scholarships-list-award-unsw-sir-rupert-myers-scholarship-e1d7fb31": {
   "outcome": "not_found",
@@ -15835,8 +15847,8 @@
  },
  "scholarships-list-daad-10000133": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/hezekiah-wardwell-fellowship"
  },

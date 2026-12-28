@@ -3102,18 +3102,19 @@
    "url": "https://www.deutschlandstipendium.de/deutschlandstipendium/de/home/home_node.html"
   },
   "diplomatie.gouv.fr": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-24",
+   "checked_at": "2026-12-28",
    "logo": {
-    "checked_at": "2026-12-19",
+    "checked_at": "2026-12-28",
     "rejected": {
      "https://www.diplomatie.gouv.fr/themes/custom/diplomatie/favicon.ico": "small_48"
     },
     "state": "none"
    },
-   "retry_after": "2026-12-28",
-   "state": "fetch_failed",
-   "url": "http://www.diplomatie.gouv.fr/fr"
+   "name": "France Diplomatie",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.diplomatie.gouv.fr/fr"
   },
   "discover.com": {
    "checked_at": "2026-12-21",
@@ -3353,9 +3354,9 @@
    "url": "https://www.ectplus.eu/"
   },
   "ed.ac.uk": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-24",
-   "retry_after": "2026-12-28",
+   "fail_count": 4,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2027-01-05",
    "state": "fetch_failed",
    "url": "https://ed.ac.uk/"
   },
@@ -5507,9 +5508,9 @@
    "url": "http://hesaa.org/Pages/Default.aspx"
   },
   "highered.ohio.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-28",
+   "fail_count": 3,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2027-01-01",
    "state": "fetch_failed",
    "url": "https://highered.ohio.gov/home/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zi_Q3MXA2dnQ0MPZzdDQ0C3cJM_M0NXSy9nA31C7IdFQFrUrLd/"
   },
@@ -6481,9 +6482,9 @@
    "url": "https://www.janestreet.com:443/"
   },
   "jasso.go.jp": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-28",
+   "fail_count": 3,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2027-01-01",
    "state": "fetch_failed",
    "url": "https://jasso.go.jp/"
   },
@@ -10534,9 +10535,9 @@
    "url": "https://rose-hulman.edu/"
   },
   "rotary-yoneyama.or.jp": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-28",
+   "fail_count": 3,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2027-01-01",
    "state": "fetch_failed",
    "url": "https://rotary-yoneyama.or.jp/"
   },
@@ -12964,9 +12965,9 @@
    "url": "https://unic.eu/en"
   },
   "unilim.fr": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-28",
+   "fail_count": 3,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2027-01-01",
    "state": "fetch_failed",
    "url": "https://www.unilim.fr/"
   },
