@@ -162,6 +162,11 @@ class NotADateNotOpen(unittest.TestCase):
                             ("The 2027 Soft Landing Program is now accepting applications!", "open")):
             self.assertEqual(opportunity_text._lexical_status(text, date(2026, 12, 28))[0], state, text)
 
+    def test_not_accepting_for_this_program_beats_a_rolling_placeholder(self):
+        text = "Application Deadline. TBD (Rolling Applications). We are not currently accepting applications for this program.. Stay tuned."
+        self.assertEqual(opportunity_text.classify_status(text, [], date(2026, 12, 28), True, "https://x.org/apply"), "closed")
+        self.assertIsNone(opportunity_text.ended_quote("If we are not currently accepting applications for this program, sign up."))
+
     def test_korean_dates(self):
         found = opportunity_text.parse_dates("2026. 12. 7. ~ 2027. 1. 5. 23:59", None, date(2026, 12, 28))
         self.assertEqual([d["start"].isoformat() for d in found], ["2026-12-07", "2027-01-05"])

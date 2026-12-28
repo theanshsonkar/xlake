@@ -120,6 +120,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-floridahightech-com-5b36b66c",
+  "programme_id": "grants-found-floridahightech-com-5b36b66c",
+  "programme_name": "Florida High Tech Corridor Matching Grants Research Program",
+  "organizer": "Florida High Tech Corridor",
+  "official_url": "https://floridahightech.com/innovation-investments/sbir-sttr-support/",
+  "allowed_path_hints": [
+   "innovation-investments/sbir-sttr-support"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-fuzehub-com-da75ad6f",
+  "programme_id": "grants-found-fuzehub-com-da75ad6f",
+  "programme_name": "FuzeHub Jeff Lawrence Manufacturing Grants",
+  "organizer": "FuzeHub",
+  "official_url": "https://fuzehub.com/manufacturing-grants/",
+  "allowed_path_hints": [
+   "manufacturing-grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-grants-draknek-org-152e5fa5",
   "programme_id": "grants-found-grants-draknek-org-152e5fa5",
   "programme_name": "Draknek New Voices Puzzle Grant",
@@ -450,6 +480,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-stac-ri-gov-72640a3d",
+  "programme_id": "grants-found-stac-ri-gov-72640a3d",
+  "programme_name": "Innovate RI SBIR/STTR Phase I Matching Grants",
+  "organizer": "Rhode Island Science and Technology Advisory Council",
+  "official_url": "https://stac.ri.gov/funding_opp/sbirsttr-phase-matching-grants/",
+  "allowed_path_hints": [
+   "funding_opp/sbirsttr-phase-matching-grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-stac-ri-gov-f3f68e8f",
+  "programme_id": "grants-found-stac-ri-gov-f3f68e8f",
+  "programme_name": "Innovate RI SBIR/STTR Phase 0 Grants",
+  "organizer": "Rhode Island Science and Technology Advisory Council",
+  "official_url": "https://stac.ri.gov/funding_opp/grants-defray-sbirsttr-phase-application-costs/",
+  "allowed_path_hints": [
+   "funding_opp/grants-defray-sbirsttr-phase-application-costs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-tihiitb-org-a2dbf545",
   "programme_id": "grants-found-tihiitb-org-a2dbf545",
   "programme_name": "TIH IIT Bombay Technology Development Program (TDP)",
@@ -705,6 +765,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-flinn-org-fa93015b",
+  "programme_id": "grants-found-www-flinn-org-fa93015b",
+  "programme_name": "Flinn Foundation Bioscience Entrepreneurship Program",
+  "organizer": "Flinn Foundation",
+  "official_url": "https://www.flinn.org/bioscience/bioscience-grantmaking/entrepreneurship-program/apply/",
+  "allowed_path_hints": [
+   "bioscience/bioscience-grantmaking/entrepreneurship-program/apply"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-geosociety-org-27a458af",
   "programme_id": "grants-found-www-geosociety-org-27a458af",
   "programme_name": "GSA Section Research Grants",
@@ -835,6 +910,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "NZ",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nasa-gov-94658605",
+  "programme_id": "grants-found-www-nasa-gov-94658605",
+  "programme_name": "NASA AMPERE Challenge (Advanced Mid-Power Electric Rocket)",
+  "organizer": "NASA",
+  "official_url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-announces-mid-power-electric-rocket-challenge-for-us-companies/",
+  "allowed_path_hints": [
+   "directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-announces-mid-power-electric-rocket-challenge-for-us-companies"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

@@ -315,6 +315,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-arrowheadcenter-nmsu-edu-3cf55e87",
+  "programme_id": "startup_founder-found-arrowheadcenter-nmsu-edu-3cf55e87",
+  "programme_name": "Arrowhead Sprints",
+  "organizer": "Arrowhead Center, New Mexico State University",
+  "official_url": "https://arrowheadcenter.nmsu.edu/program/sprints/index.html",
+  "allowed_path_hints": [
+   "program/sprints/index.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-arrowheadcenter-nmsu-edu-5d831cb4",
+  "programme_id": "startup_founder-found-arrowheadcenter-nmsu-edu-5d831cb4",
+  "programme_name": "Arrowhead RenewTech",
+  "organizer": "Arrowhead Center, New Mexico State University",
+  "official_url": "https://arrowheadcenter.nmsu.edu/program/arrowhead-renewtech/index.html",
+  "allowed_path_hints": [
+   "program/arrowhead-renewtech/index.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-arrowheadcenter-nmsu-edu-cc428976",
+  "programme_id": "startup_founder-found-arrowheadcenter-nmsu-edu-cc428976",
+  "programme_name": "Arrowhead SPACE Incubator",
+  "organizer": "Arrowhead Center, New Mexico State University",
+  "official_url": "https://arrowheadcenter.nmsu.edu/program/space/index.html",
+  "allowed_path_hints": [
+   "program/space/index.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-ashden-org-30465c17",
   "programme_id": "startup_founder-found-ashden-org-30465c17",
   "programme_name": "Ashden Awards",
@@ -442,6 +487,21 @@
   "official_url": "https://business.rice.edu/veterans-business-battle",
   "allowed_path_hints": [
    "veterans-business-battle"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-bwtech-umbc-edu-c774a35d",
+  "programme_id": "startup_founder-found-bwtech-umbc-edu-c774a35d",
+  "programme_name": "bwtech@UMBC STARTUP Accelerator",
+  "organizer": "bwtech@UMBC Research and Technology Park",
+  "official_url": "https://bwtech.umbc.edu/programs/maryland-startup-accelerator-spring2027/",
+  "allowed_path_hints": [
+   "programs/maryland-startup-accelerator-spring2027"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -580,6 +640,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-cintrifuse-com-2999b39e",
+  "programme_id": "startup_founder-found-cintrifuse-com-2999b39e",
+  "programme_name": "Cintrifuse Startup Fellows: Builder Fellows",
+  "organizer": "Cintrifuse",
+  "official_url": "https://cintrifuse.com/startup-fellows-program/",
+  "allowed_path_hints": [
+   "startup-fellows-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-cintrifuse-com-bbb6fdbc",
+  "programme_id": "startup_founder-found-cintrifuse-com-bbb6fdbc",
+  "programme_name": "Cintrifuse Emerging Founder Residency",
+  "organizer": "Cintrifuse",
+  "official_url": "https://cintrifuse.com/emerging-founder-residency/",
+  "allowed_path_hints": [
+   "emerging-founder-residency"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1290,6 +1380,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-f3tech-org-507f74b3",
+  "programme_id": "startup_founder-found-f3tech-org-507f74b3",
+  "programme_name": "F3 Tech Accelerator",
+  "organizer": "F3 Tech (Farm, Food and Fisheries Tech)",
+  "official_url": "https://f3tech.org/accelerator/",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-fal-ai-b23d1742",
   "programme_id": "startup_founder-found-fal-ai-b23d1742",
   "programme_name": "fal Startup Program",
@@ -1342,6 +1447,21 @@
   "official_url": "https://fintechsandbox.org/data-access-residency/",
   "allowed_path_hints": [
    "data-access-residency"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-fitci-org-efa9fd90",
+  "programme_id": "startup_founder-found-fitci-org-efa9fd90",
+  "programme_name": "The Edge Accelerator",
+  "organizer": "Frederick Innovative Technology Center (FITCI)",
+  "official_url": "https://fitci.org/the-edge-accelerator/",
+  "allowed_path_hints": [
+   "the-edge-accelerator"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -2400,6 +2520,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-launchalaska-com-7928b378",
+  "programme_id": "startup_founder-found-launchalaska-com-7928b378",
+  "programme_name": "Launch Alaska Tech Deployment Track",
+  "organizer": "Launch Alaska",
+  "official_url": "https://launchalaska.com/tdt",
+  "allowed_path_hints": [
+   "tdt"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-launchwisconsin-biz-4335d1b2",
   "programme_id": "startup_founder-found-launchwisconsin-biz-4335d1b2",
   "programme_name": "Launch Wisconsin (Governor’s Business Plan Contest)",
@@ -2745,6 +2880,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-msufoundation-org-f58ba222",
+  "programme_id": "startup_founder-found-msufoundation-org-f58ba222",
+  "programme_name": "MSU Conquer Accelerator",
+  "organizer": "MSU Research Foundation",
+  "official_url": "https://msufoundation.org/conquer-accelerator/",
+  "allowed_path_hints": [
+   "conquer-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-multiversx-com-d73e5f7b",
   "programme_id": "startup_founder-found-multiversx-com-d73e5f7b",
   "programme_name": "MultiversX Growth Games",
@@ -2845,6 +2995,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-nextfab-com-7ca9d9ef",
+  "programme_id": "startup_founder-found-nextfab-com-7ca9d9ef",
+  "programme_name": "NextFab Artisan Accelerator",
+  "organizer": "NextFab",
+  "official_url": "https://nextfab.com/about/artisan-accelerator/",
+  "allowed_path_hints": [
+   "about/artisan-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3705,6 +3870,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-startupnv-org-09d06055",
+  "programme_id": "startup_founder-found-startupnv-org-09d06055",
+  "programme_name": "AccelerateNV (StartUpNV)",
+  "organizer": "StartUpNV",
+  "official_url": "https://startupnv.org/startups/startups-acceleratenv/",
+  "allowed_path_hints": [
+   "startups/startups-acceleratenv"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-startupterrace-sme-gov-tw-826613c8",
   "programme_id": "startup_founder-found-startupterrace-sme-gov-tw-826613c8",
   "programme_name": "Taiwan Startup Terrace Soft-Landing Program",
@@ -3817,6 +3997,21 @@
   "official_url": "https://techrise.co",
   "allowed_path_hints": [
    ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-techtowndetroit-org-47631d95",
+  "programme_id": "startup_founder-found-techtowndetroit-org-47631d95",
+  "programme_name": "TechTown Start Studio",
+  "organizer": "TechTown Detroit",
+  "official_url": "https://techtowndetroit.org/what-we-do/tech-programs/start-studio/",
+  "allowed_path_hints": [
+   "what-we-do/tech-programs/start-studio"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -5205,6 +5400,141 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-gener8tor-com-02bb5d4d",
+  "programme_id": "startup_founder-found-www-gener8tor-com-02bb5d4d",
+  "programme_name": "gener8tor North Dakota Accelerator",
+  "organizer": "gener8tor",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/north-dakota",
+  "allowed_path_hints": [
+   "investment-accelerators/north-dakota"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-083fd545",
+  "programme_id": "startup_founder-found-www-gener8tor-com-083fd545",
+  "programme_name": "Prosper HealthTech Accelerator",
+  "organizer": "Prosper HealthTech with gener8tor",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/prosper-healthtech",
+  "allowed_path_hints": [
+   "investment-accelerators/prosper-healthtech"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-139f9b96",
+  "programme_id": "startup_founder-found-www-gener8tor-com-139f9b96",
+  "programme_name": "Northwestern Mutual Accelerator",
+  "organizer": "gener8tor with Northwestern Mutual",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/northwestern-mutual-accelerator",
+  "allowed_path_hints": [
+   "investment-accelerators/northwestern-mutual-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-2d26a744",
+  "programme_id": "startup_founder-found-www-gener8tor-com-2d26a744",
+  "programme_name": "HudsonAlpha AgTech Accelerator",
+  "organizer": "HudsonAlpha with gener8tor",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/hudsonalpha-agtech",
+  "allowed_path_hints": [
+   "investment-accelerators/hudsonalpha-agtech"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-687bc22b",
+  "programme_id": "startup_founder-found-www-gener8tor-com-687bc22b",
+  "programme_name": "gener8tor Wisconsin Accelerator",
+  "organizer": "gener8tor",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/wisconsin",
+  "allowed_path_hints": [
+   "investment-accelerators/wisconsin"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-6d882741",
+  "programme_id": "startup_founder-found-www-gener8tor-com-6d882741",
+  "programme_name": "Curql Accelerate",
+  "organizer": "Curql with gener8tor",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/curql",
+  "allowed_path_hints": [
+   "investment-accelerators/curql"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-89ed7192",
+  "programme_id": "startup_founder-found-www-gener8tor-com-89ed7192",
+  "programme_name": "gener8tor Oklahoma City Accelerator",
+  "organizer": "gener8tor",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/oklahoma-city",
+  "allowed_path_hints": [
+   "investment-accelerators/oklahoma-city"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-97f6d88e",
+  "programme_id": "startup_founder-found-www-gener8tor-com-97f6d88e",
+  "programme_name": "BEAM Circular Accelerator",
+  "organizer": "BEAM Circular with gener8tor",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/beam-circular",
+  "allowed_path_hints": [
+   "investment-accelerators/beam-circular"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-gener8tor-com-df032cc3",
+  "programme_id": "startup_founder-found-www-gener8tor-com-df032cc3",
+  "programme_name": "Pinnacle Atlanta Innovation Accelerator",
+  "organizer": "gener8tor with Pinnacle Financial Partners",
+  "official_url": "https://www.gener8tor.com/investment-accelerators/pinnacle-atlanta-innovation",
+  "allowed_path_hints": [
+   "investment-accelerators/pinnacle-atlanta-innovation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-genesiscentre-ca-c33ceeed",
   "programme_id": "startup_founder-found-www-genesiscentre-ca-c33ceeed",
   "programme_name": "Genesis Centre",
@@ -5610,6 +5940,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-innovatewithin-org-6b00c5cb",
+  "programme_id": "startup_founder-found-www-innovatewithin-org-6b00c5cb",
+  "programme_name": "StartedUp Challenge",
+  "organizer": "StartedUp Foundation",
+  "official_url": "https://www.innovatewithin.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-investment-nsw-gov-au-ea5aec00",
   "programme_id": "startup_founder-found-www-investment-nsw-gov-au-ea5aec00",
   "programme_name": "MVP Ventures Program",
@@ -5812,6 +6157,21 @@
   "official_url": "https://www.newlab.com/post/newlab-continues-founder-fellowship-to-expand-diverse-ecosystem-of-critical-technology-founders",
   "allowed_path_hints": [
    "post/newlab-continues-founder-fellowship-to-expand-diverse-ecosystem-of-critical-technology-founders"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-newspacenexus-org-8ad0a911",
+  "programme_id": "startup_founder-found-www-newspacenexus-org-8ad0a911",
+  "programme_name": "NewSpace Ignitor",
+  "organizer": "NewSpace Nexus",
+  "official_url": "https://www.newspacenexus.org/newspace-programs/newspace-ignitor/",
+  "allowed_path_hints": [
+   "newspace-programs/newspace-ignitor"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

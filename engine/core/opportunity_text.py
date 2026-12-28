@@ -250,6 +250,8 @@ _ENDED_PATTERN = re.compile(
     r"|\bis\s+now\s+closed\s+and\s+has\s+been\s+(?:integrated|replaced|merged|discontinued|succeeded)\b"
     r"|\bfinal\s+(?:open\s+)?call\b[^.]{0,60}?\b(?:has\s+)?closed\b"
     r"|\bno\s+(?:more\s+)?(?:new\s+)?app?lications\s+are\s+(?:being\s+)?(?:sought|accepted)\s+for\s+this\b"
+    # the whole sentence, about this very programme; it beats a placeholder such as "TBD (Rolling Applications)"
+    r"|^we\s+are\s+not\s+currently\s+accepting\s+applications\s+for\s+this\s+(?:program(?:me)?|fellowship|grant|accelerator|cohort)\s*[.!]*$"
     r"|\bno\s+longer\s+possible\s+to\s+submit\s+new\s+(?:projects|proposals|applications)\b"
     r"|\bno\s+(?:further|more|future|new)\s+(?:open\s+)?(?:calls?|rounds?)\b[^.;]{0,50}?\b(?:planned|scheduled|foreseen|expected)\b"
     # "Not offered for 2027 commencing students", "further programs will not be offered", "There will not be a call in 2023"
