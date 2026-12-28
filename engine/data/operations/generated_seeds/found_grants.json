@@ -30,6 +30,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-blueoceancompetition-org-9139e5ca",
+  "programme_id": "grants-found-blueoceancompetition-org-9139e5ca",
+  "programme_name": "Blue Ocean Student Entrepreneur Competition",
+  "organizer": "Blue Ocean Competition",
+  "official_url": "https://blueoceancompetition.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-build-avax-network-d31e84a3",
   "programme_id": "grants-found-build-avax-network-d31e84a3",
   "programme_name": "Avalanche Builder Grants",
@@ -450,6 +465,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-changemakers-com-639cb7b3",
+  "programme_id": "grants-found-www-changemakers-com-639cb7b3",
+  "programme_name": "Carnegie Challenge for Civic Leadership",
+  "organizer": "Ashoka Changemakers",
+  "official_url": "https://www.changemakers.com/en/carnegie-challenge-civic-leadership",
+  "allowed_path_hints": [
+   "en/carnegie-challenge-civic-leadership"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-charleswallaceindiatrust-com-49c779c0",
   "programme_id": "grants-found-www-charleswallaceindiatrust-com-49c779c0",
   "programme_name": "CWIT Research Grants",
@@ -580,6 +610,156 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "NZ",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-045465f6",
+  "programme_id": "grants-found-www-nih-gov-045465f6",
+  "programme_name": "SPARK dbGaP Challenge",
+  "organizer": "National Library of Medicine (NIH)",
+  "official_url": "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge",
+  "allowed_path_hints": [
+   "challenges/semantic-precision-ai-retrieval-knowledge-spark-dbgap-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-0cf0a290",
+  "programme_id": "grants-found-www-nih-gov-0cf0a290",
+  "programme_name": "Kidney AI Discovery Challenge: From Nebulae to Nephrons",
+  "organizer": "NIDDK (NIH)",
+  "official_url": "https://www.nih.gov/challenges/kidney-artificial-intelligence-discovery-challenge-nebulae-nephrons",
+  "allowed_path_hints": [
+   "challenges/kidney-artificial-intelligence-discovery-challenge-nebulae-nephrons"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-2d4ecf19",
+  "programme_id": "grants-found-www-nih-gov-2d4ecf19",
+  "programme_name": "Smart Devices and Sensing Technologies Grand Challenge (Chronic Disease Disparities)",
+  "organizer": "National Institutes of Health",
+  "official_url": "https://www.nih.gov/challenges/smart-devices-sensing-technologies-mitigate-chronic-disease-disparities-challenge",
+  "allowed_path_hints": [
+   "challenges/smart-devices-sensing-technologies-mitigate-chronic-disease-disparities-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-3ca7e88d",
+  "programme_id": "grants-found-www-nih-gov-3ca7e88d",
+  "programme_name": "NEI Vision Function Challenge: Expanding Beyond Acuity",
+  "organizer": "National Eye Institute (NIH)",
+  "official_url": "https://www.nih.gov/challenges/nei-vision-function-challenge-expanding-beyond-acuity",
+  "allowed_path_hints": [
+   "challenges/nei-vision-function-challenge-expanding-beyond-acuity"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-473ed213",
+  "programme_id": "grants-found-www-nih-gov-473ed213",
+  "programme_name": "Repurposing Generic Drugs Evidence Package Challenge",
+  "organizer": "National Institutes of Health",
+  "official_url": "https://www.nih.gov/challenges/repurposing-generic-regen-drugs-evidence-package-challenge",
+  "allowed_path_hints": [
+   "challenges/repurposing-generic-regen-drugs-evidence-package-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-84b3d1bd",
+  "programme_id": "grants-found-www-nih-gov-84b3d1bd",
+  "programme_name": "NIA Start-Up Challenge and Accelerator 2027",
+  "organizer": "National Institute on Aging (NIH)",
+  "official_url": "https://www.nih.gov/challenges/2027-nia-start-challenge-and-accelerator",
+  "allowed_path_hints": [
+   "challenges/2027-nia-start-challenge-and-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-964be2e6",
+  "programme_id": "grants-found-www-nih-gov-964be2e6",
+  "programme_name": "SPARK PubMed/PMC Challenge",
+  "organizer": "National Library of Medicine (NIH)",
+  "official_url": "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-pubmed/pmc-challenge",
+  "allowed_path_hints": [
+   "challenges/semantic-precision-ai-retrieval-knowledge-spark-pubmed/pmc-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-ab687f8a",
+  "programme_id": "grants-found-www-nih-gov-ab687f8a",
+  "programme_name": "NOURISH Autoimmunity Digital Health Challenge",
+  "organizer": "National Institutes of Health",
+  "official_url": "https://www.nih.gov/challenges/nourish-nutrition-our-immune-system-health-autoimmunity-digital-health-challenge",
+  "allowed_path_hints": [
+   "challenges/nourish-nutrition-our-immune-system-health-autoimmunity-digital-health-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-c2431702",
+  "programme_id": "grants-found-www-nih-gov-c2431702",
+  "programme_name": "Targeting RNA in Disease with Novel Technologies (TRDNT) Challenge, Phase II Stage I",
+  "organizer": "National Institutes of Health",
+  "official_url": "https://www.nih.gov/challenges/targeting-rna-disease-novel-technologies-trdnt-challenge-phase-ii-stage-i",
+  "allowed_path_hints": [
+   "challenges/targeting-rna-disease-novel-technologies-trdnt-challenge-phase-ii-stage-i"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-nih-gov-cad54965",
+  "programme_id": "grants-found-www-nih-gov-cad54965",
+  "programme_name": "Real-World Evidence Innovation Challenge",
+  "organizer": "National Institutes of Health",
+  "official_url": "https://www.nih.gov/challenges/real-world-evidence-innovation-challenge",
+  "allowed_path_hints": [
+   "challenges/real-world-evidence-innovation-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -745,6 +925,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-uvm-edu-b745a1cd",
+  "programme_id": "grants-found-www-uvm-edu-b745a1cd",
+  "programme_name": "Vermont Pitch Challenge",
+  "organizer": "University of Vermont",
+  "official_url": "https://www.uvm.edu/admissions/vermont-pitch-challenge/news/2027-vermont-pitch-challenge-opens-submissions",
+  "allowed_path_hints": [
+   "admissions/vermont-pitch-challenge/news/2027-vermont-pitch-challenge-opens-submissions"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

@@ -1096,7 +1096,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                and not page_sections.other_award_section(html, w["quote"], name, org)
                and not page_sections.other_programme_card(html, w["quote"], name, final_url or seed["official_url"], org)
                and not fact_owner.foreign(name, seed["official_url"], str(w["quote"]), seed["official_url"])
-               and not fact_owner.after_applying(str(w["quote"]), w["end"], seed["official_url"], name)]
+               and not fact_owner.after_applying(str(w["quote"]), w["end"], seed["official_url"], name)
+               and not fact_owner.other_programmes_banner(text, str(w["quote"]), name)]
     cycle = current_cycle(text, today)
     if cycle:
         windows.insert(0, cycle)

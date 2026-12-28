@@ -82,5 +82,19 @@ class OtherSteps(unittest.TestCase):
         self.assertFalse(self.other("Funds are spent on travel. Apply by April 23, 2027.", day))
 
 
+
+class SiteBanner(unittest.TestCase):
+    QUOTE = "Round 2 deadline: January 6."
+    PAGE = "Applications for the Rice MBA are open. " + QUOTE + " Apply Today. Veterans Business Battle."
+
+    def test_banner_of_another_programme(self):
+        self.assertTrue(fact_owner.other_programmes_banner(self.PAGE, self.QUOTE, "Veterans Business Battle"))
+        self.assertFalse(fact_owner.other_programmes_banner(self.PAGE, self.QUOTE, "Rice MBA Scholarship"))
+
+    def test_said_again_in_the_page_itself(self):
+        self.assertFalse(fact_owner.other_programmes_banner(self.PAGE + " Our dates. " + self.QUOTE, self.QUOTE, "Veterans Business Battle"))
+        self.assertFalse(fact_owner.other_programmes_banner("Applications for the fellowship are open. " + self.QUOTE, self.QUOTE, "Veterans Battle"))
+
+
 if __name__ == "__main__":
     unittest.main()

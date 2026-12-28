@@ -130,3 +130,22 @@ def after_applying(quote: str, day: date, url: Optional[str], title: Optional[st
                                       or _other_role(_ROLE_BEHIND.search(behind), title))
 
     return bool(found) and all(map(labelled, found))
+
+
+# "Applications for the Rice MBA are open. Round 2 deadline: January 6.": a site-wide banner above every page.
+_BANNER = re.compile(r"\b[Aa]pplications?\s+for\s+(?:the\s+|our\s+)?(?P<name>[A-Z][^.!?:]{2,60}?)\s+(?:are|is)\s+(?:now\s+)?open\s*[.!]*\s*$")
+
+
+def other_programmes_banner(text: str, quote: str, title: Optional[str]) -> bool:
+    """The sentence right before ``quote``, everywhere it stands in ``text``, opens applications for something whose
+    name shares no word with ``title``."""
+    own = set(re.findall(r"[a-z0-9]{3,}", (title or "").lower()))
+    at = [m.start() for m in re.finditer(re.escape(quote.strip()), text)] if quote.strip() else []
+    if not own or not at:
+        return False
+    def banner(i: int) -> bool:
+        found = _BANNER.search(text[max(0, i - 140):i])
+        words = re.findall(r"[A-Za-z0-9]{3,}", found.group("name")) if found else []
+        named = [w for w in words if w[0].isupper()]
+        return len(named) >= 2 and not own & {w.lower() for w in named}
+    return all(map(banner, at))

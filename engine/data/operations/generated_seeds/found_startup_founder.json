@@ -1,5 +1,35 @@
 [
  {
+  "source_id": "startup_founder-found-100-startgarden-com-d372cd6b",
+  "programme_id": "startup_founder-found-100-startgarden-com-d372cd6b",
+  "programme_name": "The Start Garden 100",
+  "organizer": "Start Garden",
+  "official_url": "https://100.startgarden.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-5149project-com-f465d0b4",
+  "programme_id": "startup_founder-found-5149project-com-f465d0b4",
+  "programme_name": "51|49 Project",
+  "organizer": "51|49 Project",
+  "official_url": "https://5149project.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-a16z-com-6ecdb7d0",
   "programme_id": "startup_founder-found-a16z-com-6ecdb7d0",
   "programme_name": "a16z speedrun",
@@ -180,6 +210,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-angelpad-com-50642cbd",
+  "programme_id": "startup_founder-found-angelpad-com-50642cbd",
+  "programme_name": "AngelPad",
+  "organizer": "AngelPad",
+  "official_url": "https://angelpad.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-arkansasedc-com-26de2b7b",
   "programme_id": "startup_founder-found-arkansasedc-com-26de2b7b",
   "programme_name": "Arkansas SBIR Matching Grant",
@@ -187,6 +232,36 @@
   "official_url": "https://arkansasedc.com/science-technology/division/commercialization/sbir-matching-grant",
   "allowed_path_hints": [
    "science-technology/division/commercialization/sbir-matching-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-armysbir-army-mil-d8ba7f0b",
+  "programme_id": "startup_founder-found-armysbir-army-mil-d8ba7f0b",
+  "programme_name": "Army SBIR|STTR Program",
+  "organizer": "US Army",
+  "official_url": "https://armysbir.army.mil/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-arrowheadcenter-nmsu-edu-3a3f27a2",
+  "programme_id": "startup_founder-found-arrowheadcenter-nmsu-edu-3a3f27a2",
+  "programme_name": "Native American Business Accelerator Sprint",
+  "organizer": "Arrowhead Center, New Mexico State University",
+  "official_url": "https://arrowheadcenter.nmsu.edu/program/aibe/native_american_sprint/index.html",
+  "allowed_path_hints": [
+   "program/aibe/native_american_sprint/index.html"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -285,6 +360,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-business-rice-edu-c4165b3e",
+  "programme_id": "startup_founder-found-business-rice-edu-c4165b3e",
+  "programme_name": "Veterans Business Battle",
+  "organizer": "Rice University Jones Graduate School of Business",
+  "official_url": "https://business.rice.edu/veterans-business-battle",
+  "allowed_path_hints": [
+   "veterans-business-battle"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-cancerx-health-39e508b7",
   "programme_id": "startup_founder-found-cancerx-health-39e508b7",
   "programme_name": "CancerX Accelerator",
@@ -315,6 +405,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-carlsonschool-umn-edu-4df6a5b7",
+  "programme_id": "startup_founder-found-carlsonschool-umn-edu-4df6a5b7",
+  "programme_name": "MN Cup",
+  "organizer": "University of Minnesota Carlson School",
+  "official_url": "https://carlsonschool.umn.edu/mn-cup/current-season/apply",
+  "allowed_path_hints": [
+   "mn-cup/current-season/apply"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-centech-co-059938d7",
   "programme_id": "startup_founder-found-centech-co-059938d7",
   "programme_name": "Centech Acceleration Program",
@@ -325,6 +430,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-cep-mit-edu-f1698265",
+  "programme_id": "startup_founder-found-cep-mit-edu-f1698265",
+  "programme_name": "MIT Climate & Energy Prize",
+  "organizer": "MIT Climate & Energy Prize (student-run, MIT)",
+  "official_url": "https://cep.mit.edu/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -435,6 +555,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-commerce-mt-gov-5697f70e",
+  "programme_id": "startup_founder-found-commerce-mt-gov-5697f70e",
+  "programme_name": "Montana SBIR/STTR Matching Funds Program",
+  "organizer": "Montana Department of Commerce",
+  "official_url": "https://commerce.mt.gov/Business/Business-Assistance/Montana-SBIR-STTR-Matching-Funds-Program",
+  "allowed_path_hints": [
+   "Business/Business-Assistance/Montana-SBIR-STTR-Matching-Funds-Program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-commerce-nc-gov-9c7f81e3",
   "programme_id": "startup_founder-found-commerce-nc-gov-9c7f81e3",
   "programme_name": "One North Carolina Small Business Program",
@@ -472,6 +607,21 @@
   "official_url": "https://commerceri.com/invention-incentive-program/",
   "allowed_path_hints": [
    "invention-incentive-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-coxcleantech-com-b8a857ae",
+  "programme_id": "startup_founder-found-coxcleantech-com-b8a857ae",
+  "programme_name": "Cox Cleantech Accelerator",
+  "organizer": "Cox Enterprises with gener8tor and Georgia Cleantech Innovation Hub",
+  "official_url": "https://coxcleantech.com/accelerator/",
+  "allowed_path_hints": [
+   "accelerator"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -990,6 +1140,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-exponentialimpact-com-268a8624",
+  "programme_id": "startup_founder-found-exponentialimpact-com-268a8624",
+  "programme_name": "XI Health Tech Accelerator",
+  "organizer": "Exponential Impact",
+  "official_url": "https://exponentialimpact.com/xi-health-tech-accelerator/",
+  "allowed_path_hints": [
+   "xi-health-tech-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-fal-ai-b23d1742",
   "programme_id": "startup_founder-found-fal-ai-b23d1742",
   "programme_name": "fal Startup Program",
@@ -1080,6 +1245,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-fuzehub-com-a13a7bdb",
+  "programme_id": "startup_founder-found-fuzehub-com-a13a7bdb",
+  "programme_name": "FuzeHub Commercialization Competition",
+  "organizer": "FuzeHub (Jeff Lawrence Innovation Fund)",
+  "official_url": "https://fuzehub.com/commercialization-competition/",
+  "allowed_path_hints": [
+   "commercialization-competition"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-genilem-ch-36c1ef2a",
   "programme_id": "startup_founder-found-genilem-ch-36c1ef2a",
   "programme_name": "GENILEM Acceleration",
@@ -1120,6 +1300,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-gopropeller-org-e609bf59",
+  "programme_id": "startup_founder-found-gopropeller-org-e609bf59",
+  "programme_name": "Propeller Impact Accelerator",
+  "organizer": "Propeller",
+  "official_url": "https://gopropeller.org/impact-accelerator/",
+  "allowed_path_hints": [
+   "impact-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1207,6 +1402,21 @@
   "official_url": "https://halcyonfutures.org",
   "allowed_path_hints": [
    ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-halliburtonlabs-com-a36f365c",
+  "programme_id": "startup_founder-found-halliburtonlabs-com-a36f365c",
+  "programme_name": "Halliburton Labs",
+  "organizer": "Halliburton",
+  "official_url": "https://halliburtonlabs.com/content/halliburtonlabs/us/en/home/faqs.html",
+  "allowed_path_hints": [
+   "content/halliburtonlabs/us/en/home/faqs.html"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1365,6 +1575,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-i2e-org-c170733b",
+  "programme_id": "startup_founder-found-i2e-org-c170733b",
+  "programme_name": "Love’s Entrepreneur’s Cup",
+  "organizer": "i2E",
+  "official_url": "https://i2e.org/entrepreneurs-cup/",
+  "allowed_path_hints": [
+   "entrepreneurs-cup"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-ic-iiitb-ac-in-9f1ad64b",
   "programme_id": "startup_founder-found-ic-iiitb-ac-in-9f1ad64b",
   "programme_name": "Orbit DeepTech Incubation (IIITB Innovation Centre)",
@@ -1405,6 +1630,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "SE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-ies-ed-gov-e092db74",
+  "programme_id": "startup_founder-found-ies-ed-gov-e092db74",
+  "programme_name": "ED/IES SBIR Program",
+  "organizer": "Institute of Education Sciences, US Department of Education",
+  "official_url": "https://ies.ed.gov/funding/research/programs/small-business-innovation-research-sbir",
+  "allowed_path_hints": [
+   "funding/research/programs/small-business-innovation-research-sbir"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1680,6 +1920,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-in2ecosystem-com-77b18728",
+  "programme_id": "startup_founder-found-in2ecosystem-com-77b18728",
+  "programme_name": "Wells Fargo Innovation Incubator (IN2)",
+  "organizer": "Wells Fargo and National Laboratory of the Rockies",
+  "official_url": "https://in2ecosystem.com/programs/emerging/",
+  "allowed_path_hints": [
+   "programs/emerging"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-incuballiance-fr-1f4ffc54",
   "programme_id": "startup_founder-found-incuballiance-fr-1f4ffc54",
   "programme_name": "IncubAlliance Paris-Saclay",
@@ -1690,6 +1945,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "FR",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-indiebio-co-2fc9537e",
+  "programme_id": "startup_founder-found-indiebio-co-2fc9537e",
+  "programme_name": "IndieBio",
+  "organizer": "SOSV",
+  "official_url": "https://indiebio.co/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1747,6 +2017,36 @@
   "official_url": "https://innovatealabama.org/programs/venture-studio/",
   "allowed_path_hints": [
    "programs/venture-studio"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-innovation-utdallas-edu-ea7aa968",
+  "programme_id": "startup_founder-found-innovation-utdallas-edu-ea7aa968",
+  "programme_name": "Draper Pitch Competition",
+  "organizer": "UT Dallas Institute for Innovation and Entrepreneurship",
+  "official_url": "https://innovation.utdallas.edu/draper-pitch-competition/",
+  "allowed_path_hints": [
+   "draper-pitch-competition"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-innovationdepot-org-a0f85351",
+  "programme_id": "startup_founder-found-innovationdepot-org-a0f85351",
+  "programme_name": "Voltage Startup Program",
+  "organizer": "Innovation Depot",
+  "official_url": "https://innovationdepot.org/program/voltage-startup-program/",
+  "allowed_path_hints": [
+   "program/voltage-startup-program"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1860,6 +2160,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-laincubator-org-a42208c4",
+  "programme_id": "startup_founder-found-laincubator-org-a42208c4",
+  "programme_name": "LACI Incubation Program",
+  "organizer": "Los Angeles Cleantech Incubator (LACI)",
+  "official_url": "https://laincubator.org/startupprograms/",
+  "allowed_path_hints": [
+   "startupprograms"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-lanzadera-es-f91fe167",
   "programme_id": "startup_founder-found-lanzadera-es-f91fe167",
   "programme_name": "Lanzadera Programme",
@@ -1942,6 +2257,21 @@
   "official_url": "https://mainetechnology.org/explore-funding-programs/business-innovation-funding/",
   "allowed_path_hints": [
    "explore-funding-programs/business-innovation-funding"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-maritimeblue-org-821de3c5",
+  "programme_id": "startup_founder-found-maritimeblue-org-821de3c5",
+  "programme_name": "Maritime Blue Innovation Accelerator",
+  "organizer": "Washington Maritime Blue",
+  "official_url": "https://maritimeblue.org/blue-accelerator/",
+  "allowed_path_hints": [
+   "blue-accelerator"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -2100,6 +2430,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-millercenterglobal-org-0c0678f0",
+  "programme_id": "startup_founder-found-millercenterglobal-org-0c0678f0",
+  "programme_name": "Miller Center Accelerator",
+  "organizer": "Miller Center for Global Impact, Santa Clara University",
+  "official_url": "https://millercenterglobal.org/accelerator/",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-miro-com-7478704a",
   "programme_id": "startup_founder-found-miro-com-7478704a",
   "programme_name": "Miro Startup Program",
@@ -2122,6 +2467,21 @@
   "official_url": "https://modal.com/startups",
   "allowed_path_hints": [
    "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-moonshotazpitch-com-96297e63",
+  "programme_id": "startup_founder-found-moonshotazpitch-com-96297e63",
+  "programme_name": "Moonshot Rural Arizona Pitch Competition",
+  "organizer": "Moonshot Arizona",
+  "official_url": "https://moonshotazpitch.com/",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -2175,6 +2535,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-neeley-tcu-edu-38fc3d83",
+  "programme_id": "startup_founder-found-neeley-tcu-edu-38fc3d83",
+  "programme_name": "Values and Ventures Competition",
+  "organizer": "TCU Neeley School of Business",
+  "official_url": "https://neeley.tcu.edu/centers-institutes/institute-for-entrepreneurship-innovation/values-ventures/index.php",
+  "allowed_path_hints": [
+   "centers-institutes/institute-for-entrepreneurship-innovation/values-ventures/index.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-neo4j-com-d5697bfe",
   "programme_id": "startup_founder-found-neo4j-com-d5697bfe",
   "programme_name": "Neo4j Startup Program",
@@ -2182,6 +2557,21 @@
   "official_url": "https://neo4j.com/startup-program/",
   "allowed_path_hints": [
    "startup-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-news-clemson-edu-7b53ad45",
+  "programme_id": "startup_founder-found-news-clemson-edu-7b53ad45",
+  "programme_name": "Blake Family Military & Veterans Pitch Competition",
+  "organizer": "Clemson University",
+  "official_url": "https://news.clemson.edu/military-connected-entrepreneurs-invited-to-pitch-business-ideas-for-25k-in-prizes/",
+  "allowed_path_hints": [
+   "military-connected-entrepreneurs-invited-to-pitch-business-ideas-for-25k-in-prizes"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -2365,6 +2755,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "BD",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-patriotbootcamp-org-214c97eb",
+  "programme_id": "startup_founder-found-patriotbootcamp-org-214c97eb",
+  "programme_name": "DAV Patriot Boot Camp",
+  "organizer": "DAV (Disabled American Veterans)",
+  "official_url": "https://patriotbootcamp.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2655,6 +3060,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-roux-northeastern-edu-ab77fb55",
+  "programme_id": "startup_founder-found-roux-northeastern-edu-ab77fb55",
+  "programme_name": "Roux Institute Founder Residency",
+  "organizer": "Roux Institute at Northeastern University",
+  "official_url": "https://roux.northeastern.edu/entrepreneurship/founder-residency/",
+  "allowed_path_hints": [
+   "entrepreneurship/founder-residency"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-sdgoed-com-91f24638",
   "programme_id": "startup_founder-found-sdgoed-com-91f24638",
   "programme_name": "South Dakota Proof of Concept Program",
@@ -2692,6 +3112,21 @@
   "official_url": "https://seldonlab.com",
   "allowed_path_hints": [
    ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-siliconcatalyst-com-e101e088",
+  "programme_id": "startup_founder-found-siliconcatalyst-com-e101e088",
+  "programme_name": "Silicon Catalyst Incubator",
+  "organizer": "Silicon Catalyst",
+  "official_url": "https://siliconcatalyst.com/application",
+  "allowed_path_hints": [
+   "application"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -2745,6 +3180,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-startgarden-com-821c8881",
+  "programme_id": "startup_founder-found-startgarden-com-821c8881",
+  "programme_name": "Start Garden 5x5 Night",
+  "organizer": "Start Garden",
+  "official_url": "https://startgarden.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-startit-x-com-a2d42daf",
   "programme_id": "startup_founder-found-startit-x-com-a2d42daf",
   "programme_name": "Start it @KBC",
@@ -2770,6 +3220,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "NL",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startout-org-fd0b4808",
+  "programme_id": "startup_founder-found-startout-org-fd0b4808",
+  "programme_name": "StartOut Growth Lab",
+  "organizer": "StartOut",
+  "official_url": "https://startout.org/growth-lab/",
+  "allowed_path_hints": [
+   "growth-lab"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2977,6 +3442,21 @@
   "official_url": "https://telnyx.com/startups-program",
   "allowed_path_hints": [
    "startups-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-thecleanfight-com-2e2a9950",
+  "programme_id": "startup_founder-found-thecleanfight-com-2e2a9950",
+  "programme_name": "The Clean Fight Better Building Materials Deployment Challenge",
+  "organizer": "The Clean Fight",
+  "official_url": "https://thecleanfight.com/programs/better-building-materials-deployment-challenge",
+  "allowed_path_hints": [
+   "programs/better-building-materials-deployment-challenge"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -3255,6 +3735,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-agstartupengine-com-b2e1c8c8",
+  "programme_id": "startup_founder-found-www-agstartupengine-com-b2e1c8c8",
+  "programme_name": "Ag Startup Engine Cultivator Grant",
+  "organizer": "Ag Startup Engine",
+  "official_url": "https://www.agstartupengine.com/grant-program",
+  "allowed_path_hints": [
+   "grant-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-algolia-com-ed5fe597",
   "programme_id": "startup_founder-found-www-algolia-com-ed5fe597",
   "programme_name": "Algolia for Startups",
@@ -3525,6 +4020,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-buildersandbackers-com-d75d166f",
+  "programme_id": "startup_founder-found-www-buildersandbackers-com-d75d166f",
+  "programme_name": "From Service to Startup (Veteran Idea Accelerator)",
+  "organizer": "Builders + Backers with Bank of America",
+  "official_url": "https://www.buildersandbackers.com/veterans",
+  "allowed_path_hints": [
+   "veterans"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-cartesia-ai-313012e4",
   "programme_id": "startup_founder-found-www-cartesia-ai-313012e4",
   "programme_name": "Cartesia Startup Grant",
@@ -3750,6 +4260,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-csaccelerator-com-53db489a",
+  "programme_id": "startup_founder-found-www-csaccelerator-com-53db489a",
+  "programme_name": "Cedars-Sinai Accelerator+",
+  "organizer": "Cedars-Sinai",
+  "official_url": "https://www.csaccelerator.com/company",
+  "allowed_path_hints": [
+   "company"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-cultivator-ca-8b210dd0",
   "programme_id": "startup_founder-found-www-cultivator-ca-8b210dd0",
   "programme_name": "AGTECH Accelerator",
@@ -3760,6 +4285,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-darpa-mil-6582057b",
+  "programme_id": "startup_founder-found-www-darpa-mil-6582057b",
+  "programme_name": "DARPA Small Business Programs (SBIR/STTR)",
+  "organizer": "DARPA",
+  "official_url": "https://www.darpa.mil/work-with-us/communities/small-business",
+  "allowed_path_hints": [
+   "work-with-us/communities/small-business"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3892,6 +4432,21 @@
   "official_url": "https://www.drkfoundation.org/apply/overview/",
   "allowed_path_hints": [
    "apply/overview"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-duq-edu-165ae50e",
+  "programme_id": "startup_founder-found-www-duq-edu-165ae50e",
+  "programme_name": "Duquesne New Venture Challenge",
+  "organizer": "Duquesne University",
+  "official_url": "https://www.duq.edu/academics/colleges-and-schools/business/events-and-competitions/new-venture-challenge.php",
+  "allowed_path_hints": [
+   "academics/colleges-and-schools/business/events-and-competitions/new-venture-challenge.php"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -4140,6 +4695,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-fuelaccelerator-com-d6a85db4",
+  "programme_id": "startup_founder-found-www-fuelaccelerator-com-d6a85db4",
+  "programme_name": "Fuel Accelerator 2027 Programs",
+  "organizer": "Fuel Accelerator",
+  "official_url": "https://www.fuelaccelerator.com/2027",
+  "allowed_path_hints": [
+   "2027"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-genesiscentre-ca-c33ceeed",
   "programme_id": "startup_founder-found-www-genesiscentre-ca-c33ceeed",
   "programme_name": "Genesis Centre",
@@ -4185,6 +4755,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-healthwildcatters-com-16a44424",
+  "programme_id": "startup_founder-found-www-healthwildcatters-com-16a44424",
+  "programme_name": "Health Wildcatters Accelerator",
+  "organizer": "Health Wildcatters",
+  "official_url": "https://www.healthwildcatters.com/accelerator",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-helpscout-com-efb7899d",
   "programme_id": "startup_founder-found-www-helpscout-com-efb7899d",
   "programme_name": "Help Scout for Startups",
@@ -4210,6 +4795,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-hiringourheroes-org-b62ba96c",
+  "programme_id": "startup_founder-found-www-hiringourheroes-org-b62ba96c",
+  "programme_name": "Hiring Our Heroes Small Business Grant Program",
+  "organizer": "Hiring Our Heroes (U.S. Chamber of Commerce Foundation)",
+  "official_url": "https://www.hiringourheroes.org/small-business-grant",
+  "allowed_path_hints": [
+   "small-business-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -4255,6 +4855,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-ideavillage-org-fc9cf413",
+  "programme_id": "startup_founder-found-www-ideavillage-org-fc9cf413",
+  "programme_name": "Coastal Innovation Challenge (Shell GameChanger Award)",
+  "organizer": "The Idea Village",
+  "official_url": "https://www.ideavillage.org/coastal-innovation-challenge",
+  "allowed_path_hints": [
+   "coastal-innovation-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -4350,6 +4965,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-innovate-ms-9a427f10",
+  "programme_id": "startup_founder-found-www-innovate-ms-9a427f10",
+  "programme_name": "Mississippi Statewide Pitch Events",
+  "organizer": "Innovate Mississippi and partners",
+  "official_url": "https://www.innovate.ms/statewide-pitch-events/",
+  "allowed_path_hints": [
+   "statewide-pitch-events"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-innovate-ms-e52acbf3",
+  "programme_id": "startup_founder-found-www-innovate-ms-e52acbf3",
+  "programme_name": "Mississippi Seed Fund",
+  "organizer": "Innovate Mississippi",
+  "official_url": "https://www.innovate.ms/mississippi-seed-fund/",
+  "allowed_path_hints": [
+   "mississippi-seed-fund"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-investment-nsw-gov-au-ea5aec00",
   "programme_id": "startup_founder-found-www-investment-nsw-gov-au-ea5aec00",
   "programme_name": "MVP Ventures Program",
@@ -4440,6 +5085,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-launchkc-org-96aa4934",
+  "programme_id": "startup_founder-found-www-launchkc-org-96aa4934",
+  "programme_name": "LaunchKC Grants Competition",
+  "organizer": "Downtown Council of Kansas City",
+  "official_url": "https://www.launchkc.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-marutisuzukiinnovation-com-007282aa",
   "programme_id": "startup_founder-found-www-marutisuzukiinnovation-com-007282aa",
   "programme_name": "Maruti Suzuki Innovation Platform (Nurture, Incubation, Accelerator)",
@@ -4477,6 +5137,21 @@
   "official_url": "https://www.mongodb.com/solutions/startups",
   "allowed_path_hints": [
    "solutions/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-navysbir-com-78d3d5a4",
+  "programme_id": "startup_founder-found-www-navysbir-com-78d3d5a4",
+  "programme_name": "Navy SBIR/STTR Program",
+  "organizer": "US Department of the Navy",
+  "official_url": "https://www.navysbir.com/",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -4585,6 +5260,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "LK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-oceanexchange-org-6bc7bdc3",
+  "programme_id": "startup_founder-found-www-oceanexchange-org-6bc7bdc3",
+  "programme_name": "Ocean Exchange Neptune Awards",
+  "organizer": "Ocean Exchange (Marine Technology Society)",
+  "official_url": "https://www.oceanexchange.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -4785,6 +5475,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-seedingthefuture-org-c3f327bf",
+  "programme_id": "startup_founder-found-www-seedingthefuture-org-c3f327bf",
+  "programme_name": "Global Food System Challenge",
+  "organizer": "Seeding The Future Foundation",
+  "official_url": "https://www.seedingthefuture.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-seedrocket-com-24293e96",
   "programme_id": "startup_founder-found-www-seedrocket-com-24293e96",
   "programme_name": "SeedRocket Programs",
@@ -4855,6 +5560,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-socom-mil-1ad0fc21",
+  "programme_id": "startup_founder-found-www-socom-mil-1ad0fc21",
+  "programme_name": "USSOCOM SBIR/STTR Program",
+  "organizer": "US Special Operations Command",
+  "official_url": "https://www.socom.mil/SOF-ATL/Pages/sbir.aspx",
+  "allowed_path_hints": [
+   "SOF-ATL/Pages/sbir.aspx"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -4990,6 +5710,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "LU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-technovation-org-c6833bf0",
+  "programme_id": "startup_founder-found-www-technovation-org-c6833bf0",
+  "programme_name": "Technovation Accelerator",
+  "organizer": "Technovation",
+  "official_url": "https://www.technovation.org/accelerator",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -5305,6 +6040,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "FR",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-xleratehealth-com-6646e47c",
+  "programme_id": "startup_founder-found-www-xleratehealth-com-6646e47c",
+  "programme_name": "XLerateHealth Accelerator",
+  "organizer": "XLerateHealth",
+  "official_url": "https://www.xleratehealth.com/accelerator/",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

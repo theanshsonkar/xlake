@@ -510,6 +510,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-camelbackventures-org-f4ef3345",
+  "programme_id": "fellowships-found-www-camelbackventures-org-f4ef3345",
+  "programme_name": "Camelback Fellowship",
+  "organizer": "Camelback Ventures",
+  "official_url": "https://www.camelbackventures.org/apply/",
+  "allowed_path_hints": [
+   "apply"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-clintonlibrary-gov-d744f7be",
   "programme_id": "fellowships-found-www-clintonlibrary-gov-d744f7be",
   "programme_name": "Student Fellowship Program (Summer)",
@@ -772,6 +787,21 @@
   "official_url": "https://www.toryburchfoundation.org/fellows/",
   "allowed_path_hints": [
    "fellows"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-towson-edu-a3a6dac4",
+  "programme_id": "fellowships-found-www-towson-edu-a3a6dac4",
+  "programme_name": "StarTUp Accelerator at Towson University",
+  "organizer": "StarTUp at the Armory, Towson University",
+  "official_url": "https://www.towson.edu/startup/programs/community-entrepreneurship/accelerator/apply.html",
+  "allowed_path_hints": [
+   "startup/programs/community-entrepreneurship/accelerator/apply.html"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

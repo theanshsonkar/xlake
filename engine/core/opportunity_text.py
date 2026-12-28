@@ -825,7 +825,9 @@ def _paired_opening(context: str, deadline: date, nearby_year: NearbyYear,
             break
         if item["role"] != "opening" or item["range"] is not None:
             continue
-        label = context[max(0, item["span"][0] - 60):item["span"][0]]
+        # "16 Nov 2026 Registration opens. 15 Jan 2027 Level 0 opens.": in such a list the label follows its date.
+        label = re.split(r"[.!?]\s", context[item["span"][1]:item["span"][1] + 60])[0] if item["label_after"] \
+            else context[max(0, item["span"][0] - 60):item["span"][0]]
         if not _OPENING_SUBJECT.search(label):
             continue
         opening = occurrence_before(item, deadline) if item.get("inferred") else item["start"]
@@ -972,7 +974,7 @@ def _summer_round(year: NearbyYear, text: str) -> NearbyYear:
     return year
 
 
-_CLOSE_ACTION = re.compile(r"\b(?:clos(?:e|es|ed|ing)|submi\w+|appl(?:y|ications?\s+form)|received)\b[^.!?]{0,40}$", re.I)
+_CLOSE_ACTION = re.compile(r"\b(?:clos(?:e|es|ed|ing)|submi\w+|appl(?:y|ications?\s+form)|received)\b(?:(?!\bopen)[^.!?]){0,90}$", re.I)
 
 
 # "Applications for the 2027 programme are accepted ... from 1 November 2026 to 10 February 2027", "now accepting
@@ -1106,6 +1108,15 @@ def not_yet_open_statement(text: str, today: date) -> Optional[str]:
             if named and named[0]["start"] > today:
                 return _clean_quote(sentence)
     return None
+
+
+def _deadline_of_days(window: Dict) -> bool:
+    """"Collegiate Awards Deadline: October 24-27, 2027": a deadline is one day. A label run into the next line's
+    event dates (a timeline read as text) says nothing about when applications close."""
+    if window["start"] == window["end"] or window.get("opening_paired") or (window["end"] - window["start"]).days > 6:
+        return False
+    before = str(window["quote"]).split(str(window.get("date_quote")).strip())[0]
+    return bool(re.search(r"\bdeadline\s*:?\s*$", before, re.I))
 
 
 def detect_applicant_windows(text: str, today: Optional[date] = None,
@@ -1342,6 +1353,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
                                           and (w["start"].month, w["start"].day) in paired)]
     if page_year is None:  # a caller trying out a page's year (core.date_rejudge) must see that year fail
         windows = [_in_order(w) for w in windows]
+    windows = [w for w in windows if not _deadline_of_days(w)]
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 

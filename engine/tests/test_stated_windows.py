@@ -137,6 +137,22 @@ class NotADateNotOpen(unittest.TestCase):
         later = date(2027, 2, 20)
         self.assertEqual(classify_status(text, detect_applicant_windows(text, later), later, True, "https://x.example"), "open")
 
+    def windows(self, text):
+        return [(w["start"].isoformat(), w["end"].isoformat(), bool(w.get("deadline_cue")))
+                for w in detect_applicant_windows(text, date(2026, 12, 28))]
+
+    def test_apply_for_a_long_name_by_a_day_is_the_deadline(self):
+        text = "Apply now. Applications are open. Apply for the founding cohort of the North Star Project by January 6th at 11:59pm PST."
+        self.assertEqual({w for w in self.windows(text)}, {("2027-01-06", "2027-01-06", True)})
+
+    def test_list_with_labels_after_the_dates(self):
+        text = "16 Nov 2026 Registration opens. 15 Jan 2027 Level 0 opens. 26 Feb Registration closes."
+        self.assertIn(("2026-11-16", "2027-02-26", True), self.windows(text))
+
+    def test_a_deadline_is_one_day(self):
+        self.assertEqual(self.windows("Collegiate Awards Deadline: October 24-27, 2027."), [])
+        self.assertEqual(self.windows("Collegiate Awards Deadline: October 24, 2027."), [("2027-10-24", "2027-10-24", True)])
+
     def test_opening_with_each_cohort_is_not_open_now(self):
         self.assertFalse(opportunity_text._open_now("Applications open with each new cohort through our website."))
         self.assertTrue(opportunity_text._open_now("Applications are open for the spring cohort."))
