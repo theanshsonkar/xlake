@@ -415,11 +415,10 @@
   "method": 2
  },
  "internship-found-internship-aicte-india-org-5076e663": {
-  "outcome": "blocked",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
  },
  "internship-found-internship-aicte-india-org-5c229a6a": {
   "outcome": "not_found",
@@ -511,6 +510,12 @@
   "retry_after": "2027-01-09",
   "method": 2
  },
+ "internship-found-www-artic-edu-11332da3": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
+ },
  "internship-found-www-auditor-nc-gov-96c7df51": {
   "outcome": "not_found",
   "checked_on": "2026-12-26",
@@ -525,10 +530,10 @@
  },
  "internship-found-www-bsip-res-in-6ea2e667": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "internship-found-www-calacademy-org-91bfd389": {
   "outcome": "not_found",
@@ -575,10 +580,10 @@
  },
  "internship-found-www-indianahouserepublicans-com-2ce4f6f4": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "internship-found-www-indianasenaterepublicans-com-7d639282": {
   "outcome": "not_found",
@@ -666,8 +671,8 @@
  },
  "internship-found-www-pa-gov-a8d2ece6": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/employment/internships/27_combined_sw-internship-announcement.pdf"
  },
@@ -1651,8 +1656,8 @@
  },
  "internship_programmes-bench-www-whitehouse-gov-a16c75": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://whitehouse.gov/internships/apply"
  },
