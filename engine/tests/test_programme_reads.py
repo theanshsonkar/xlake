@@ -65,7 +65,7 @@ class Case(FakeBucket):
 
     def save(self, dry_run=False):
         self.clock += 1
-        return store.save(CAT, "20261228T{:06d}Z".format(self.clock), dry_run)
+        return store.save(CAT, "20991228T{:06d}Z".format(self.clock), dry_run)
 
     def objects(self, kind):
         return {k: json.loads(gzip.decompress(v)) for k, v in self.tree().items() if "/%s" % kind in k}
@@ -126,7 +126,7 @@ class TestSaveAndCheck(Case):
         with self.assertRaises(store.Differs):
             self.save()
         self.assertEqual(len(self.objects("runs")), 0)
-        store.save_whole(CAT, "20261229T000000Z", False)
+        store.save_whole(CAT, "20991229T000000Z", False)
         self.assertIn("3 reads match", store.check(CAT))
 
     def test_check_finds_a_changed_run_and_a_stale_latest(self):

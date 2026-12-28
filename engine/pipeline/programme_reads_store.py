@@ -163,7 +163,7 @@ def _failures(work: Callable[[str], str], categories: Iterable[str]) -> Dict[str
         try:
             _say(work(category))
         except (Differs, lake_store.StoreError, OSError, ValueError) as exc:
-            failed[category] = "{}: {}".format(category, exc)
+            failed[category] = str(exc) if str(exc).startswith(category + ":") else "{}: {}".format(category, exc)
     return failed
 
 
