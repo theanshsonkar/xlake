@@ -42,6 +42,23 @@ class NameWordsTest(unittest.TestCase):
                          ["national", "hearst", "journalism", "fellowship", "program"])
 
 
+class SameCallPageTest(unittest.TestCase):
+    def pair(self, second="Restack Open Call (2027-01R)", day="2027-01-03", url="https://nlnet.nl/restack"):
+        rows = [row("a", "NLnet: Restack", "https://nlnet.nl/restack/", "NLnet Foundation", "grant", deadline="2027-01-03"),
+                row("b", second, url, "Restack consortium", "grant", deadline=day)]
+        core.dedupe_within_category(rows, NOW)
+        return len(hidden(rows))
+
+    def test_one_call_on_two_lists_is_one(self):
+        self.assertEqual(self.pair(), 1)
+
+    def test_another_deadline_name_or_page_stays_apart(self):
+        self.assertEqual(self.pair(day="2027-06-01"), 0)
+        self.assertEqual(self.pair(day=None), 0)
+        self.assertEqual(self.pair(second="Commons Fund Open Call"), 0)
+        self.assertEqual(self.pair(url="https://nlnet.nl/entrust"), 0)
+
+
 class SameSiteTwinTest(unittest.TestCase):
     def test_kc_mahindra_initials_and_index_page(self):
         # programme:scholarship-kc-mahindra and programme:scholarship-k-c-mahindra-scholarships-for-post-graduate-studie

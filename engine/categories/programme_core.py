@@ -2965,6 +2965,21 @@ def _page_twins(a: Dict, b: Dict, ka: _TwinKeys, kb: _TwinKeys) -> bool:
     return same_site and (paths_agree or same_programme_pages(a, b, ka.path, kb.path))
 
 
+_PATH_NAME_MIN = 6  # letters a path word needs to stand for a programme's own name
+
+
+def _same_call_page(a: Dict, b: Dict, ka: _TwinKeys, kb: _TwinKeys) -> bool:
+    """One official page, one stated deadline, and both names carry the word the page's address ends with: one
+    call found on two lists ("NLnet: Restack" and "Restack Open Call (2027-01R)" at nlnet.nl/restack)."""
+    if ka.key.rstrip("/") != kb.key.rstrip("/") or not ka.path or (ka.listing and ka.listing == kb.listing):
+        return False
+    word = ka.path.lower().split("/")[-1]
+    if len(word) < _PATH_NAME_MIN or not word.isalpha() or word in _GENERIC_PATH_PARTS:
+        return False
+    names = [re.findall(r"[a-z]+", str(r.get("programme_name") or r.get("title")).lower()) for r in (a, b)]
+    return bool(a.get("deadline")) and a.get("deadline") == b.get("deadline") and all(word in n for n in names)
+
+
 def _page_twin_candidates(keys: List[_TwinKeys]) -> Iterable[Tuple[int, int]]:
     """Every pair (i, j), i < j, that ``_page_twins`` can join, and fewer others than all pairs.
 
@@ -3024,7 +3039,7 @@ def _cross_listing_pairs(members: List[int], keys: List[_TwinKeys]) -> Iterable[
 def _twin_groups(rows: List[Dict]) -> List[List[Dict]]:
     """Rows of one category that are one programme (``dedupe_within_category``), as groups of two or
     more in row order. Pairs join by the page rule (``_page_twins``, judged only on
-    ``_page_twin_candidates``), by one organiser's programme on two sites
+    ``_page_twin_candidates``), by one call's page (``_same_call_page``), by one organiser's programme on two sites
     (``same_organiser_programme``) and by one organiser's programme named two ways
     (``same_named_programme``); groups are what the joins connect."""
     parent = list(range(len(rows)))
@@ -3038,6 +3053,15 @@ def _twin_groups(rows: List[Dict]) -> List[List[Dict]]:
     for i, j in _page_twin_candidates(keys):
         if find(i) != find(j) and _page_twins(rows[i], rows[j], keys[i], keys[j]):
             parent[find(i)] = find(j)
+    same_page: Dict[str, List[int]] = {}
+    for i, k in enumerate(keys):
+        if k.path:
+            same_page.setdefault(k.key.rstrip("/"), []).append(i)
+    for members in same_page.values():
+        for x, i in enumerate(members):
+            for j in members[x + 1:]:
+                if find(i) != find(j) and _same_call_page(rows[i], rows[j], keys[i], keys[j]):
+                    parent[find(i)] = find(j)
     # One programme of one organiser on two sites (PRS LAMP Fellowship at prsindia.org and
     # lampfellowship.org): same organiser and programme words, judged without name similarity.
     buckets: Dict[tuple, List[int]] = {}

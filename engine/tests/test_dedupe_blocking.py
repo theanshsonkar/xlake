@@ -20,7 +20,7 @@ from core import lifecycle, similar_pairs  # noqa: E402
 NOW = "2026-12-20T00:00:00Z"
 
 
-# ---- reference: the all-pairs implementation (as of 2026-12-20, with same_named_programme), used only to prove
+# ---- reference: the all-pairs implementation (as of 2026-12-20, with same_named_programme and _same_call_page), used only to prove
 # equivalence ----
 
 def reference_dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
@@ -91,6 +91,11 @@ def reference_dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
         for i in range(len(rows)):
             for j in range(i + 1, len(rows)):
                 if find(i) != find(j) and core.same_named_programme(rows[i], rows[j]):
+                    parent[find(i)] = find(j)
+        twin_keys = [core._TwinKeys.of(r) for r in rows]
+        for i in range(len(rows)):
+            for j in range(i + 1, len(rows)):
+                if find(i) != find(j) and core._same_call_page(rows[i], rows[j], twin_keys[i], twin_keys[j]):
                     parent[find(i)] = find(j)
         groups: Dict[int, List[Dict]] = {}
         for i, row in enumerate(rows):
