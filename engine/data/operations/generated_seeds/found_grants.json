@@ -1,5 +1,35 @@
 [
  {
+  "source_id": "grants-found-build-avax-network-d31e84a3",
+  "programme_id": "grants-found-build-avax-network-d31e84a3",
+  "programme_name": "Avalanche Builder Grants",
+  "organizer": "Avalanche",
+  "official_url": "https://build.avax.network/grants",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-cosmosgrants-org-baae6f4d",
+  "programme_id": "grants-found-cosmosgrants-org-baae6f4d",
+  "programme_name": "Cosmos Grants",
+  "organizer": "Cosmos Institute",
+  "official_url": "https://cosmosgrants.org",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-ichr-ac-in-2070a147",
   "programme_id": "grants-found-ichr-ac-in-2070a147",
   "programme_name": "ICHR Contingency (Study-cum-Travel) Grant",
@@ -190,6 +220,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-spiral-xyz-440b922c",
+  "programme_id": "grants-found-spiral-xyz-440b922c",
+  "programme_name": "Spiral Grants",
+  "organizer": "Spiral",
+  "official_url": "https://spiral.xyz/grants",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-1517fund-com-d701183f",
+  "programme_id": "grants-found-www-1517fund-com-d701183f",
+  "programme_name": "1517 Medici Project",
+  "organizer": "1517 Fund",
+  "official_url": "https://www.1517fund.com/medici",
+  "allowed_path_hints": [
+   "medici"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

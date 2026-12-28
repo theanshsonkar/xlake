@@ -2142,5 +2142,107 @@
         "url": "https://visiblehands.vc/program-vhbos"
       }
     }
+  },
+  {
+    "programme_id": "fellowships-found-world-org-dd3b757f",
+    "title": "World One Residency",
+    "organizer": "World",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://world.org/one",
+    "region": "US",
+    "funding": "$30k total per resident",
+    "eligibility": "solo builders building with World ID, in residence in San Francisco",
+    "summary": "Three-month San Francisco residency for solo builders shipping products using World ID.",
+    "official_evidence": {
+      "about": {
+        "quote": "World One is a three month residency in San Francisco for a small cohort of solo builders who want to build in public and rapidly ship frontier products powered by World ID technology.",
+        "url": "https://world.org/one"
+      },
+      "funding": {
+        "quote": "To 3 months ($30k total per resident)",
+        "url": "https://world.org/one"
+      },
+      "eligibility": {
+        "quote": "World One is a three month residency in San Francisco for a small cohort of solo builders who want to build in public and rapidly ship frontier products powered by World ID technology.",
+        "url": "https://world.org/one"
+      }
+    }
+  },
+  {
+    "programme_id": "fellowships-found-astera-org-c035cf37",
+    "title": "Astera Residency",
+    "organizer": "Astera Institute",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://astera.org/residency/",
+    "region": "US",
+    "programme_status": "open",
+    "funding": "salary $125,000-250,000 a year plus project budget up to $2M",
+    "eligibility": "residency based in Emeryville, California; work published openly",
+    "summary": "Residency in Emeryville, California paying salary and project budget to builders of open science and technology that does not fit traditional funding.",
+    "official_evidence": {
+      "about": {
+        "quote": "Through its Residency program, Astera enables entrepreneurial innovators to build the science and technology that the world needs, that aren’t suited for traditional funding sources.",
+        "url": "https://astera.org/residency/"
+      },
+      "status": {
+        "quote": "Applications are now open for our Spring 2027 cohort!",
+        "url": "https://astera.org/residency/"
+      },
+      "funding": {
+        "quote": "Salary of between $125,000-250,000 annually (commensurate with experience) and benefits for the duration of your Residency",
+        "url": "https://astera.org/residency/"
+      },
+      "eligibility": {
+        "quote": "We welcome new Residents to join us in Emeryville, California, where we are building an in-person hub for open science, data, and technology.",
+        "url": "https://astera.org/residency/"
+      }
+    }
+  },
+  {
+    "programme_id": "fellowships-found-spec-tech-047595a5",
+    "title": "Brains Accelerator",
+    "organizer": "Speculative Technologies",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://spec.tech/brains",
+    "region": "US",
+    "summary": "Programme training fellows to design ambitious coordinated research programmes; free and equity-free. The 2027 cohort is closed and 2028 applications are tentatively planned to open in fall 2027.",
+    "official_evidence": {
+      "about": {
+        "quote": "Brains | Speculative Technologies",
+        "url": "https://spec.tech/brains"
+      },
+      "equity": {
+        "quote": "There is no cost for fellows to participate in Brains and we don't take equity (many fellows' programs are not-for-profit anyway).",
+        "url": "https://spec.tech/brains"
+      }
+    }
+  },
+  {
+    "programme_id": "fellowships-found-www-toryburchfoundation-org-a459c0ef",
+    "title": "Tory Burch Foundation Fellows Program",
+    "organizer": "Tory Burch Foundation",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://www.toryburchfoundation.org/fellows/",
+    "region": "US",
+    "eligibility": "for-profit business 51%+ women-owned with $75,000+ annual revenue, formed and operating in the US; founder 21+, largest or equal stake, US legal resident, English",
+    "summary": "Fellowship giving women entrepreneurs education, community and tools to scale their businesses.",
+    "official_evidence": {
+      "about": {
+        "quote": "The Tory Burch Foundation Fellows Program connects extraordinary women entrepreneurs with the essential tools to scale, lead and shape the economy.",
+        "url": "https://www.toryburchfoundation.org/fellows/"
+      },
+      "eligibility": {
+        "quote": "A legal resident of the United States and its territories",
+        "url": "https://www.toryburchfoundation.org/fellows/"
+      }
+    }
   }
 ]

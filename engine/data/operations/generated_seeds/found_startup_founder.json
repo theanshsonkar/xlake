@@ -1,5 +1,35 @@
 [
  {
+  "source_id": "startup_founder-found-a16z-com-6ecdb7d0",
+  "programme_id": "startup_founder-found-a16z-com-6ecdb7d0",
+  "programme_name": "a16z speedrun",
+  "organizer": "Andreessen Horowitz",
+  "official_url": "https://a16z.com/speedrun/",
+  "allowed_path_hints": [
+   "speedrun"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-about-gitlab-com-d416a948",
+  "programme_id": "startup_founder-found-about-gitlab-com-d416a948",
+  "programme_name": "GitLab for Startups",
+  "organizer": "GitLab",
+  "official_url": "https://about.gitlab.com/solutions/startups/",
+  "allowed_path_hints": [
+   "solutions/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-accelerator-ou-org-c631d1ea",
   "programme_id": "startup_founder-found-accelerator-ou-org-c631d1ea",
   "programme_name": "OU Impact Accelerator",
@@ -60,6 +90,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-aiforgood-itu-int-d83b7074",
+  "programme_id": "startup_founder-found-aiforgood-itu-int-d83b7074",
+  "programme_name": "AI for Good Innovation Factory",
+  "organizer": "ITU",
+  "official_url": "https://aiforgood.itu.int/about-us/innovation-factory/",
+  "allowed_path_hints": [
+   "about-us/innovation-factory"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CH",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-aiven-io-fc953e8f",
+  "programme_id": "startup_founder-found-aiven-io-fc953e8f",
+  "programme_name": "Aiven for Startups",
+  "organizer": "Aiven",
+  "official_url": "https://aiven.io/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FI",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-amplitude-com-2f84b034",
+  "programme_id": "startup_founder-found-amplitude-com-2f84b034",
+  "programme_name": "Amplitude for Startups",
+  "organizer": "Amplitude",
+  "official_url": "https://amplitude.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-arkansasedc-com-26de2b7b",
   "programme_id": "startup_founder-found-arkansasedc-com-26de2b7b",
   "programme_name": "Arkansas SBIR Matching Grant",
@@ -75,6 +150,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-auth0-com-f8136906",
+  "programme_id": "startup_founder-found-auth0-com-f8136906",
+  "programme_name": "Auth0 for Startups",
+  "organizer": "Auth0 (Okta)",
+  "official_url": "https://auth0.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-cancerx-health-39e508b7",
   "programme_id": "startup_founder-found-cancerx-health-39e508b7",
   "programme_name": "CancerX Accelerator",
@@ -82,6 +172,36 @@
   "official_url": "https://cancerx.health/our-work/accelerator",
   "allowed_path_hints": [
    "our-work/accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-circleci-com-e5a5ed47",
+  "programme_id": "startup_founder-found-circleci-com-e5a5ed47",
+  "programme_name": "CircleCI for Startups",
+  "organizer": "CircleCI",
+  "official_url": "https://circleci.com/startup-program/",
+  "allowed_path_hints": [
+   "startup-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-clickup-com-efa2c382",
+  "programme_id": "startup_founder-found-clickup-com-efa2c382",
+  "programme_name": "ClickUp for Startups",
+  "organizer": "ClickUp",
+  "official_url": "https://clickup.com/startup-program",
+  "allowed_path_hints": [
+   "startup-program"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -150,6 +270,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-customer-io-816dcdde",
+  "programme_id": "startup_founder-found-customer-io-816dcdde",
+  "programme_name": "Customer.io Startup Program",
+  "organizer": "Customer.io",
+  "official_url": "https://customer.io/solutions/startups",
+  "allowed_path_hints": [
+   "solutions/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-dceo-illinois-gov-8ccf2f6a",
   "programme_id": "startup_founder-found-dceo-illinois-gov-8ccf2f6a",
   "programme_name": "Illinois SBIR/STTR Matching Program",
@@ -157,6 +292,36 @@
   "official_url": "https://dceo.illinois.gov/whyillinois/sbir-sttr-phase1.html",
   "allowed_path_hints": [
    "whyillinois/sbir-sttr-phase1.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deepgram-com-1ac492ee",
+  "programme_id": "startup_founder-found-deepgram-com-1ac492ee",
+  "programme_name": "Deepgram Startup Program",
+  "organizer": "Deepgram",
+  "official_url": "https://deepgram.com/startup-program",
+  "allowed_path_hints": [
+   "startup-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-e2b-dev-08cdd8ce",
+  "programme_id": "startup_founder-found-e2b-dev-08cdd8ce",
+  "programme_name": "E2B for Startups",
+  "organizer": "E2B",
+  "official_url": "https://e2b.dev/startups",
+  "allowed_path_hints": [
+   "startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -195,6 +360,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-elementalimpact-com-cc3d851f",
+  "programme_id": "startup_founder-found-elementalimpact-com-cc3d851f",
+  "programme_name": "Elemental Impact Funding",
+  "organizer": "Elemental Impact",
+  "official_url": "https://elementalimpact.com/funding-opportunities/",
+  "allowed_path_hints": [
+   "funding-opportunities"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-elevenlabs-io-8d9f797a",
+  "programme_id": "startup_founder-found-elevenlabs-io-8d9f797a",
+  "programme_name": "ElevenLabs Grants Program",
+  "organizer": "ElevenLabs",
+  "official_url": "https://elevenlabs.io/startup-grants",
+  "allowed_path_hints": [
+   "startup-grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-entrepreneurshipworldcup-com-f5d751e2",
+  "programme_id": "startup_founder-found-entrepreneurshipworldcup-com-f5d751e2",
+  "programme_name": "Entrepreneurship World Cup",
+  "organizer": "Global Entrepreneurship Network and partners",
+  "official_url": "https://entrepreneurshipworldcup.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-esd-ny-gov-0ed6fcf1",
   "programme_id": "startup_founder-found-esd-ny-gov-0ed6fcf1",
   "programme_name": "NYSTAR Innovation Matching Grants",
@@ -210,6 +420,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-exa-ai-7f38376a",
+  "programme_id": "startup_founder-found-exa-ai-7f38376a",
+  "programme_name": "Exa for Startups",
+  "organizer": "Exa",
+  "official_url": "https://exa.ai/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-fal-ai-b23d1742",
+  "programme_id": "startup_founder-found-fal-ai-b23d1742",
+  "programme_name": "fal Startup Program",
+  "organizer": "fal",
+  "official_url": "https://fal.ai/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-fiftyyears-com-c50e4d9e",
+  "programme_id": "startup_founder-found-fiftyyears-com-c50e4d9e",
+  "programme_name": "5050 by Fifty Years",
+  "organizer": "Fifty Years",
+  "official_url": "https://fiftyyears.com/5050",
+  "allowed_path_hints": [
+   "5050"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-fintechsandbox-org-fd700691",
   "programme_id": "startup_founder-found-fintechsandbox-org-fd700691",
   "programme_name": "Fintech Sandbox Data Access Residency",
@@ -217,6 +472,81 @@
   "official_url": "https://fintechsandbox.org/data-access-residency/",
   "allowed_path_hints": [
    "data-access-residency"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-fly-io-44fcfbe1",
+  "programme_id": "startup_founder-found-fly-io-44fcfbe1",
+  "programme_name": "Fly.io for Startups",
+  "organizer": "Fly.io",
+  "official_url": "https://fly.io/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-frontierclimate-com-f7dbbe27",
+  "programme_id": "startup_founder-found-frontierclimate-com-f7dbbe27",
+  "programme_name": "Frontier Carbon Removal Applications",
+  "organizer": "Frontier",
+  "official_url": "https://frontierclimate.com/apply",
+  "allowed_path_hints": [
+   "apply"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-greylock-com-aed460ba",
+  "programme_id": "startup_founder-found-greylock-com-aed460ba",
+  "programme_name": "Greylock Edge",
+  "organizer": "Greylock",
+  "official_url": "https://greylock.com/edge/",
+  "allowed_path_hints": [
+   "edge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-grok-com-256d81a4",
+  "programme_id": "startup_founder-found-grok-com-256d81a4",
+  "programme_name": "Grok for Startups",
+  "organizer": "xAI",
+  "official_url": "https://grok.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-halcyonfutures-org-1bcdc0f4",
+  "programme_id": "startup_founder-found-halcyonfutures-org-1bcdc0f4",
+  "programme_name": "Halcyon Futures",
+  "organizer": "Halcyon",
+  "official_url": "https://halcyonfutures.org",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -367,6 +697,51 @@
   "official_url": "https://ksef.kstc.org/sbir-sttr",
   "allowed_path_hints": [
    "sbir-sttr"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-linear-app-b0f45e18",
+  "programme_id": "startup_founder-found-linear-app-b0f45e18",
+  "programme_name": "Linear for Startups",
+  "organizer": "Linear",
+  "official_url": "https://linear.app/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-liveblocks-io-e53c380b",
+  "programme_id": "startup_founder-found-liveblocks-io-e53c380b",
+  "programme_name": "Liveblocks for Startups",
+  "organizer": "Liveblocks",
+  "official_url": "https://liveblocks.io/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FR",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-livekit-com-c7cb82f0",
+  "programme_id": "startup_founder-found-livekit-com-c7cb82f0",
+  "programme_name": "LiveKit Startup Program",
+  "organizer": "LiveKit",
+  "official_url": "https://livekit.com/startups",
+  "allowed_path_hints": [
+   "startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -540,6 +915,81 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-miro-com-7478704a",
+  "programme_id": "startup_founder-found-miro-com-7478704a",
+  "programme_name": "Miro Startup Program",
+  "organizer": "Miro",
+  "official_url": "https://miro.com/startups/",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-modal-com-9d80dfcf",
+  "programme_id": "startup_founder-found-modal-com-9d80dfcf",
+  "programme_name": "Modal Startup Credits",
+  "organizer": "Modal",
+  "official_url": "https://modal.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-multiversx-com-d73e5f7b",
+  "programme_id": "startup_founder-found-multiversx-com-d73e5f7b",
+  "programme_name": "MultiversX Growth Games",
+  "organizer": "MultiversX",
+  "official_url": "https://multiversx.com/growthgames",
+  "allowed_path_hints": [
+   "growthgames"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-nebius-com-c019460b",
+  "programme_id": "startup_founder-found-nebius-com-c019460b",
+  "programme_name": "Nebius for Startups",
+  "organizer": "Nebius",
+  "official_url": "https://nebius.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NL",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-neo4j-com-d5697bfe",
+  "programme_id": "startup_founder-found-neo4j-com-d5697bfe",
+  "programme_name": "Neo4j Startup Program",
+  "organizer": "Neo4j",
+  "official_url": "https://neo4j.com/startup-program/",
+  "allowed_path_hints": [
+   "startup-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-nmoutside-com-8a7af9cd",
   "programme_id": "startup_founder-found-nmoutside-com-8a7af9cd",
   "programme_name": "ActivatOR Outdoor Recreation Business Accelerator",
@@ -555,6 +1005,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-nucleate-org-5b0626a5",
+  "programme_id": "startup_founder-found-nucleate-org-5b0626a5",
+  "programme_name": "Nucleate Activator",
+  "organizer": "Nucleate",
+  "official_url": "https://nucleate.org/activator/",
+  "allowed_path_hints": [
+   "activator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-oedit-colorado-gov-b1e92369",
   "programme_id": "startup_founder-found-oedit-colorado-gov-b1e92369",
   "programme_name": "Advanced Industries Early-Stage Capital and Retention Grant",
@@ -562,6 +1027,21 @@
   "official_url": "https://oedit.colorado.gov/advanced-industries-early-stage-capital-retention-grant",
   "allowed_path_hints": [
    "advanced-industries-early-stage-capital-retention-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-openrouter-ai-c3de672a",
+  "programme_id": "startup_founder-found-openrouter-ai-c3de672a",
+  "programme_name": "OpenRouter for Startups",
+  "organizer": "OpenRouter",
+  "official_url": "https://openrouter.ai/startups",
+  "allowed_path_hints": [
+   "startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -592,6 +1072,51 @@
   "official_url": "https://opportunity.nebraska.gov/programs/business/nif-prototype-grants/",
   "allowed_path_hints": [
    "programs/business/nif-prototype-grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-remove-global-5e14b7f5",
+  "programme_id": "startup_founder-found-remove-global-5e14b7f5",
+  "programme_name": "remove Carbon Removal Accelerator",
+  "organizer": "remove",
+  "official_url": "https://remove.global",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-render-com-0e613d0a",
+  "programme_id": "startup_founder-found-render-com-0e613d0a",
+  "programme_name": "Render for Startups",
+  "organizer": "Render",
+  "official_url": "https://render.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-replit-com-e2006b80",
+  "programme_id": "startup_founder-found-replit-com-e2006b80",
+  "programme_name": "Replit Startup Program",
+  "organizer": "Replit",
+  "official_url": "https://replit.com/startups",
+  "allowed_path_hints": [
+   "startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -660,6 +1185,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-seldonlab-com-677a1454",
+  "programme_id": "startup_founder-found-seldonlab-com-677a1454",
+  "programme_name": "Seldon Lab",
+  "organizer": "Seldon Lab",
+  "official_url": "https://seldonlab.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-soar-ky-org-9ac528d2",
   "programme_id": "startup_founder-found-soar-ky-org-9ac528d2",
   "programme_name": "Startup Appalachia Accelerator",
@@ -685,6 +1225,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-surrealdb-com-9ad11f39",
+  "programme_id": "startup_founder-found-surrealdb-com-9ad11f39",
+  "programme_name": "SurrealDB Startup Programme",
+  "organizer": "SurrealDB",
+  "official_url": "https://surrealdb.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -727,6 +1282,36 @@
   "official_url": "https://techrise.co",
   "allowed_path_hints": [
    ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-telnyx-com-bf3b6529",
+  "programme_id": "startup_founder-found-telnyx-com-bf3b6529",
+  "programme_name": "Telnyx Startups Program",
+  "organizer": "Telnyx",
+  "official_url": "https://telnyx.com/startups-program",
+  "allowed_path_hints": [
+   "startups-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-turso-tech-a5211f0b",
+  "programme_id": "startup_founder-found-turso-tech-a5211f0b",
+  "programme_name": "Turso for Startups",
+  "organizer": "Turso",
+  "official_url": "https://turso.tech/startups",
+  "allowed_path_hints": [
+   "startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -795,6 +1380,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-vercel-com-3ef51b9d",
+  "programme_id": "startup_founder-found-vercel-com-3ef51b9d",
+  "programme_name": "Vercel for Startups",
+  "organizer": "Vercel",
+  "official_url": "https://vercel.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-wisconsinctc-org-4ca23466",
   "programme_id": "startup_founder-found-wisconsinctc-org-4ca23466",
   "programme_name": "SBIR/STTR Assistance Micro-grant",
@@ -855,6 +1455,66 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-algolia-com-ed5fe597",
+  "programme_id": "startup_founder-found-www-algolia-com-ed5fe597",
+  "programme_name": "Algolia for Startups",
+  "organizer": "Algolia",
+  "official_url": "https://www.algolia.com/industries/startups",
+  "allowed_path_hints": [
+   "industries/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FR",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-alibabacloud-com-8a4fd033",
+  "programme_id": "startup_founder-found-www-alibabacloud-com-8a4fd033",
+  "programme_name": "Alibaba Cloud AI Catalyst Program",
+  "organizer": "Alibaba Cloud",
+  "official_url": "https://www.alibabacloud.com/startup",
+  "allowed_path_hints": [
+   "startup"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CN",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-amd-com-503edaa7",
+  "programme_id": "startup_founder-found-www-amd-com-503edaa7",
+  "programme_name": "AMD AI Developer Program",
+  "organizer": "AMD",
+  "official_url": "https://www.amd.com/en/developer/ai-dev-program.html",
+  "allowed_path_hints": [
+   "en/developer/ai-dev-program.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-atlassian-com-f26ff488",
+  "programme_id": "startup_founder-found-www-atlassian-com-f26ff488",
+  "programme_name": "Atlassian for Startups",
+  "organizer": "Atlassian",
+  "official_url": "https://www.atlassian.com/software/startups",
+  "allowed_path_hints": [
+   "software/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-betaworks-com-db455397",
   "programme_id": "startup_founder-found-www-betaworks-com-db455397",
   "programme_name": "Betaworks Camp",
@@ -870,6 +1530,66 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-bnbchain-org-0b01a01c",
+  "programme_id": "startup_founder-found-www-bnbchain-org-0b01a01c",
+  "programme_name": "BNB Chain Builder Support Programs",
+  "organizer": "BNB Chain",
+  "official_url": "https://www.bnbchain.org/en/programs",
+  "allowed_path_hints": [
+   "en/programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-braintrust-dev-64f7b22c",
+  "programme_id": "startup_founder-found-www-braintrust-dev-64f7b22c",
+  "programme_name": "Braintrust for Startups",
+  "organizer": "Braintrust",
+  "official_url": "https://www.braintrust.dev/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-cartesia-ai-313012e4",
+  "programme_id": "startup_founder-found-www-cartesia-ai-313012e4",
+  "programme_name": "Cartesia Startup Grant",
+  "organizer": "Cartesia",
+  "official_url": "https://www.cartesia.ai/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-catalyze-impact-org-15c53154",
+  "programme_id": "startup_founder-found-www-catalyze-impact-org-15c53154",
+  "programme_name": "Catalyze Impact Incubator",
+  "organizer": "Catalyze Impact",
+  "official_url": "https://www.catalyze-impact.org",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-cflouisville-org-7172bbcb",
   "programme_id": "startup_founder-found-www-cflouisville-org-7172bbcb",
   "programme_name": "Vogt Awards",
@@ -877,6 +1597,126 @@
   "official_url": "https://www.cflouisville.org/community-support/vogt-awards/",
   "allowed_path_hints": [
    "community-support/vogt-awards"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-chargebee-com-6966ae82",
+  "programme_id": "startup_founder-found-www-chargebee-com-6966ae82",
+  "programme_name": "Chargebee for Startups",
+  "organizer": "Chargebee",
+  "official_url": "https://www.chargebee.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-civo-com-b8b96699",
+  "programme_id": "startup_founder-found-www-civo-com-b8b96699",
+  "programme_name": "Civo for Startups",
+  "organizer": "Civo",
+  "official_url": "https://www.civo.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-concordium-com-af82f390",
+  "programme_id": "startup_founder-found-www-concordium-com-af82f390",
+  "programme_name": "Concordium Grants",
+  "organizer": "Concordium",
+  "official_url": "https://www.concordium.com/grants",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-confluent-io-0786b026",
+  "programme_id": "startup_founder-found-www-confluent-io-0786b026",
+  "programme_name": "Confluent for Startups",
+  "organizer": "Confluent",
+  "official_url": "https://www.confluent.io/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-convex-dev-5b326ea7",
+  "programme_id": "startup_founder-found-www-convex-dev-5b326ea7",
+  "programme_name": "Convex for Startups",
+  "organizer": "Convex",
+  "official_url": "https://www.convex.dev/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-databricks-com-4a55d682",
+  "programme_id": "startup_founder-found-www-databricks-com-4a55d682",
+  "programme_name": "Databricks for Startups",
+  "organizer": "Databricks",
+  "official_url": "https://www.databricks.com/product/startups",
+  "allowed_path_hints": [
+   "product/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-datadoghq-com-4938946f",
+  "programme_id": "startup_founder-found-www-datadoghq-com-4938946f",
+  "programme_name": "Datadog for Startups",
+  "organizer": "Datadog",
+  "official_url": "https://www.datadoghq.com/partner/datadog-for-startups/",
+  "allowed_path_hints": [
+   "partner/datadog-for-startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-daytona-io-316e96ca",
+  "programme_id": "startup_founder-found-www-daytona-io-316e96ca",
+  "programme_name": "Daytona Startup Credits",
+  "organizer": "Daytona",
+  "official_url": "https://www.daytona.io/startups",
+  "allowed_path_hints": [
+   "startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -910,6 +1750,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-diana-nato-int-ffbe6a70",
+  "programme_id": "startup_founder-found-www-diana-nato-int-ffbe6a70",
+  "programme_name": "NATO DIANA Innovator Programmes",
+  "organizer": "NATO DIANA",
+  "official_url": "https://www.diana.nato.int",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1020,6 +1875,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-fintechinnovationlab-com-618362df",
+  "programme_id": "startup_founder-found-www-fintechinnovationlab-com-618362df",
+  "programme_name": "FinTech Innovation Lab",
+  "organizer": "Partnership Fund for New York City and Accenture",
+  "official_url": "https://www.fintechinnovationlab.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-fintechsandbox-org-dd556d98",
+  "programme_id": "startup_founder-found-www-fintechsandbox-org-dd556d98",
+  "programme_name": "FinTech Sandbox Data Access Residency",
+  "organizer": "FinTech Sandbox",
+  "official_url": "https://www.fintechsandbox.org",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-framer-com-604e39b8",
+  "programme_id": "startup_founder-found-www-framer-com-604e39b8",
+  "programme_name": "Framer for Startups",
+  "organizer": "Framer",
+  "official_url": "https://www.framer.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NL",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-grow-ny-com-43f304ec",
   "programme_id": "startup_founder-found-www-grow-ny-com-43f304ec",
   "programme_name": "Grow-NY Food and AgTech Competition",
@@ -1027,6 +1927,21 @@
   "official_url": "https://www.grow-ny.com/about/",
   "allowed_path_hints": [
    "about"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-helpscout-com-efb7899d",
+  "programme_id": "startup_founder-found-www-helpscout-com-efb7899d",
+  "programme_name": "Help Scout for Startups",
+  "organizer": "Help Scout",
+  "official_url": "https://www.helpscout.com/startups/",
+  "allowed_path_hints": [
+   "startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1065,6 +1980,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-langchain-com-72e2265b",
+  "programme_id": "startup_founder-found-www-langchain-com-72e2265b",
+  "programme_name": "LangSmith for Startups",
+  "organizer": "LangChain",
+  "official_url": "https://www.langchain.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-mongodb-com-fe2f896e",
+  "programme_id": "startup_founder-found-www-mongodb-com-fe2f896e",
+  "programme_name": "MongoDB for Startups",
+  "organizer": "MongoDB",
+  "official_url": "https://www.mongodb.com/solutions/startups",
+  "allowed_path_hints": [
+   "solutions/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-nist-gov-82dc3239",
   "programme_id": "startup_founder-found-www-nist-gov-82dc3239",
   "programme_name": "NIST SBIR Program",
@@ -1095,6 +2040,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-oceanhub-africa-c77f759f",
+  "programme_id": "startup_founder-found-www-oceanhub-africa-c77f759f",
+  "programme_name": "OceanHub Africa Accelerator",
+  "organizer": "OceanHub Africa",
+  "official_url": "https://www.oceanhub.africa",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "ZA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-pinecone-io-14bda717",
+  "programme_id": "startup_founder-found-www-pinecone-io-14bda717",
+  "programme_name": "Pinecone for Startups",
+  "organizer": "Pinecone",
+  "official_url": "https://www.pinecone.io/startup-program/",
+  "allowed_path_hints": [
+   "startup-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-plivo-com-71189d09",
+  "programme_id": "startup_founder-found-www-plivo-com-71189d09",
+  "programme_name": "Plivo Startup Credits Program",
+  "organizer": "Plivo",
+  "official_url": "https://www.plivo.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-praxis-co-ba19c41f",
   "programme_id": "startup_founder-found-www-praxis-co-ba19c41f",
   "programme_name": "Praxis Accelerators (Business and Nonprofit)",
@@ -1102,6 +2092,96 @@
   "official_url": "https://www.praxis.co/accelerators",
   "allowed_path_hints": [
    "accelerators"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-runpod-io-99a9e51c",
+  "programme_id": "startup_founder-found-www-runpod-io-99a9e51c",
+  "programme_name": "Runpod Startup Program",
+  "organizer": "Runpod",
+  "official_url": "https://www.runpod.io/startup-program",
+  "allowed_path_hints": [
+   "startup-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-sanity-io-c125af5b",
+  "programme_id": "startup_founder-found-www-sanity-io-c125af5b",
+  "programme_name": "Sanity Startup Program",
+  "organizer": "Sanity",
+  "official_url": "https://www.sanity.io/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-startupworldcup-io-d38a8d5e",
+  "programme_id": "startup_founder-found-www-startupworldcup-io-d38a8d5e",
+  "programme_name": "Startup World Cup",
+  "organizer": "Pegasus Tech Ventures",
+  "official_url": "https://www.startupworldcup.io",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-statsig-com-9ed93535",
+  "programme_id": "startup_founder-found-www-statsig-com-9ed93535",
+  "programme_name": "Statsig Startup Program",
+  "organizer": "Statsig",
+  "official_url": "https://www.statsig.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tavily-com-549203ec",
+  "programme_id": "startup_founder-found-www-tavily-com-549203ec",
+  "programme_name": "Tavily for Startups",
+  "organizer": "Tavily",
+  "official_url": "https://www.tavily.com/startups",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-third-derivative-org-a933c94d",
+  "programme_id": "startup_founder-found-www-third-derivative-org-a933c94d",
+  "programme_name": "Third Derivative",
+  "organizer": "Third Derivative (RMI)",
+  "official_url": "https://www.third-derivative.org",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -1140,6 +2220,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-together-ai-ea461cb6",
+  "programme_id": "startup_founder-found-www-together-ai-ea461cb6",
+  "programme_name": "Together AI Startup Accelerator",
+  "organizer": "Together AI",
+  "official_url": "https://www.together.ai/startup-accelerator",
+  "allowed_path_hints": [
+   "startup-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-vertuelab-org-10ec5ea0",
   "programme_id": "startup_founder-found-www-vertuelab-org-10ec5ea0",
   "programme_name": "Opalene Climate Challenge",
@@ -1170,6 +2265,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-zendesk-com-f156917e",
+  "programme_id": "startup_founder-found-www-zendesk-com-f156917e",
+  "programme_name": "Zendesk for Startups",
+  "organizer": "Zendesk",
+  "official_url": "https://www.zendesk.com/business/startups/",
+  "allowed_path_hints": [
+   "business/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-zoho-com-967be1c6",
+  "programme_id": "startup_founder-found-www-zoho-com-967be1c6",
+  "programme_name": "Zoho for Startups",
+  "organizer": "Zoho",
+  "official_url": "https://www.zoho.com/startups/",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-xtech-army-mil-0ce0d4fa",
   "programme_id": "startup_founder-found-xtech-army-mil-0ce0d4fa",
   "programme_name": "xTech|Live at CES 2027",
@@ -1192,6 +2317,21 @@
   "official_url": "https://xtech.army.mil/competition/xtechdismounted-intercept/",
   "allowed_path_hints": [
    "competition/xtechdismounted-intercept"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-zilliz-com-35de662a",
+  "programme_id": "startup_founder-found-zilliz-com-35de662a",
+  "programme_name": "Zilliz AI Startup Program",
+  "organizer": "Zilliz",
+  "official_url": "https://zilliz.com/zilliz-for-startups",
+  "allowed_path_hints": [
+   "zilliz-for-startups"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

@@ -30,6 +30,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-astera-org-c035cf37",
+  "programme_id": "fellowships-found-astera-org-c035cf37",
+  "programme_name": "Astera Residency",
+  "organizer": "Astera Institute",
+  "official_url": "https://astera.org/residency/",
+  "allowed_path_hints": [
+   "residency"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-entsoc-org-1d6a4099",
   "programme_id": "fellowships-found-entsoc-org-1d6a4099",
   "programme_name": "ESA Science Policy Fellows",
@@ -255,6 +270,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-spec-tech-047595a5",
+  "programme_id": "fellowships-found-spec-tech-047595a5",
+  "programme_name": "Brains Accelerator",
+  "organizer": "Speculative Technologies",
+  "official_url": "https://spec.tech/brains",
+  "allowed_path_hints": [
+   "brains"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_id": "fellowships-found-taiwanfellowship-ncl-edu-tw-2d2ed1e3",
   "programme_name": "MOFA Taiwan Fellowship",
@@ -307,6 +337,21 @@
   "official_url": "https://visiblehands.vc/program-vhnyc",
   "allowed_path_hints": [
    "program-vhnyc"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-world-org-dd3b757f",
+  "programme_id": "fellowships-found-world-org-dd3b757f",
+  "programme_name": "World One Residency",
+  "organizer": "World",
+  "official_url": "https://world.org/one",
+  "allowed_path_hints": [
+   "one"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -637,6 +682,21 @@
   "official_url": "https://www.thecollegefix.com/apply-now-summer-2027-college-fix-journalism-fellowships/",
   "allowed_path_hints": [
    "apply-now-summer-2027-college-fix-journalism-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-toryburchfoundation-org-a459c0ef",
+  "programme_id": "fellowships-found-www-toryburchfoundation-org-a459c0ef",
+  "programme_name": "Tory Burch Foundation Fellows Program",
+  "organizer": "Tory Burch Foundation",
+  "official_url": "https://www.toryburchfoundation.org/fellows/",
+  "allowed_path_hints": [
+   "fellows"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",

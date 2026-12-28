@@ -1187,5 +1187,103 @@
         "url": "https://www.qusafechallenge.com/"
       }
     }
+  },
+  {
+    "programme_id": "grants-found-build-avax-network-d31e84a3",
+    "title": "Avalanche Builder Grants",
+    "organizer": "Avalanche",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://build.avax.network/grants",
+    "region": "Global",
+    "funding": "up to $50,000 research grants",
+    "summary": "Grants and funding routes for builders in the Avalanche blockchain ecosystem, including fast builder funding and research grants.",
+    "official_evidence": {
+      "about": {
+        "quote": "Explore grants and other funding opportunities for builders in the Avalanche ecosystem",
+        "url": "https://build.avax.network/grants"
+      },
+      "funding": {
+        "quote": "Up to $50,000 in research grants.",
+        "url": "https://build.avax.network/grants"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-spiral-xyz-440b922c",
+    "title": "Spiral Grants",
+    "organizer": "Spiral",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://spiral.xyz/grants",
+    "region": "US",
+    "eligibility": "open-source, non-commercial projects (bitcoin or open AI)",
+    "summary": "Private grants for people working on open money and open-source public goods, with a travel stipend and grantee network.",
+    "official_evidence": {
+      "about": {
+        "quote": "Grantees are free to direct their own projects, are eligible for a travel stipend, and gain access to a network of former grantees who have gone on to work at major companies or start their own.",
+        "url": "https://spiral.xyz/grants"
+      },
+      "eligibility": {
+        "quote": "Spiral funds open-source, non-commercial projects that make money and intelligence lasting, open-source public goods.",
+        "url": "https://spiral.xyz/grants"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-www-1517fund-com-d701183f",
+    "title": "1517 Medici Project",
+    "organizer": "1517 Fund",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://www.1517fund.com/medici",
+    "region": "US",
+    "funding": "minimum $1K stipend",
+    "eligibility": "high school and college students and dropouts",
+    "summary": "Small cash grants of at least $1,000 to young people to help them build a project.",
+    "official_evidence": {
+      "about": {
+        "quote": "In our last year at the foundation, our team piloted a new idea, offering smaller $1K grants to young people to help nudge them to build.",
+        "url": "https://www.1517fund.com/medici"
+      },
+      "funding": {
+        "quote": "As part of 1517 Medici Project, you and your collaborators will be granted a minimum $1K stipend to further your project.",
+        "url": "https://www.1517fund.com/medici"
+      },
+      "eligibility": {
+        "quote": "1517 Medici Project works with high school, college students, and dropouts to launch projects to make humanity better.",
+        "url": "https://www.1517fund.com/medici"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-cosmosgrants-org-baae6f4d",
+    "title": "Cosmos Grants",
+    "organizer": "Cosmos Institute",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://cosmosgrants.org",
+    "region": "US",
+    "funding": "$1k-10k fast grants",
+    "eligibility": "early-stage AI projects on truth-seeking and human autonomy",
+    "summary": "Fast small grants for early AI prototypes that advance human autonomy and truth-seeking.",
+    "official_evidence": {
+      "about": {
+        "quote": "Fast funding for early-stage AI projects that expand human autonomy and enable truth-seeking.",
+        "url": "https://cosmosgrants.org"
+      },
+      "funding": {
+        "quote": "$1k-10k fast grants (larger amounts considered for exceptional proposals)",
+        "url": "https://cosmosgrants.org"
+      },
+      "eligibility": {
+        "quote": "Fast funding for early-stage AI projects that expand human autonomy and enable truth-seeking.",
+        "url": "https://cosmosgrants.org"
+      }
+    }
   }
 ]
