@@ -1281,6 +1281,12 @@
   "retry_after": "2027-01-09",
   "method": 2
  },
+ "grants-found-iedc-in-gov-8b04a76d": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
+ },
  "grants-found-ised-isde-canada-ca-81cbf57a": {
   "outcome": "not_found",
   "checked_on": "2026-12-28",
@@ -1313,6 +1319,12 @@
   "retry_after": "2027-01-11",
   "method": 2
  },
+ "grants-found-naacp-org-408284fa": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
+ },
  "grants-found-nticva-org-03d78276": {
   "outcome": "not_found",
   "checked_on": "2026-12-26",
@@ -1323,6 +1335,25 @@
   "outcome": "not_found",
   "checked_on": "2026-12-26",
   "retry_after": "2027-01-09",
+  "method": 2
+ },
+ "grants-found-oklahoma-gov-6863a002": {
+  "outcome": "found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
+  "method": 2,
+  "url": "https://oklahoma.gov/content/dam/ok/en/ocast/images/FY27%20OII%20NOFO.pdf"
+ },
+ "grants-found-opportunity-nebraska-gov-19f84b42": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
+  "method": 2
+ },
+ "grants-found-opportunityiowa-gov-265b537f": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "grants-found-schemes-dhr-gov-in-e03c1af3": {

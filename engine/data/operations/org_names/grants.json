@@ -347,6 +347,20 @@
    "state": "named",
    "url": "https://arbitrum.foundation/"
   },
+  "archgrants.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "http://archgrants.org/wp-content/uploads/2024/10/ArchGrants_Logo.svg"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://archgrants.org/"
+  },
   "arts.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -939,6 +953,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://coefficientgiving.org/"
+  },
+  "commerce.mt.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://commerce.mt.gov/_docs/main-assets/main-logo.svg"
+   },
+   "name": "Montana Department of Commerce",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://commerce.mt.gov/"
+  },
+  "commerce.nd.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://www.commerce.nd.gov/sites/default/files/documents/theme/favicon.png": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Commerce",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.commerce.nd.gov/"
   },
   "community.amstat.org": {
    "checked_at": "2026-12-22",
@@ -1626,6 +1670,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.fondationfyssen.fr/"
+  },
+  "fondzainovacije.me": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://fondzainovacije.me/images/fond-logo-compact.svg"
+   },
+   "name": "Fond za inovacije Crne Gore",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://fondzainovacije.me/"
   },
   "fordfoundation.org": {
    "checked_at": "2026-12-18",
@@ -2367,6 +2426,21 @@
    "state": "named",
    "url": "https://idrc-crdi.ca/en"
   },
+  "iedc.in.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iedc.in.gov/ResourcePackages/iedc2024/assets/iedc2024/dist/images/icon-top-industries.svg"
+   },
+   "name": "Indiana Economic Development Corporation",
+   "retry_after": "2027-06-26",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://iedc.in.gov/"
+  },
   "immunology.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2912,6 +2986,21 @@
    "state": "fetch_failed",
    "url": "https://moore.org/"
   },
+  "motorcitymatch.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 2560,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.motorcitymatch.com/wp-content/uploads/2025/08/MCM_Secondary-scaled.png"
+   },
+   "name": "Motor City Match",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.motorcitymatch.com/"
+  },
   "mozilla.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3035,6 +3124,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://nlnet.nl/"
+  },
+  "northforge.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/10e9be_9ee26c6daa524746a8a1296e32b067e4%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/10e9be_9ee26c6daa524746a8a1296e32b067e4%7Emv2.png"
+   },
+   "name": "North Forge",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.northforge.ca/"
   },
   "nourishchallenge.org": {
    "checked_at": "2026-12-28",
@@ -3204,6 +3308,21 @@
    "state": "named",
    "url": "https://oedit.colorado.gov/"
   },
+  "oklahoma.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://oklahoma.gov/content/dam/ok/en/global/images/branding/OK_Logo_Symbol_FlatWhite_RGB.svg"
+   },
+   "name": "Oklahoma's",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://oklahoma.gov/"
+  },
   "ontario.ca": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -3277,6 +3396,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.opentech.fund/"
+  },
+  "opportunityiowa.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://opportunityiowa.gov/themes/custom/wildrose/logo-iowa.svg"
+   },
+   "name": "Iowa Economic Development Authority",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://opportunityiowa.gov/"
   },
   "palass.org": {
    "checked_at": "2026-12-22",
@@ -3684,6 +3818,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.schmidtsciences.org/"
+  },
+  "scra.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 70,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://scra.org/wp-content/uploads/2022/03/favicon.png"
+   },
+   "name": "SCRA",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://scra.org/"
   },
   "secure4sme.eu": {
    "checked_at": "2026-12-20",

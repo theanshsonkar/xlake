@@ -364462,5 +364462,730 @@
   "result": "failed",
   "state": "failed",
   "reason": "http_403"
+ },
+ {
+  "source_id": "grant-youngarts",
+  "programme_id": "grant-youngarts",
+  "official_url": "https://youngarts.org/apply",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "deadline": {
+    "quote": "Application Closes: Oct 6.",
+    "url": "https://youngarts.org/apply"
+   },
+   "funding": {
+    "quote": "All YoungArts award winners receive cash prizes between $250 and $10,000.",
+    "url": "https://youngarts.org/apply"
+   },
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "programme_id": "grant-national-geographic-okavango-ecosystem-dynamics",
+  "official_url": "https://funding.nationalgeographic.org/s/fundingopportunity/119Hr000000byRrIAI/understanding-ecosystem-dynamics-ecology-of-the-okavango-river-basin",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-moore-foundation",
+  "programme_id": "grant-moore-foundation",
+  "official_url": "https://www.moore.org/grants/grant-opportunities",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-macarthur",
+  "programme_id": "grant-macarthur",
+  "official_url": "https://www.macfound.org/grants",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-usaid-dev",
+  "programme_id": "grant-usaid-dev",
+  "official_url": "https://www.usaid.gov/div",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-prototype-fund",
+  "programme_id": "grant-prototype-fund",
+  "official_url": "https://prototypefund.de/en/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-csiro-kick",
+  "programme_id": "grant-csiro-kick",
+  "official_url": "https://www.csiro.au/en/work-with-us/funding-programs",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-serb-grants",
+  "programme_id": "grant-serb-grants",
+  "official_url": "https://serb.gov.in/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "grant-skoll-awards",
+  "programme_id": "grant-skoll-awards",
+  "official_url": "https://skoll.org/about/skoll-awards/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "grant-isro-respond-programme",
+  "programme_id": "grant-isro-respond-programme",
+  "official_url": "https://www.isro.gov.in/RESPOND.html",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-floss-fund",
+  "programme_id": "grant-floss-fund",
+  "official_url": "https://floss.fund/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   },
+   "deadline": {
+    "quote": "Apply now. Ecosystem partner. Updates. The second tranche and anniversary reflection October 18, 2025. FLOSS/fund first tranche: $",
+    "url": "https://floss.fund/"
+   }
+  }
+ },
+ {
+  "source_id": "grant-wenner-gren-dissertation",
+  "programme_id": "grant-wenner-gren-dissertation",
+  "official_url": "https://wennergren.org/program/dissertation-fieldwork-grant/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-manifund",
+  "programme_id": "grant-manifund",
+  "official_url": "https://manifund.org/about",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "grant-aps-travel-grants",
+  "programme_id": "grant-aps-travel-grants",
+  "official_url": "https://www.aps.org/funding-recognition/travel-grants",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grant-emergent-ventures",
+  "programme_id": "grant-emergent-ventures",
+  "official_url": "https://www.mercatus.org/emergent-ventures",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-agu-org-honors-fmstg-e5744c",
+  "programme_id": "grants-hub-www-agu-org-honors-fmstg-e5744c",
+  "official_url": "https://www.agu.org/honors/fmstg",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-aps-org-funding-recognition-grant-45d0eb",
+  "programme_id": "grants-hub-www-aps-org-funding-recognition-grant-45d0eb",
+  "official_url": "https://www.aps.org/funding-recognition/grant/innovation-fund",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-www-cisco-com-c-en-9d3093",
+  "programme_id": "grants-hub-www-cisco-com-c-en-9d3093",
+  "official_url": "https://www.cisco.com/c/en/us/about/csr/community/nonprofits/product-grant-program.html",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: too_many_redirects"
+ },
+ {
+  "source_id": "hub-grants-cohere-com-research-grants-48add1",
+  "programme_id": "grants-hub-cohere-com-research-grants-48add1",
+  "official_url": "https://cohere.com/research/grants",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "programme_id": "grants-hub-www-conservationleadershipprogramme-org-awards-opportunities-7cf7c5",
+  "official_url": "https://www.conservationleadershipprogramme.org/awards-opportunities/team-awards/future-conservationist-award",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "RuntimeError: RemoteDisconnected: Remote end closed connection without response"
+ },
+ {
+  "source_id": "hub-grants-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "programme_id": "grants-hub-www-forwomeninscience-com-authority-international-awards-e5e1e8",
+  "official_url": "https://www.forwomeninscience.com/authority/international-awards",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-gradient-ai-research-grant-10397f",
+  "programme_id": "grants-hub-gradient-ai-research-grant-10397f",
+  "official_url": "https://gradient.ai/research-grant",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "tls"
+ },
+ {
+  "source_id": "hub-grants-handshake-org-9006fd",
+  "programme_id": "grants-hub-handshake-org-9006fd",
+  "official_url": "https://handshake.org/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "programme_id": "grants-hub-www-isf-org-il-files-guidelinespersonalgrant-en-3111-2-pdf-95657d",
+  "official_url": "https://www.isf.org.il/Files/GuidelinesPersonalGrant_En_3111_2.pdf",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "programme_id": "grants-hub-landing-hostkey-com-grant-for-scientific-projects-formhtml-574f04",
+  "official_url": "https://landing.hostkey.com/grant_for_scientific_projects_formhtml",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-mla-org-resources-career-a722fa",
+  "programme_id": "grants-hub-www-mla-org-resources-career-a722fa",
+  "official_url": "https://www.mla.org/Resources/Career/MLA-Grants-and-Awards/Humanities-Innovation-Grants-Workforce-Equity",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "robots_blocked"
+ },
+ {
+  "source_id": "hub-grants-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "programme_id": "grants-hub-www-nhmrc-gov-au-funding-find-funding-31d5b5",
+  "official_url": "https://www.nhmrc.gov.au/funding/find-funding/investigator-grants",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "timeout"
+ },
+ {
+  "source_id": "hub-grants-research-cisco-com-open-rfps-af03de",
+  "programme_id": "grants-hub-research-cisco-com-open-rfps-af03de",
+  "official_url": "https://research.cisco.com/open-rfps",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-www-sony-com-en-sonyinfo-6e25ff",
+  "programme_id": "grants-hub-www-sony-com-en-sonyinfo-6e25ff",
+  "official_url": "https://www.sony.com/en/SonyInfo/research-award-program",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "hub-grants-tech-alibabagroup-com-6d423d",
+  "programme_id": "grants-hub-tech-alibabagroup-com-6d423d",
+  "official_url": "https://tech.alibabagroup.com/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "hub-grants-www-top10vpn-com-research-grant-d51033",
+  "programme_id": "grants-hub-www-top10vpn-com-research-grant-d51033",
+  "official_url": "https://www.top10vpn.com/research-grant",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "non_actionable",
+  "reason": "no actionable applicant window"
+ },
+ {
+  "source_id": "hub-grants-wennergren-org-program-post-phd-research-grant-3fca38",
+  "programme_id": "grants-hub-wennergren-org-program-post-phd-research-grant-3fca38",
+  "official_url": "https://wennergren.org/program/post-phd-research-grant",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "empty or unparsable official response"
+ },
+ {
+  "source_id": "bench-grants-fil-org-06e011",
+  "programme_id": "grants-bench-fil-org-06e011",
+  "official_url": "https://fil.org/grants",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_429"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "programme_id": "grants-list-eu-cascade-call-for-proposals-2026-9e23bc51",
+  "official_url": "https://eit-hei.eu/funding-support/funding-opportunities/open-calls/call-for-proposals-2026/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "programme_id": "grants-list-eu-cascade-cipher-open-call-1-ca2fd6ff",
+  "official_url": "https://cipher-eu.com/open-call-1/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "failed",
+  "state": "failed",
+  "reason": "http_403"
+ },
+ {
+  "source_id": "grants-found-archgrants-org-f3b64d5c",
+  "programme_id": "grants-found-archgrants-org-f3b64d5c",
+  "official_url": "https://archgrants.org/programs/startup-competition/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application Window Opens: February 18. Application Window Closes: March 31.",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   },
+   "last_deadline": {
+    "quote": "Application Window Opens: February 18. Application Window Closes: March 31.",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   },
+   "programme_name": {
+    "quote": "Arch Grants Startup Competition",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   },
+   "organizer": {
+    "quote": "Arch Grants",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   },
+   "official_url": {
+    "quote": "https://archgrants.org/programs/startup-competition/",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   },
+   "last_opening_date": {
+    "quote": "Application Window Opens: February 18. Application Window Closes: March 31.",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   },
+   "funding": {
+    "quote": "$75,000 equity-free funding + $25,000 for relocation + eligibility for additional Growth Grants funding of up to $100,000.",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   },
+   "eligibility": {
+    "quote": "$75,000 equity-free funding + $25,000 for relocation + eligibility for additional Growth Grants funding of up to $100,000.",
+    "url": "https://archgrants.org/programs/startup-competition/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-commerce-mt-gov-f5a22d4b",
+  "programme_id": "grants-found-commerce-mt-gov-f5a22d4b",
+  "official_url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "recurring programme; last deadline passed; next cycle expected",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Download the IEF Cashflow Spreadsheet.. GRANT APPLICATION PERIOD. July 1 through Sept 30, 2026..",
+    "url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+   },
+   "last_deadline": {
+    "quote": "Download the IEF Cashflow Spreadsheet.. GRANT APPLICATION PERIOD. July 1 through Sept 30, 2026..",
+    "url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+   },
+   "programme_name": {
+    "quote": "Indian Equity Fund Small Business Grant",
+    "url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+   },
+   "organizer": {
+    "quote": "Montana Department of Commerce",
+    "url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+   },
+   "official_url": {
+    "quote": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant",
+    "url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+   },
+   "last_opening_date": {
+    "quote": "Download the IEF Cashflow Spreadsheet.. GRANT APPLICATION PERIOD. July 1 through Sept 30, 2026..",
+    "url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+   },
+   "eligibility": {
+    "quote": "The funds are available to enrolled members of the eight federally recognized tribes in Montana.",
+    "url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+   },
+   "application_url": {
+    "quote": "2027 IEF Application Guidelines",
+    "url": "https://commerce.mt.gov/_shared/business/ICED/docs/IEF/2027-IEF-Application-Guidelines.pdf"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-fondzainovacije-me-9dbcd743",
+  "programme_id": "grants-found-fondzainovacije-me-9dbcd743",
+  "official_url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-proof-of-innovative-concept-programme/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official applicant deadline passed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application deadline: 30 October 2026, by 3:00 PM.",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-proof-of-innovative-concept-programme/"
+   },
+   "deadline": {
+    "quote": "Application deadline: 30 October 2026, by 3:00 PM.",
+    "url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-proof-of-innovative-concept-programme/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-iedc-in-gov-8b04a76d",
+  "programme_id": "grants-found-iedc-in-gov-8b04a76d",
+  "official_url": "https://iedc.in.gov/sbir/home",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "The SBIR/STTR program provides critical, non-dilutive funding to help Hoosier businesses commercialize their technology.",
+    "url": "https://iedc.in.gov/sbir/home"
+   },
+   "programme_name": {
+    "quote": "Indiana SBIR/STTR Matching Grants",
+    "url": "https://iedc.in.gov/sbir/home"
+   },
+   "organizer": {
+    "quote": "Indiana Economic Development Corporation",
+    "url": "https://iedc.in.gov/sbir/home"
+   },
+   "official_url": {
+    "quote": "https://iedc.in.gov/sbir/home",
+    "url": "https://iedc.in.gov/sbir/home"
+   },
+   "application_url": {
+    "quote": "Apply Today",
+    "url": "https://iedc.in.gov/sbir/connect"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-naacp-org-408284fa",
+  "programme_id": "grants-found-naacp-org-408284fa",
+  "official_url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "NAACP, in conjunction with Medium Rare and The Shark Group, has launched applications for the fourth annual NAACP Powershift Entrepreneur Grant in celebration of Black Entrepreneurs Day.",
+    "url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant"
+   },
+   "programme_name": {
+    "quote": "NAACP Powershift Entrepreneur Grant",
+    "url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant"
+   },
+   "organizer": {
+    "quote": "NAACP",
+    "url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant"
+   },
+   "official_url": {
+    "quote": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant",
+    "url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant"
+   },
+   "funding": {
+    "quote": "Businesses selected will receive a $25,000 grant along with resources as tools to propel their futures.",
+    "url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant"
+   },
+   "eligibility": {
+    "quote": "All rising and established Black entrepreneurs are encouraged to apply for the Powershift Entrepreneur Grant.",
+    "url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-oklahoma-gov-6863a002",
+  "programme_id": "grants-found-oklahoma-gov-6863a002",
+  "official_url": "https://oklahoma.gov/ocast/funding-opportunities/oklahoma-applied-research-support.html",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window; second-hop evidence from https://oklahoma.gov/content/dam/ok/en/ocast/images/FY27%20OII%20NOFO.pdf",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "All applications left in the \u201cApplication in Process\u201d status at the end of the application period (01/31/2027 11:59:59PM) will be changed to \u201cApplication Not Submitted\u201d.",
+    "url": "https://oklahoma.gov/content/dam/ok/en/ocast/images/FY27%20OII%20NOFO.pdf"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "All applications left in the \u201cApplication in Process\u201d status at the end of the application period (01/31/2027 11:59:59PM) will be changed to \u201cApplication Not Submitted\u201d.",
+    "url": "https://oklahoma.gov/content/dam/ok/en/ocast/images/FY27%20OII%20NOFO.pdf"
+   },
+   "deadline": {
+    "quote": "All applications left in the \u201cApplication in Process\u201d status at the end of the application period (01/31/2027 11:59:59PM) will be changed to \u201cApplication Not Submitted\u201d.",
+    "url": "https://oklahoma.gov/content/dam/ok/en/ocast/images/FY27%20OII%20NOFO.pdf"
+   },
+   "location": {},
+   "remote": {},
+   "funding": {
+    "quote": "OCAST awards up to $500,000 in funding to companies leading innovation projects that have the potential to create economic impact in Oklahoma.",
+    "url": "https://oklahoma.gov/ocast/funding-opportunities.html"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-opportunity-nebraska-gov-19f84b42",
+  "programme_id": "grants-found-opportunity-nebraska-gov-19f84b42",
+  "official_url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "This program offers Nebraska businesses a matching competitive grant for research and development activities done in conjunction with a Nebraska college or university.",
+    "url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/"
+   },
+   "programme_name": {
+    "quote": "Nebraska Academic Research and Development Grant",
+    "url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/"
+   },
+   "organizer": {
+    "quote": "Nebraska Department of Economic Development",
+    "url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/"
+   },
+   "official_url": {
+    "quote": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/",
+    "url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/"
+   },
+   "funding": {
+    "quote": "Phase I R&D awards are capped at $100,000.",
+    "url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/"
+   },
+   "eligibility": {
+    "quote": "Phase II R&D awards are capped at $400,000; DED will not grant more than two awards in any four-year period per project; R&D grant funding must be matched at 100% (1:1) of the requested grant amount with eligible matching funds; and more conditions on the page",
+    "url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-opportunityiowa-gov-265b537f",
+  "programme_id": "grants-found-opportunityiowa-gov-265b537f",
+  "official_url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "needs_confirmation",
+  "reason": "official formal programme page; current status or deadline is not stated",
+  "official_evidence": {
+   "official_page": {
+    "quote": "America's Seed Fund: Iowa Program.",
+    "url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program"
+   },
+   "programme_name": {
+    "quote": "America's Seed Fund: Iowa Program (SBIR/STTR matching)",
+    "url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program"
+   },
+   "organizer": {
+    "quote": "Iowa Economic Development Authority",
+    "url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program"
+   },
+   "official_url": {
+    "quote": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program",
+    "url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program"
+   },
+   "funding": {
+    "quote": "Phase II: $25,000 grant upon submission of federal grant or contract.",
+    "url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program"
+   },
+   "eligibility": {
+    "quote": "Iowa-based company legally formed and registered with the Iowa Secretary of State; Fewer than 500 employees; Innovative companies working on complex problems to solve real-world challenges; Industry agnostic; Field testing, prototyping and scaling in Phase II",
+    "url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program",
+    "basis": "list"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-scra-org-03eb2c5b",
+  "programme_id": "grants-found-scra-org-03eb2c5b",
+  "official_url": "https://scra.org/get-support/get-startup-funding/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {},
+   "application": {
+    "quote": "Learn More and Apply",
+    "url": "https://scra.org/get-to-know/tech-catalyst-fund/"
+   },
+   "application_url": {
+    "quote": "Learn More and Apply",
+    "url": "https://scra.org/get-to-know/tech-catalyst-fund/"
+   },
+   "opening_date": {},
+   "deadline": {},
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {
+    "quote": "Member Companies deemed eligible to apply for SCRA Grant Funding opportunities will be invited by their assigned manager, who will advise them during the process.",
+    "url": "https://scra.org/get-support/get-startup-funding/"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-www-commerce-nd-gov-6aab8e8f",
+  "programme_id": "grants-found-www-commerce-nd-gov-6aab8e8f",
+  "official_url": "https://www.commerce.nd.gov/economic-development-finance/finance-and-incentives/finance-programs/innovate-nd",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "Application period is now closed for the 2025-2027 Biennium!",
+    "url": "https://www.commerce.nd.gov/economic-development-finance/finance-and-incentives/finance-programs/innovate-nd"
+   }
+  }
+ },
+ {
+  "source_id": "grants-found-www-motorcitymatch-com-72c5936c",
+  "programme_id": "grants-found-www-motorcitymatch-com-72c5936c",
+  "official_url": "https://www.motorcitymatch.com/",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "actionable",
+  "state": "actionable",
+  "reason": "generic evidence-based applicant window",
+  "official_evidence": {
+   "programme_name": {},
+   "organizer": {},
+   "official_url": {},
+   "programme_status": {
+    "quote": "Growing Detroit businesses from idea to open.. Application Open and Close. Award Selection. Applicants Notified By. Round 34: January 6 - February 8, 2027. Round 34: February 8 - April 30, 2027.",
+    "url": "https://www.motorcitymatch.com/"
+   },
+   "application": {},
+   "application_url": {},
+   "opening_date": {
+    "quote": "Growing Detroit businesses from idea to open.. Application Open and Close. Award Selection. Applicants Notified By. Round 34: January 6 - February 8, 2027. Round 34: February 8 - April 30, 2027.",
+    "url": "https://www.motorcitymatch.com/"
+   },
+   "deadline": {
+    "quote": "Growing Detroit businesses from idea to open.. Application Open and Close. Award Selection. Applicants Notified By. Round 34: January 6 - February 8, 2027. Round 34: February 8 - April 30, 2027.",
+    "url": "https://www.motorcitymatch.com/"
+   },
+   "funding": {},
+   "location": {},
+   "remote": {},
+   "international_eligibility": {},
+   "eligibility": {}
+  }
+ },
+ {
+  "source_id": "grants-found-www-northforge-ca-c2c7cbeb",
+  "programme_id": "grants-found-www-northforge-ca-c2c7cbeb",
+  "official_url": "https://www.northforge.ca/elevateip",
+  "checked_at": "2026-12-28T15:43:20+00:00",
+  "result": "non_actionable",
+  "state": "closed",
+  "reason": "official page says applications are closed",
+  "official_evidence": {
+   "programme_status": {
+    "quote": "The current application window is now closed \u2014 but don\u2019t wait!",
+    "url": "https://www.northforge.ca/elevateip"
+   }
+  }
  }
 ]
