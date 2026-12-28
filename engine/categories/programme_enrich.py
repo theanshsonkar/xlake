@@ -435,18 +435,28 @@ _CURRENCY = {
     "chf": ("CHF ", "CHF"), "₹": ("₹", "INR"), "inr": ("₹", "INR"), "rs": ("₹", "INR"),
     "cad": ("CA$", "CAD"), "aud": ("A$", "AUD"), "c$": ("CA$", "CAD"), "a$": ("A$", "AUD"),
 }
-_NUM = r"\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?"
+# European thousands: "100 000", "2 500 000", "12 500" (a spaced last group is 000 or 500: "$100 200 people" is not
+# one number) and "100.000".
+_SPACED = r"(?<!\d)\d{1,3}(?:\s\d{3})*\s[05]00(?![\d,]|\.\d)|(?<!\d)\d{1,3}(?:\.\d{3})+(?![\d,]|\.\d)"
+_NUM = r"\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|" + _SPACED + r"|\d+(?:\.\d+)?"
 _MULT = r"million|thousand|lakhs?|lacs?|crores?|[kKmM](?![a-z])"
 _AMOUNT = re.compile(
     # never the "rs" of "offers 100% tuition", never a percentage
     r"(?<![A-Za-z])(?P<pre>US\$|USD|C\$|A\$|CAD|AUD|CHF|EUR|GBP|INR|Rs\.?|[$€£₹])\s?"
     r"(?P<num>" + _NUM + r")(?!\d|[.,]\d|\s?%)\s?(?P<mult>" + _MULT + r")?"
-    r"|(?P<num2>\d{1,3}(?:,\d{2,3})+|\d{3,})\s?(?P<post>USD|EUR|GBP|CHF|INR|euros?|US dollars)\b", re.I)
+    r"|(?P<num2>\d{1,3}(?:,\d{2,3})+|" + _SPACED + r"|\d{3,})\s?(?P<post>USD|EUR|GBP|CHF|INR|euros?|US dollars)\b", re.I)
 # "... - Rs. 20,000" / "to 2 lakh" right after an amount: the upper end of a range.
 _RANGE_TAIL = re.compile(
-    r"\s*(?:-|\u2013|\u2014|to)\s*(?:US\$|USD|INR|Rs\.?|[$€£₹])?\s?(?P<num>" + _NUM + r")\s?(?P<mult>" + _MULT + r")?", re.I)
+    r"\s*(?:\([a-z ]{1,20}\)\s*)?(?:-|\u2013|\u2014|to)\s*(?:US\$|USD|INR|Rs\.?|[$€£₹])?\s?(?P<num>" + _NUM + r")\s?(?P<mult>" + _MULT + r")?", re.I)
 _MULT_VALUE = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "lakh": 1e5, "lakhs": 1e5,
                "lac": 1e5, "lacs": 1e5, "crore": 1e7, "crores": 1e7}
+
+
+def _digits(written: str) -> str:
+    """A matched ``_NUM`` as plain digits: "100 000", "100.000" and "100,000" -> "100000"; "2.5" stays."""
+    if re.fullmatch(_SPACED, written):
+        return re.sub(r"[.\s]", "", written)
+    return written.replace(",", "")
 
 
 def format_inr(number):
@@ -516,7 +526,7 @@ def _amount_range(sentence: str, match, number: float, mult: str) -> Tuple[float
     """``(low, high, end)`` of the amount at ``match``: a range ("$500 to $5,000", "between ... and ..."),
     or the list of an award's amounts ("award amounts are A, B and C"); ``high`` is None for one amount."""
     def value(found):
-        return float(found.group("num").replace(",", "")) * _MULT_VALUE.get((found.group("mult") or mult).casefold(), 1)
+        return float(_digits(found.group("num"))) * _MULT_VALUE.get((found.group("mult") or mult).casefold(), 1)
 
     before = sentence[:match.start()]
     tail = _RANGE_TAIL.match(sentence, match.end())
@@ -552,7 +562,7 @@ def extract_funding(text: str) -> Tuple[Optional[str], Optional[int], Optional[s
             symbol, code = _CURRENCY.get(pre, (None, None))
             if not symbol:
                 continue
-            raw = (match.group("num") or match.group("num2")).replace(",", "")
+            raw = _digits(match.group("num") or match.group("num2"))
             try:
                 number = float(raw)
             except ValueError:

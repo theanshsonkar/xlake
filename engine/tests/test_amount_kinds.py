@@ -33,6 +33,17 @@ class ConditionTest(unittest.TestCase):
         self.assertEqual(funding("The scholarship of $2,000 goes to students with financial need."), "$2,000 scholarship")
 
 
+class EuropeanThousandsTest(unittest.TestCase):
+    def test_spaces_and_dots_group_thousands(self):
+        for text, want in (("Per-project funding: €100\u202f000 (software) \u2013 €200\u202f000 (hardware)", "€100,000\u2013€200,000 funding"),
+                           ("Each team receives a grant of €100.000.", "€100,000 grant"),
+                           ("Grant of up to 12 500 EUR for each team.", "Up to €12,500 grant"),
+                           ("A grant of €2 500 000 is available.", "€2,500,000 grant"),
+                           ("A grant of €2.5 million is available.", "€2.5M grant"),
+                           ("A grant of $500 200 students can use.", "$500 grant")):
+            self.assertEqual(funding(text), want, text)
+
+
 class RangeTest(unittest.TestCase):
     def test_a_range_keeps_both_ends(self):
         for text in ("Stipend amounts vary from $5,000 to $26,000.",
