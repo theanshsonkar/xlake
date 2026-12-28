@@ -3,6 +3,7 @@ from datetime import date, datetime, timezone
 
 from categories.fellowships import fellowships
 from pipeline import rowshape
+from core import opportunity_text
 from core import main_content, opportunity_text
 from core.opportunity_text import classify_status, detect_applicant_windows, final_date, not_yet_open_statement, soonest_of_groups
 
@@ -148,6 +149,22 @@ class NotADateNotOpen(unittest.TestCase):
     def test_list_with_labels_after_the_dates(self):
         text = "16 Nov 2026 Registration opens. 15 Jan 2027 Level 0 opens. 26 Feb Registration closes."
         self.assertIn(("2026-11-16", "2027-02-26", True), self.windows(text))
+
+    def test_open_to_whom_is_not_open_now(self):
+        self.assertFalse(opportunity_text._open_now_sentence("For individuals, the application is open to Malaysians."))
+        self.assertTrue(opportunity_text._open_now_sentence("The application is open until 5 March."))
+
+    def test_old_news_is_not_open_now(self):
+        said = "The programme is now accepting applications for Batch 2."
+        for text, state in ((said, "open"), ("Extended until July 18. 2025-07-11. " + said, None),
+                            ("News. 2026-12-01. " + said, "open"),
+                            ("Batch 2 of the 2025 Soft Landing Program is now accepting applications!", None),
+                            ("The 2027 Soft Landing Program is now accepting applications!", "open")):
+            self.assertEqual(opportunity_text._lexical_status(text, date(2026, 12, 28))[0], state, text)
+
+    def test_korean_dates(self):
+        found = opportunity_text.parse_dates("2026. 12. 7. ~ 2027. 1. 5. 23:59", None, date(2026, 12, 28))
+        self.assertEqual([d["start"].isoformat() for d in found], ["2026-12-07", "2027-01-05"])
 
     def test_a_deadline_is_one_day(self):
         self.assertEqual(self.windows("Collegiate Awards Deadline: October 24-27, 2027."), [])

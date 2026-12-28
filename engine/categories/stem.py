@@ -57,7 +57,8 @@ _VACANCY = re.compile(
     r"\bposition of\b|\brecruitment of\b|\b(?:request for|invitation for) (?:proposals?|bids?|quotations?)\b|"
     r"(?<!funding[- ])\btenders?\b|\bprocurement\b|\bexpressions? of interest for (?:the )?(?:supply|procurement|empanelment)\b|"
     # Not bare "hiring": fellowship pages say "partners' hiring timelines".
-    r"/(?:vacanc|tender)\w*|\b(?:we're|now|currently) hiring\b|\bcareer opportunit(?:y|ies)\b", re.I)
+    r"/(?:vacanc|tender)\w*|\b(?:we're|now|currently) hiring\b|\bcareer opportunit(?:y|ies)\b|"
+    r"\bgrowing (?:the|our) (?:\w+ ){0,3}team\b", re.I)
 
 
 def is_vacancy_text(text: str) -> bool:

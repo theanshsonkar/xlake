@@ -75,6 +75,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-encode-pillar-vc-ad608037",
+  "programme_id": "fellowships-found-encode-pillar-vc-ad608037",
+  "programme_name": "Encode: AI for Science Fellowship",
+  "organizer": "Pillar VC",
+  "official_url": "https://encode.pillar.vc/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-enterprisehub-raeng-org-uk-4e6a0bb5",
   "programme_id": "fellowships-found-enterprisehub-raeng-org-uk-4e6a0bb5",
   "programme_name": "RAEng Enterprise Fellowships",
@@ -142,6 +157,21 @@
   "official_url": "https://halcyonaccelerator.org/applicants/",
   "allowed_path_hints": [
    "applicants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-hrf-org-ba88f294",
+  "programme_id": "fellowships-found-hrf-org-ba88f294",
+  "programme_name": "Freedom Fellowship",
+  "organizer": "Human Rights Foundation",
+  "official_url": "https://hrf.org/program/freedom-fellows/",
+  "allowed_path_hints": [
+   "program/freedom-fellows"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -277,6 +307,21 @@
   "official_url": "https://newporthistory.org/resource-center/academic-opportunities/fellowship-program/",
   "allowed_path_hints": [
    "resource-center/academic-opportunities/fellowship-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-novagamesfoundation-org-6a6473dc",
+  "programme_id": "fellowships-found-novagamesfoundation-org-6a6473dc",
+  "programme_name": "NOVA Fellows Program",
+  "organizer": "Nova Games Foundation",
+  "official_url": "https://novagamesfoundation.org/",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -625,6 +670,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-iterative-vc-defc4229",
+  "programme_id": "fellowships-found-www-iterative-vc-defc4229",
+  "programme_name": "Iterative SF Fellowship",
+  "organizer": "Iterative",
+  "official_url": "https://www.iterative.vc/sf-fellowship",
+  "allowed_path_hints": [
+   "sf-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SG",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

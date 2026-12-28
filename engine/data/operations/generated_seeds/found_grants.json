@@ -75,6 +75,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-d-prize-org-34b16239",
+  "programme_id": "grants-found-d-prize-org-34b16239",
+  "programme_name": "D-Prize Global Competition",
+  "organizer": "D-Prize",
+  "official_url": "https://d-prize.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-exist-de-0bf43840",
   "programme_id": "grants-found-exist-de-0bf43840",
   "programme_name": "exist Forschungstransfer",
@@ -100,6 +115,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-grants-draknek-org-152e5fa5",
+  "programme_id": "grants-found-grants-draknek-org-152e5fa5",
+  "programme_name": "Draknek New Voices Puzzle Grant",
+  "organizer": "Draknek",
+  "official_url": "https://grants.draknek.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-graphql-org-76a37a08",
+  "programme_id": "grants-found-graphql-org-76a37a08",
+  "programme_name": "GraphQL Foundation Call For Projects 2027",
+  "organizer": "GraphQL Foundation",
+  "official_url": "https://graphql.org/blog/2026-12-17-call-for-2027-projects/",
+  "allowed_path_hints": [
+   "blog/2026-12-17-call-for-2027-projects"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -195,6 +240,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-itvs-org-e6d25a18",
+  "programme_id": "grants-found-itvs-org-e6d25a18",
+  "programme_name": "ITVS Open Call",
+  "organizer": "ITVS (Independent Television Service)",
+  "official_url": "https://itvs.org/funds/open-call/",
+  "allowed_path_hints": [
+   "funds/open-call"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-kscste-kerala-gov-in-dc2fa1d2",
   "programme_id": "grants-found-kscste-kerala-gov-in-dc2fa1d2",
   "programme_name": "KSCSTE Student Project Scheme",
@@ -240,6 +300,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-learn-gamesforchange-org-41ca0aab",
+  "programme_id": "grants-found-learn-gamesforchange-org-41ca0aab",
+  "programme_name": "G4C Student Challenge",
+  "organizer": "Games for Change",
+  "official_url": "https://learn.gamesforchange.org/student-challenge",
+  "allowed_path_hints": [
+   "student-challenge"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-mass-ventures-com-cf7c6d2c",
   "programme_id": "grants-found-mass-ventures-com-cf7c6d2c",
   "programme_name": "MassCEC Catalyst Program",
@@ -247,6 +322,36 @@
   "official_url": "https://mass-ventures.com/catalyst",
   "allowed_path_hints": [
    "catalyst"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-miamifilmfestival-com-f174f0b6",
+  "programme_id": "grants-found-miamifilmfestival-com-f174f0b6",
+  "programme_name": "The Louies Documentary Grant",
+  "organizer": "Miami Film Festival (Miami Dade College)",
+  "official_url": "https://miamifilmfestival.com/news/applications-for-the-louies-2027-are-now-open/",
+  "allowed_path_hints": [
+   "news/applications-for-the-louies-2027-are-now-open"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-newmusicusa-org-a30fa699",
+  "programme_id": "grants-found-newmusicusa-org-a30fa699",
+  "programme_name": "New Music Creator Fund",
+  "organizer": "New Music USA",
+  "official_url": "https://newmusicusa.org/program/new-music-creator-fund/",
+  "allowed_path_hints": [
+   "program/new-music-creator-fund"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -360,6 +465,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-tribecafilm-com-0085b0ad",
+  "programme_id": "grants-found-tribecafilm-com-0085b0ad",
+  "programme_name": "AT&T Untold Stories Film Production Prize",
+  "organizer": "Tribeca and AT&T",
+  "official_url": "https://tribecafilm.com/attuntoldstories",
+  "allowed_path_hints": [
+   "attuntoldstories"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-unity-com-08ed2dbf",
+  "programme_id": "grants-found-unity-com-08ed2dbf",
+  "programme_name": "Unity for Humanity Grant",
+  "organizer": "Unity",
+  "official_url": "https://unity.com/humanity",
+  "allowed_path_hints": [
+   "humanity"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-1517fund-com-d701183f",
   "programme_id": "grants-found-www-1517fund-com-d701183f",
   "programme_name": "1517 Medici Project",
@@ -435,6 +570,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-ahrq-gov-0ec004e0",
+  "programme_id": "grants-found-www-ahrq-gov-0ec004e0",
+  "programme_name": "AHRQ Super Intelligence for Healthcare Improvement Prize Competition",
+  "organizer": "Agency for Healthcare Research and Quality (HHS)",
+  "official_url": "https://www.ahrq.gov/news/newsroom/press-releases/si-challenge.html",
+  "allowed_path_hints": [
+   "news/newsroom/press-releases/si-challenge.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-avmf-org-30eb825c",
   "programme_id": "grants-found-www-avmf-org-30eb825c",
   "programme_name": "Rex Anderson VLC Travel Award Endowment Fund",
@@ -490,6 +640,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-climatecurve-org-25905577",
+  "programme_id": "grants-found-www-climatecurve-org-25905577",
+  "programme_name": "Keeling Curve Prize (10th annual)",
+  "organizer": "Climate Curve (Global Warming Mitigation Project)",
+  "official_url": "https://www.climatecurve.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-cosmos-institute-org-d80ea47e",
+  "programme_id": "grants-found-www-cosmos-institute-org-d80ea47e",
+  "programme_name": "Cosmos Grants",
+  "organizer": "Cosmos Institute and FIRE",
+  "official_url": "https://www.cosmos-institute.org/grants",
+  "allowed_path_hints": [
+   "grants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -555,6 +735,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-herodevs-com-30f0fda1",
+  "programme_id": "grants-found-www-herodevs-com-30f0fda1",
+  "programme_name": "HeroDevs Open Source Sustainability Fund",
+  "organizer": "HeroDevs",
+  "official_url": "https://www.herodevs.com/sustainability-fund",
+  "allowed_path_hints": [
+   "sustainability-fund"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-indie-fund-com-6dad1600",
+  "programme_id": "grants-found-www-indie-fund-com-6dad1600",
+  "programme_name": "Indie Fund",
+  "organizer": "Indie Fund",
+  "official_url": "https://www.indie-fund.com/apply",
+  "allowed_path_hints": [
+   "apply"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-informs-org-f9bf2d5c",
   "programme_id": "grants-found-www-informs-org-f9bf2d5c",
   "programme_name": "INFORMS Scholarship",
@@ -595,6 +805,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-journalismfund-eu-cef8ba5e",
+  "programme_id": "grants-found-www-journalismfund-eu-cef8ba5e",
+  "programme_name": "Sustainable Media for Democracy Grants",
+  "organizer": "Journalismfund Europe, IMS and RSF",
+  "official_url": "https://www.journalismfund.eu/sustainable-media-democracy",
+  "allowed_path_hints": [
+   "sustainable-media-democracy"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -765,6 +990,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-nsf-gov-c0168e6e",
+  "programme_id": "grants-found-www-nsf-gov-c0168e6e",
+  "programme_name": "NSF Pathways to Enable Secure Open-Source Ecosystems (PESOSE)",
+  "organizer": "National Science Foundation",
+  "official_url": "https://www.nsf.gov/funding/opportunities/pesose-pathways-enable-secure-open-source-ecosystems",
+  "allowed_path_hints": [
+   "funding/opportunities/pesose-pathways-enable-secure-open-source-ecosystems"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-ontario-ca-1dc37ef9",
+  "programme_id": "grants-found-www-ontario-ca-1dc37ef9",
+  "programme_name": "Indigenous Community Capital Grants Program",
+  "organizer": "Government of Ontario",
+  "official_url": "https://www.ontario.ca/page/funding-indigenous-economic-development",
+  "allowed_path_hints": [
+   "page/funding-indigenous-economic-development"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-optica-org-1af79866",
   "programme_id": "grants-found-www-optica-org-1af79866",
   "programme_name": "Corning Women in Optical Communications Travel Grant",
@@ -850,6 +1105,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-sundance-org-93515770",
+  "programme_id": "grants-found-www-sundance-org-93515770",
+  "programme_name": "Sundance Institute Documentary Fund",
+  "organizer": "Sundance Institute",
+  "official_url": "https://www.sundance.org/documentary-fund/",
+  "allowed_path_hints": [
+   "documentary-fund"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

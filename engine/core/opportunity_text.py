@@ -502,10 +502,12 @@ def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date]
                 # is the end's year: a start after the end began the year before.
                 start = _range_start(start, end)
             add(match, (start, end), True, inf1 or inf2)
-    iso_re = re.compile(r"\b(?P<year>20\d{2})-(?P<month>\d{2})-(?P<day>\d{2})\b")
+    # ISO, or the Korean "2027. 1. 5." (always year first)
+    iso_re = re.compile(r"\b(?P<year>20\d{2})(?:-(?P<month>\d{2})-(?P<day>\d{2})\b|\.\s(?P<m2>\d{1,2})\.\s(?P<d2>\d{1,2})\.)")
     for match in iso_re.finditer(text):
         try:
-            value = date(int(match.group("year")), int(match.group("month")), int(match.group("day")))
+            value = date(int(match.group("year")), int(match.group("month") or match.group("m2")),
+                         int(match.group("day") or match.group("d2")))
         except ValueError:
             continue
         add(match, (value, value), True)
@@ -1575,13 +1577,38 @@ _OPENS_BY_ROUND = re.compile(r"\bapplications?\s+opens?\s+(?:with|for|before|at\
 
 _OPEN_UNTIL = re.compile(r"\bopen(?:\s+(?:until|till)\b|\s+and\s+will\s+(?:close|run|remain)\b)", re.I)
 
+# "For individuals, the application is open to Malaysians": who may apply, not that it is open today.
+_OPEN_TO_WHOM = re.compile(r"\bapplication\s+is\s+open\s+to\b", re.I)
+
+_NEWS_DATE = re.compile(r"(?:20\d{2}-\d{2}-\d{2}|(?:%s)\s+\d{1,2},?\s+20\d{2}|\d{1,2}\s+(?:%s),?\s+20\d{2})[\s.|\u2013-]*$"
+                        % (MONTH_PATTERN, MONTH_PATTERN), re.I)
+_NEWS_DAYS = 180
+
+
+_ROUND_YEAR = re.compile(r"\b(20\d\d)\s+(?:[\w-]+\s+){0,4}(?:program(?:me)?|cohort|batch|round|call|competition|edition|fellowship|accelerator)\b", re.I)
+
+
+def _old_news(text: str, start: int, today: date) -> bool:
+    """The sentence at ``start`` stands under a date long past ("2025-04-01 ... is now accepting applications"), or
+    names a past year's round ("the 2025 Program is now accepting"): news of that day, not what the page says today."""
+    sentence = next((s for a, _, s in _sentences(text[start:start + 600]) if a == 0), "")
+    rounds = [int(y) for y in _ROUND_YEAR.findall(sentence)]
+    if rounds and max(rounds) < today.year - (today.month <= 2):
+        return True
+    dated = _NEWS_DATE.search(text[max(0, start - 30):start])
+    days = parse_dates(dated.group(0), None, today) if dated else []
+    return bool(days and (today - days[0]["end"]).days > _NEWS_DAYS)
+
+
 def _open_now_sentence(sentence: str) -> bool:
     # "Applications are open until 15 January" (or "and will close on") is open today; "not open until ..." still holds a "not".
     return any(p.search(sentence) for p in _OPEN_NOW_PATTERNS) \
-        and not _OPEN_NEGATION.search(_OPEN_UNTIL.sub("open", sentence)) and not _OPENS_BY_ROUND.search(sentence)
+        and not _OPEN_NEGATION.search(_OPEN_UNTIL.sub("open", sentence)) and not _OPENS_BY_ROUND.search(sentence) \
+        and not _OPEN_TO_WHOM.search(sentence)
 
-def _open_now(text: str) -> bool:
-    return any(_open_now_sentence(sentence) for _, _, sentence in _sentences(text))
+def _open_now(text: str, today: Optional[date] = None) -> bool:
+    return any(_open_now_sentence(sentence) and not (today and _old_news(text, start, today))
+               for start, _, sentence in _sentences(text))
 
 _OPENS_IN = re.compile(rf"\bopens?\s+(?:on\s+|in\s+)?(?:(?:early|mid|late)[\s-]+)?(?P<month>{MONTH_PATTERN})\b\.?"
                        rf"(?:\s+(?P<day>\d{{1,2}})(?!\d))?(?!,?\s*(?:\d{{1,2}}(?:st|nd|rd|th)?,?\s*)?20\d\d)", re.I)
@@ -1646,7 +1673,7 @@ def _status_of(text: str, windows: List[Dict], today: date, formal_programme: bo
         if opening > today and window.get("exact"):
             # A lone deadline ahead: applications are taken until then, unless the page says they open later.
             if window.get("deadline_cue"):
-                if _open_now(text):
+                if _open_now(text, today):
                     return "open"
                 said, quote = _lexical_status(text, today)
                 if opening == closing and (said != "opening_soon" or _opening_passed(quote, closing, today)):
@@ -1719,7 +1746,7 @@ def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str
     not_running = not_running_quote(text, today)
     if not_running:
         return "closed", not_running
-    for _, _, sentence in _sentences(text):
+    for start, _, sentence in _sentences(text):
         if _STATUS_CLOSED.match(sentence):
             return "closed", _clean_quote(sentence)
         lowered = sentence.casefold()
@@ -1740,6 +1767,8 @@ def _lexical_status(text: str, today: date) -> Tuple[Optional[str], Optional[str
         if days and days[0]["start"] > today:
             return "opening_soon", _clean_quote(sentence)  # "open yearly beginning February 1": not yet
         if _open_now_sentence(sentence):
+            if _old_news(text, start, today):
+                continue
             return "open", _clean_quote(sentence)
         if not any(pattern.search(sentence) for pattern in _OPENING_PATTERNS):
             continue
