@@ -7,6 +7,16 @@ from categories.programme_core import programme_title_ok
 from categories.stem import is_junk_title, is_stem_programme
 
 
+class CardTextTitleTest(unittest.TestCase):
+    def test_button_and_price_lines_are_no_names(self):
+        from categories.stem import is_junk_title
+        for title in ("Learn More Build and deploy faster with Kiro credits designed for startups Apply today",
+                      "$864k in credits $21.6k/participant", "Startup Events Join Databricks and our VC partners"):
+            self.assertTrue(is_junk_title(title), title)
+        for title in ("$2,000 No Essay Scholarship", "Kiro for Startups", "Learn more about the Rhodes Scholarship", "Learning Engineering Tools Competition"):
+            self.assertFalse(is_junk_title(title), title)
+
+
 class TestStemProgrammes(unittest.TestCase):
     def test_stem_titles(self):
         for title in ("Google PhD Fellowship in Machine Learning", "Fulbright Program",

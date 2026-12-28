@@ -35,7 +35,10 @@ _NON_STEM_TITLE = re.compile(
 _JUNK = re.compile(
     r"^\s*(?:[|>#]|:\w+:|apply\b|read\b|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d)"
     r"|\|\s*-{3}|## |\u2192|:warning:|\|\s*(?:TechCrunch|The Verge|Wired|Forbes|Reuters|Bloomberg|"
-    r"VentureBeat|Medium|[A-Z][A-Za-z ]{2,20}) ?\u203a?\s*$",
+    r"VentureBeat|Medium|[A-Z][A-Za-z ]{2,20}) ?\u203a?\s*$"
+    # a card's button text or price line taken for its name
+    r"|^\s*(?:learn|find out|see|view)\s+(?:more|details)\b(?!\s+about\b)|\bapply\s+(?:today|now)\s*[.!]?$|^\s*\$\S+\s+in\s+credits\b"
+    r"|\bevents\s+join\b",
     re.I,
 )
 # Categories whose rows are tech/science by definition.
