@@ -9242,7 +9242,7 @@
   "source": "discovery",
   "evidence": "apply.workable.com/ergonia (discovery-cache boards_workable.json, verified 4 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-21"
+  "name_checked": "2026-12-28"
  },
  {
   "platform": "workable",
@@ -9592,7 +9592,7 @@
   "source": "discovery",
   "evidence": "apply.workable.com/farohealth (discovery-cache boards_workable.json, verified 6 live jobs)",
   "name_source": "fallback-token",
-  "name_checked": "2026-12-21"
+  "name_checked": "2026-12-28"
  },
  {
   "platform": "workable",
@@ -66254,5 +66254,23 @@
   "evidence": "apply.workable.com/cloud9 (discovery-cache boards_workable.json, verified 1 live jobs)",
   "name_source": "workable-widget",
   "name_checked": "2026-12-27"
+ },
+ {
+  "platform": "workable",
+  "token": "equaleducationpartners",
+  "company": "Equal Education Partners",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "apply.workable.com/equaleducationpartners (discovery-cache boards_workable.json, verified 6 live jobs)",
+  "name_source": "workable-widget",
+  "name_checked": "2026-12-28"
+ },
+ {
+  "platform": "workday",
+  "token": "cni.wd503.myworkdayjobs.com|cni|CNI",
+  "company": "cni.wd503.myworkdayjobs.com|cni|CNI",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 60 live jobs)"
  }
 ]
