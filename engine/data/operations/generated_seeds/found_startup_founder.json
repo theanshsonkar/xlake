@@ -120,6 +120,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-aidea-naarm-org-in-07ece641",
+  "programme_id": "startup_founder-found-aidea-naarm-org-in-07ece641",
+  "programme_name": "AGRI UDAAN 9.0 Food and Agribusiness Accelerator",
+  "organizer": "a-IDEA, ICAR-NAARM",
+  "official_url": "https://aidea.naarm.org.in/agriudaan",
+  "allowed_path_hints": [
+   "agriudaan"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-aiforgood-itu-int-d83b7074",
   "programme_id": "startup_founder-found-aiforgood-itu-int-d83b7074",
   "programme_name": "AI for Good Innovation Factory",
@@ -180,6 +195,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-ashden-org-30465c17",
+  "programme_id": "startup_founder-found-ashden-org-30465c17",
+  "programme_name": "Ashden Awards",
+  "organizer": "Ashden",
+  "official_url": "https://ashden.org/awards/",
+  "allowed_path_hints": [
+   "awards"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-auth0-com-f8136906",
   "programme_id": "startup_founder-found-auth0-com-f8136906",
   "programme_name": "Auth0 for Startups",
@@ -190,6 +220,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-bethnalgreenventures-com-7b66a455",
+  "programme_id": "startup_founder-found-bethnalgreenventures-com-7b66a455",
+  "programme_name": "BGV Tech for Good Programme",
+  "organizer": "Bethnal Green Ventures",
+  "official_url": "https://bethnalgreenventures.com/apply",
+  "allowed_path_hints": [
+   "apply"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -255,6 +300,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-carbonthirteen-com-17d74786",
+  "programme_id": "startup_founder-found-carbonthirteen-com-17d74786",
+  "programme_name": "Carbon13 Venture Builder",
+  "organizer": "Carbon13",
+  "official_url": "https://carbonthirteen.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-centech-co-059938d7",
+  "programme_id": "startup_founder-found-centech-co-059938d7",
+  "programme_name": "Centech Acceleration Program",
+  "organizer": "Centech",
+  "official_url": "https://centech.co/en/acceleration-program/",
+  "allowed_path_hints": [
+   "en/acceleration-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-chalmersventures-com-7864db65",
+  "programme_id": "startup_founder-found-chalmersventures-com-7864db65",
+  "programme_name": "Chalmers Ventures Venture Program",
+  "organizer": "Chalmers Ventures",
+  "official_url": "https://chalmersventures.com/program/",
+  "allowed_path_hints": [
+   "program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-cie-iiit-ac-in-3ac585b6",
   "programme_id": "startup_founder-found-cie-iiit-ac-in-3ac585b6",
   "programme_name": "Avishkar Accelerator",
@@ -315,6 +405,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-climaccelerator-climate-kic-org-280c4420",
+  "programme_id": "startup_founder-found-climaccelerator-climate-kic-org-280c4420",
+  "programme_name": "ClimAccelerator",
+  "organizer": "Climate KIC",
+  "official_url": "https://climaccelerator.climate-kic.org",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NL",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-climatelaunchpad-org-eb6e1d5c",
+  "programme_id": "startup_founder-found-climatelaunchpad-org-eb6e1d5c",
+  "programme_name": "ClimateLaunchpad",
+  "organizer": "ClimateLaunchpad",
+  "official_url": "https://climatelaunchpad.org",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NL",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-commerce-nc-gov-9c7f81e3",
   "programme_id": "startup_founder-found-commerce-nc-gov-9c7f81e3",
   "programme_name": "One North Carolina Small Business Program",
@@ -360,6 +480,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-creativehq-co-nz-cbd32628",
+  "programme_id": "startup_founder-found-creativehq-co-nz-cbd32628",
+  "programme_name": "Creative HQ Fintech Lab",
+  "organizer": "Creative HQ",
+  "official_url": "https://creativehq.co.nz/build-for-founders/fintech-lab/",
+  "allowed_path_hints": [
+   "build-for-founders/fintech-lab"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NZ",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-creativehq-co-nz-ea2f2aa5",
+  "programme_id": "startup_founder-found-creativehq-co-nz-ea2f2aa5",
+  "programme_name": "Aurora Climate Lab",
+  "organizer": "Creative HQ",
+  "official_url": "https://creativehq.co.nz/build-for-founders/aurora-climate-lab/",
+  "allowed_path_hints": [
+   "build-for-founders/aurora-climate-lab"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NZ",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-curql-com-f0dfad3d",
   "programme_id": "startup_founder-found-curql-com-f0dfad3d",
   "programme_name": "Curql Accelerate",
@@ -390,6 +540,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-danmarksinnovationsfond-dk-b89389bd",
+  "programme_id": "startup_founder-found-danmarksinnovationsfond-dk-b89389bd",
+  "programme_name": "Innofounder",
+  "organizer": "Innovation Fund Denmark",
+  "official_url": "https://danmarksinnovationsfond.dk/en/programmes/innofounder/",
+  "allowed_path_hints": [
+   "en/programmes/innofounder"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-danmarksinnovationsfond-dk-d7c9da0b",
+  "programme_id": "startup_founder-found-danmarksinnovationsfond-dk-d7c9da0b",
+  "programme_name": "Innobooster",
+  "organizer": "Innovation Fund Denmark",
+  "official_url": "https://danmarksinnovationsfond.dk/en/programmes/innobooster/",
+  "allowed_path_hints": [
+   "en/programmes/innobooster"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-dceo-illinois-gov-8ccf2f6a",
   "programme_id": "startup_founder-found-dceo-illinois-gov-8ccf2f6a",
   "programme_name": "Illinois SBIR/STTR Matching Program",
@@ -415,6 +595,51 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deied-bhtpa-gov-bd-626bb74c",
+  "programme_id": "startup_founder-found-deied-bhtpa-gov-bd-626bb74c",
+  "programme_name": "Women-Led Digital Enterprise Accelerator (DEIED)",
+  "organizer": "DEIED / Bangladesh Hi-Tech Park Authority",
+  "official_url": "https://deied.bhtpa.gov.bd/women-led-digital-enterprise-accelerator",
+  "allowed_path_hints": [
+   "women-led-digital-enterprise-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BD",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deied-bhtpa-gov-bd-e62c19c6",
+  "programme_id": "startup_founder-found-deied-bhtpa-gov-bd-e62c19c6",
+  "programme_name": "Early-Stage Startup Accelerator (DEIED)",
+  "organizer": "DEIED / Bangladesh Hi-Tech Park Authority",
+  "official_url": "https://deied.bhtpa.gov.bd/early-stage-startup-accelerator",
+  "allowed_path_hints": [
+   "early-stage-startup-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BD",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deied-bhtpa-gov-bd-ea243dbd",
+  "programme_id": "startup_founder-found-deied-bhtpa-gov-bd-ea243dbd",
+  "programme_name": "Growth-Stage Startup Accelerator (DEIED)",
+  "organizer": "DEIED / Bangladesh Hi-Tech Park Authority",
+  "official_url": "https://deied.bhtpa.gov.bd/growth-stage-startup-accelerator",
+  "allowed_path_hints": [
+   "growth-stage-startup-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BD",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -480,6 +705,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-dmz-torontomu-ca-d991be26",
+  "programme_id": "startup_founder-found-dmz-torontomu-ca-d991be26",
+  "programme_name": "DMZ Incubator",
+  "organizer": "DMZ (Toronto Metropolitan University)",
+  "official_url": "https://dmz.torontomu.ca/incubator",
+  "allowed_path_hints": [
+   "incubator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-e2b-dev-08cdd8ce",
   "programme_id": "startup_founder-found-e2b-dev-08cdd8ce",
   "programme_name": "E2B for Startups",
@@ -525,6 +765,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-eic-ec-europa-eu-1fcbcb13",
+  "programme_id": "startup_founder-found-eic-ec-europa-eu-1fcbcb13",
+  "programme_name": "European Prize for Women Innovators",
+  "organizer": "European Innovation Council and EIT",
+  "official_url": "https://eic.ec.europa.eu/eic-prizes/european-prize-women-innovators-powered-eic-eit_en",
+  "allowed_path_hints": [
+   "eic-prizes/european-prize-women-innovators-powered-eic-eit_en"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-eic-ec-europa-eu-4f52aadf",
+  "programme_id": "startup_founder-found-eic-ec-europa-eu-4f52aadf",
+  "programme_name": "EIC Pre-Accelerator",
+  "organizer": "European Innovation Council",
+  "official_url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-pre-accelerator_en",
+  "allowed_path_hints": [
+   "eic-funding-opportunities/eic-pre-accelerator_en"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-elementalimpact-com-cc3d851f",
   "programme_id": "startup_founder-found-elementalimpact-com-cc3d851f",
   "programme_name": "Elemental Impact Funding",
@@ -555,6 +825,96 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-energylab-org-au-34c9f20c",
+  "programme_id": "startup_founder-found-energylab-org-au-34c9f20c",
+  "programme_name": "Supercharge Australia Incubator",
+  "organizer": "EnergyLab",
+  "official_url": "https://energylab.org.au/programs/supercharge-australia-incubator/",
+  "allowed_path_hints": [
+   "programs/supercharge-australia-incubator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-energylab-org-au-b1d17dfe",
+  "programme_id": "startup_founder-found-energylab-org-au-b1d17dfe",
+  "programme_name": "EnergyLab Climate Tech Acceleration Program",
+  "organizer": "EnergyLab",
+  "official_url": "https://energylab.org.au/programs/acceleration/",
+  "allowed_path_hints": [
+   "programs/acceleration"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-enterprisehub-raeng-org-uk-803890a5",
+  "programme_id": "startup_founder-found-enterprisehub-raeng-org-uk-803890a5",
+  "programme_name": "RAEng Regional Talent Engines",
+  "organizer": "Royal Academy of Engineering",
+  "official_url": "https://enterprisehub.raeng.org.uk/programmes/regional-talent-engines/",
+  "allowed_path_hints": [
+   "programmes/regional-talent-engines"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-enterprisehub-raeng-org-uk-c7f35dd6",
+  "programme_id": "startup_founder-found-enterprisehub-raeng-org-uk-c7f35dd6",
+  "programme_name": "RAEng Explore",
+  "organizer": "Royal Academy of Engineering",
+  "official_url": "https://enterprisehub.raeng.org.uk/programmes/explore/",
+  "allowed_path_hints": [
+   "programmes/explore"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-entrepreneurs-utoronto-ca-4eafa5ef",
+  "programme_id": "startup_founder-found-entrepreneurs-utoronto-ca-4eafa5ef",
+  "programme_name": "Desjardins Startup Prize",
+  "organizer": "University of Toronto Entrepreneurship",
+  "official_url": "https://entrepreneurs.utoronto.ca/for-entrepreneurs/desjardins-startup-prize-2027/",
+  "allowed_path_hints": [
+   "for-entrepreneurs/desjardins-startup-prize-2027"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-entrepreneurs-utoronto-ca-bb228eb8",
+  "programme_id": "startup_founder-found-entrepreneurs-utoronto-ca-bb228eb8",
+  "programme_name": "Black Founders Network (U of T)",
+  "organizer": "University of Toronto Entrepreneurship",
+  "official_url": "https://entrepreneurs.utoronto.ca/for-entrepreneurs/black-founders-network/",
+  "allowed_path_hints": [
+   "for-entrepreneurs/black-founders-network"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-entrepreneurshipworldcup-com-f5d751e2",
   "programme_id": "startup_founder-found-entrepreneurshipworldcup-com-f5d751e2",
   "programme_name": "Entrepreneurship World Cup",
@@ -565,6 +925,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "SA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-esabic-ch-c0aefc22",
+  "programme_id": "startup_founder-found-esabic-ch-c0aefc22",
+  "programme_name": "ESA BIC Switzerland",
+  "organizer": "ESA BIC Switzerland",
+  "official_url": "https://esabic.ch",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CH",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -600,6 +975,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-exist-de-0989584c",
+  "programme_id": "startup_founder-found-exist-de-0989584c",
+  "programme_name": "exist Women",
+  "organizer": "German Federal Ministry (exist programme)",
+  "official_url": "https://exist.de/programm/women/",
+  "allowed_path_hints": [
+   "programm/women"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-fal-ai-b23d1742",
   "programme_id": "startup_founder-found-fal-ai-b23d1742",
   "programme_name": "fal Startup Program",
@@ -610,6 +1000,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-falling-walls-com-a2b6de28",
+  "programme_id": "startup_founder-found-falling-walls-com-a2b6de28",
+  "programme_name": "Falling Walls Venture",
+  "organizer": "Falling Walls Foundation",
+  "official_url": "https://falling-walls.com/venture/",
+  "allowed_path_hints": [
+   "venture"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -675,6 +1080,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-genilem-ch-36c1ef2a",
+  "programme_id": "startup_founder-found-genilem-ch-36c1ef2a",
+  "programme_name": "GENILEM Acceleration",
+  "organizer": "GENILEM",
+  "official_url": "https://genilem.ch/acceleration/",
+  "allowed_path_hints": [
+   "acceleration"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CH",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-geovation-uk-dbd024a4",
+  "programme_id": "startup_founder-found-geovation-uk-dbd024a4",
+  "programme_name": "Geovation Accelerator",
+  "organizer": "Ordnance Survey (Geovation)",
+  "official_url": "https://geovation.uk/apply/accelerator/",
+  "allowed_path_hints": [
+   "apply/accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-ginserv-com-0696e24b",
   "programme_id": "startup_founder-found-ginserv-com-0696e24b",
   "programme_name": "GINSERV Incubation (Pre-incubation, ASCENT, Elevate WomEN)",
@@ -715,6 +1150,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-gusec-edu-in-5025e305",
+  "programme_id": "startup_founder-found-gusec-edu-in-5025e305",
+  "programme_name": "GUSEC Incubation Support",
+  "organizer": "Gujarat University Startup and Entrepreneurship Council (GUSEC)",
+  "official_url": "https://gusec.edu.in/Incubation/",
+  "allowed_path_hints": [
+   "Incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -825,6 +1275,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-hub-bayes-ed-ac-uk-2fc42d5b",
+  "programme_id": "startup_founder-found-hub-bayes-ed-ac-uk-2fc42d5b",
+  "programme_name": "Venture Builder Incubator (Bayes Centre)",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://hub.bayes.ed.ac.uk/programmes/vbi",
+  "allowed_path_hints": [
+   "programmes/vbi"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-hub-bayes-ed-ac-uk-9b8aa9a5",
+  "programme_id": "startup_founder-found-hub-bayes-ed-ac-uk-9b8aa9a5",
+  "programme_name": "AI Accelerator (Bayes Centre)",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://hub.bayes.ed.ac.uk/programmes/aia",
+  "allowed_path_hints": [
+   "programmes/aia"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-i-venture-org-034d5749",
   "programme_id": "startup_founder-found-i-venture-org-034d5749",
   "programme_name": "Investment Readiness Accelerator",
@@ -885,6 +1365,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-ic-iiitb-ac-in-9f1ad64b",
+  "programme_id": "startup_founder-found-ic-iiitb-ac-in-9f1ad64b",
+  "programme_name": "Orbit DeepTech Incubation (IIITB Innovation Centre)",
+  "organizer": "IIIT Bangalore Innovation Centre",
+  "official_url": "https://ic.iiitb.ac.in/orbit/",
+  "allowed_path_hints": [
+   "orbit"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-idea-gov-bd-0d08decd",
   "programme_id": "startup_founder-found-idea-gov-bd-0d08decd",
   "programme_name": "iDEA Pre-Seed Startup Grant",
@@ -900,6 +1395,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-ideon-se-2ff55ca9",
+  "programme_id": "startup_founder-found-ideon-se-2ff55ca9",
+  "programme_name": "Ideon Advance",
+  "organizer": "Ideon Science Park",
+  "official_url": "https://ideon.se/how-we-help-startups/ideon-advance/",
+  "allowed_path_hints": [
+   "how-we-help-startups/ideon-advance"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-ignite-org-pk-3706b9c3",
   "programme_id": "startup_founder-found-ignite-org-pk-3706b9c3",
   "programme_name": "Pakistan Startup Fund grants",
@@ -910,6 +1420,51 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "PK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iiitdic-in-43987b5d",
+  "programme_id": "startup_founder-found-iiitdic-in-43987b5d",
+  "programme_name": "IIITD-IC Seed Investment",
+  "organizer": "IIIT Delhi Innovation and Incubation Center",
+  "official_url": "https://iiitdic.in/seed-investment/",
+  "allowed_path_hints": [
+   "seed-investment"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iiitdic-in-4eaa3633",
+  "programme_id": "startup_founder-found-iiitdic-in-4eaa3633",
+  "programme_name": "IIITD-IC Physical Incubation",
+  "organizer": "IIIT Delhi Innovation and Incubation Center",
+  "official_url": "https://iiitdic.in/physical-incubation/",
+  "allowed_path_hints": [
+   "physical-incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iiitdic-in-50ce3408",
+  "programme_id": "startup_founder-found-iiitdic-in-50ce3408",
+  "programme_name": "PRECUBE Pre-Incubation (IIITD-IC)",
+  "organizer": "IIIT Delhi Innovation and Incubation Center",
+  "official_url": "https://iiitdic.in/pre-incubation/",
+  "allowed_path_hints": [
+   "pre-incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1050,6 +1605,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-iimleic-com-c69a1e78",
+  "programme_id": "startup_founder-found-iimleic-com-c69a1e78",
+  "programme_name": "IIML EIC Startup 101 Business Incubation Program",
+  "organizer": "IIM Lucknow Enterprise Incubation Centre",
+  "official_url": "https://iimleic.com/incubation",
+  "allowed_path_hints": [
+   "incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-iimuic-org-eb3907fe",
   "programme_id": "startup_founder-found-iimuic-org-eb3907fe",
   "programme_name": "IIMUIC Deep Rural Impact Program",
@@ -1080,6 +1650,81 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-ikpknowledgepark-com-2a1ac469",
+  "programme_id": "startup_founder-found-ikpknowledgepark-com-2a1ac469",
+  "programme_name": "IKP ARK Deep-Science Venture Building",
+  "organizer": "IKP Knowledge Park",
+  "official_url": "https://ikpknowledgepark.com/ark/",
+  "allowed_path_hints": [
+   "ark"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-ikpknowledgepark-com-b3b635dc",
+  "programme_id": "startup_founder-found-ikpknowledgepark-com-b3b635dc",
+  "programme_name": "IKP Life Sciences Incubator",
+  "organizer": "IKP Knowledge Park",
+  "official_url": "https://ikpknowledgepark.com/life-sciences-incubator/",
+  "allowed_path_hints": [
+   "life-sciences-incubator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-incuballiance-fr-1f4ffc54",
+  "programme_id": "startup_founder-found-incuballiance-fr-1f4ffc54",
+  "programme_name": "IncubAlliance Paris-Saclay",
+  "organizer": "IncubAlliance",
+  "official_url": "https://incuballiance.fr",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FR",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-inits-at-d897d4ad",
+  "programme_id": "startup_founder-found-inits-at-d897d4ad",
+  "programme_name": "INiTS SCALEup Incubation Program",
+  "organizer": "INiTS",
+  "official_url": "https://inits.at/en/",
+  "allowed_path_hints": [
+   "en"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AT",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-innoenergy-com-26a149c7",
+  "programme_id": "startup_founder-found-innoenergy-com-26a149c7",
+  "programme_name": "InnoEnergy Start-up Support",
+  "organizer": "InnoEnergy",
+  "official_url": "https://innoenergy.com/startups/",
+  "allowed_path_hints": [
+   "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-innovatealabama-org-7aedb218",
   "programme_id": "startup_founder-found-innovatealabama-org-7aedb218",
   "programme_name": "Innovate Alabama Supplemental Grant Program",
@@ -1105,6 +1750,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-innovationfactory-ca-9f36bdb5",
+  "programme_id": "startup_founder-found-innovationfactory-ca-9f36bdb5",
+  "programme_name": "Innovation Factory Client Program",
+  "organizer": "Innovation Factory",
+  "official_url": "https://innovationfactory.ca/programs-and-services/",
+  "allowed_path_hints": [
+   "programs-and-services"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1155,6 +1815,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-kathmandu-impacthub-net-4988467c",
+  "programme_id": "startup_founder-found-kathmandu-impacthub-net-4988467c",
+  "programme_name": "Impact Hub Kathmandu Business Incubation Programs",
+  "organizer": "Impact Hub Kathmandu",
+  "official_url": "https://kathmandu.impacthub.net/impact-incubation/",
+  "allowed_path_hints": [
+   "impact-incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NP",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-kiitincubator-in-f45736de",
   "programme_id": "startup_founder-found-kiitincubator-in-f45736de",
   "programme_name": "Boeing BUILD 2026 (University Innovation Leadership Development)",
@@ -1180,6 +1855,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-lanzadera-es-f91fe167",
+  "programme_id": "startup_founder-found-lanzadera-es-f91fe167",
+  "programme_name": "Lanzadera Programme",
+  "organizer": "Lanzadera",
+  "official_url": "https://lanzadera.es/programa/",
+  "allowed_path_hints": [
+   "programa"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "ES",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-lead-se-f9b149c3",
+  "programme_id": "startup_founder-found-lead-se-f9b149c3",
+  "programme_name": "LEAD Incubate",
+  "organizer": "LEAD",
+  "official_url": "https://lead.se/incubate/",
+  "allowed_path_hints": [
+   "incubate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1485,6 +2190,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-nextcanada-com-9fbc0da2",
+  "programme_id": "startup_founder-found-nextcanada-com-9fbc0da2",
+  "programme_name": "NEXT 36",
+  "organizer": "NEXT Canada",
+  "official_url": "https://nextcanada.com/next-36/",
+  "allowed_path_hints": [
+   "next-36"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-nicat-pk-7eceb7d3",
   "programme_id": "startup_founder-found-nicat-pk-7eceb7d3",
   "programme_name": "NICAT Incubation Programme",
@@ -1635,6 +2355,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-orangecorners-com-f9d19dc6",
+  "programme_id": "startup_founder-found-orangecorners-com-f9d19dc6",
+  "programme_name": "Orange Corners Bangladesh Incubation Programme",
+  "organizer": "Orange Corners (Netherlands Ministry of Foreign Affairs) with YY Ventures",
+  "official_url": "https://orangecorners.com/country/bangladesh/",
+  "allowed_path_hints": [
+   "country/bangladesh"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BD",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-pieds-bitspilani-org-052a5de3",
   "programme_id": "startup_founder-found-pieds-bitspilani-org-052a5de3",
   "programme_name": "BITS Pilani Alumni Startup Seed Fund",
@@ -1747,6 +2482,21 @@
   "official_url": "https://pieds-bitspilani.org/program/aarogyam-digital-healthcare-accelerator/",
   "allowed_path_hints": [
    "program/aarogyam-digital-healthcare-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pierc-org-053f7243",
+  "programme_id": "startup_founder-found-pierc-org-053f7243",
+  "programme_name": "PIERC Startup Incubation Program",
+  "organizer": "Parul Innovation and Entrepreneurship Research Centre",
+  "official_url": "https://pierc.org/incubation-program",
+  "allowed_path_hints": [
+   "incubation-program"
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
@@ -1950,6 +2700,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-slush-org-d9a2743c",
+  "programme_id": "startup_founder-found-slush-org-d9a2743c",
+  "programme_name": "Slush 100",
+  "organizer": "Slush",
+  "official_url": "https://slush.org/audience/startups/startups",
+  "allowed_path_hints": [
+   "audience/startups/startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FI",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-soar-ky-org-9ac528d2",
   "programme_id": "startup_founder-found-soar-ky-org-9ac528d2",
   "programme_name": "Startup Appalachia Accelerator",
@@ -1975,6 +2740,81 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startit-x-com-a2d42daf",
+  "programme_id": "startup_founder-found-startit-x-com-a2d42daf",
+  "programme_name": "Start it @KBC",
+  "organizer": "Start it X",
+  "official_url": "https://startit-x.com/en/accelerate/start-it-kbc",
+  "allowed_path_hints": [
+   "en/accelerate/start-it-kbc"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startlife-nl-57658c16",
+  "programme_id": "startup_founder-found-startlife-nl-57658c16",
+  "programme_name": "StartLife Accelerate",
+  "organizer": "StartLife",
+  "official_url": "https://startlife.nl/accelerate/",
+  "allowed_path_hints": [
+   "accelerate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NL",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupcenter-aalto-fi-81ae66b2",
+  "programme_id": "startup_founder-found-startupcenter-aalto-fi-81ae66b2",
+  "programme_name": "Aalto Startup Center Business Generator",
+  "organizer": "Aalto Startup Center",
+  "official_url": "https://startupcenter.aalto.fi",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FI",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupjharkhand-org-62a8b211",
+  "programme_id": "startup_founder-found-startupjharkhand-org-62a8b211",
+  "programme_name": "Saksham Startup Accelerator (Startup Jharkhand)",
+  "organizer": "I-Hub Startup Jharkhand Foundation",
+  "official_url": "https://startupjharkhand.org/program?slug=saksham4.0",
+  "allowed_path_hints": [
+   "program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startuplab-no-103b503f",
+  "programme_id": "startup_founder-found-startuplab-no-103b503f",
+  "programme_name": "Startuplab Incubator and Accelerator",
+  "organizer": "Startuplab",
+  "official_url": "https://startuplab.no",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NO",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2040,6 +2880,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-step-nitk-ac-in-bf8cd734",
+  "programme_id": "startup_founder-found-step-nitk-ac-in-bf8cd734",
+  "programme_name": "NITK STEP Incubation",
+  "organizer": "Science and Technology Entrepreneurs Park, NIT Karnataka",
+  "official_url": "https://step.nitk.ac.in/about.html",
+  "allowed_path_hints": [
+   "about.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-surrealdb-com-9ad11f39",
   "programme_id": "startup_founder-found-surrealdb-com-9ad11f39",
   "programme_name": "SurrealDB Startup Programme",
@@ -2065,6 +2920,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-tbi-nitc-ac-in-4db5f400",
+  "programme_id": "startup_founder-found-tbi-nitc-ac-in-4db5f400",
+  "programme_name": "NIT Calicut TBI Incubation Program",
+  "organizer": "NIT Calicut Foundation for Technology Business Incubation",
+  "official_url": "https://tbi.nitc.ac.in/incubation",
+  "allowed_path_hints": [
+   "incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2160,6 +3030,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-tihiitb-org-98814a05",
+  "programme_id": "startup_founder-found-tihiitb-org-98814a05",
+  "programme_name": "Aarohan / ATMAN Accelerator (Entrepreneurship Development Program)",
+  "organizer": "TIH Foundation for IoT & IoE, IIT Bombay",
+  "official_url": "https://tihiitb.org/programs/entrepreneurship-development-program",
+  "allowed_path_hints": [
+   "programs/entrepreneurship-development-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-turso-tech-a5211f0b",
   "programme_id": "startup_founder-found-turso-tech-a5211f0b",
   "programme_name": "Turso for Startups",
@@ -2185,6 +3070,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-unswfounders-com-73bf3e93",
+  "programme_id": "startup_founder-found-unswfounders-com-73bf3e93",
+  "programme_name": "UNSW Founders Pre X Pre-Accelerator",
+  "organizer": "UNSW Founders",
+  "official_url": "https://unswfounders.com/pre-accelerator",
+  "allowed_path_hints": [
+   "pre-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2272,6 +3172,21 @@
   "official_url": "https://villgro.org/programs/tvaran-3-0-maharashtra-tech-accelerator-project-t-map/",
   "allowed_path_hints": [
    "programs/tvaran-3-0-maharashtra-tech-accelerator-project-t-map"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-vittbi-com-a96e0925",
+  "programme_id": "startup_founder-found-vittbi-com-a96e0925",
+  "programme_name": "VIT-TBI Business Incubation",
+  "organizer": "VIT Technology Business Incubator",
+  "official_url": "https://vittbi.com/apply-now/",
+  "allowed_path_hints": [
+   "apply-now"
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
@@ -2415,6 +3330,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-aws-at-5ded2b2f",
+  "programme_id": "startup_founder-found-www-aws-at-5ded2b2f",
+  "programme_name": "aws First Incubator",
+  "organizer": "Austria Wirtschaftsservice (aws)",
+  "official_url": "https://www.aws.at/en/aws-first-incubator/",
+  "allowed_path_hints": [
+   "en/aws-first-incubator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AT",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-aws-at-7daca18b",
+  "programme_id": "startup_founder-found-www-aws-at-7daca18b",
+  "programme_name": "aws Preseed - Innovative Solutions",
+  "organizer": "Austria Wirtschaftsservice",
+  "official_url": "https://www.aws.at/aws-preseed-seedfinancing-innovative-solutions/modul-aws-preseed-innovative-solutions/",
+  "allowed_path_hints": [
+   "aws-preseed-seedfinancing-innovative-solutions/modul-aws-preseed-innovative-solutions"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AT",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-betaworks-com-db455397",
   "programme_id": "startup_founder-found-www-betaworks-com-db455397",
   "programme_name": "Betaworks Camp",
@@ -2425,6 +3370,126 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-bii-dk-14bf4bc9",
+  "programme_id": "startup_founder-found-www-bii-dk-14bf4bc9",
+  "programme_name": "BII Venture Lab",
+  "organizer": "BioInnovation Institute",
+  "official_url": "https://www.bii.dk/programs/venture-lab/",
+  "allowed_path_hints": [
+   "programs/venture-lab"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-bii-dk-9e61a87a",
+  "programme_id": "startup_founder-found-www-bii-dk-9e61a87a",
+  "programme_name": "BII DIANA Accelerator Site",
+  "organizer": "BioInnovation Institute",
+  "official_url": "https://www.bii.dk/programs/bii-diana-accelerator-site/",
+  "allowed_path_hints": [
+   "programs/bii-diana-accelerator-site"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-bii-dk-e5b4b992",
+  "programme_id": "startup_founder-found-www-bii-dk-e5b4b992",
+  "programme_name": "BII Bio Studio",
+  "organizer": "BioInnovation Institute",
+  "official_url": "https://www.bii.dk/programs/bio-studio/",
+  "allowed_path_hints": [
+   "programs/bio-studio"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-bioinnovationcentre-com-0efb747c",
+  "programme_id": "startup_founder-found-www-bioinnovationcentre-com-0efb747c",
+  "programme_name": "Bangalore Bioinnovation Centre Accelerator",
+  "organizer": "Bangalore Bioinnovation Centre (Government of Karnataka undertaking)",
+  "official_url": "https://www.bioinnovationcentre.com/accelerate",
+  "allowed_path_hints": [
+   "accelerate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-bioinnovationcentre-com-13a9ecf0",
+  "programme_id": "startup_founder-found-www-bioinnovationcentre-com-13a9ecf0",
+  "programme_name": "Bangalore Bioinnovation Centre Incubation",
+  "organizer": "Bangalore Bioinnovation Centre (Government of Karnataka undertaking)",
+  "official_url": "https://www.bioinnovationcentre.com/incubate",
+  "allowed_path_hints": [
+   "incubate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-bioinnovationcentre-com-595b68e1",
+  "programme_id": "startup_founder-found-www-bioinnovationcentre-com-595b68e1",
+  "programme_name": "Bangalore Bioinnovation Centre Pre-Incubation",
+  "organizer": "Bangalore Bioinnovation Centre (Government of Karnataka undertaking)",
+  "official_url": "https://www.bioinnovationcentre.com/pre-incubate",
+  "allowed_path_hints": [
+   "pre-incubate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-blackbird-vc-512e62f5",
+  "programme_id": "startup_founder-found-www-blackbird-vc-512e62f5",
+  "programme_name": "Blackbird Giants",
+  "organizer": "Blackbird",
+  "official_url": "https://www.blackbird.vc/giants",
+  "allowed_path_hints": [
+   "giants"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-bmwstartupgarage-com-4c639844",
+  "programme_id": "startup_founder-found-www-bmwstartupgarage-com-4c639844",
+  "programme_name": "BMW Group Startup Garage",
+  "organizer": "BMW Group",
+  "official_url": "https://www.bmwstartupgarage.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2580,6 +3645,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-cicadainnovations-com-8a855dec",
+  "programme_id": "startup_founder-found-www-cicadainnovations-com-8a855dec",
+  "programme_name": "Cicada Innovations Incubators",
+  "organizer": "Cicada Innovations",
+  "official_url": "https://www.cicadainnovations.com/programs",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-civo-com-b8b96699",
   "programme_id": "startup_founder-found-www-civo-com-b8b96699",
   "programme_name": "Civo for Startups",
@@ -2587,6 +3667,21 @@
   "official_url": "https://www.civo.com/startups",
   "allowed_path_hints": [
    "startups"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-conceptionx-org-dbc8fd89",
+  "programme_id": "startup_founder-found-www-conceptionx-org-dbc8fd89",
+  "programme_name": "Conception X",
+  "organizer": "Conception X",
+  "official_url": "https://www.conceptionx.org/",
+  "allowed_path_hints": [
+   ""
   ],
   "check_cadence": "monthly",
   "region_hint": "GB",
@@ -2625,6 +3720,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-convergechallenge-com-ee64bfb1",
+  "programme_id": "startup_founder-found-www-convergechallenge-com-ee64bfb1",
+  "programme_name": "Converge Challenge",
+  "organizer": "Converge (Heriot-Watt University)",
+  "official_url": "https://www.convergechallenge.com/our-programme/",
+  "allowed_path_hints": [
+   "our-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-convex-dev-5b326ea7",
   "programme_id": "startup_founder-found-www-convex-dev-5b326ea7",
   "programme_name": "Convex for Startups",
@@ -2635,6 +3745,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-cultivator-ca-8b210dd0",
+  "programme_id": "startup_founder-found-www-cultivator-ca-8b210dd0",
+  "programme_name": "AGTECH Accelerator",
+  "organizer": "Cultivator (Conexus)",
+  "official_url": "https://www.cultivator.ca",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2745,6 +3870,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-district3-co-20b360e3",
+  "programme_id": "startup_founder-found-www-district3-co-20b360e3",
+  "programme_name": "District 3 Programs",
+  "organizer": "District 3 (Concordia University)",
+  "official_url": "https://www.district3.co/programs",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-drkfoundation-org-3a3e534b",
   "programme_id": "startup_founder-found-www-drkfoundation-org-3a3e534b",
   "programme_name": "DRK Foundation Funding",
@@ -2760,6 +3900,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-ed-ac-uk-ff6d7661",
+  "programme_id": "startup_founder-found-www-ed-ac-uk-ff6d7661",
+  "programme_name": "Edinburgh Innovations Student Enterprise",
+  "organizer": "University of Edinburgh",
+  "official_url": "https://www.ed.ac.uk/edinburgh-innovations/for-students",
+  "allowed_path_hints": [
+   "edinburgh-innovations/for-students"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-eitfood-eu-32c65df3",
+  "programme_id": "startup_founder-found-www-eitfood-eu-32c65df3",
+  "programme_name": "EIT Food Entrepreneurship (LAUNCH Seedbed Incubator)",
+  "organizer": "EIT Food",
+  "official_url": "https://www.eitfood.eu/entrepreneurship",
+  "allowed_path_hints": [
+   "entrepreneurship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-enterprise-ireland-com-186d9520",
+  "programme_id": "startup_founder-found-www-enterprise-ireland-com-186d9520",
+  "programme_name": "HPSU Feasibility Study Grant",
+  "organizer": "Enterprise Ireland",
+  "official_url": "https://www.enterprise-ireland.com/en/supports/hpsu-feasibility-study-grant",
+  "allowed_path_hints": [
+   "en/supports/hpsu-feasibility-study-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-epa-gov-ca1ba721",
   "programme_id": "startup_founder-found-www-epa-gov-ca1ba721",
   "programme_name": "EPA SBIR Program",
@@ -2770,6 +3955,66 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-esa-bic-cz-bc49f4dd",
+  "programme_id": "startup_founder-found-www-esa-bic-cz-bc49f4dd",
+  "programme_name": "ESA BIC Czech Republic",
+  "organizer": "CzechInvest",
+  "official_url": "https://www.esa-bic.cz",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CZ",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-esa-bic-de-81693068",
+  "programme_id": "startup_founder-found-www-esa-bic-de-81693068",
+  "programme_name": "ESA BIC Bavaria, Northern Germany and North Rhine-Westphalia",
+  "organizer": "ESA BIC (Germany)",
+  "official_url": "https://www.esa-bic.de",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-esa-bic-se-6b895a11",
+  "programme_id": "startup_founder-found-www-esa-bic-se-6b895a11",
+  "programme_name": "ESA BIC Sweden",
+  "organizer": "ESA BIC Sweden",
+  "official_url": "https://www.esa-bic.se",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-euratechnologies-com-45fa55b3",
+  "programme_id": "startup_founder-found-www-euratechnologies-com-45fa55b3",
+  "programme_name": "EuraTechnologies Incubation and Acceleration",
+  "organizer": "EuraTechnologies",
+  "official_url": "https://www.euratechnologies.com/en/startup-programs",
+  "allowed_path_hints": [
+   "en/startup-programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FR",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2895,6 +4140,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-genesiscentre-ca-c33ceeed",
+  "programme_id": "startup_founder-found-www-genesiscentre-ca-c33ceeed",
+  "programme_name": "Genesis Centre",
+  "organizer": "Genesis Centre",
+  "official_url": "https://www.genesiscentre.ca",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-grow-ny-com-43f304ec",
   "programme_id": "startup_founder-found-www-grow-ny-com-43f304ec",
   "programme_name": "Grow-NY Food and AgTech Competition",
@@ -2955,6 +4215,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-hubraum-com-13302f3d",
+  "programme_id": "startup_founder-found-www-hubraum-com-13302f3d",
+  "programme_name": "hubraum Tech Incubator",
+  "organizer": "Deutsche Telekom",
+  "official_url": "https://www.hubraum.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-i3p-it-d6bbdfe6",
+  "programme_id": "startup_founder-found-www-i3p-it-d6bbdfe6",
+  "programme_name": "I3P Incubator",
+  "organizer": "Politecnico di Torino",
+  "official_url": "https://www.i3p.it/en",
+  "allowed_path_hints": [
+   "en"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IT",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-icreate-org-in-4ae1f952",
   "programme_id": "startup_founder-found-www-icreate-org-in-4ae1f952",
   "programme_name": "iCreate Idea Catalyst (iIC)",
@@ -3000,6 +4290,81 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-imec-int-com-c692aaf0",
+  "programme_id": "startup_founder-found-www-imec-int-com-c692aaf0",
+  "programme_name": "imec.istart",
+  "organizer": "imec",
+  "official_url": "https://www.imec-int.com/en/istart",
+  "allowed_path_hints": [
+   "en/istart"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-imperialenterpriselab-com-0c8a6ca0",
+  "programme_id": "startup_founder-found-www-imperialenterpriselab-com-0c8a6ca0",
+  "programme_name": "WE Innovate",
+  "organizer": "Imperial Enterprise Lab",
+  "official_url": "https://www.imperialenterpriselab.com/programmes/we-innovate/",
+  "allowed_path_hints": [
+   "programmes/we-innovate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-imperialenterpriselab-com-546bfc95",
+  "programme_id": "startup_founder-found-www-imperialenterpriselab-com-546bfc95",
+  "programme_name": "EarthScale Accelerator",
+  "organizer": "Imperial Enterprise Lab",
+  "official_url": "https://www.imperialenterpriselab.com/programmes/earthscale/",
+  "allowed_path_hints": [
+   "programmes/earthscale"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-imperialenterpriselab-com-7fb8dbfb",
+  "programme_id": "startup_founder-found-www-imperialenterpriselab-com-7fb8dbfb",
+  "programme_name": "Venture Catalyst Challenge",
+  "organizer": "Imperial Enterprise Lab",
+  "official_url": "https://www.imperialenterpriselab.com/programmes/vcc/",
+  "allowed_path_hints": [
+   "programmes/vcc"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-investment-nsw-gov-au-ea5aec00",
+  "programme_id": "startup_founder-found-www-investment-nsw-gov-au-ea5aec00",
+  "programme_name": "MVP Ventures Program",
+  "organizer": "NSW Government",
+  "official_url": "https://www.investment.nsw.gov.au/grants-and-rebates/mvp-ventures-program/",
+  "allowed_path_hints": [
+   "grants-and-rebates/mvp-ventures-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-joulesaccelerator-com-ec6ab4a8",
   "programme_id": "startup_founder-found-www-joulesaccelerator-com-ec6ab4a8",
   "programme_name": "Joules Accelerator",
@@ -3010,6 +4375,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-kiwinet-org-nz-fa64caf9",
+  "programme_id": "startup_founder-found-www-kiwinet-org-nz-fa64caf9",
+  "programme_name": "KiwiNet Spin-out Programme",
+  "organizer": "KiwiNet",
+  "official_url": "https://www.kiwinet.org.nz/SpinoutProgramme",
+  "allowed_path_hints": [
+   "SpinoutProgramme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NZ",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-kth-se-994a4315",
+  "programme_id": "startup_founder-found-www-kth-se-994a4315",
+  "programme_name": "KTH Innovation",
+  "organizer": "KTH Royal Institute of Technology",
+  "official_url": "https://www.kth.se/en/innovation",
+  "allowed_path_hints": [
+   "en/innovation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3060,6 +4455,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-minc-se-426e1b0b",
+  "programme_id": "startup_founder-found-www-minc-se-426e1b0b",
+  "programme_name": "Minc Startup Programs",
+  "organizer": "Minc",
+  "official_url": "https://www.minc.se/startup",
+  "allowed_path_hints": [
+   "startup"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-mongodb-com-fe2f896e",
   "programme_id": "startup_founder-found-www-mongodb-com-fe2f896e",
   "programme_name": "MongoDB for Startups",
@@ -3070,6 +4480,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-newfrontiers-ie-96384666",
+  "programme_id": "startup_founder-found-www-newfrontiers-ie-96384666",
+  "programme_name": "New Frontiers",
+  "organizer": "Enterprise Ireland",
+  "official_url": "https://www.newfrontiers.ie/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3135,6 +4560,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-northforge-ca-add628a5",
+  "programme_id": "startup_founder-found-www-northforge-ca-add628a5",
+  "programme_name": "North Forge Founders Program",
+  "organizer": "North Forge",
+  "official_url": "https://www.northforge.ca",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-nsf-gov-lk-3c544424",
+  "programme_id": "startup_founder-found-www-nsf-gov-lk-3c544424",
+  "programme_name": "NSF Technology Development and Start-Up Grant Schemes",
+  "organizer": "National Science Foundation Sri Lanka",
+  "official_url": "https://www.nsf.gov.lk/index.php/component/content/article/32-announcements/905-call-for-applications-nsf-technology-development-and-start-up-grant-schemes-2026",
+  "allowed_path_hints": [
+   "index.php/component/content/article/32-announcements/905-call-for-applications-nsf-technology-development-and-start-up-grant-schemes-2026"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "LK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-oceanhub-africa-c77f759f",
   "programme_id": "startup_founder-found-www-oceanhub-africa-c77f759f",
   "programme_name": "OceanHub Africa Accelerator",
@@ -3145,6 +4600,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "ZA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-pepite-france-fr-6b82d0f7",
+  "programme_id": "startup_founder-found-www-pepite-france-fr-6b82d0f7",
+  "programme_name": "Pépite France student-entrepreneur status",
+  "organizer": "French Ministry of Higher Education (Pépite)",
+  "official_url": "https://www.pepite-france.fr",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FR",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3195,6 +4665,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-primemeghalaya-com-1b39b5c5",
+  "programme_id": "startup_founder-found-www-primemeghalaya-com-1b39b5c5",
+  "programme_name": "PRIME Meghalaya Grants (Kick Start, InnoVenture)",
+  "organizer": "PRIME, Government of Meghalaya",
+  "official_url": "https://www.primemeghalaya.com/funding-schemes",
+  "allowed_path_hints": [
+   "funding-schemes"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-primemeghalaya-com-1dddbaaf",
+  "programme_id": "startup_founder-found-www-primemeghalaya-com-1dddbaaf",
+  "programme_name": "PRIME Rural doorstep incubation",
+  "organizer": "PRIME, Government of Meghalaya",
+  "official_url": "https://www.primemeghalaya.com/prime-rural",
+  "allowed_path_hints": [
+   "prime-rural"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-primemeghalaya-com-5fa83e32",
+  "programme_id": "startup_founder-found-www-primemeghalaya-com-5fa83e32",
+  "programme_name": "CM's E-Championship Challenge (PRIME Meghalaya)",
+  "organizer": "PRIME, Government of Meghalaya",
+  "official_url": "https://www.primemeghalaya.com/incubation",
+  "allowed_path_hints": [
+   "incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-runpod-io-99a9e51c",
   "programme_id": "startup_founder-found-www-runpod-io-99a9e51c",
   "programme_name": "Runpod Startup Program",
@@ -3225,6 +4740,111 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-sciencecreates-co-uk-ae99b18e",
+  "programme_id": "startup_founder-found-www-sciencecreates-co-uk-ae99b18e",
+  "programme_name": "Science Creates Incubators",
+  "organizer": "Science Creates",
+  "official_url": "https://www.sciencecreates.co.uk/incubators",
+  "allowed_path_hints": [
+   "incubators"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-sciencepark-at-e0eaf5bb",
+  "programme_id": "startup_founder-found-www-sciencepark-at-e0eaf5bb",
+  "programme_name": "Science Park Graz Incubator",
+  "organizer": "Science Park Graz",
+  "official_url": "https://www.sciencepark.at",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AT",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-scottishedge-com-81592fdd",
+  "programme_id": "startup_founder-found-www-scottishedge-com-81592fdd",
+  "programme_name": "Scottish EDGE",
+  "organizer": "Scottish EDGE",
+  "official_url": "https://www.scottishedge.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-seedrocket-com-24293e96",
+  "programme_id": "startup_founder-found-www-seedrocket-com-24293e96",
+  "programme_name": "SeedRocket Programs",
+  "organizer": "SeedRocket",
+  "official_url": "https://www.seedrocket.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "ES",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-setsquared-co-uk-d4b811e7",
+  "programme_id": "startup_founder-found-www-setsquared-co-uk-d4b811e7",
+  "programme_name": "SETsquared Business Acceleration",
+  "organizer": "SETsquared Partnership",
+  "official_url": "https://www.setsquared.co.uk/programme/business-acceleration/",
+  "allowed_path_hints": [
+   "programme/business-acceleration"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-setsquared-co-uk-e5193cf4",
+  "programme_id": "startup_founder-found-www-setsquared-co-uk-e5193cf4",
+  "programme_name": "SETsquared Student Enterprise",
+  "organizer": "SETsquared Partnership",
+  "official_url": "https://www.setsquared.co.uk/programme/student-enterprise/",
+  "allowed_path_hints": [
+   "programme/student-enterprise"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-siemens-com-fe7e5402",
+  "programme_id": "startup_founder-found-www-siemens-com-fe7e5402",
+  "programme_name": "Siemens for Startups",
+  "organizer": "Siemens",
+  "official_url": "https://www.siemens.com/global/en/company/innovation/startups.html",
+  "allowed_path_hints": [
+   "global/en/company/innovation/startups.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-socialalpha-org-16be6e74",
   "programme_id": "startup_founder-found-www-socialalpha-org-16be6e74",
   "programme_name": "Techtonic",
@@ -3235,6 +4855,51 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-spacecubed-com-0c4dcc15",
+  "programme_id": "startup_founder-found-www-spacecubed-com-0c4dcc15",
+  "programme_name": "Plus Eight Sprint",
+  "organizer": "Spacecubed",
+  "official_url": "https://www.spacecubed.com/programs",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-startmate-com-d9a440c6",
+  "programme_id": "startup_founder-found-www-startmate-com-d9a440c6",
+  "programme_name": "Startmate Accelerator",
+  "organizer": "Startmate",
+  "official_url": "https://www.startmate.com/accelerator",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-startup-autobahn-com-f5e7d0af",
+  "programme_id": "startup_founder-found-www-startup-autobahn-com-f5e7d0af",
+  "programme_name": "STARTUP AUTOBAHN",
+  "organizer": "Plug and Play (with corporate partners)",
+  "official_url": "https://www.startup-autobahn.com",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3270,6 +4935,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-sting-co-cd384223",
+  "programme_id": "startup_founder-found-www-sting-co-cd384223",
+  "programme_name": "Sting Core",
+  "organizer": "Sting",
+  "official_url": "https://www.sting.co",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "SE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-tatasechallenge-org-c2a7391c",
   "programme_id": "startup_founder-found-www-tatasechallenge-org-c2a7391c",
   "programme_name": "TATA Social Enterprise Challenge",
@@ -3300,6 +4980,126 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-technoport-lu-7879caf0",
+  "programme_id": "startup_founder-found-www-technoport-lu-7879caf0",
+  "programme_name": "Technoport Pre-Incubation Program",
+  "organizer": "Technoport",
+  "official_url": "https://www.technoport.lu/programs/pre-incubation-program",
+  "allowed_path_hints": [
+   "programs/pre-incubation-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "LU",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-techscaler-co-uk-3f526b26",
+  "programme_id": "startup_founder-found-www-techscaler-co-uk-3f526b26",
+  "programme_name": "Techscaler Startup Next Steps",
+  "organizer": "Techscaler (Scottish Government)",
+  "official_url": "https://www.techscaler.co.uk/education/startup-next-steps",
+  "allowed_path_hints": [
+   "education/startup-next-steps"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-1f607b92",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-1f607b92",
+  "programme_name": "ESA BIC Estonia",
+  "organizer": "Tehnopol",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/esa-bic-estonia/",
+  "allowed_path_hints": [
+   "en/accelerator/esa-bic-estonia"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "EE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-2275cf80",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-2275cf80",
+  "programme_name": "NATO DIANA Estonian Accelerator",
+  "organizer": "Tehnopol and Sparkup Tartu Science Park",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/nato-diana-estonian-accelerator/",
+  "allowed_path_hints": [
+   "en/accelerator/nato-diana-estonian-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "EE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-2c415beb",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-2c415beb",
+  "programme_name": "Investment Readiness Programme for Female Founders",
+  "organizer": "Tehnopol and Estonian Business and Innovation Agency",
+  "official_url": "https://www.tehnopol.ee/en/project/investment-readiness-programme-for-female-founders/",
+  "allowed_path_hints": [
+   "en/project/investment-readiness-programme-for-female-founders"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "EE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-51e2779e",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-51e2779e",
+  "programme_name": "Tehnopol Cyber Accelerator",
+  "organizer": "Tehnopol",
+  "official_url": "https://www.tehnopol.ee/en/accelerator/the-cyber-accelerator/",
+  "allowed_path_hints": [
+   "en/accelerator/the-cyber-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "EE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-695ce94d",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-695ce94d",
+  "programme_name": "GSAI AI Growth Programme",
+  "organizer": "Tehnopol",
+  "official_url": "https://www.tehnopol.ee/en/project/gsai-ai-growth-programme/",
+  "allowed_path_hints": [
+   "en/project/gsai-ai-growth-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "EE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tehnopol-ee-7687a878",
+  "programme_id": "startup_founder-found-www-tehnopol-ee-7687a878",
+  "programme_name": "RAISE AI Programme",
+  "organizer": "Tehnopol",
+  "official_url": "https://www.tehnopol.ee/en/project/raise-ai-programme/",
+  "allowed_path_hints": [
+   "en/project/raise-ai-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "EE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-third-derivative-org-a933c94d",
   "programme_id": "startup_founder-found-www-third-derivative-org-a933c94d",
   "programme_name": "Third Derivative",
@@ -3310,6 +5110,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-thisiscodebase-com-f6711021",
+  "programme_id": "startup_founder-found-www-thisiscodebase-com-f6711021",
+  "programme_name": "Techscaler Early Stage Startup Pathways",
+  "organizer": "CodeBase (Techscaler)",
+  "official_url": "https://www.thisiscodebase.com/early-stage-startup-pathways",
+  "allowed_path_hints": [
+   "early-stage-startup-pathways"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3355,6 +5170,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-uptec-up-pt-7e9dfcd2",
+  "programme_id": "startup_founder-found-www-uptec-up-pt-7e9dfcd2",
+  "programme_name": "UPTEC Incubation",
+  "organizer": "University of Porto Science and Technology Park",
+  "official_url": "https://www.uptec.up.pt/apoio-a-startups/incubacao",
+  "allowed_path_hints": [
+   "apoio-a-startups/incubacao"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PT",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3420,6 +5250,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-venturelab-ca-6e79239a",
+  "programme_id": "startup_founder-found-www-venturelab-ca-6e79239a",
+  "programme_name": "ventureLAB Hardware Catalyst Initiative",
+  "organizer": "ventureLAB",
+  "official_url": "https://www.venturelab.ca/programs/hardware-catalyst-initiative",
+  "allowed_path_hints": [
+   "programs/hardware-catalyst-initiative"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-vertuelab-org-10ec5ea0",
   "programme_id": "startup_founder-found-www-vertuelab-org-10ec5ea0",
   "programme_name": "Opalene Climate Challenge",
@@ -3445,6 +5290,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-wilco-ambitions-com-5bd9a046",
+  "programme_id": "startup_founder-found-www-wilco-ambitions-com-5bd9a046",
+  "programme_name": "WILCO One",
+  "organizer": "WILCO",
+  "official_url": "https://www.wilco-ambitions.com/startups/wilco-one/",
+  "allowed_path_hints": [
+   "startups/wilco-one"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "FR",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-xpreneurs-io-223e5cbd",
+  "programme_id": "startup_founder-found-www-xpreneurs-io-223e5cbd",
+  "programme_name": "UnternehmerTUM XPRENEURS Accelerator",
+  "organizer": "UnternehmerTUM",
+  "official_url": "https://www.xpreneurs.io",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -3505,6 +5380,51 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-yarlithub-org-60172056",
+  "programme_id": "startup_founder-found-yarlithub-org-60172056",
+  "programme_name": "Yarl IT Hub AI Incubation Program",
+  "organizer": "Yarl IT Hub",
+  "official_url": "https://yarlithub.org/ai-incubation/",
+  "allowed_path_hints": [
+   "ai-incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "LK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-yarlithub-org-df5fd647",
+  "programme_id": "startup_founder-found-yarlithub-org-df5fd647",
+  "programme_name": "Yarl IT Hub YGC Start-up Accelerator",
+  "organizer": "Yarl IT Hub",
+  "official_url": "https://yarlithub.org/accelerator/",
+  "allowed_path_hints": [
+   "accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "LK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-yesdelft-com-a164c388",
+  "programme_id": "startup_founder-found-yesdelft-com-a164c388",
+  "programme_name": "YES!Delft Incubator Programs",
+  "organizer": "YES!Delft",
+  "official_url": "https://yesdelft.com/incubator-programs/",
+  "allowed_path_hints": [
+   "incubator-programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NL",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

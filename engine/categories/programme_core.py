@@ -3977,19 +3977,21 @@ def _has_dated_evidence(record: Optional[Dict], observation: Dict) -> bool:
 
 
 def _closed_hop_record(seed: Dict, observation: Dict, checked_at: datetime, hop_url: str, config: ProgrammeConfig) -> Optional[Dict]:
+    """The followed page says it is closed: a date it states without a year is the last one that passed."""
+    today = checked_at.date()
     evidence = observation.get("official_evidence") or {}
     deadline_evidence = evidence.get("deadline") or {}
     deadline_quote = deadline_evidence.get("quote")
     order = numeric_date_order(hop_url, " ".join(str((evidence.get(k) or {}).get("quote") or "")
                                                  for k in ("deadline", "application_window")))
-    parsed_deadline = parse_dates(deadline_quote or "", checked_at.date(), order=order)
+    parsed_deadline = parse_dates(deadline_quote or "", None, today, past_hint=True, order=order)
     if not parsed_deadline:
         return None
     record = _base(seed, checked_at.isoformat(timespec="seconds"), _rewrite_hop_evidence(evidence, hop_url), config)
     record["programme_status"] = "closed"
     record["deadline"] = parsed_deadline[-1]["end"].isoformat()
     window_evidence = evidence.get("application_window") or {}
-    parsed_window = parse_dates(window_evidence.get("quote", ""), checked_at.date(), order=order)
+    parsed_window = parse_dates(window_evidence.get("quote", ""), None, today, past_hint=True, order=order)
     if parsed_window:
         record["opening_date"] = parsed_window[0]["start"].isoformat()
     lifecycle.initial(record, lifecycle.CLOSED)

@@ -128,6 +128,15 @@ class NotADateNotOpen(unittest.TestCase):
         self.assertEqual([d["start"].isoformat() for d in found], ["2027-03-03"])
         self.assertEqual((text + " by 3 March 2027")[slice(*found[0]["span"])].strip(), "3 March 2027")
 
+    def test_a_round_that_opens_later_is_not_open(self):
+        text = ("Round 29 opens at 9:00am on Wednesday 17th February 2027 and applications close at 2:00pm on "
+                "Wednesday 17th March 2027.")
+        today = date(2026, 12, 28)
+        windows = detect_applicant_windows(text, today)
+        self.assertEqual(classify_status(text, windows, today, True, "https://x.example"), "opening_soon")
+        later = date(2027, 2, 20)
+        self.assertEqual(classify_status(text, detect_applicant_windows(text, later), later, True, "https://x.example"), "open")
+
     def test_opening_with_each_cohort_is_not_open_now(self):
         self.assertFalse(opportunity_text._open_now("Applications open with each new cohort through our website."))
         self.assertTrue(opportunity_text._open_now("Applications are open for the spring cohort."))

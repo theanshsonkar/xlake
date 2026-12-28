@@ -60,6 +60,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-dogpatchlabs-com-d6a979dd",
+  "programme_id": "fellowships-found-dogpatchlabs-com-d6a979dd",
+  "programme_name": "FCAT Fellowship at Dogpatch Labs",
+  "organizer": "Dogpatch Labs and Fidelity Center for Applied Technology",
+  "official_url": "https://dogpatchlabs.com/fcat-fellowship/",
+  "allowed_path_hints": [
+   "fcat-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-enterprisehub-raeng-org-uk-4e6a0bb5",
+  "programme_id": "fellowships-found-enterprisehub-raeng-org-uk-4e6a0bb5",
+  "programme_name": "RAEng Enterprise Fellowships",
+  "organizer": "Royal Academy of Engineering",
+  "official_url": "https://enterprisehub.raeng.org.uk/programmes/enterprise-fellowships/",
+  "allowed_path_hints": [
+   "programmes/enterprise-fellowships"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-entsoc-org-1d6a4099",
   "programme_id": "fellowships-found-entsoc-org-1d6a4099",
   "programme_name": "ESA Science Policy Fellows",

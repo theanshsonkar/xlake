@@ -60,6 +60,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-exist-de-0bf43840",
+  "programme_id": "grants-found-exist-de-0bf43840",
+  "programme_name": "exist Forschungstransfer",
+  "organizer": "German Federal Ministry (exist programme)",
+  "official_url": "https://exist.de/programm/forschungstransfer/",
+  "allowed_path_hints": [
+   "programm/forschungstransfer"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-exist-de-5a236fd4",
+  "programme_id": "grants-found-exist-de-5a236fd4",
+  "programme_name": "exist Gründungsstipendium",
+  "organizer": "German Federal Ministry (exist programme)",
+  "official_url": "https://exist.de/programm/gruendungsstipendium/",
+  "allowed_path_hints": [
+   "programm/gruendungsstipendium"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-ichr-ac-in-2070a147",
   "programme_id": "grants-found-ichr-ac-in-2070a147",
   "programme_name": "ICHR Contingency (Study-cum-Travel) Grant",
@@ -130,6 +160,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-ised-isde-canada-ca-81cbf57a",
+  "programme_id": "grants-found-ised-isde-canada-ca-81cbf57a",
+  "programme_name": "Innovative Solutions Canada",
+  "organizer": "Innovation, Science and Economic Development Canada",
+  "official_url": "https://ised-isde.canada.ca/site/innovative-solutions-canada/en",
+  "allowed_path_hints": [
+   "site/innovative-solutions-canada/en"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -280,6 +325,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-tihiitb-org-a2dbf545",
+  "programme_id": "grants-found-tihiitb-org-a2dbf545",
+  "programme_name": "TIH IIT Bombay Technology Development Program (TDP)",
+  "organizer": "TIH Foundation for IoT & IoE, IIT Bombay",
+  "official_url": "https://tihiitb.org/programs/technology-development-program",
+  "allowed_path_hints": [
+   "programs/technology-development-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -450,6 +510,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-gruendungsstipendium-nrw-a7ee0c00",
+  "programme_id": "grants-found-www-gruendungsstipendium-nrw-a7ee0c00",
+  "programme_name": "Gründungsstipendium NRW",
+  "organizer": "Ministry of Economic Affairs, North Rhine-Westphalia",
+  "official_url": "https://www.gruendungsstipendium.nrw",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "DE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-informs-org-f9bf2d5c",
   "programme_id": "grants-found-www-informs-org-f9bf2d5c",
   "programme_name": "INFORMS Scholarship",
@@ -460,6 +535,51 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-innovx-eu-7e361f43",
+  "programme_id": "grants-found-www-innovx-eu-7e361f43",
+  "programme_name": "Women TechEU",
+  "organizer": "InnovX and Women TechEU consortium",
+  "official_url": "https://www.innovx.eu/startupsx/women-techeu/",
+  "allowed_path_hints": [
+   "startupsx/women-techeu"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-investottawa-ca-1f5fc4bb",
+  "programme_id": "grants-found-www-investottawa-ca-1f5fc4bb",
+  "programme_name": "Starter Company Plus (Invest Ottawa)",
+  "organizer": "Invest Ottawa",
+  "official_url": "https://www.investottawa.ca/programs/",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-kiwinet-org-nz-70690418",
+  "programme_id": "grants-found-www-kiwinet-org-nz-70690418",
+  "programme_name": "KiwiNet Emerging Innovator Programme",
+  "organizer": "KiwiNet",
+  "official_url": "https://www.kiwinet.org.nz/EmergingInnovatorProgramme/Overview",
+  "allowed_path_hints": [
+   "EmergingInnovatorProgramme/Overview"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "NZ",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -535,6 +655,81 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-setsquared-co-uk-cd1016dc",
+  "programme_id": "grants-found-www-setsquared-co-uk-cd1016dc",
+  "programme_name": "ICURe Programme",
+  "organizer": "SETsquared Partnership and Innovate UK",
+  "official_url": "https://www.setsquared.co.uk/programme/icure-programme/",
+  "allowed_path_hints": [
+   "programme/icure-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-tehnopol-ee-ae871718",
+  "programme_id": "grants-found-www-tehnopol-ee-ae871718",
+  "programme_name": "Tehnopol Welfare Technology Programme",
+  "organizer": "Tehnopol",
+  "official_url": "https://www.tehnopol.ee/en/project/welfare-technology-program/",
+  "allowed_path_hints": [
+   "en/project/welfare-technology-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "EE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-the-sse-org-2d5e0d1f",
+  "programme_id": "grants-found-www-the-sse-org-2d5e0d1f",
+  "programme_name": "SSE Trading for Good",
+  "organizer": "School for Social Entrepreneurs",
+  "official_url": "https://www.the-sse.org/programme/trading-for-good/",
+  "allowed_path_hints": [
+   "programme/trading-for-good"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-the-sse-org-d6f769ac",
+  "programme_id": "grants-found-www-the-sse-org-d6f769ac",
+  "programme_name": "SSE DPS Social Commitment Programme (Activate)",
+  "organizer": "School for Social Entrepreneurs",
+  "official_url": "https://www.the-sse.org/programme/the-dps-social-commitment-programme-activate/",
+  "allowed_path_hints": [
+   "programme/the-dps-social-commitment-programme-activate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-the-sse-org-fd696777",
+  "programme_id": "grants-found-www-the-sse-org-fd696777",
+  "programme_name": "SSE Social Investment Gateway Programme",
+  "organizer": "School for Social Entrepreneurs",
+  "official_url": "https://www.the-sse.org/programme/social-investment-gateway-programme/",
+  "allowed_path_hints": [
+   "programme/social-investment-gateway-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "GB",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

@@ -804,7 +804,8 @@ def _bare_date(sentence: str, order: str = MONTH_FIRST) -> bool:
 # this many short sentences (table cells, label lines) right before it.
 PAIR_CONTEXT_SENTENCES = 3
 PAIR_CONTEXT_CHARS = 90
-_OPENING_SUBJECT = re.compile(r"\b(?:applic\w*|apply|nominat\w*|registration|submissions?|call)\b", re.I)
+_OPENING_SUBJECT = re.compile(r"\b(?:applic\w*|apply|nominat\w*|registration|submissions?|call)\b"
+                              r"|\b(?:round|intake|window)\s+(?:\d+\s+)?(?:will\s+)?opens?\b", re.I)
 # One line of a fact box: "Opens: 01.02.2027", "Call opens: 1 February 2027".
 _FACT_OPENS = re.compile(r"^(?:(?:call|applications?)\s+)?opens?\s*:\s*(?=\S)", re.I)
 

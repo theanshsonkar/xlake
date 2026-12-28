@@ -2325,5 +2325,58 @@
         "url": "https://birac.nic.in/siip.php"
       }
     }
+  },
+  {
+    "programme_id": "fellowships-found-dogpatchlabs-com-d6a979dd",
+    "title": "FCAT Fellowship at Dogpatch Labs",
+    "organizer": "Dogpatch Labs and Fidelity Center for Applied Technology",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://dogpatchlabs.com/fcat-fellowship/",
+    "region": "IE",
+    "eligibility": "early-stage founders of tech startups",
+    "summary": "Dublin fellowship giving early founders six months of desk space and tangible support.",
+    "official_evidence": {
+      "about": {
+        "quote": "The FCAT Fellowship will give motivated startup founders immediate access to one of Europe’s top tech ecosystems along with tangible support that can accelerate their startup.",
+        "url": "https://dogpatchlabs.com/fcat-fellowship/"
+      },
+      "eligibility": {
+        "quote": "We are on the look out for passionate early-stage founders who embody the spirit of innovation and possess the determination to turn their ideas into thriving businesses.",
+        "url": "https://dogpatchlabs.com/fcat-fellowship/"
+      }
+    }
+  },
+  {
+    "programme_id": "fellowships-found-enterprisehub-raeng-org-uk-4e6a0bb5",
+    "title": "RAEng Enterprise Fellowships",
+    "organizer": "Royal Academy of Engineering",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://enterprisehub.raeng.org.uk/programmes/enterprise-fellowships/",
+    "region": "GB",
+    "funding": "grant of up to £75,000",
+    "eligibility": "researchers and recent graduates with engineering spin-outs or startups",
+    "summary": "Twelve months of funding, training and mentoring for engineering spin-outs; applications are closed now.",
+    "official_evidence": {
+      "about": {
+        "quote": "From the UK's top ranked start up accelerator, Enterprise Fellowships is our flagship programme for spinouts and startups.",
+        "url": "https://enterprisehub.raeng.org.uk/programmes/enterprise-fellowships/"
+      },
+      "funding": {
+        "quote": "A grant of up to £75,000",
+        "url": "https://enterprisehub.raeng.org.uk/programmes/enterprise-fellowships/"
+      },
+      "eligibility": {
+        "quote": "Researchers and recent graduates are equipped with the skills, confidence and networks to become better entrepreneurs.",
+        "url": "https://enterprisehub.raeng.org.uk/programmes/enterprise-fellowships/"
+      },
+      "equity": {
+        "quote": "As a charity, we offer funding for a year alongside this comprehensive support completely free: no fees, no equity, and no claim on your IP.",
+        "url": "https://enterprisehub.raeng.org.uk/programmes/enterprise-fellowships/"
+      }
+    }
   }
 ]
