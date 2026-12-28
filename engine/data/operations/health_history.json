@@ -11566,5 +11566,671 @@
     ]
    }
   }
+ },
+ {
+  "ts": "2026-12-28T18:08:08+00:00",
+  "live": {
+   "jobs": 112639,
+   "internships": 20959,
+   "fellowships": 1106,
+   "scholarships": 4400,
+   "grants": 380,
+   "research": 1336,
+   "hackathons": 203,
+   "open_source": 7648,
+   "startup": 919,
+   "community": 77
+  },
+  "coverage": {
+   "india": {
+    "community": [
+     6,
+     7,
+     7
+    ],
+    "fellowships": [
+     20,
+     32,
+     26
+    ],
+    "grants": [
+     5,
+     7,
+     6
+    ],
+    "hackathons": [
+     1,
+     6,
+     3
+    ],
+    "internships": [
+     8,
+     13,
+     8
+    ],
+    "open_source": [
+     4,
+     8,
+     8
+    ],
+    "research": [
+     43,
+     60,
+     52
+    ],
+    "scholarships": [
+     47,
+     94,
+     62
+    ]
+   },
+   "international": {
+    "community": [
+     0,
+     1,
+     0
+    ],
+    "fellowships": [
+     24,
+     35,
+     28
+    ],
+    "grants": [
+     15,
+     19,
+     18
+    ],
+    "hackathons": [
+     2,
+     13,
+     6
+    ],
+    "internships": [
+     9,
+     17,
+     9
+    ],
+    "open_source": [
+     11,
+     16,
+     15
+    ],
+    "research": [
+     32,
+     39,
+     34
+    ],
+    "scholarships": [
+     61,
+     97,
+     82
+    ],
+    "startup": [
+     7,
+     11,
+     9
+    ]
+   },
+   "us": {
+    "community": [
+     12,
+     14,
+     13
+    ],
+    "fellowships": [
+     34,
+     45,
+     38
+    ],
+    "grants": [
+     3,
+     5,
+     4
+    ],
+    "hackathons": [
+     3,
+     8,
+     7
+    ],
+    "internships": [
+     13,
+     21,
+     14
+    ],
+    "open_source": [
+     0,
+     1,
+     1
+    ],
+    "research": [
+     34,
+     43,
+     38
+    ],
+    "scholarships": [
+     45,
+     58,
+     49
+    ],
+    "startup": [
+     9,
+     10,
+     10
+    ]
+   }
+  },
+  "deadline_audit": {
+   "community": [
+    5,
+    6
+   ],
+   "fellowships": [
+    268,
+    285
+   ],
+   "grants": [
+    80,
+    90
+   ],
+   "hackathons": [
+    67,
+    80
+   ],
+   "internship_programmes": [
+    102,
+    120
+   ],
+   "open_source": [
+    5,
+    6
+   ],
+   "research": [
+    525,
+    550
+   ],
+   "scholarships": [
+    1263,
+    1320
+   ],
+   "startup": [
+    117,
+    136
+   ]
+  },
+  "discovery": {
+   "cats": {
+    "community": [
+     77,
+     34,
+     6,
+     0,
+     0
+    ],
+    "fellowships": [
+     1106,
+     263,
+     262,
+     130,
+     27
+    ],
+    "grants": [
+     381,
+     98,
+     78,
+     188,
+     33
+    ],
+    "hackathons": [
+     204,
+     204,
+     49,
+     54,
+     54
+    ],
+    "internship_programmes": [
+     450,
+     105,
+     104,
+     180,
+     13
+    ],
+    "open_source": [
+     36,
+     17,
+     3,
+     1,
+     1
+    ],
+    "research": [
+     1336,
+     478,
+     523,
+     327,
+     108
+    ],
+    "scholarships": [
+     4405,
+     901,
+     1103,
+     695,
+     40
+    ],
+    "startup": [
+     919,
+     147,
+     120,
+     749,
+     107
+    ]
+   },
+   "origin": {
+    "unmatched": 3508,
+    "award_database": 1875,
+    "research_found": 1199,
+    "hub": 972,
+    "programme_hub": 774,
+    "nsf_reu_lead": 220,
+    "campusbourses": 112,
+    "benchmark": 102,
+    "common_crawl": 79,
+    "finder": 33,
+    "daad_database": 29,
+    "eu_cascade": 8,
+    "emjm_catalogue": 3
+   },
+   "unread": [],
+   "life": {
+    "community": {
+     "listed": 62,
+     "open": 12,
+     "recheck_due": 1,
+     "upcoming": 2
+    },
+    "fellowships": {
+     "listed": 502,
+     "open": 300,
+     "recheck_due": 6,
+     "upcoming": 298
+    },
+    "grants": {
+     "listed": 188,
+     "open": 97,
+     "recheck_due": 5,
+     "upcoming": 91
+    },
+    "hackathons": {
+     "listed": 1,
+     "open": 91,
+     "recheck_due": 7,
+     "upcoming": 105
+    },
+    "internship_programmes": {
+     "listed": 231,
+     "open": 133,
+     "upcoming": 86
+    },
+    "open_source": {
+     "listed": 22,
+     "open": 7,
+     "recheck_due": 3,
+     "upcoming": 4
+    },
+    "research": {
+     "listed": 477,
+     "open": 575,
+     "recheck_due": 7,
+     "upcoming": 277
+    },
+    "scholarships": {
+     "listed": 2192,
+     "open": 1183,
+     "recheck_due": 8,
+     "upcoming": 1022
+    },
+    "startup": {
+     "listed": 525,
+     "open": 241,
+     "recheck_due": 9,
+     "upcoming": 144
+    }
+   },
+   "new_1d": {
+    "community": 0,
+    "fellowships": 30,
+    "grants": 75,
+    "hackathons": 6,
+    "internship_programmes": 0,
+    "open_source": 0,
+    "research": 0,
+    "scholarships": 21,
+    "startup": 709
+   },
+   "new_cc": {
+    "fellowships": {
+     "US": [
+      16,
+      68
+     ],
+     "-": [
+      10,
+      30
+     ],
+     "IN": [
+      4,
+      16
+     ],
+     "DE": [
+      0,
+      10
+     ],
+     "DK": [
+      0,
+      2
+     ],
+     "GB": [
+      0,
+      2
+     ],
+     "CA": [
+      0,
+      1
+     ],
+     "TW": [
+      0,
+      1
+     ]
+    },
+    "grants": {
+     "-": [
+      24,
+      73
+     ],
+     "US": [
+      48,
+      73
+     ],
+     "GB": [
+      0,
+      19
+     ],
+     "IN": [
+      3,
+      17
+     ],
+     "CA": [
+      0,
+      3
+     ],
+     "FI": [
+      0,
+      1
+     ],
+     "IE": [
+      0,
+      1
+     ],
+     "PT": [
+      0,
+      1
+     ]
+    },
+    "hackathons": {
+     "-": [
+      6,
+      14
+     ],
+     "DE": [
+      0,
+      6
+     ],
+     "IN": [
+      0,
+      6
+     ],
+     "GB": [
+      0,
+      5
+     ],
+     "CH": [
+      0,
+      4
+     ],
+     "US": [
+      0,
+      4
+     ],
+     "BE": [
+      0,
+      3
+     ],
+     "NL": [
+      0,
+      3
+     ],
+     "CA": [
+      0,
+      2
+     ],
+     "FR": [
+      0,
+      2
+     ],
+     "GR": [
+      0,
+      2
+     ],
+     "AT": [
+      0,
+      1
+     ],
+     "AU": [
+      0,
+      1
+     ],
+     "TW": [
+      0,
+      1
+     ]
+    },
+    "internship_programmes": {
+     "US": [
+      0,
+      147
+     ],
+     "IN": [
+      0,
+      28
+     ],
+     "-": [
+      0,
+      4
+     ],
+     "DE": [
+      0,
+      1
+     ]
+    },
+    "open_source": {
+     "-": [
+      0,
+      1
+     ]
+    },
+    "research": {
+     "US": [
+      0,
+      298
+     ],
+     "-": [
+      0,
+      13
+     ],
+     "IN": [
+      0,
+      8
+     ],
+     "DE": [
+      0,
+      3
+     ],
+     "CA": [
+      0,
+      2
+     ],
+     "EE": [
+      0,
+      1
+     ],
+     "FI": [
+      0,
+      1
+     ],
+     "NL": [
+      0,
+      1
+     ]
+    },
+    "scholarships": {
+     "US": [
+      0,
+      564
+     ],
+     "IN": [
+      0,
+      77
+     ],
+     "DE": [
+      20,
+      20
+     ],
+     "-": [
+      1,
+      17
+     ],
+     "GB": [
+      0,
+      6
+     ],
+     "AU": [
+      0,
+      5
+     ],
+     "JP": [
+      0,
+      2
+     ],
+     "PL": [
+      0,
+      2
+     ],
+     "EE": [
+      0,
+      1
+     ],
+     "SK": [
+      0,
+      1
+     ]
+    },
+    "startup": {
+     "-": [
+      356,
+      360
+     ],
+     "US": [
+      238,
+      241
+     ],
+     "IN": [
+      114,
+      117
+     ],
+     "DE": [
+      0,
+      12
+     ],
+     "NL": [
+      0,
+      5
+     ],
+     "GB": [
+      1,
+      4
+     ],
+     "SG": [
+      0,
+      3
+     ],
+     "CA": [
+      0,
+      2
+     ],
+     "FR": [
+      0,
+      2
+     ],
+     "FI": [
+      0,
+      1
+     ],
+     "NO": [
+      0,
+      1
+     ],
+     "SE": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "ledger": {
+   "2026-12-27": {
+    "turso": [
+     235734,
+     300000,
+     {
+      "category": 23232,
+      "ref": 10225,
+      "stats": 37,
+      "sweep": 202240
+     }
+    ],
+    "d1": [
+     7894,
+     95000,
+     {
+      "category": 206,
+      "other": 1502,
+      "pages": 6023,
+      "ref": 161,
+      "stats": 2
+     }
+    ]
+   },
+   "2026-12-28": {
+    "turso": [
+     158414,
+     300000,
+     {
+      "category": 20292,
+      "ref": 11057,
+      "stats": 39,
+      "sweep": 127026
+     }
+    ],
+    "d1": [
+     5674,
+     95000,
+     {
+      "category": 206,
+      "other": 1292,
+      "pages": 4013,
+      "ref": 161,
+      "stats": 2
+     }
+    ]
+   }
+  }
  }
 ]
