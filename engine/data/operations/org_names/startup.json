@@ -1,5 +1,20 @@
 {
  "hosts": {
+  "100.startgarden.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://contests.startgarden.com/wp-content/uploads/2026/04/startgarden-top-logo-2-black.svg"
+   },
+   "name": "Start Garden 5x5 + 100",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://contests.startgarden.com/start-garden-100/"
+  },
   "100x.vc": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -15,6 +30,21 @@
    "state": "no_name",
    "url": "https://www.100x.vc/"
   },
+  "28digital.eu": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://28digital.eu/typo3conf/ext/siteway/Resources/Public/icons/favicons/28d/favicon.svg"
+   },
+   "name": "28DIGITAL",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://28digital.eu/"
+  },
   "500.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -29,6 +59,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://500.co/"
+  },
+  "5149project.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 512,
+    "source": "manifest",
+    "state": "crisp",
+    "url": "https://5149project.com/assets/icons/icon-512x512.png?v=2"
+   },
+   "name": "51|49 Project",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://5149project.com/"
   },
   "aalto.fi": {
    "checked_at": "2026-12-18",
@@ -48,6 +93,21 @@
    "state": "named",
    "url": "https://www.aalto.fi/fi"
   },
+  "accelerator.ou.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://res.cloudinary.com/ouwp/images/w_180,h_180,c_fill,g_auto/f_auto,q_auto/v1730377039/accelerator/acce0/acce0.png?_i=AA"
+   },
+   "name": "Accelerator",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://accelerator.ou.org/"
+  },
   "accelerator.unternehmertum.de": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -62,6 +122,86 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://accelerator.unternehmertum.de/"
+  },
+  "acl.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 1250,
+    "rejected": {
+     "https://acl.gov/sites/default/files/favicon.ico": "small_32"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://acl.gov/sites/default/files/logo_300x300.png"
+   },
+   "name": "ACL Administration for Community Living",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://acl.gov/"
+  },
+  "acore.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://acore.org/wp-content/uploads/2023/11/Favicon_2x.png"
+   },
+   "name": "ACORE",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://acore.org/"
+  },
+  "actgrants.in": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6a690614495076198bffc775/6a8c4b0da6acc236cfa9cadf_logo.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://actgrants.in/"
+  },
+  "africabusinessheroes.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 307,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://africabusinessheroes.org/image/2022/common/header/logo.png?v740"
+   },
+   "name": "Africa's Business Heroes",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://africabusinessheroes.org/en/"
+  },
+  "aglaunch.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 300,
+    "rejected": {
+     "https://aglaunch.com//aglaunch.com/wp-content/uploads/2024/06/header-logo.png": "http_404"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://aglaunch.com/wp-content/uploads/2024/06/header-logo.png"
+   },
+   "name": "Ag Launch",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aglaunch.com/"
   },
   "agoranov.com": {
    "checked_at": "2026-12-22",
@@ -78,6 +218,21 @@
    "state": "named",
    "url": "https://www.agoranov.com/"
   },
+  "agstartupengine.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/10aa27_831d2a5ba8e546fdacfb6c5dbe2df52f%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/10aa27_831d2a5ba8e546fdacfb6c5dbe2df52f%7Emv2.png"
+   },
+   "name": "Ag Startup Engine",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.agstartupengine.com/"
+  },
   "ai-nation.de": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -92,6 +247,52 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.ai-nation.de/"
+  },
+  "aicbanasthali.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://aicbanasthali.org/aic/assets/images/favicon/favicon.jpg"
+   },
+   "name": "AIC Banasthali Vidyapith University, jaipur",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://aicbanasthali.org/"
+  },
+  "aidea.naarm.org.in": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://aidea.naarm.org.in/storage/logo/aidea-favicon.png": "http_404",
+     "https://aidea.naarm.org.in/storage/logo/aidea-logo.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "a-IDEA NAARM",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aidea.naarm.org.in/"
+  },
+  "aiforgood.itu.int": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 117,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://aiforgood.itu.int/wp-content/uploads/2020/11/itu-logo.png"
+   },
+   "name": "AI for Good",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aiforgood.itu.int/"
   },
   "aim.gov.in": {
    "checked_at": "2026-12-18",
@@ -108,6 +309,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://aim.gov.in/"
+  },
+  "aiven.io": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 1191,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://aiven.io/assets/img/aiven-logo.png"
+   },
+   "name": "Aiven",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://aiven.io/"
+  },
+  "albertainnovates.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://albertainnovates.ca/wp-content/uploads/2023/03/cropped-favicon-180x180.png"
+   },
+   "name": "Alberta Innovates",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://albertainnovates.ca/"
   },
   "alchemistaccelerator.com": {
    "checked_at": "2026-12-18",
@@ -126,6 +357,24 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.alchemist.vc/"
+  },
+  "algolia.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "rejected": {
+     "https://www.algolia.com/algolia-logo-blue.svg": "http_404"
+    },
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.algolia.com/files/live/sites/algolia-assets/files/icons/algolia-logo-for-favicon.svg"
+   },
+   "name": "Algolia",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.algolia.com/"
   },
   "alliance.rice.edu": {
    "checked_at": "2026-12-19",
@@ -210,6 +459,21 @@
    "state": "named",
    "url": "https://asia.antler.co/"
   },
+  "astanahub.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://cdn.astanahub.com/static/favicon/favicon.svg"
+   },
+   "name": "Astana Hub",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://astanahub.com/en"
+  },
   "ati.utexas.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -253,6 +517,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://auth0.com/"
+  },
+  "awards.gov.uz": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://awards.gov.uz/awards-favicon.svg"
+   },
+   "name": "AwardsGovUz",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://awards.gov.uz/en"
   },
   "aws.at": {
    "checked_at": "2026-12-28",
@@ -345,6 +624,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://bioinnovationcentre.com/en"
+  },
+  "business.gov.au": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 145,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://business.gov.au/-/media/site-images/favicon144.png?sc_lang=en&hash=FF46DA1222C8A835A50CBF68903B9AEB"
+   },
+   "name": "Support for businesses in Australia",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://business.gov.au/"
   },
   "c2s.gov.in": {
    "checked_at": "2026-12-18",
@@ -920,6 +1214,20 @@
    "state": "named",
    "url": "https://www.eranyc.com/"
   },
+  "esa-bic.cz": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.esa-bic.cz/app/themes/ipress/build/images/logo.svg"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.esa-bic.cz/"
+  },
   "eship.cornell.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1019,6 +1327,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://fi.co/"
+  },
+  "fintechsandbox.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 119,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.fintechsandbox.org/wp-content/uploads/2024/03/Fintech-Sandbox-Logo-Icon-Blue.png"
+   },
+   "name": "Fintech Sandbox",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fintechsandbox.org/"
   },
   "fitt-iitd.in": {
    "checked_at": "2026-12-18",
@@ -1361,6 +1684,21 @@
    "state": "no_name",
    "url": "https://i-venture.org/"
   },
+  "i3p.it": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.i3p.it/assets/img/favicons/apple-icon-180x180.png"
+   },
+   "name": "I3P",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.i3p.it/"
+  },
   "icreate.org.in": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1375,6 +1713,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://icreate.org.in/"
+  },
+  "ideavillage.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 193,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/6ac3ef4847367a006787c63e/bf238982-9827-46f8-96d4-4307be5a7da0/favicon.ico"
+   },
+   "name": "The Idea Village",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.ideavillage.org/"
   },
   "idex.gov.in": {
    "fail_count": 4,
@@ -1527,6 +1880,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://innovatealabama.org/"
+  },
+  "innovationsask.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://dbo1t4a92dweh.cloudfront.net/wp-content/uploads/Innovation-Saskatchewan_Logo_Full_Colour.svg"
+   },
+   "name": "Innovation Saskatchewan",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://innovationsask.ca/"
   },
   "innovationsstarter.com": {
    "checked_at": "2026-12-22",
@@ -1692,6 +2060,21 @@
    "state": "named",
    "url": "https://kiuas.com/"
   },
+  "localenterprise.ie": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://www.localenterprise.ie/images/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Local Enterprise Office",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.localenterprise.ie/"
+  },
   "masscec.com": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1706,6 +2089,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.masscec.com/"
+  },
+  "medtechactuator.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/jsBwxopNvB9RQDRTIYPGfEWhDw.svg"
+   },
+   "name": "MedTech Actuator",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://medtechactuator.com/"
   },
   "meltwater.org": {
    "checked_at": "2026-12-28",
@@ -1768,6 +2166,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://msh.meity.gov.in/"
+  },
+  "msufoundation.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://msufoundation.org/wp-content/uploads/2025/06/favicon-180.png"
+   },
+   "name": "Michigan State University Research Foundation",
+   "retry_after": "2027-06-26",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://msufoundation.org/"
   },
   "newventuresbc.com": {
    "checked_at": "2026-12-18",
@@ -1888,6 +2301,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://onlab.jp/"
+  },
+  "opportunity.nebraska.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://opportunity.nebraska.gov/wp-content/uploads/2022/01/cropped-Asset-1.png"
+   },
+   "name": "Nebraska Department of Economic Development",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://opportunity.nebraska.gov/"
   },
   "oregonrain.org": {
    "checked_at": "2026-12-18",
@@ -2114,6 +2542,13 @@
    "state": "named",
    "url": "https://seedstars.com/"
   },
+  "sercotec.cl": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2026-12-29",
+   "state": "fetch_failed",
+   "url": "https://sercotec.cl/"
+  },
   "sfu.ca": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2173,6 +2608,13 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.southparkcommons.com/"
+  },
+  "southsummit.io": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2026-12-29",
+   "state": "fetch_failed",
+   "url": "https://southsummit.io/"
   },
   "speedrun.a16z.com": {
    "checked_at": "2026-12-20",
@@ -2263,6 +2705,35 @@
    "state": "named",
    "url": "https://startup-factory-boost.de/"
   },
+  "startup.gov.tn": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 132,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://startup.gov.tn/sites/default/files/Logo%20Red.png"
+   },
+   "name": "Startup Tunisia",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://startup.gov.tn/"
+  },
+  "startup.proinnovate.gob.pe": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://startup.proinnovate.gob.pe/wp-content/uploads/2017/08/favicon.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://startup.proinnovate.gob.pe/"
+  },
   "startupbootcamp.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2337,6 +2808,21 @@
    "state": "no_name",
    "url": "https://www.tehnopol.ee/iduettevottele/"
   },
+  "startupjk.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 213,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.startupjk.com/assets/images/startupjk-logo-web.png"
+   },
+   "name": "StartupJK",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://startupjk.com/"
+  },
   "startuplab.no": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2351,6 +2837,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.startuplab.no/"
+  },
+  "startupmizoram.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 144,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://startupmizoram.com/storage/logos/7eWoiqRr44ro5UJGnyPaRay7ydgBUSkj5ks7DEjL.png"
+   },
+   "name": "Mizoram Startup Mission",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://startupmizoram.com/"
   },
   "startups.aws.com": {
    "checked_at": "2026-12-19",
@@ -2544,6 +3045,21 @@
    "state": "named",
    "url": "https://tides.iitr.ac.in/"
   },
+  "tmc.edu": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 228,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.tmc.edu/wp-content/uploads/2016/02/logo.png"
+   },
+   "name": "Texas Medical Center",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.tmc.edu/"
+  },
   "upekkha.io": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2618,6 +3134,21 @@
    "state": "named",
    "url": "https://www.venturecenter.co.in"
   },
+  "venturelab.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6172e06c39e6e709b175cf1c/61bf958b65d45851c76d14fb_Webp.net-resizeimage%20(1).jpg"
+   },
+   "name": "ventureLAB",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.venturelab.ca/"
+  },
   "venturewell.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2632,6 +3163,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://venturewell.org/"
+  },
+  "vertuelab.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/64470d19e7b76779eaa39a78/997f76d5-2bfc-455a-be00-61c8b46c9fe2/favicon.ico?format=100w"
+   },
+   "name": "VertueLab",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.vertuelab.org/"
   },
   "vilcap.com": {
    "checked_at": "2026-12-20",
@@ -2692,6 +3238,20 @@
    "state": "named",
    "url": "https://vit.ac.in/"
   },
+  "wa.gov.au": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.wa.gov.au/themes/custom/wagov/images/favicons/apple-icon-180x180.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.wa.gov.au/"
+  },
   "wayra.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2735,6 +3295,35 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://xdeck.de/"
+  },
+  "xtech.army.mil": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://xtech.army.mil/wp-content/uploads/2025/02/cropped-cropped-army_logo2_pos_rgb_150ppi-180x180.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://xtech.army.mil/"
+  },
+  "yarlithub.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 289,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://yarlithub.org/assets/img/brand/Yarl-IT-Hub-Logo-PNG.png"
+   },
+   "name": "Yarl IT Hub",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://yarlithub.org/"
   },
   "ycombinator.com": {
    "checked_at": "2026-12-19",
