@@ -19,6 +19,8 @@ finally:
     else:
         os.environ["XLAKE_GENERATED_SEEDS_DIR"] = _previous_seed_dir
 
+from categories.programme_core import review_rejected_urls  # noqa: E402
+
 
 class TestCategoryProgrammeCollectors(unittest.TestCase):
     def test_registries_include_generated_seeds(self):
@@ -28,10 +30,10 @@ class TestCategoryProgrammeCollectors(unittest.TestCase):
                 with open(os.path.join(seed_dir, stem + ".json"), encoding="utf-8") as handle:
                     generated = json.load(handle)
                 self.assertTrue(generated)
-                self.assertTrue(
-                    {seed["programme_id"] for seed in generated}
-                    <= {seed["programme_id"] for seed in module.SOURCE_REGISTRY}
-                )
+                rejected = review_rejected_urls(seed_dir)  # a page a review rejected stays out, whoever finds it
+                registry = {seed["programme_id"] for seed in module.SOURCE_REGISTRY}
+                self.assertTrue({seed["programme_id"] for seed in generated if seed["official_url"] not in rejected} <= registry)
+                self.assertFalse(rejected & {seed["official_url"] for seed in generated if seed["programme_id"] in registry})
 
     def test_startup_founder_record_category_and_type(self):
         seed = startup_founder.SOURCE_REGISTRY[0]

@@ -1,6 +1,7 @@
 """A row is served only when its page is about one programme, and a fact only from its own section (offline)."""
 import unittest
 
+from categories import programme_core as core
 from core import page_sections, page_subject, serving_quality as sq
 
 LIST = """<h2>Country Scholarship 2027</h2><p>Apply for a scholarship (Deadline: 1 April 2027).</p>
@@ -39,6 +40,30 @@ class OneProgramme(unittest.TestCase):
         self.assertEqual(page_subject.gone(row), page_subject.GONE)
         row["page_subject"]["final_url"] = "https://x.org/a/award-2027"
         self.assertIsNone(page_subject.gone(row))
+
+    def test_an_address_somebody_else_has_now(self):
+        row = {"programme_name": "Hub Ventures", "page_subject": {"title": "SlimKing Online Casino UK | Official Site", "h1": "SlimKing"}}
+        self.assertEqual(page_subject.taken_over(row), page_subject.TAKEN_OVER)
+        row["page_subject"] = {"title": "hub.org domain is for sale"}
+        self.assertEqual(page_subject.taken_over(row), page_subject.TAKEN_OVER)
+        for name, title in (("Gambling Harm Research Grants", "Casino and betting harm: research grants"),
+                            ("Hub Ventures", "Hub Ventures"), ("Casino Games Studies Prize", "Casino Games Studies Prize")):
+            self.assertIsNone(page_subject.taken_over({"programme_name": name, "page_subject": {"title": title}}), name)
+        self.assertIsNone(page_subject.taken_over({"programme_name": "Hub Ventures"}))
+
+    def test_a_news_headline_as_the_name(self):
+        self.assertEqual(sq.clean_title("ACC Bioscience Incubator now accepting applications – Austin Technology Incubator"),
+                         "ACC Bioscience Incubator")
+        self.assertEqual(sq.clean_title("Open Call: Now Hiring Artists"), "Open Call: Now Hiring Artists")
+
+    def test_one_organiser_with_and_without_its_short_name(self):
+        def row(org, url):
+            return {"programme_name": "ACORE Accelerate", "organizer": org, "official_url": url}
+        full, short = "American Council on Renewable Energy", "American Council on Renewable Energy (ACORE)"
+        a, b = row(short, "https://acore.org/accelerate/"), row(full, "https://acore.org/initiatives/accelerate/")
+        self.assertTrue(core.same_named_programme(a, b))
+        self.assertFalse(core.same_named_programme(a, row(full, "https://other.org/accelerate/")))
+        self.assertFalse(core.same_named_programme(a, row("Another Council", "https://acore.org/x/")))
 
 
 if __name__ == "__main__":

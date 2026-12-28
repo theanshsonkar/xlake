@@ -2715,12 +2715,17 @@ def _organiser_prefix(oa: str, ob: str) -> bool:
     return bool(short) and long_[:len(short)] == short
 
 
+def _spelled_out(row: Dict) -> str:
+    """The organiser's key without a bracketed short name ("American Council on Renewable Energy (ACORE)")."""
+    return " ".join(name_match.name_words(re.sub(r"\s*\([^)]*\)", "", str(row.get("organizer") or ""))))
+
+
 def same_named_programme(a: Dict, b: Dict) -> bool:
     """Two rows of one category name one programme of one organiser, on one site or two. The same stated
     organiser (``organiser_key``, never empty or a host) and one name (``programme_name_forms`` share a
     form: a bracketed acronym, years, edition words and a leading organiser name do not count); or, for two
     pages of one site whose organisers differ only by one name extending the other ("Broad Institute" and
-    "Broad Institute of MIT and Harvard"), one name word for word (a leading organiser name counts then:
+    "Broad Institute of MIT and Harvard") or by a bracketed short name, one name word for word (a leading organiser name counts then:
     "NIH Clinical Center Summer Internship" is not "NIH Summer Internship"). Nothing that tells two
     programmes apart may be left: the same named awards (``_NAMED_AWARD``), no two different stated
     deadlines, no different years in two paths of one site, and not two rows of one official listing.
@@ -2735,7 +2740,7 @@ def same_named_programme(a: Dict, b: Dict) -> bool:
     if oa == ob:
         if not programme_name_forms(a) & programme_name_forms(b):
             return False
-    elif not (same_site and _organiser_prefix(oa, ob)
+    elif not (same_site and (_organiser_prefix(oa, ob) or _spelled_out(a) == _spelled_out(b) != "")
               and programme_name_forms(a, drop_organiser=False) & programme_name_forms(b, drop_organiser=False)):
         return False
     awards = [frozenset(_NAMED_AWARD[w] for w in name_match.name_words(r.get("programme_name") or r.get("title"))

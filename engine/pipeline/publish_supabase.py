@@ -482,6 +482,7 @@ def quality_reason(r: dict):
                 or (serving_quality.ORG_NAME_TITLE if _org_title_kind(r) and serving_quality.org_name_title(
                     title, r.get("organizer"), _org_url(r)) else None)
                 or page_subject.gone(r)
+                or page_subject.taken_over(r)
                 or page_subject.mismatch(r)
                 or serving_quality.audience_gate(r, serving_quality.clean_title(title), eligibility, stable_id(r)))
     return None

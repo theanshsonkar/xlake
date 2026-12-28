@@ -1328,19 +1328,6 @@
   "region_hint": "Global"
  },
  {
-  "source_id": "startup-vit-tbi",
-  "programme_id": "startup-vit-tbi",
-  "programme_name": "VIT TBI",
-  "organizer": "VIT",
-  "official_url": "https://vit.ac.in/tbi",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "weekly",
-  "source_kind": "official",
-  "region_hint": "India"
- },
- {
   "source_id": "startup-mahe-incubator",
   "programme_id": "startup-mahe-incubator",
   "programme_name": "Manipal Incubator",
@@ -1456,19 +1443,6 @@
   "check_cadence": "monthly",
   "source_kind": "official",
   "region_hint": "US"
- },
- {
-  "source_id": "startup-plug-and-play-accelerator-programs",
-  "programme_id": "startup-plug-and-play-accelerator-programs",
-  "programme_name": "Plug and Play Accelerator Programs",
-  "organizer": "Plug and Play",
-  "official_url": "https://www.plugandplaytechcenter.com/",
-  "allowed_path_hints": [
-   ""
-  ],
-  "check_cadence": "monthly",
-  "source_kind": "official",
-  "region_hint": "Global"
  },
  {
   "source_id": "startup-capital-factory-accelerator",

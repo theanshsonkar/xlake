@@ -309,6 +309,26 @@ def gone(row: Dict) -> Optional[str]:
     return GONE
 
 
+# What a lapsed programme domain is most often resold as. Phrases only a gambling site or a domain seller heads its
+# page with: "casino" or "betting" alone may be a programme's subject (a gambling-harm research fund).
+_TAKEN_OVER = re.compile(
+    r"\bonline casinos?\b|\bcasino (?:bonus(?:es)?|games?|sites?|slots?)\b|\bslot (?:gacor|online)\b|\bsitus (?:slot|judi|togel)\b"
+    r"|\bjudi online\b|\btogel\b|\b(?:sports )?betting sites?\b|\bfree spins\b"
+    r"|\bdomain(?: name)? (?:is )?(?:available )?for sale\b|\bbuy this domain\b", re.I)
+TAKEN_OVER = "page_taken_over"
+
+
+def taken_over(row: Dict) -> Optional[str]:
+    """``TAKEN_OVER`` when the official page's last good read is headed as a gambling site or a domain for sale: the
+    address lapsed and somebody else has it, so nothing on it is the programme's. Withheld, never closed."""
+    subject = row.get(FIELD)
+    if not isinstance(subject, dict):
+        return None
+    head = " | ".join(str(subject.get(k) or "") for k in ("title", "h1"))
+    name = str(row.get("programme_name") or row.get("title") or "")
+    return TAKEN_OVER if _TAKEN_OVER.search(head) and not _TAKEN_OVER.search(name) else None
+
+
 def mismatch(row: Dict) -> Optional[str]:
     """``REASON`` when the row's official page is about a differently named programme, else None."""
     subject = row.get(FIELD)

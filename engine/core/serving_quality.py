@@ -123,12 +123,16 @@ _BOLD_WRAPPED = re.compile(r"^\*\*([^*|#\[\]]+)\*\*$")
 _LINK_LEAD = re.compile(r"^(?:learn|read|find\s+out)\s+more\s+about\s+(?:the\s+|our\s+)?(?=\S)", re.I)
 
 
+# A news headline's end: "ACC Bioscience Incubator now accepting applications – Austin Technology Incubator".
+_NOW_OPEN_TAIL = re.compile(r"(?<=\w)\s+(?:is\s+|are\s+)?now\s+(?:accepting|open\s+for)\s+applications?\b.*$", re.I)
+
+
 def clean_title(title: object) -> str:
     """Whitespace-normalised title; a title that is only ``**bold**`` loses the markers, a link text its
-    "Learn more about the"."""
+    "Learn more about the", a news headline its "now accepting applications ..."."""
     t = _norm_ws(title)
     m = _BOLD_WRAPPED.match(t)
-    return _LINK_LEAD.sub("", m.group(1).strip() if m else t)
+    return _NOW_OPEN_TAIL.sub("", _LINK_LEAD.sub("", m.group(1).strip() if m else t))
 
 
 def _bad_host(url: object) -> bool:
