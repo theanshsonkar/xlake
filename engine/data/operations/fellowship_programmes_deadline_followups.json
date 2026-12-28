@@ -152,10 +152,10 @@
  },
  "fellowship-berkeley-fellowships": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-30",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowship-berkeley-lab-alvarez-fellowship-in-computing-sciences": {
   "outcome": "not_found",
@@ -881,8 +881,8 @@
  },
  "fellowship-john-s-knight-journalism-fellowships": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://jsk.stanford.edu/become-a-fellow/faq"
  },
@@ -977,8 +977,8 @@
  },
  "fellowship-mats": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://www.matsprogram.org/program/summer-2027"
  },
@@ -1125,14 +1125,14 @@
  },
  "fellowship-nih-f31-predoctoral-nrsa": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "fellowship-nih-f32-postdoctoral-nrsa": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "fellowship-nih-k99-pathway-to-independence": {
@@ -1750,8 +1750,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
  },
@@ -2610,8 +2610,8 @@
  },
  "fellowships-hub-fsr-cvmailuk-com-rpc-main-cfm-57a980": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "fellowships-hub-gem-coop-fellowship-008a42": {
@@ -2795,8 +2795,8 @@
  },
  "fellowships-hub-leakeyfoundation-org-grants-30d20c": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://leakeyfoundation.org/grant/research/"
  },
@@ -3002,8 +3002,8 @@
  },
  "fellowships-hub-redcap-link-happen22-186884": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2027-01-11",
   "method": 2
  },
  "fellowships-hub-research-google-outreach-research-scholar-program-fea790": {
@@ -3110,8 +3110,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-28",
+  "retry_after": "2026-12-29",
   "method": 2,
   "url": "https://sloan.org/fellowships/faq"
  },
