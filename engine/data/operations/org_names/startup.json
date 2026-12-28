@@ -157,6 +157,13 @@
    "state": "named",
    "url": "https://amaltea-project.eu/"
   },
+  "anii.org.uy": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-28",
+   "retry_after": "2026-12-29",
+   "state": "fetch_failed",
+   "url": "https://anii.org.uy/"
+  },
   "antler.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -171,6 +178,22 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.antler.co/"
+  },
+  "arrowheadcenter.nmsu.edu": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://arrowheadcenter.nmsu.edu/assets/favicon.ico": "small_48",
+     "https://source.nmsu.edu/assets/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "New Mexico State University",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://arrowheadcenter.nmsu.edu/"
   },
   "asia.antler.co": {
    "checked_at": "2026-12-22",
@@ -231,6 +254,20 @@
    "state": "named",
    "url": "https://auth0.com/"
   },
+  "aws.at": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.aws.at/_assets/78c58c2befbadd2bdcc46e0580799c4b/Icons/Favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.aws.at/"
+  },
   "baystartup.de": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -246,6 +283,21 @@
    "state": "named",
    "url": "https://www.baystartup.de/"
   },
+  "berytech.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://berytech.org/wp-content/uploads/2020/04/Berytech-favicon.svg"
+   },
+   "name": "Berytech",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://berytech.org/"
+  },
   "bethnalgreenventures.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -260,6 +312,39 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://bethnalgreenventures.com/"
+  },
+  "bii.dk": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://bii.dk/apple-touch-icon.png": "http_404",
+     "https://bii.dk/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://bii.dk/"
+  },
+  "bioinnovationcentre.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 500,
+    "rejected": {
+     "https://bbc.bioinnovationcentre.com/logo/bangalore_bioinnovation_centre_logo.png": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bioinnovationcentre.com/mobile-icon.png"
+   },
+   "name": "Bangalore Bioinnovation Centre",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://bioinnovationcentre.com/en"
   },
   "c2s.gov.in": {
    "checked_at": "2026-12-18",
@@ -320,6 +405,22 @@
    "state": "no_name",
    "url": "https://carbonthirteen.com/"
   },
+  "ccamp.res.in": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://www.ccamp.res.in/sites/default/files/dbt-logo_3.png": "http_404",
+     "https://www.instem.res.in/sites/default/files/inStem_Logo_PNG.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "CCAMP",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ccamp.res.in/"
+  },
   "chalmersventures.com": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -350,6 +451,51 @@
    "state": "named",
    "url": "https://cie.iiit.ac.in/"
   },
+  "cintrifuse.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cintrifuse.com/wp-content/uploads/2022/01/Cintrifuse-logo.svg"
+   },
+   "name": "Cintrifuse",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cintrifuse.com/"
+  },
+  "commerceri.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://commerceri.com/includes/public/assets/shared/logos/logo-header.svg"
+   },
+   "name": "Rhode Island Commerce Corporation",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://commerceri.com/"
+  },
+  "community.raise.sg": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 120,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://community.raise.sg/hs-fs/hubfs/raiSE%20final%20logo.webp?width=120&height=90&name=raiSE%20final%20logo.webp"
+   },
+   "name": "Singapore Centre for Social Enterprise",
+   "retry_after": "2027-06-26",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://community.raise.sg/capabilitydevelopment"
+  },
   "conceptionx.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -364,6 +510,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.conceptionx.org/"
+  },
+  "corfo.gob.cl": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.corfo.gob.cl/sites/cpp/wp-content/uploads/2025/04/cropped-favicon_03-180x180.png"
+   },
+   "name": "CORFO",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.corfo.gob.cl/sites/cpp/"
+  },
+  "cradle.com.my": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cradle.com.my/wp-content/uploads/2025/06/cropped-favicon2025-180x180.jpg"
+   },
+   "name": "Cradle Fund",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://cradle.com.my/"
   },
   "creagenincubator.com": {
    "checked_at": "2026-12-20",
@@ -409,6 +585,36 @@
    "state": "named",
    "url": "https://creativedestructionlab.com/"
   },
+  "creativehq.co.nz": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 458,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://creativehq.co.nz/wp-content/uploads/2022/02/CreativeHQ-Logo-Orange.png"
+   },
+   "name": "Creative HQ",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://creativehq.co.nz/"
+  },
+  "customer.io": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://customer.io/apple-touch-icon.png"
+   },
+   "name": "Customer Engagement Platform For Better Outcomes",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://customer.io/"
+  },
   "cyberlab-karlsruhe.de": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -424,6 +630,21 @@
    "state": "named",
    "url": "https://www.cyberlab-karlsruhe.de/"
   },
+  "danmarksinnovationsfond.dk": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://danmarksinnovationsfond.dk/wp-content/uploads/2026/06/di-logo-dark.svg"
+   },
+   "name": "Danmarks Innovationsfond",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://danmarksinnovationsfond.dk/da/"
+  },
   "dbx4startups.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -437,6 +658,36 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://dbx4startups.com/"
+  },
+  "deied.bhtpa.gov.bd": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 512,
+    "source": "sized_icon",
+    "state": "crisp",
+    "url": "https://deied.bhtpa.gov.bd/icon.png?icon.38f2d6qbazas9.png"
+   },
+   "name": "DEIED Bangladesh",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://deied.bhtpa.gov.bd/"
+  },
+  "deshpandestartups.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 410,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://deshpandestartups.org/wp-content/uploads/2023/12/deshpande-logo.webp"
+   },
+   "name": "Deshpande Startups",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://deshpandestartups.org/"
   },
   "diamondchallenge.org": {
    "checked_at": "2026-12-20",
@@ -489,6 +740,20 @@
    "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.dsir.gov.in/"
+  },
+  "edd.newmexico.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://edd.newmexico.gov/wp-content/uploads/2026/04/cropped-EDNM-180x180.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://edd.newmexico.gov/"
   },
   "egbi.org": {
    "checked_at": "2026-12-18",
@@ -547,6 +812,22 @@
    "state": "no_name",
    "url": "https://elmspringaccelerator.com/"
   },
+  "energylab.org.au": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://energylab.org.au/apple-touch-icon.png": "http_404",
+     "https://energylab.org.au/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "EnergyLab",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://energylab.org.au/"
+  },
   "enterprisehub.raeng.org.uk": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -561,6 +842,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://enterprisehub.raeng.org.uk/"
+  },
+  "entrepreneurs.utoronto.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://entrepreneurs.utoronto.ca/wp-content/uploads/2021/08/ute-watermark.svg"
+   },
+   "name": "University of Toronto Entrepreneurship",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://entrepreneurs.utoronto.ca/"
   },
   "entrepreneurship.mit.edu": {
    "checked_at": "2026-12-20",
@@ -694,6 +990,21 @@
    "state": "no_name",
    "url": "https://f.inc/"
   },
+  "fedtech.io": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 256,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/69f0c775b29fe8b8ad076192/6a837a4e5f93ece19a221c7f_FedTech-square-logo-256.png"
+   },
+   "name": "FedTech",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.fedtech.io/"
+  },
   "fi.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -738,6 +1049,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://flat6labs.com/"
+  },
+  "fly.io": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://fly.io/phx/images/fly-balloon-icon-417a0f1be37234f7d3aca46fb6ebbe08.svg?vsn=d"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://fly.io/"
   },
   "founderfuel.com": {
    "checked_at": "2026-12-18",
@@ -934,6 +1259,66 @@
    "state": "named",
    "url": "https://www.hightechxl.com/"
   },
+  "hkstp.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.hkstp.org/-/media/corpsite/assets/hkstp-logo/hkstp_logo_25_v2_color_0810v2.svg?mw=1980&rev=73998d5848f64e97b6b5aa54462e1808&hash=A00E82B84236EEAC260D7F9FEED4EAD7"
+   },
+   "name": "HKSTP",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hkstp.org/"
+  },
+  "htdc.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 199,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.htdc.org/wp-content/uploads/2024/01/htdc-logo.png"
+   },
+   "name": "Hawaiʻi Technology Development Corporation",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.htdc.org/"
+  },
+  "hub.bayes.ed.ac.uk": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/686295b0e9ca7a6b4ce7fe57/68c149e9fb972ced3a0fb5e5_University%20of%20Edinburgh%20Bayes%20Centre%20Favicon%20Logo%20-%20Black%20.svg"
+   },
+   "name": "Bayes Centre",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hub.bayes.ed.ac.uk/"
+  },
+  "hub71.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.hub71.com/svgs/logo2.svg?v=1"
+   },
+   "name": "Hub71",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hub71.com/"
+  },
   "hubventures.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -961,6 +1346,20 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.hultprize.org:443/"
+  },
+  "i-venture.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://i-venture.org/wp-content/uploads/2022/07/I-Venturte-Logo_Blue-01.svg"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://i-venture.org/"
   },
   "icreate.org.in": {
    "checked_at": "2026-12-19",
@@ -999,6 +1398,21 @@
    "state": "named",
    "url": "https://ihubgujarat.in/"
   },
+  "iiitdic.in": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iiitdic.in/wp-content/uploads/2024/11/cropped-cropped-iiiitd-1-180x180.png"
+   },
+   "name": "IIITD Innovation & Incubation Center",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iiitdic.in/"
+  },
   "iimaventures.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1029,12 +1443,45 @@
    "state": "named",
    "url": "https://iimcip.org/"
   },
+  "ikpknowledgepark.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ikpknowledgepark.com/wp-content/uploads/2023/11/ikp-logo.svg"
+   },
+   "name": "IKP Knowledge Park",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://ikpknowledgepark.com/"
+  },
   "illumina.com": {
    "fail_count": 4,
    "last_attempt": "2026-12-25",
    "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://illumina.com/"
+  },
+  "imperialenterpriselab.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "rejected": {
+     "https://www.imperialenterpriselab.com/wp-content/uploads/2023/07/ELAB-01.svg": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.imperialenterpriselab.com/wp-content/uploads/2024/09/cropped-ELAB-Favico-180x180.png"
+   },
+   "name": "Imperial Enterprise Lab",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.imperialenterpriselab.com/"
   },
   "india.antler.co": {
    "checked_at": "2026-12-18",
@@ -1050,6 +1497,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://india.antler.co/"
+  },
+  "innovate.ms": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 161,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.innovate.ms/wp-content/uploads/2017/08/cropped-logo-innovate-bang-1.png"
+   },
+   "name": "Innovate Mississippi",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.innovate.ms/"
+  },
+  "innovatealabama.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 136,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://innovatealabama.org/wp-content/uploads/2023/12/favicon.png"
+   },
+   "name": "Innovate Alabama",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://innovatealabama.org/"
   },
   "innovationsstarter.com": {
    "checked_at": "2026-12-22",
@@ -1215,6 +1692,38 @@
    "state": "named",
    "url": "https://kiuas.com/"
   },
+  "masscec.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.masscec.com/themes/custom/masscec/logo.svg?cb=1"
+   },
+   "name": "MassCEC",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.masscec.com/"
+  },
+  "meltwater.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://meltwater.org/": "type",
+     "https://meltwater.org/mest-ai-startup-program/#local-main-organization-logo": "type",
+     "https://meltwater.org/wp-content/uploads/2024/02/mest-favicon.png": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "MELTWATER",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://meltwater.org/"
+  },
   "microsoftaccelerator.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1290,6 +1799,21 @@
    "state": "named",
    "url": "https://www.nextcanada.com/"
   },
+  "niclahore.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 826,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.niclahore.com/public/nicl-logo.png"
+   },
+   "name": "National Incubation Center Lahore",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.niclahore.com/"
+  },
   "nidhi-prayas.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1350,6 +1874,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.nventures.ai/"
+  },
+  "onlab.jp": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://onlab.jp/wp-content/themes/onlab_2018/img/icons/favicon.png?v=1": "small_32"
+    },
+    "state": "failed"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://onlab.jp/"
   },
   "oregonrain.org": {
    "checked_at": "2026-12-18",
@@ -1457,6 +1995,36 @@
    "state": "named",
    "url": "https://www.plugandplaytechcenter.com:443/"
   },
+  "primemeghalaya.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://primemeghalaya.com/apple-touch-icon.png"
+   },
+   "name": "PRIME",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://primemeghalaya.com/"
+  },
+  "pusakrishi.in": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 512,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://pusakrishi.in/wp-content/uploads/2026/06/cropped-fav-icon-2.png"
+   },
+   "name": "Pusa Krishi",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://pusakrishi.in/"
+  },
   "rbpc.rice.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1471,6 +2039,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://rbpc.rice.edu/"
+  },
+  "sabfoundation.co.za": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://assets.squarespace.com/universal/default-favicon.ico": "type"
+    },
+    "state": "none"
+   },
+   "name": "SAB Foundation",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.sabfoundation.co.za/"
   },
   "salesforceventures.com": {
    "checked_at": "2026-12-18",
@@ -2123,6 +2706,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://wayra.com/"
+  },
+  "wisconsinctc.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 3011,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://wisconsinctc.org/wp-content/uploads/sites/3/2024/09/CTC-abv.png"
+   },
+   "name": "Board of Regents",
+   "retry_after": "2027-06-26",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://wisconsinctc.org/"
   },
   "xdeck.de": {
    "checked_at": "2026-12-22",
