@@ -931,8 +931,8 @@
  },
  "fellowship-knight-science-journalism": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://ksj.mit.edu/fellowship/applying/"
  },
@@ -1377,8 +1377,8 @@
  },
  "fellowship-reagan-fascell-democracy-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "http://www.ned.org/fellowships/reagan-fascell-democracy-fellows-program/applying-for-a-fellowship/"
  },
@@ -1624,8 +1624,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
@@ -1712,8 +1712,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://intelligent-earth.ox.ac.uk/how-apply"
  },
@@ -2298,10 +2298,10 @@
  },
  "fellowships-hub-applymd-mssm-edu-f77dbd": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-19",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-10",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "fellowships-hub-apps-grad-illinois-edu-fellowship-finder-7a2737": {
   "outcome": "not_found",
@@ -2670,8 +2670,8 @@
  },
  "fellowships-hub-hearstfellowships-com-586f92": {
   "outcome": "found",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-28",
   "method": 2,
   "url": "https://hearstfellowships.com/faq/"
  },
@@ -4734,10 +4734,10 @@
  },
  "fellowships-list-cb-1393": {
   "outcome": "blocked",
-  "checked_on": "2026-12-26",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-27",
+  "retry_after": "2026-12-29",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "fellowships-list-cb-1405": {
   "outcome": "not_found",
@@ -5144,11 +5144,11 @@
   "method": 2
  },
  "fellowships-list-hub-ssrc-fellowships-ssrc-just-tech-fellowship-82e413d4": {
-  "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-27",
+  "outcome": "blocked",
+  "checked_on": "2026-12-27",
+  "retry_after": "2027-01-04",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "fellowships-list-hub-ssrc-fellowships-ssrc-opportunities-build-research-networ-f91f6f9a": {
   "outcome": "not_found",
