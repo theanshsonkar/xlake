@@ -61,6 +61,7 @@ STARTUP_FOUNDER_CONFIG = ProgrammeConfig(
     verifications_path=VERIFICATIONS_PATH,
     needs_confirmation_floor=True,
     next_cycle=True,
+    yearless_horizon_days=150,  # a founder round is open for weeks, not half a year
 )
 
 

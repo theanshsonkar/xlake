@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from collections import Counter
 from datetime import date, timedelta
@@ -29,6 +30,16 @@ RECORD_FILES = {"startup_founder": "startup_founder_programme_verifications.json
 STATUSES = ("open", "rolling", "upcoming")
 # record field -> the evidence key that must quote it
 FACTS = {"deadline": "deadline", "opening_date": "opening_date", "funding": "funding", "eligibility": "eligibility"}
+
+# A page in these countries writes "$" for its own dollar; standing alone in our record it would read as US dollars.
+OWN_DOLLAR = {"CA": "CAD", "AU": "AUD", "NZ": "NZD"}
+_BARE_DOLLAR = re.compile(r"(?<![A-Za-z$])(?:CA|AU|NZ|[CA])?\$\s?(?=\d)(?![\d.,]+\s?(?:[kKmM]|million)?\s?(?:USD|CAD|AUD|NZD)\b)")
+
+
+def own_dollars(text: str, country: Any) -> str:
+    """``text`` with a bare "$5,000" of a Canadian, Australian or New Zealand programme as "CAD 5,000"."""
+    code = OWN_DOLLAR.get(str(country or "").upper())
+    return re.sub(r"\b(%s) \1 " % code, r"\1 ", _BARE_DOLLAR.sub(code + " ", text)) if code and text else text
 
 
 def _quoted(item: Any) -> bool:
@@ -47,11 +58,11 @@ def record_of(entry: Dict[str, Any], seed: Dict[str, Any], day: date) -> Dict[st
         record["programme_status"] = entry["programme_status"]
     for field, key in FACTS.items():
         if entry.get(field) and key in evidence:
-            record[field] = entry[field]
+            record[field] = own_dollars(entry[field], entry.get("region")) if field in ("funding", "eligibility") else entry[field]
     if entry.get("apply_url") and "status" in evidence:
         record["application_url"] = entry["apply_url"]
     if entry.get("summary") and "about" in evidence:
-        record["summary"] = entry["summary"]
+        record["summary"] = own_dollars(entry["summary"], entry.get("region"))
     record["official_evidence"] = {k: {"quote": v["quote"], "url": v["url"]} for k, v in evidence.items()}
     return record
 

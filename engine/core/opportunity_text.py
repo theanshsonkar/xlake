@@ -1114,6 +1114,23 @@ def not_yet_open_statement(text: str, today: date) -> Optional[str]:
     return None
 
 
+_OPEN_LABEL = re.compile(r"^\W*applications?\s+open\W*$", re.I)
+
+
+def says_open(text: str, today: date) -> bool:
+    """A sentence says applications are open now; the bare label "Applications open" of a dates table does not."""
+    return _open_now("\n".join(s for _, _, s in _sentences(text) if not _OPEN_LABEL.match(s)), today)
+
+
+def last_occurrence(window: Dict, today: date, horizon_days: int) -> Dict:
+    """A window whose quote states no year and which ends more than ``horizon_days`` ahead, put back to the year before."""
+    if (window["end"] - today).days <= horizon_days or re.search(r"\b20\d\d\b", str(window.get("quote"))):
+        return window
+    def back(day: date) -> date:
+        return day.replace(year=day.year - 1, day=min(day.day, 28) if day.month == 2 else day.day)
+    return dict(window, start=back(window["start"]), end=back(window["end"]))
+
+
 def _deadline_of_days(window: Dict) -> bool:
     """"Collegiate Awards Deadline: October 24-27, 2027": a deadline is one day. A label run into the next line's
     event dates (a timeline read as text) says nothing about when applications close."""

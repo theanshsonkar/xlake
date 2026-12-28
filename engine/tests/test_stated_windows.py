@@ -167,6 +167,15 @@ class NotADateNotOpen(unittest.TestCase):
         self.assertEqual(opportunity_text.classify_status(text, [], date(2026, 12, 28), True, "https://x.org/apply"), "closed")
         self.assertIsNone(opportunity_text.ended_quote("If we are not currently accepting applications for this program, sign up."))
 
+    def test_far_yearless_deadline_was_last_years(self):
+        today = date(2026, 12, 28)
+        for text, want in (("Applications close: 14 June.", "2026-06-14"), ("Applications close: 14 March.", "2027-03-14"),
+                           ("Applications close: 14 June 2027.", "2027-06-14")):
+            got = opportunity_text.last_occurrence(detect_applicant_windows(text, today)[0], today, 150)
+            self.assertEqual(got["end"].isoformat(), want, text)
+        self.assertFalse(opportunity_text.says_open("Key dates. Applications open. 20 May.", today))
+        self.assertTrue(opportunity_text.says_open("Applications are now open.", today))
+
     def test_korean_dates(self):
         found = opportunity_text.parse_dates("2026. 12. 7. ~ 2027. 1. 5. 23:59", None, date(2026, 12, 28))
         self.assertEqual([d["start"].isoformat() for d in found], ["2026-12-07", "2027-01-05"])

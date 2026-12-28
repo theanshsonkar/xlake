@@ -83,6 +83,15 @@ class OtherSteps(unittest.TestCase):
 
 
 
+class LaterPhase(unittest.TestCase):
+    def test_a_later_phase_is_for_those_already_in(self):
+        for quote, title, want in (("Jan 21, 2027. Deadline for Phase II.", "Tools Competition", True),
+                                   ("Phase 2 deadline: Jan 21, 2027.", "Tools Competition", True),
+                                   ("Phase II deadline: Jan 21, 2027.", "SBIR Phase II Matching Grant", False),
+                                   ("Phase 1 deadline: Jan 21, 2027.", "Tools Competition", False)):
+            self.assertEqual(fact_owner.after_applying(quote, date(2027, 1, 21), "https://x.org/", title), want, quote)
+
+
 class SiteBanner(unittest.TestCase):
     QUOTE = "Round 2 deadline: January 6."
     PAGE = "Applications for the Rice MBA are open. " + QUOTE + " Apply Today. Veterans Business Battle."

@@ -36,6 +36,14 @@ class Build(unittest.TestCase):
         self.assertNotIn("eligibility", record)
         self.assertEqual(record["recheck_after"], "2027-02-11")
 
+    def test_a_bare_dollar_is_the_countrys_own(self):
+        for text, country, want in (("up to $5,000", "CA", "up to CAD 5,000"), ("A$10k or US$5k", "AU", "AUD 10k or US$5k"),
+                                    ("$120k AUD", "AU", "$120k AUD"), ("CAD $5,000", "CA", "CAD 5,000"),
+                                    ("$5,000", "US", "$5,000")):
+            self.assertEqual(found_records.own_dollars(text, country), want)
+        self.assertEqual(self.one(region="NZ", summary="Grants of $10,000.")[0]["startup_founder"][0]["summary"],
+                         "Grants of NZD 10,000.")
+
     def test_listed_states_no_status(self):
         record = self.one(programme_status="listed")[0]["startup_founder"][0]
         self.assertNotIn("programme_status", record)

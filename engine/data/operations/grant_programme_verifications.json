@@ -1393,7 +1393,7 @@
     "recheck_after": "2027-02-11",
     "official_url": "https://www.investottawa.ca/programs/",
     "region": "CA",
-    "funding": "grants up to $5,000",
+    "funding": "grants up to CAD 5,000",
     "eligibility": "entrepreneurs 18+ in Ottawa; not designed for tech or software startups",
     "summary": "Training, mentoring and small grants for adults starting, expanding or buying a small business.",
     "official_evidence": {
@@ -1469,7 +1469,7 @@
     "recheck_after": "2027-02-11",
     "official_url": "https://www.kiwinet.org.nz/EmergingInnovatorProgramme/Overview",
     "region": "NZ",
-    "funding": "$10,000 project fund plus training",
+    "funding": "NZD 10,000 project fund plus training",
     "eligibility": "researchers from across New Zealand",
     "summary": "About seven months of training, mentoring and a project fund for researchers commercialising ideas.",
     "official_evidence": {
@@ -2932,6 +2932,692 @@
       "eligibility": {
         "quote": "NASA launched a new competition inviting U.S. companies to produce prototypes of mid-power Hall effect thrusters – a type of electric propulsion system considered crucial for future space operations and exploration.",
         "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-announces-mid-power-electric-rocket-challenge-for-us-companies/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-itida-gov-eg-fce4b15f",
+    "title": "Egyptian-Spanish IT Innovation Program (ESITIP)",
+    "organizer": "ITIDA and CDTI",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://itida.gov.eg/English/Programs/ESITIP/Pages/default.aspx",
+    "region": "EG",
+    "funding": "ITIDA funds Egyptian entities up to EGP 1.5 million (ARPs) or EGP 3 million (PDPs)",
+    "eligibility": "Joint project with at least one Egyptian ICT private company operating and registered in Egypt and at least one Spanish company; project from proof of concept or prototype to product; up to 2 years",
+    "summary": "Joint Egypt-Spain calls funding collaborative IT research and product development. A call was launched on 2 February 2026.",
+    "official_evidence": {
+      "about": {
+        "quote": "Both signees agreed to launch mutual Calls for Proposals.",
+        "url": "https://itida.gov.eg/English/Programs/ESITIP/Pages/default.aspx"
+      },
+      "funding": {
+        "quote": "ITIDA funds Egyptian entities with the maximum amount expressed (EGP 1.5 million for ARPs and EGP 3 million for PDPs).",
+        "url": "https://itida.gov.eg/English/Programs/ESITIP/Pages/default.aspx"
+      },
+      "eligibility": {
+        "quote": "Egyptian companies have to be an established company:",
+        "url": "https://itida.gov.eg/English/Programs/ESITIP/Pages/default.aspx"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-itida-gov-eg-8bede1d4",
+    "title": "ITAC Collaborative Funded Projects",
+    "organizer": "ITIDA (ITAC)",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://itida.gov.eg/English/Programs/ITAC-CFP/Pages/default.aspx",
+    "region": "EG",
+    "funding": "PRPs capped at EGP 700,000 for projects resulting in a startup (EGP 350,000 otherwise); PDPs up to EGP 5,000,000",
+    "eligibility": "ICT enterprises, universities and research centres in Egypt; company must be registered (see page); proposals led by a principal investigator; projects in listed tech areas and completed within 18 months",
+    "summary": "Grants for company-academia research and product development in IT, from proof of concept to market-ready product.",
+    "official_evidence": {
+      "about": {
+        "quote": "ITIDA’s Information Technology Academia Collaboration (ITAC) finances two categories of collaborative funded projects (CFPs): preliminary research projects (PRP) and product development projects (PDP).​​",
+        "url": "https://itida.gov.eg/English/Programs/ITAC-CFP/Pages/default.aspx"
+      },
+      "funding": {
+        "quote": "Funding is capped at EGP 700,000 for projects resulting in a startup, and EGP 350,000 for other projects.",
+        "url": "https://itida.gov.eg/English/Programs/ITAC-CFP/Pages/default.aspx"
+      },
+      "eligibility": {
+        "quote": "ITAC beneficiaries include local ICT enterprises, universities, and research centers.",
+        "url": "https://itida.gov.eg/English/Programs/ITAC-CFP/Pages/default.aspx"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-tubitak-gov-tr-b4f66bcf",
+    "title": "TUBITAK 1501 Industrial R&D Projects Support Programme",
+    "organizer": "TUBITAK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1501-tubitak-sanayi-ar-ge-projeleri-destekleme-programi",
+    "region": "TR",
+    "funding": "Support rate 75% (first projects) or 60%, grant of up to 20 million TL per project",
+    "eligibility": "SME-scale companies; R&D projects in any sector or technology; project length up to 36 months; called twice a year",
+    "summary": "Call-based government grants for SMEs' research, technology development and innovation projects. Calls are usually in January-February and July-August.",
+    "official_evidence": {
+      "about": {
+        "quote": "1501 Sanayi Ar-Ge Destek Programı ile Küçük ve Orta Büyüklükteki İşletmeler (KOBİ) ölçeğindeki kuruluşların proje esaslı araştırma - teknoloji geliştirme ve yenilikçilik faaliyetlerinin desteklenmesi hedeflenmektedir. 1501 Sanayi Ar-Ge Destek Programı çağrılı olarak yürütülmektedir.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1501-tubitak-sanayi-ar-ge-projeleri-destekleme-programi"
+      },
+      "funding": {
+        "quote": "Destek oranı %75 ve hibe destek tutarı en fazla 20 M TL*",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1501-tubitak-sanayi-ar-ge-projeleri-destekleme-programi"
+      },
+      "eligibility": {
+        "quote": "1501 Sanayi Ar-Ge Destek Programı ile Küçük ve Orta Büyüklükteki İşletmeler (KOBİ) ölçeğindeki kuruluşların proje esaslı araştırma - teknoloji geliştirme ve yenilikçilik faaliyetlerinin desteklenmesi hedeflenmektedir. 1501 Sanayi Ar-Ge Destek Programı çağrılı olarak yürütülmektedir.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1501-tubitak-sanayi-ar-ge-projeleri-destekleme-programi"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-tubitak-gov-tr-7a2924aa",
+    "title": "TUBITAK 1507 SME R&D Start Support Programme",
+    "organizer": "TUBITAK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi",
+    "region": "TR",
+    "funding": "75% support rate; project budget up to 3,500,000 TL",
+    "eligibility": "SME-scale companies; R&D projects in any sector; up to 18 months; aimed at a firm's first projects; called twice a year",
+    "summary": "Grants helping SMEs build R&D capacity through their first projects. Calls are usually in January-February and July-August.",
+    "official_evidence": {
+      "about": {
+        "quote": "1507 KOBİ Ar-Ge Başlangıç Destek Programı ile Küçük ve Orta Büyüklükteki İşletmeler (KOBİ) ölçeğindeki kuruluşların teknoloji ve yenilik kapasitelerinin geliştirilerek daha rekabetçi olmaları, sistematik proje yapabilmeleri, katma değeri yüksek ürün geliştirebilmeleri, kurumsal araştırma teknoloji geliştirme kültürüne sahip olmaları, ulusal ve uluslararası destek programlarında daha etkin yer alma",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi"
+      },
+      "funding": {
+        "quote": "Programın destek oranı % 75 olarak uygulanır.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi"
+      },
+      "eligibility": {
+        "quote": "1507 KOBİ Ar-Ge Başlangıç Destek Programı ile Küçük ve Orta Büyüklükteki İşletmeler (KOBİ) ölçeğindeki kuruluşların teknoloji ve yenilik kapasitelerinin geliştirilerek daha rekabetçi olmaları, sistematik proje yapabilmeleri, katma değeri yüksek ürün geliştirebilmeleri, kurumsal araştırma teknoloji geliştirme kültürüne sahip olmaları, ulusal ve uluslararası destek programlarında daha etkin yer alma",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-tubitak-kobi-ar-ge-baslangic-destek-programi"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-tubitak-gov-tr-495b30c0",
+    "title": "TUBITAK 1711 Artificial Intelligence Ecosystem Call",
+    "organizer": "TUBITAK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi",
+    "region": "TR",
+    "funding": "TUBITAK grants 60% of accepted spending to the customer organisation (70% for SME customers); project budget up to 10 million TL",
+    "eligibility": "Joint application by a customer organisation (SME or large) and a technology provider with at least one SME and one university or public research centre",
+    "summary": "Periodic call funding AI products built by consortia for customer organisations. The 2026 call closed on 2 October 2026.",
+    "official_evidence": {
+      "about": {
+        "quote": "1711 Yapay Zekâ Ekosistem Çağrısı, Yapay zekâ teknolojilerinin müşteri kuruluşların ihtiyaçları doğrultusunda ürün ya da çözümlere dönüştürülmesine katkı sağlamayı ve Türkiye Yapay Zekâ Ekosistemini harekete geçirmeyi amaçlamaktadır. Çağrı periyodik olarak yılda 1 sefer açılmaktadır.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi"
+      },
+      "funding": {
+        "quote": "TÜBİTAK “kabul edilen harcama tutarının” %60’ını Müşteri Kuruluşa hibe destek olarak verecek, kalan kısmı Müşteri Kuruluş kendisi karşılamaktadır.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi"
+      },
+      "eligibility": {
+        "quote": "Çağrıya, Müşteri Kuruluş (KOBİ veya Büyük Ölçekli) ve Teknoloji Sağlayıcı Kurum/Kuruluş (en az bir KOBİ ve en az bir üniversite araştırma laboratuvarı/merkezi ya da kamu araştırma merkezi/enstitüsü) ortak başvuru yapabilmektedir.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-tubitak-gov-tr-c0c12671",
+    "title": "TUBITAK 1707 SME Support Call for Commissioned R&D Projects",
+    "organizer": "TUBITAK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1707-siparise-dayali-ar-ge-projeleri-icin-kobi-destekleme-cagrisi",
+    "region": "TR",
+    "funding": "Project budget up to 10,000,000 TL",
+    "eligibility": "Joint application by a customer organisation (SME or large) and at least one supplier organisation that is SME-scale",
+    "summary": "Call funding R&D projects that an SME supplier develops for a customer company, aimed at fast commercialisation.",
+    "official_evidence": {
+      "about": {
+        "quote": "1707 Siparişe Dayalı Ar-Ge Projeleri için KOBİ Destekleme Çağrıları kapsamında hızla ürüne dönüşebilecek ve yüksek ticarileşme potansiyeline sahip Ar-Ge projeleri desteklenmektedir.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1707-siparise-dayali-ar-ge-projeleri-icin-kobi-destekleme-cagrisi"
+      },
+      "funding": {
+        "quote": "Proje bütçesi en fazla 10.000.000 TL olacaktır.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1707-siparise-dayali-ar-ge-projeleri-icin-kobi-destekleme-cagrisi"
+      },
+      "eligibility": {
+        "quote": "Çağrıya KOBİ veya Büyük Ölçekli bir Müşteri Kuruluş ve en az bir Tedarikçi Kuruluşun ortak başvuru yapması ve Tedarikçi Kuruluşun KOBİ ölçeğinde olması şartı bulunmaktadır.",
+        "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1707-siparise-dayali-ar-ge-projeleri-icin-kobi-destekleme-cagrisi"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-galaxyofstars-org-a4c9db11",
+    "title": "Galaxy Grant",
+    "organizer": "Hidden Star (Galaxy of Stars)",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://galaxyofstars.org/galaxy-grants/",
+    "region": "US",
+    "programme_status": "open",
+    "deadline": "2027-01-31",
+    "funding": "$3,500",
+    "eligibility": "Women and minority business owners, existing or aspiring; entry creates a free Galaxy Starter account",
+    "summary": "Recurring $3,500 grant, free to apply, for women and minority business owners, existing or aspiring.",
+    "official_evidence": {
+      "about": {
+        "quote": "Apply for a chance to win our $3,500 Galaxy Grant, brought to you by Hidden Star, a 501 (c)(3) non-profit that has been supporting women & minority business owners for over 9 years.",
+        "url": "https://galaxyofstars.org/galaxy-grants/"
+      },
+      "status": {
+        "quote": "Deadline is January 31st, 2027 & winner(s) are announced the following week.",
+        "url": "https://galaxyofstars.org/galaxy-grants/"
+      },
+      "deadline": {
+        "quote": "Deadline is January 31st, 2027 & winner(s) are announced the following week.",
+        "url": "https://galaxyofstars.org/galaxy-grants/"
+      },
+      "funding": {
+        "quote": "$3,500 Galaxy Grant – FREE to Apply!",
+        "url": "https://galaxyofstars.org/galaxy-grants/"
+      },
+      "eligibility": {
+        "quote": "Apply for a chance to win our $3,500 Galaxy Grant, brought to you by Hidden Star, a 501 (c)(3) non-profit that has been supporting women & minority business owners for over 9 years.",
+        "url": "https://galaxyofstars.org/galaxy-grants/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-tools-competition-org-7791cb8f",
+    "title": "Learning Engineering Tools Competition",
+    "organizer": "The Learning Agency",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://tools-competition.org/",
+    "region": "US",
+    "funding": "$4.5+ million in awards; Catalyst prizes of $50,000 for early-stage tools",
+    "eligibility": "Ed tech innovators, researchers, students and educators, individuals or teams at any stage; current round only takes invited Phase II entrants",
+    "summary": "Ed tech innovation competition with $4.5+ million in awards; current round is in Phase II (proposals due January 21, 2027), so new entrants wait for the next cycle.",
+    "official_evidence": {
+      "about": {
+        "quote": "that leverages digital technology, big data, and learning science to meet the urgent needs of learners worldwide.",
+        "url": "https://tools-competition.org/"
+      },
+      "funding": {
+        "quote": "Awarding $4.5+ million to",
+        "url": "https://tools-competition.org/"
+      },
+      "eligibility": {
+        "quote": "We encourage participation from ed tech innovators, researchers, students, and educators alike.",
+        "url": "https://tools-competition.org/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-nourishchallenge-org-534d6b1c",
+    "title": "NOURISH: Autoimmunity Digital Health Challenge",
+    "organizer": "National Institutes of Health",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://nourishchallenge.org/",
+    "region": "US",
+    "programme_status": "open",
+    "deadline": "2027-01-08",
+    "funding": "$650,000 total prize purse",
+    "eligibility": "US citizens or permanent residents; private entities must be incorporated in and primarily based in the US; no federal entities or employees",
+    "summary": "NIH prize challenge for digital health tools that monitor how diet and nutrition changes affect autoimmune symptoms; up to $650,000 in prizes.",
+    "official_evidence": {
+      "about": {
+        "quote": "TOTAL PRIZE PURSE : $650,000",
+        "url": "https://nourishchallenge.org/"
+      },
+      "status": {
+        "quote": "PHASE 1 SUBMISSION DEADLINE : January 8, 2027, 8 pm ET",
+        "url": "https://nourishchallenge.org/"
+      },
+      "deadline": {
+        "quote": "PHASE 1 SUBMISSION DEADLINE : January 8, 2027, 8 pm ET",
+        "url": "https://nourishchallenge.org/"
+      },
+      "funding": {
+        "quote": "TOTAL PRIZE PURSE : $650,000",
+        "url": "https://nourishchallenge.org/"
+      },
+      "eligibility": {
+        "quote": "Be incorporated in and maintain a primary place of business in the U.S. (for entities) or be a U.S. citizen or permanent resident (for individuals and members of a team).",
+        "url": "https://nourishchallenge.org/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-www-darpa-mil-085c4f42",
+    "title": "DARPA Surgical Competition",
+    "organizer": "DARPA",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://www.darpa.mil/research/challenges/surgical",
+    "region": "US",
+    "funding": "$3.5 million in total prizes",
+    "eligibility": "Teams from across the world building autonomous surgical robotic systems",
+    "summary": "$3.5 million prize competition for autonomous robotic systems that assist and eventually perform trauma surgery; teams worldwide.",
+    "official_evidence": {
+      "about": {
+        "quote": "To address this critical shortfall, the DARPA Surgical Competition (DSC) seeks to accelerate the development of autonomous robotic systems for trauma surgery.",
+        "url": "https://www.darpa.mil/research/challenges/surgical"
+      },
+      "status": {
+        "quote": "Qualification window: DARPA shall review application submissions on a rolling basis",
+        "url": "https://www.darpa.mil/research/challenges/surgical"
+      },
+      "funding": {
+        "quote": "Participants will compete for a total of $3.5 million in prizes by demonstrating capabilities in areas such as:",
+        "url": "https://www.darpa.mil/research/challenges/surgical"
+      },
+      "eligibility": {
+        "quote": "The Surgical Competition calls on teams from across the world to create robotic systems capable of assisting and, eventually, independently performing complex surgical procedures in unpredictable trauma environments.",
+        "url": "https://www.darpa.mil/research/challenges/surgical"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-centralfloridatechgrove-org-6473c635",
+    "title": "Marine Corps Wargaming Prize Challenge",
+    "organizer": "US Marine Corps with Central Florida Tech Grove",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://centralfloridatechgrove.org/marine-corps-wargaming-prize-challenge/",
+    "region": "US",
+    "programme_status": "open",
+    "deadline": "2027-03-01",
+    "funding": "Up to $1,999,999 in total prize awards",
+    "eligibility": "All individual participants and team members must be US citizens aged 18 or older",
+    "summary": "Prize challenge for wargaming systems, models and data capabilities, with up to $1,999,999 in awards; submissions due March 1, 2027.",
+    "official_evidence": {
+      "about": {
+        "quote": "Prize awards total $1,999,999; the number of prizes will be determined based on evaluation criteria.",
+        "url": "https://centralfloridatechgrove.org/marine-corps-wargaming-prize-challenge/"
+      },
+      "status": {
+        "quote": "3/1/2027: Deadline for submission of the technical document, demonstration video, entry declaration, and matrix responses through the submission portal by 11:59 pm Eastern Time.",
+        "url": "https://centralfloridatechgrove.org/marine-corps-wargaming-prize-challenge/"
+      },
+      "deadline": {
+        "quote": "3/1/2027: Deadline for submission of the technical document, demonstration video, entry declaration, and matrix responses through the submission portal by 11:59 pm Eastern Time.",
+        "url": "https://centralfloridatechgrove.org/marine-corps-wargaming-prize-challenge/"
+      },
+      "funding": {
+        "quote": "Prize awards total $1,999,999; the number of prizes will be determined based on evaluation criteria.",
+        "url": "https://centralfloridatechgrove.org/marine-corps-wargaming-prize-challenge/"
+      },
+      "eligibility": {
+        "quote": "All individuals must be U.S. citizens and 18 years or older.",
+        "url": "https://centralfloridatechgrove.org/marine-corps-wargaming-prize-challenge/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-tts-gsa-gov-e086bf03",
+    "title": "G-TEAD SETAF-AF ACE 27-01 Counter-UAS (xTech)",
+    "organizer": "US Army (FUZE xTech)",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://tts.gsa.gov/challenges/gtead-sefaf-af/",
+    "region": "US",
+    "programme_status": "open",
+    "deadline": "2027-02-28",
+    "funding": "$1,000,000 total cash prizes",
+    "eligibility": "Eligible small and large businesses across the globe with C-UAS solutions",
+    "summary": "Army prize competition for counter-drone solutions from small and large businesses worldwide, with $1,000,000 in cash prizes.",
+    "official_evidence": {
+      "about": {
+        "quote": "The US Army seeks innovative counter-unmanned aircraft system (C-UAS) solutions from eligible small and large businesses across the globe.",
+        "url": "https://tts.gsa.gov/challenges/gtead-sefaf-af/"
+      },
+      "status": {
+        "quote": "February 28, 2027, 11:59 PM ET",
+        "url": "https://tts.gsa.gov/challenges/gtead-sefaf-af/"
+      },
+      "deadline": {
+        "quote": "February 28, 2027, 11:59 PM ET",
+        "url": "https://tts.gsa.gov/challenges/gtead-sefaf-af/"
+      },
+      "funding": {
+        "quote": "Total cash prizes: $1,000,000",
+        "url": "https://tts.gsa.gov/challenges/gtead-sefaf-af/"
+      },
+      "eligibility": {
+        "quote": "The US Army seeks innovative counter-unmanned aircraft system (C-UAS) solutions from eligible small and large businesses across the globe.",
+        "url": "https://tts.gsa.gov/challenges/gtead-sefaf-af/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-tts-gsa-gov-a7b3ca7a",
+    "title": "Halt the Hitchhiker: Invasive Species Challenge",
+    "organizer": "US Bureau of Reclamation",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://tts.gsa.gov/challenges/halt-the-hitchhiker-invasive-species/",
+    "region": "US",
+    "programme_status": "open",
+    "deadline": "2027-09-30",
+    "funding": "Up to $550,000 across 3 phases and multiple solvers",
+    "summary": "Prize challenge for ways to stop invasive species travelling in boat ballast water; up to $550,000 across three phases.",
+    "official_evidence": {
+      "about": {
+        "quote": "The goal is to identify approaches that can kill, restrict, or inactivate AIS.",
+        "url": "https://tts.gsa.gov/challenges/halt-the-hitchhiker-invasive-species/"
+      },
+      "status": {
+        "quote": "September 30, 2027, 11:59 PM ET",
+        "url": "https://tts.gsa.gov/challenges/halt-the-hitchhiker-invasive-species/"
+      },
+      "deadline": {
+        "quote": "September 30, 2027, 11:59 PM ET",
+        "url": "https://tts.gsa.gov/challenges/halt-the-hitchhiker-invasive-species/"
+      },
+      "funding": {
+        "quote": "Total cash prizes: up to $550,000, split among 3 phases and multiple solvers",
+        "url": "https://tts.gsa.gov/challenges/halt-the-hitchhiker-invasive-species/"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-www-nsf-gov-e6952d14",
+    "title": "NSF Quantum+X Grand Research Challenge",
+    "organizer": "National Science Foundation",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://www.nsf.gov/funding/initiatives/grand-research-challenges/quantum-x",
+    "region": "US",
+    "programme_status": "upcoming",
+    "funding": "Up to $33,000,000 total prize pool across four award rounds",
+    "eligibility": "US-based individuals, teams and companies",
+    "summary": "$33 million three-phase prize challenge to design quantum algorithms and applications for industry; registration opens early 2027.",
+    "official_evidence": {
+      "about": {
+        "quote": "National Science Foundation (NSF) Quantum+X Grand Research Challenge is a $33 million prize challenge for U.S. researchers, developers, engineers, entrepreneurs, and students to design quantum algorithms and build applications that solve hard real-world problems, starting with finance, biotech, and energy .",
+        "url": "https://www.nsf.gov/funding/initiatives/grand-research-challenges/quantum-x"
+      },
+      "status": {
+        "quote": "Get notified when registration opens",
+        "url": "https://www.nsf.gov/funding/initiatives/grand-research-challenges/quantum-x"
+      },
+      "funding": {
+        "quote": "A three-phase, four-award-round challenge with a total prize pool of up to $33,000,000.",
+        "url": "https://www.nsf.gov/funding/initiatives/grand-research-challenges/quantum-x"
+      },
+      "eligibility": {
+        "quote": "U.S.-based individuals, teams, and companies are eligible to apply.",
+        "url": "https://www.nsf.gov/funding/initiatives/grand-research-challenges/quantum-x"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-foundersfirstcdc-org-fd6988ea",
+    "title": "Founders First Pride Fund National Grant",
+    "organizer": "Founders First CDC",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://foundersfirstcdc.org/pride-grant",
+    "region": "US",
+    "programme_status": "upcoming",
+    "funding": "$20,000 total to 20 LGBTQIA+ entrepreneurs, plus a business program for finalists",
+    "eligibility": "LGBTQIA+ CEO, president or owner of an active US business, at least 1 year old, 2 to 100 employees, annual revenue up to $5M",
+    "summary": "Grant plus no-cost business program for LGBTQIA+ business owners, $20,000 in total for 20 entrepreneurs nationwide; next cycle opens in 2027.",
+    "official_evidence": {
+      "about": {
+        "quote": "A business grant + accelerator combined into one — offering $20,000 total to 20 LGBTQIA+ entrepreneurs nationwide.",
+        "url": "https://foundersfirstcdc.org/pride-grant"
+      },
+      "status": {
+        "quote": "The next LGBTQIA+ National Grant cycle opens in 2027.",
+        "url": "https://foundersfirstcdc.org/pride-grant"
+      },
+      "funding": {
+        "quote": "A business grant + accelerator combined into one — offering $20,000 total to 20 LGBTQIA+ entrepreneurs nationwide.",
+        "url": "https://foundersfirstcdc.org/pride-grant"
+      },
+      "eligibility": {
+        "quote": "Business annual revenue does not exceed $5M",
+        "url": "https://foundersfirstcdc.org/pride-grant"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-apply-for-innovation-funding-service-gov-459250ee",
+    "title": "Eureka Globalstars Japan 2027 collaborative R&D",
+    "organizer": "Innovate UK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916",
+    "region": "GB",
+    "programme_status": "open",
+    "deadline": "2027-01-20",
+    "funding": "UK applicants: up to GBP 600,000 grant per project",
+    "eligibility": "Needs at least one UK registered business and one Japanese SME; no single partner over 70% of costs; subcontracting up to 20% of UK costs; up to 3 years, starting by 1 August 2027",
+    "summary": "Innovate UK grant for joint industrial research by UK organisations and Japanese SMEs, with partners from select Eureka countries.",
+    "official_evidence": {
+      "about": {
+        "quote": "UK registered organisations can apply for a share of £2 million for collaborative industrial research projects with partners from Japan and select Eureka countries.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916"
+      },
+      "status": {
+        "quote": "Competition closes: Wednesday 20 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916"
+      },
+      "deadline": {
+        "quote": "Competition closes: Wednesday 20 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916"
+      },
+      "funding": {
+        "quote": "UK applicants can apply for total grant of up to £600,000 for each project.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916"
+      },
+      "eligibility": {
+        "quote": "do not include at least one UK registered business and one eligible Japanese SME as a minimum",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-apply-for-innovation-funding-service-gov-10d4d8aa",
+    "title": "Healthy Soils and Water for a Sustainable Environment",
+    "organizer": "Innovate UK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df",
+    "region": "GB",
+    "programme_status": "open",
+    "deadline": "2027-01-28",
+    "funding": "Share of up to GBP 28 million; projects cost GBP 1M-5M",
+    "eligibility": "UK registered established business leading a collaboration with at least one other UK organisation; total project costs GBP 1M-5M; no partner over 70%; start by 1 August 2027",
+    "summary": "Farming Futures R&D grant for UK businesses working with partners on soil, water and environmental management projects.",
+    "official_evidence": {
+      "about": {
+        "quote": "UK registered businesses can apply for a share of up to £28 million for soil, water and environmental management.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df"
+      },
+      "status": {
+        "quote": "Competition closes: Thursday 28 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df"
+      },
+      "deadline": {
+        "quote": "Competition closes: Thursday 28 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df"
+      },
+      "funding": {
+        "quote": "UK registered businesses can apply for a share of up to £28 million for soil, water and environmental management.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df"
+      },
+      "eligibility": {
+        "quote": "Your project’s total project costs must be between £1 million and £5 million.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-apply-for-innovation-funding-service-gov-3295f1e7",
+    "title": "Testing and validating underground hydrogen storage components",
+    "organizer": "Innovate UK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350",
+    "region": "GB",
+    "programme_status": "open",
+    "deadline": "2027-01-27",
+    "funding": "Grant requests of GBP 2.5M-5M per project",
+    "eligibility": "UK registered business or research organisation leading a consortium with at least two grant-claiming partners; grant request GBP 2.5M-5M; 24-30 months from 1 May 2027",
+    "summary": "Grant for a UK collaboration to develop and validate technologies for safe, cost-effective underground hydrogen storage.",
+    "official_evidence": {
+      "about": {
+        "quote": "UK registered organisations can apply for a share of up to £5 million for a collaborative programme to accelerate the development and validation of critical technologies needed for the safe, reliable and cost effective use of underground hydrogen storage.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350"
+      },
+      "status": {
+        "quote": "Competition closes: Wednesday 27 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350"
+      },
+      "deadline": {
+        "quote": "Competition closes: Wednesday 27 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350"
+      },
+      "funding": {
+        "quote": "UK registered organisations can apply for a share of up to £5 million for a collaborative programme to accelerate the development and validation of critical technologies needed for the safe, reliable and cost effective use of underground hydrogen storage.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350"
+      },
+      "eligibility": {
+        "quote": "Your project’s total eligible grant funding request must be between £2.5 million and £5 million.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-apply-for-innovation-funding-service-gov-4899f024",
+    "title": "Underground hydrogen storage demonstrator DEVEX support",
+    "organizer": "Innovate UK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618",
+    "region": "GB",
+    "programme_status": "open",
+    "deadline": "2027-01-13",
+    "funding": "Grant requests of GBP 200,000-750,000",
+    "eligibility": "UK registered business of any size, alone or leading a collaboration; grant request GBP 200,000-750,000; 6-12 months, start by 1 April 2027",
+    "summary": "Grant for UK businesses to carry out development studies for underground hydrogen storage demonstrator facilities.",
+    "official_evidence": {
+      "about": {
+        "quote": "UK registered businesses can apply for a share of up to £1.5 million for project development studies supporting underground hydrogen storage demonstrator facilities in the UK.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618"
+      },
+      "status": {
+        "quote": "Competition closes: Wednesday 13 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618"
+      },
+      "deadline": {
+        "quote": "Competition closes: Wednesday 13 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618"
+      },
+      "funding": {
+        "quote": "UK registered businesses can apply for a share of up to £1.5 million for project development studies supporting underground hydrogen storage demonstrator facilities in the UK.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618"
+      },
+      "eligibility": {
+        "quote": "Your project’s total eligible grant funding request must be between £200,000 and £750,000.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-apply-for-innovation-funding-service-gov-25130607",
+    "title": "UK-Netherlands Co-Innovation for Quantum Technology 2026",
+    "organizer": "Innovate UK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b",
+    "region": "GB",
+    "programme_status": "open",
+    "deadline": "2027-02-09",
+    "funding": "UK grant requests of GBP 250,000-400,000 per project",
+    "eligibility": "UK registered business with at least one non-linked Netherlands business applying to RVO; UK grant request GBP 250,000-400,000; 18-24 months; no partner over 70%",
+    "summary": "Joint UK-Dutch grant competition for business-led quantum technology projects with a Netherlands partner company.",
+    "official_evidence": {
+      "about": {
+        "quote": "UK registered businesses can apply for a share of up to £1.5 million for projects in quantum technology.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b"
+      },
+      "status": {
+        "quote": "Competition closes: Tuesday 9 February 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b"
+      },
+      "deadline": {
+        "quote": "Competition closes: Tuesday 9 February 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b"
+      },
+      "funding": {
+        "quote": "UK registered businesses can apply for a share of up to £1.5 million for projects in quantum technology.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b"
+      },
+      "eligibility": {
+        "quote": "You must collaborate with at least one Netherlands based business applying under the equivalent Netherlands Enterprise Agency programme (RVO).",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b"
+      }
+    }
+  },
+  {
+    "programme_id": "grants-found-apply-for-innovation-funding-service-gov-9d3cbe12",
+    "title": "Scaling Interoperable V2X: bidirectional charging",
+    "organizer": "Innovate UK",
+    "verified_at": "2026-12-28T00:00:00Z",
+    "verified_by": "manual-ai",
+    "recheck_after": "2027-02-11",
+    "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169",
+    "region": "GB",
+    "programme_status": "open",
+    "deadline": "2027-01-27",
+    "funding": "Grant requests of GBP 2M-7.5M per project",
+    "eligibility": "Collaboration led by a UK business or research organisation with multiple V2X value-chain partners; grant request GBP 2M-7.5M; 18-31 months, start by 1 June 2027",
+    "summary": "Grant for UK consortia to scale interoperable bidirectional electric vehicle charging for grid flexibility.",
+    "official_evidence": {
+      "about": {
+        "quote": "UK registered organisations can apply for a share of up to £15 million for collaborative projects.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169"
+      },
+      "status": {
+        "quote": "Competition closes: Wednesday 27 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169"
+      },
+      "deadline": {
+        "quote": "Competition closes: Wednesday 27 January 2027 11:00am",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169"
+      },
+      "funding": {
+        "quote": "UK registered organisations can apply for a share of up to £15 million for collaborative projects.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169"
+      },
+      "eligibility": {
+        "quote": "Your project’s total eligible grant funding request must be between £2 million and £7.5 million.",
+        "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169"
       }
     }
   }

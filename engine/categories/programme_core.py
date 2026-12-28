@@ -87,6 +87,8 @@ from core.opportunity_text import (  # noqa: F401 - re-exported for existing cal
     _month_number,
     _open_now,
     _open_now_sentence,
+    last_occurrence,
+    says_open,
     _opening_ok,
     _quote_with,
     _sentences,
@@ -102,6 +104,8 @@ class ProgrammeConfig:
     verifications_path: str
     needs_confirmation_floor: bool = False
     next_cycle: bool = False  # past-deadline recurring programmes -> upcoming + next_cycle_hint
+    # a closing day written without a year, further ahead than this on a page that does not say it is open, was last year's
+    yearless_horizon_days: Optional[int] = None
     record_type: str = "programme"  # "hackathon" for the hackathons verification overlay
     listings: tuple = ()  # official listing specs read each run (categories.official_listings)
 
@@ -1098,6 +1102,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                and not fact_owner.foreign(name, seed["official_url"], str(w["quote"]), seed["official_url"])
                and not fact_owner.after_applying(str(w["quote"]), w["end"], seed["official_url"], name)
                and not fact_owner.other_programmes_banner(text, str(w["quote"]), name)]
+    if config.yearless_horizon_days and not says_open(text, today):
+        windows = [last_occurrence(w, today, config.yearless_horizon_days) for w in windows]
     cycle = current_cycle(text, today)
     if cycle:
         windows.insert(0, cycle)

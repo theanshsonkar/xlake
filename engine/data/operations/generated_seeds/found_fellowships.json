@@ -375,6 +375,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-solve-mit-edu-de5687cf",
+  "programme_id": "fellowships-found-solve-mit-edu-de5687cf",
+  "programme_name": "MIT Solve Indigenous Communities Fellowship",
+  "organizer": "MIT Solve",
+  "official_url": "https://solve.mit.edu/challenges/2027-indigenous-communities-fellowship",
+  "allowed_path_hints": [
+   "challenges/2027-indigenous-communities-fellowship"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-spec-tech-047595a5",
   "programme_id": "fellowships-found-spec-tech-047595a5",
   "programme_name": "Brains Accelerator",
@@ -540,6 +555,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-www-bioinnovate-ie-222ff6f5",
+  "programme_id": "fellowships-found-www-bioinnovate-ie-222ff6f5",
+  "programme_name": "BioInnovate Fellowship Programme",
+  "organizer": "BioInnovate, University of Galway",
+  "official_url": "https://www.bioinnovate.ie/bioinnovate/programme/",
+  "allowed_path_hints": [
+   "bioinnovate/programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "IE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-www-buckinstitute-org-567e211d",
   "programme_id": "fellowships-found-www-buckinstitute-org-567e211d",
   "programme_name": "Buck SPARC Postbaccalaureate Program",
@@ -595,6 +625,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-fullscale-at-777d952f",
+  "programme_id": "fellowships-found-www-fullscale-at-777d952f",
+  "programme_name": "fullscale Fellowship",
+  "organizer": "fullscale (Stiftung Unternehmerische Zukunft)",
+  "official_url": "https://www.fullscale.at",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AT",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -685,6 +730,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "SG",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-lab2market-ca-7daa1a76",
+  "programme_id": "fellowships-found-www-lab2market-ca-7daa1a76",
+  "programme_name": "Lab2Market Launch",
+  "organizer": "Lab2Market",
+  "official_url": "https://www.lab2market.ca/launch",
+  "allowed_path_hints": [
+   "launch"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

@@ -106,6 +106,11 @@ _ROLE = r"(team[\s-]+leaders?|staff|judges?|mentors?|faculty)\s+(?:applications?
 _ROLE_BEFORE = re.compile(r"\b" + _ROLE + r"[^.;:]{0,40}$", re.I)
 _ROLE_BEHIND = re.compile(r"^[^.;:]{0,20}?\b" + _ROLE + r"[^.;:]{0,20}?\b(?:deadline|due)\b", re.I)
 
+# "Jan 21, 2027. Deadline for Phase II": a later phase is for those already in, unless the name is that phase's.
+_LATER_PHASE = r"(?:phase|stage)\s+(?:ii|iii|2|3|two|three)\b"
+_PHASE_BEFORE = re.compile(r"\b" + _LATER_PHASE + r"[^.;:]{0,30}\b(?:deadline|due|closes?)\b[^.;:]{0,15}:?\s*$", re.I)
+_PHASE_BEHIND = re.compile(r"^[\s.,:;\u2013-]*(?:deadline|due|submissions?)\s+for\s+(?:the\s+)?" + _LATER_PHASE, re.I)
+
 
 def _other_role(match, title: str) -> bool:
     if not match:
@@ -114,6 +119,12 @@ def _other_role(match, title: str) -> bool:
     if role == "faculty":
         return bool(_STUDENT_NAME.search(title)) and "faculty" not in title.lower()
     return role.split()[-1].split("-")[-1].rstrip("s") not in title.lower()
+
+
+def _phase(before: str, behind: str) -> str:
+    """The later phase that the text right around a date gives that date to, else ''."""
+    found = _PHASE_BEFORE.search(before) or _PHASE_BEHIND.search(behind)
+    return re.search(_LATER_PHASE, found.group(0), re.I).group(0) if found else ""
 
 
 def after_applying(quote: str, day: date, url: Optional[str], title: Optional[str] = None) -> bool:
@@ -125,6 +136,8 @@ def after_applying(quote: str, day: date, url: Optional[str], title: Optional[st
         before, behind = quote[:d["span"][0]], quote[d["span"][1]:]
         if _AFTER_BEFORE.search(before) or _AFTER_BEHIND.search(behind) or _STEP_BEFORE.search(before) \
                 or _SPEND_BEFORE.search(before):
+            return True
+        if title is not None and not re.search(_LATER_PHASE, title, re.I) and _phase(before, behind):
             return True
         return title is not None and (_other_role(_ROLE_BEFORE.search(before), title)
                                       or _other_role(_ROLE_BEHIND.search(behind), title))
