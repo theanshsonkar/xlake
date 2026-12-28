@@ -66272,5 +66272,32 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "(discovery-cache boards_workday.json, verified 60 live jobs)"
+ },
+ {
+  "platform": "breezy",
+  "token": "aviron",
+  "company": "Aviron Interactive",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "aviron.breezy.hr (company-list:yc via https://www.avironactive.com:443/careers/, verified 2 live jobs)",
+  "company_domain": "avironactive.com"
+ },
+ {
+  "platform": "workday",
+  "token": "condenast.wd115.myworkdayjobs.com|condenast|CondeCareers",
+  "company": "condenast.wd115.myworkdayjobs.com|condenast|CondeCareers",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 144 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "habitat.wd12.myworkdayjobs.com|habitat|External",
+  "company": "Habitat for Humanity International - HQ",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 12 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-28"
  }
 ]
