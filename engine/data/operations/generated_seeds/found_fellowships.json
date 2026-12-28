@@ -375,6 +375,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-social-startup-programme-azimpremjifound-e29ebd1c",
+  "programme_id": "fellowships-found-social-startup-programme-azimpremjifound-e29ebd1c",
+  "programme_name": "Azim Premji Foundation Social Startups Programme",
+  "organizer": "Azim Premji Foundation",
+  "official_url": "https://social-startup-programme.azimpremjifoundation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-solve-mit-edu-de5687cf",
   "programme_id": "fellowships-found-solve-mit-edu-de5687cf",
   "programme_name": "MIT Solve Indigenous Communities Fellowship",

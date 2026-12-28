@@ -165,6 +165,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-chips-dli-gov-in-056abaea",
+  "programme_id": "grants-found-chips-dli-gov-in-056abaea",
+  "programme_name": "Semiconductor Design Linked Incentive (DLI) Scheme",
+  "organizer": "Ministry of Electronics and IT (C-DAC nodal agency)",
+  "official_url": "https://chips-dli.gov.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-cosmosgrants-org-baae6f4d",
   "programme_id": "grants-found-cosmosgrants-org-baae6f4d",
   "programme_name": "Cosmos Grants",

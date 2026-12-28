@@ -175,6 +175,8 @@ class NotADateNotOpen(unittest.TestCase):
             self.assertEqual(got["end"].isoformat(), want, text)
         self.assertFalse(opportunity_text.says_open("Key dates. Applications open. 20 May.", today))
         self.assertTrue(opportunity_text.says_open("Applications are now open.", today))
+        self.assertFalse(opportunity_text.says_open("Apply Now for MSVF.", today))
+        self.assertTrue(opportunity_text.says_open("Apply now for the 2027 Seed Grant.", today))
 
     def test_korean_dates(self):
         found = opportunity_text.parse_dates("2026. 12. 7. ~ 2027. 1. 5. 23:59", None, date(2026, 12, 28))

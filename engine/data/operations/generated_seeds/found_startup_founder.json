@@ -630,6 +630,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-auroratechaward-com-411bc41a",
+  "programme_id": "startup_founder-found-auroratechaward-com-411bc41a",
+  "programme_name": "Aurora Tech Award",
+  "organizer": "Aurora (inDrive)",
+  "official_url": "https://auroratechaward.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-auth0-com-f8136906",
   "programme_id": "startup_founder-found-auth0-com-f8136906",
   "programme_name": "Auth0 for Startups",
@@ -2010,6 +2025,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-fitt-iitd-in-16768169",
+  "programme_id": "startup_founder-found-fitt-iitd-in-16768169",
+  "programme_name": "Sona Comstar IIT Delhi Innovation Program (SCIDIP)",
+  "organizer": "FITT, IIT Delhi with Sona Comstar",
+  "official_url": "https://fitt-iitd.in/web/sonacomstar",
+  "allowed_path_hints": [
+   "web/sonacomstar"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-fly-io-44fcfbe1",
   "programme_id": "startup_founder-found-fly-io-44fcfbe1",
   "programme_name": "Fly.io for Startups",
@@ -2565,6 +2595,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-iimaventures-com-139694cd",
+  "programme_id": "startup_founder-found-iimaventures-com-139694cd",
+  "programme_name": "Bharat Inclusion Initiative (IIMA Ventures)",
+  "organizer": "IIMA Ventures",
+  "official_url": "https://iimaventures.com/bharat-inclusion-initiative/",
+  "allowed_path_hints": [
+   "bharat-inclusion-initiative"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-iimaventures-com-3765b01f",
   "programme_id": "startup_founder-found-iimaventures-com-3765b01f",
   "programme_name": "Swanari TechSprint 4.0",
@@ -2587,6 +2632,21 @@
   "official_url": "https://iimaventures.com/programs/iimavericks/",
   "allowed_path_hints": [
    "programs/iimavericks"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-5210db75",
+  "programme_id": "startup_founder-found-iimaventures-com-5210db75",
+  "programme_name": "IIMA Ventures Women's Economic Empowerment Programme (AI for women)",
+  "organizer": "IIMA Ventures",
+  "official_url": "https://iimaventures.com/programs/womens-economic-empowerment/",
+  "allowed_path_hints": [
+   "programs/womens-economic-empowerment"
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
@@ -3040,6 +3100,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "BR",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-invest-cg-gov-in-50a0f51e",
+  "programme_id": "startup_founder-found-invest-cg-gov-in-50a0f51e",
+  "programme_name": "Chhattisgarh Seed Fund Assistance",
+  "organizer": "Government of Chhattisgarh (Startup Chhattisgarh)",
+  "official_url": "https://invest.cg.gov.in/startup",
+  "allowed_path_hints": [
+   "startup"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -4695,6 +4770,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-startupjk-com-ab60bcb0",
+  "programme_id": "startup_founder-found-startupjk-com-ab60bcb0",
+  "programme_name": "J&K Startup Seed Fund (JKEDI)",
+  "organizer": "Government of Jammu and Kashmir (JKEDI)",
+  "official_url": "https://startupjk.com/welcome/seedfund",
+  "allowed_path_hints": [
+   "welcome/seedfund"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupjk-com-d6818cdf",
+  "programme_id": "startup_founder-found-startupjk-com-d6818cdf",
+  "programme_name": "J&K Startup Awards",
+  "organizer": "Government of Jammu and Kashmir",
+  "official_url": "https://startupjk.com/welcome/startupawards",
+  "allowed_path_hints": [
+   "welcome/startupawards"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-startuplab-no-103b503f",
   "programme_id": "startup_founder-found-startuplab-no-103b503f",
   "programme_name": "Startuplab Incubator and Accelerator",
@@ -4705,6 +4810,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "NO",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmanipur-in-8f2d7006",
+  "programme_id": "startup_founder-found-startupmanipur-in-8f2d7006",
+  "programme_name": "Manipur Startup Scheme (CMESS)",
+  "organizer": "Startup Manipur, Government of Manipur",
+  "official_url": "https://startupmanipur.in/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -4740,6 +4860,36 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-startupmission-kerala-gov-in-5e160b9b",
+  "programme_id": "startup_founder-found-startupmission-kerala-gov-in-5e160b9b",
+  "programme_name": "KSUM International Exposure Program (event reimbursement)",
+  "organizer": "Kerala Startup Mission",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/exposure-program",
+  "allowed_path_hints": [
+   "schemes/exposure-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmission-kerala-gov-in-87d9960a",
+  "programme_id": "startup_founder-found-startupmission-kerala-gov-in-87d9960a",
+  "programme_name": "KSUM International Delegation Program",
+  "organizer": "Kerala Startup Mission",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/delegation-program",
+  "allowed_path_hints": [
+   "schemes/delegation-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-startupmission-kerala-gov-in-af09074a",
   "programme_id": "startup_founder-found-startupmission-kerala-gov-in-af09074a",
   "programme_name": "KSUM Women/Transgender Productisation Grant",
@@ -4762,6 +4912,51 @@
   "official_url": "https://startupmission.kerala.gov.in/schemes/market-acceleration-grant",
   "allowed_path_hints": [
    "schemes/market-acceleration-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmizoram-com-89ff4fc2",
+  "programme_id": "startup_founder-found-startupmizoram-com-89ff4fc2",
+  "programme_name": "Mizoram Kailawn (idea-stage competition)",
+  "organizer": "Mizoram Startup Mission",
+  "official_url": "https://startupmizoram.com/page/72",
+  "allowed_path_hints": [
+   "page/72"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmizoram-com-d756ead3",
+  "programme_id": "startup_founder-found-startupmizoram-com-d756ead3",
+  "programme_name": "Mizoram R&D and Marketing Support Fund",
+  "organizer": "Mizoram Startup Mission",
+  "official_url": "https://startupmizoram.com/page/73",
+  "allowed_path_hints": [
+   "page/73"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmizoram-com-db3a76dc",
+  "programme_id": "startup_founder-found-startupmizoram-com-db3a76dc",
+  "programme_name": "Mizoram Rahbi Seed Grant",
+  "organizer": "Mizoram Startup Mission",
+  "official_url": "https://startupmizoram.com/page/74",
+  "allowed_path_hints": [
+   "page/74"
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
@@ -7020,6 +7215,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-ihubgujarat-in-3ff66027",
+  "programme_id": "startup_founder-found-www-ihubgujarat-in-3ff66027",
+  "programme_name": "i-Hub Gujarat Product and Service Piloting Support",
+  "organizer": "Gujarat Student Startup and Innovation Hub (i-Hub)",
+  "official_url": "https://www.ihubgujarat.in/piloting-support",
+  "allowed_path_hints": [
+   "piloting-support"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-ihubgujarat-in-d6acca90",
+  "programme_id": "startup_founder-found-www-ihubgujarat-in-d6acca90",
+  "programme_name": "i-Hub Gujarat Financial Assistance for Intellectual Property",
+  "organizer": "Gujarat Student Startup and Innovation Hub (i-Hub)",
+  "official_url": "https://www.ihubgujarat.in/intellectual-property-support",
+  "allowed_path_hints": [
+   "intellectual-property-support"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-ihubgujarat-in-db47baa1",
+  "programme_id": "startup_founder-found-www-ihubgujarat-in-db47baa1",
+  "programme_name": "i-Hub Gujarat Testing and Validation Support",
+  "organizer": "Gujarat Student Startup and Innovation Hub (i-Hub)",
+  "official_url": "https://www.ihubgujarat.in/testing-validation-support",
+  "allowed_path_hints": [
+   "testing-validation-support"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-iimklive-org-bc504b62",
   "programme_id": "startup_founder-found-www-iimklive-org-bc504b62",
   "programme_name": "IIMK LIVE Capital Catalyst Program",
@@ -7375,6 +7615,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "IE",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-maricoinnovationfoundation-org-9cf6e654",
+  "programme_id": "startup_founder-found-www-maricoinnovationfoundation-org-9cf6e654",
+  "programme_name": "Marico Innovation Foundation Scale-Up",
+  "organizer": "Marico Innovation Foundation",
+  "official_url": "https://www.maricoinnovationfoundation.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -8275,6 +8530,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "ET",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-startupindia-gov-in-d30889c9",
+  "programme_id": "startup_founder-found-www-startupindia-gov-in-d30889c9",
+  "programme_name": "National Startup Awards 6.0",
+  "organizer": "Startup India (DPIIT, Government of India)",
+  "official_url": "https://www.startupindia.gov.in/content/sih/en/nsa-landing.html",
+  "allowed_path_hints": [
+   "content/sih/en/nsa-landing.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

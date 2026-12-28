@@ -1580,7 +1580,8 @@ _OPEN_NOW_PATTERNS = (
     re.compile(r"\b(?:now|currently)\s+(?:accepting|taking)\s+applications?\b", re.I),
     re.compile(r"\bcall\s+for\s+applications?\s+(?:is\s+)?(?:now\s+)?open\b", re.I),
     re.compile(r"\bapplications?\s+for\s+(?:the\s+)?[^.;:,]{1,60}?\s+(?:is|are)\s+now\s+open\b", re.I),
-    re.compile(r"\bapply\s+now\s+for\b", re.I),
+    # not a button naming only initials ("Apply Now for MSVF."): those may be another scheme's
+    re.compile(r"\bapply\s+now\s+for\b(?!\s+(?:the\s+)?(?-i:[A-Z]{3,8})\s*[.!]?\s*$)", re.I),
     re.compile(r"\bapplication\s+(?:portal|window)\s+is\s+(?:now\s+|currently\s+)?open\b(?!\s+(?:on|in|from|soon))", re.I),
     re.compile(r"\bapplication\s+period\s*:\s*open\b(?!\s+(?:on|in|from|soon))", re.I),
 )
