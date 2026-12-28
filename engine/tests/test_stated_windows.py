@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 from categories.fellowships import fellowships
 from pipeline import rowshape
 from core import main_content
-from core.opportunity_text import classify_status, detect_applicant_windows, final_date, not_yet_open_statement
+from core.opportunity_text import classify_status, detect_applicant_windows, final_date, not_yet_open_statement, soonest_of_groups
 
 TODAY = date(2026, 12, 25)
 
@@ -27,6 +27,26 @@ class NotYetOpenTest(unittest.TestCase):
         text = "Entry Deadline: March 15, 2027. The 2027 process is in review, check back in late January."
         self.assertEqual(read(text)[1], "opening_soon")
         self.assertIsNone(not_yet_open_statement("Your proposal is under review by the panel.", TODAY))
+
+
+class GroupPeriodsTest(unittest.TestCase):
+    """Each group of applicants has its own period: the page's date is the one no group can miss."""
+    JUNIOR, SENIOR = "Junior Application Period: December 1 - March 1.", "Senior Application Period: December 1 - February 15."
+
+    def soonest(self, text):
+        window = soonest_of_groups(detect_applicant_windows(text, TODAY), TODAY)
+        return window and window["end"]
+
+    def test_the_first_to_end_whatever_the_order(self):
+        for text in (self.JUNIOR + " " + self.SENIOR, self.SENIOR + " " + self.JUNIOR):
+            self.assertEqual(self.soonest(text), date(2027, 2, 15))
+
+    def test_one_period_or_one_group_stands(self):
+        self.assertIsNone(self.soonest(self.JUNIOR))
+        self.assertIsNone(self.soonest("Application Period: December 1 - March 1."))
+
+    def test_a_period_not_open_today_is_not_taken(self):
+        self.assertIsNone(self.soonest(self.JUNIOR + " Senior Application Period: March 15 - June 15."))
 
 
 class ServedStatusTest(unittest.TestCase):

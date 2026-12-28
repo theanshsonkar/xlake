@@ -25,6 +25,13 @@ class FactBoxTest(unittest.TestCase):
                        '<aside><nav>{}</nav></aside>'):
             self.assertNotIn("February 26", self.kept(chrome.format(BOX)), chrome)
 
+    def test_cards_of_other_programmes_are_not_this_page(self):
+        for name in ("grant-teases__grid grant-tease", "teaser", "related-programmes", "more-opportunities"):
+            page = self.kept('<div class="{}"><h3>Other award</h3><p>Apply by January 13, 2027</p></div>'.format(name))
+            self.assertNotIn("January 13", page, name)
+            self.assertIn("Last words.", page)
+        self.assertIn("January 13", self.kept('<div class="programme-details">Apply by January 13, 2027</div>'))
+
 
 if __name__ == "__main__":
     unittest.main()

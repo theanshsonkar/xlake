@@ -33,7 +33,7 @@ from core.award_db import is_missing_page
 from core.opportunity_text import not_yet_open_statement, stated_closed
 from core.opportunity_text import (  # noqa: F401 - re-exported for existing callers
     current_cycle,
-    deadlines_of_different_items,
+    deadlines_of_different_items, soonest_of_groups,
     APPLICANT_ACTION_TOKENS,
     APPLICANT_DEADLINE_TOKENS,
     MONTHS,
@@ -1119,6 +1119,9 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
                   and not _DEGREE_DATE.search(str(w.get("quote") or ""))]
         if future:
             windows.insert(0, min(future, key=lambda w: w["end"]))
+    group_window = soonest_of_groups(windows, today)
+    if group_window:
+        windows.insert(0, group_window)
     # A priority, early or since-extended date never stands for the final one the page gives beside it.
     if windows and windows[0].get("deadline_cue") and not cycle:
         later = final_date(text, windows[0]["end"], seed["official_url"], today)

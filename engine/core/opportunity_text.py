@@ -1424,6 +1424,24 @@ def deadlines_of_different_items(windows: List[Dict]) -> bool:
     return len(days) >= DIFFERENT_DEADLINE_LINES
 
 
+_GROUP_PERIOD = re.compile(r"\b(?P<group>[A-Z][A-Za-z-]+)\s+Application\s+(?:Period|Window|Dates?)\b")
+
+
+def soonest_of_groups(windows: List[Dict], today: date) -> Optional[Dict]:
+    """A page that gives each group of applicants its own period ("Junior Application Period: December 1 - March 1.
+    Senior Application Period: December 1 - February 15"): of the periods open today the one that ends first, so
+    that no group is told a date later than its own. ``None`` when the page names fewer than two groups."""
+    if not windows or windows[0].get("basis") != "application_window":
+        return None
+    groups = {m.group("group").lower() for w in windows for m in _GROUP_PERIOD.finditer(str(w.get("quote") or ""))}
+    running = [w for w in windows if w.get("basis") == "application_window" and w["start"] <= today <= w["end"]
+               and _GROUP_PERIOD.search(str(w.get("quote") or ""))]
+    if len(groups) < 2 or len({w["end"] for w in running}) < 2 or windows[0] not in running:
+        return None
+    # The shortest sentence of that end: it names one group only.
+    return min(running, key=lambda w: (w["end"], len(str(w["quote"]))))
+
+
 def _coming(day: date, today: date) -> Optional[date]:
     """The next occurrence of ``day``'s month and day from ``today`` on (none for 29 February in a common year)."""
     for year in (today.year, today.year + 1):

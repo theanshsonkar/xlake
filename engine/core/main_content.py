@@ -34,7 +34,9 @@ _CHROME_WORDS = frozenset(("sidebar", "menu", "submenu", "megamenu", "navbar", "
 # "has-sidebar", "with-menu", "content-no-sidebar": the element beside the chrome, not the chrome.
 _BESIDE = frozenset(("has", "with", "without", "no", "content", "page", "layout", "wrapper", "container", "body"))
 # Cards of other pages under the text: "Read more" teasers that carry another programme's name and dates.
-_CARDS = re.compile(r"(?:^|\s)(?:elementor-posts(?:-container)?|et_pb_blog_grid(?:_wrapper)?|(?:related|recent|latest)-(?:posts|news))(?=\s|$)", re.I)
+_CARDS = re.compile(r"(?:^|\s)(?:elementor-posts(?:-container)?|et_pb_blog_grid(?:_wrapper)?|(?:related|recent|latest)-(?:posts|news)|"
+                    r"(?:(?:related|similar|other|more)-(?:programs?|programmes?|opportunit(?:y|ies)|grants?|awards?|scholarships?|fellowships?|funding|events?))|"
+                    r"(?:[a-z]+-)?(?:tease|teaser)s?)(?=\s|$)", re.I)
 # The page's own fact box beside its text.
 _FACT_BOX = re.compile(r"(?:^|[\s_-])(?:at-a-glance|(?:key|quick|fast)-(?:facts|dates|info)|fact-?box)(?=[\s_-]|$)", re.I)
 _SIDE = frozenset(("sidebar",))
