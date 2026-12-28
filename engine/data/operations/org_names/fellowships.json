@@ -1020,6 +1020,21 @@
    "state": "named",
    "url": "https://www.artofliving.org/us-en"
   },
+  "artpark.in": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 2133,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.artpark.in/assets/brand/artpark-iisc-lockup.webp"
+   },
+   "name": "ARTPARK",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.artpark.in/"
+  },
   "asean.usmission.gov": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1064,6 +1079,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://asms.org/"
+  },
+  "astera.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://astera.org/wp-content/uploads/2025/12/AsteraLogoBlack.svg"
+   },
+   "name": "Astera",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://astera.org/"
   },
   "astmh.org": {
    "checked_at": "2026-12-22",
@@ -4154,6 +4184,21 @@
    "state": "named",
    "url": "https://www.greentalents.de/"
   },
+  "greentown.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://greentown.org/greentown-logo-black.svg"
+   },
+   "name": "Greentown Labs",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://greentown.org/"
+  },
   "gsfc.georgia.gov": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4228,6 +4273,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://hai.stanford.edu/"
+  },
+  "halcyonaccelerator.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 1000,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://halcyonaccelerator.org/wp-content/uploads/2021/09/Halcyon-Logo-Stacked-BlackCyan.png"
+   },
+   "name": "Halcyon",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://halcyonaccelerator.org/"
   },
   "hathawayscholarship.org": {
    "checked_at": "2026-12-20",
@@ -5994,6 +6054,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://lampfellowship.org/"
+  },
+  "larta.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://cdn-ilembnk.nitrocdn.com/TqUHZHEYJCGfqtAmNVNxPgBTweIdokTB/assets/images/optimized/rev-16e294a/larta.org/wp-content/uploads/2026/03/larta-institute-favIcon.webp": "small_16"
+    },
+    "state": "none"
+   },
+   "name": "Larta Institute",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://larta.org/"
   },
   "laseagrant.org": {
    "checked_at": "2026-12-22",
@@ -7895,6 +7970,21 @@
    "state": "fetch_failed",
    "url": "https://www.piaweb.princeton.edu/"
   },
+  "pieds-bitspilani.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 500,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://pieds-bitspilani.org/wp-content/uploads/2026/05/pieds_favicon.webp"
+   },
+   "name": "Pilani Innovation & Entrepreneurship Development Society",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://pieds-bitspilani.org/"
+  },
   "piramalfoundation.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -8548,6 +8638,21 @@
    "state": "named",
    "url": "https://www.robertorocca.org/es"
   },
+  "robinhood.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://robinhood.org/wp-content/themes/robinhood/_include/img/favicon/apple-touch-icon.png"
+   },
+   "name": "Robin Hood",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://robinhood.org/"
+  },
   "robotics.umich.edu": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -9127,6 +9232,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://sparai.org/"
+  },
+  "spec.tech": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://spec.tech/logo.svg"
+   },
+   "name": "Speculative Technologies",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://spec.tech/"
   },
   "spencer.org": {
    "checked_at": "2026-12-19",
@@ -9723,6 +9843,21 @@
    "state": "named",
    "url": "https://www.thrasherresearch.org/"
   },
+  "toryburchfoundation.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.toryburchfoundation.org/wp-content/themes/toryburch/assets/img/footer-wheel.png"
+   },
+   "name": "Tory Burch Foundation",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.toryburchfoundation.org:443"
+  },
   "tourette.org": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -10040,6 +10175,21 @@
    "state": "named",
    "url": "https://villa-albertine.org/"
   },
+  "visiblehands.vc": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/663d2f66fbc93f91c20628ee/667d9cc781150c4140f70888_VH.svg"
+   },
+   "name": "Visible Hands",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.visiblehands.vc/"
+  },
   "vpge.stanford.edu": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -10238,6 +10388,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://womendeliver.org/"
+  },
+  "world.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 480,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://world.org/images/logo_world.png"
+   },
+   "name": "World",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://world.org/"
   },
   "worldfellows.yale.edu": {
    "checked_at": "2026-12-22",
