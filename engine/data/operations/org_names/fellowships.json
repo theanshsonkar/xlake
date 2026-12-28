@@ -1350,6 +1350,22 @@
    "state": "named",
    "url": "https://bifonds.de/"
   },
+  "bioinnovate.ie": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://bioinnovate.ie/apple-touch-icon.png": "http_404",
+     "https://bioinnovate.ie/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "BioInnovate",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://bioinnovate.ie/"
+  },
   "biologics.utexas.edu": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -3739,6 +3755,20 @@
    "state": "named",
    "url": "https://www.fulbrightschuman.eu/"
   },
+  "fullscale.at": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://fullscale.at/assets/icons/favicon.svg?v=2"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://fullscale.at/"
+  },
   "fytgs.hkust.edu.hk": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -6055,6 +6085,21 @@
    "source": "home_copyright",
    "state": "named",
    "url": "https://knowlesteachers.org/"
+  },
+  "lab2market.ca": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 64,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/63ed232af013710a4b16021d/dbe07e1e-2d3b-4119-9947-ca7f44e93303/favicon.ico"
+   },
+   "name": "Lab2Market",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.lab2market.ca/"
   },
   "ladytatatrust.tatatrusts.org": {
    "checked_at": "2026-12-26",
@@ -9242,6 +9287,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://soffenfund.org/"
+  },
+  "solve.mit.edu": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://solve.mit.edu/apple-touch-icon.png"
+   },
+   "name": "MIT Solve",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://solve.mit.edu/"
   },
   "sony.com": {
    "fail_count": 4,
