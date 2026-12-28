@@ -1143,6 +1143,8 @@ def _read_programme(seed: Dict, html: str, checked_at: Optional[datetime], final
     lexical_status, lexical_quote = _lexical_status(text, today) if status == "non_actionable" else (None, None)
     if lexical_status == "opening_soon" and not opening_is_this_programmes(lexical_quote or "", seed):
         lexical_status, lexical_quote = None, None  # another programme's or an event's opening
+    if lexical_status == "open" and fact_owner.opens_sibling(name, lexical_quote):
+        lexical_status, lexical_quote = None, None
     if lexical_status:
         status = lexical_status
     # "Deadline: March 17" on a page that says applications are closed: the year was ours, the closing is theirs.
@@ -2885,11 +2887,18 @@ def dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
     return hidden
 
 
+def _two_calls_on_one_form(a: Dict, b: Dict) -> bool:
+    """Official pages on two sites, each stating its own deadline ("CoFonderie" and "CESI", one studio's one form)."""
+    hosts = [_normalise_programme_url(r.get("official_url")).split("/", 1)[0] for r in (a, b)]
+    return hosts[0] != hosts[1] and bool(a.get("deadline") and b.get("deadline")) and a["deadline"] != b["deadline"]
+
+
 def _hide_homepage_twins(rows: List[Dict], now: str) -> int:
     """Homepage twin: official link is only the site homepage and another row applies at the same
     (normalised) page: the homepage row is the weaker copy, no name similarity needed. A
     hand-listed row is never the copy of a hub-discovered row (a hub page such as an
-    applicant guide shares the apply link of the programme it describes). Rows are judged in
+    applicant guide shares the apply link of the programme it describes), and two sites that state
+    two deadlines are two programmes of one organiser on one form. Rows are judged in
     order; a row hidden here is no twin for a later one. Returns the number hidden."""
     by_target: Dict[str, List[Dict]] = {}  # normalised apply (else official) link -> rows, in order
     for row in rows:
@@ -2900,7 +2909,8 @@ def _hide_homepage_twins(rows: List[Dict], now: str) -> int:
         if not ka.endswith("/") or ka.count("/") != 1 or aa.count("/") < 1 or aa.endswith("/") and aa.count("/") == 1:
             continue
         twin = next((b for b in by_target.get(aa, ()) if b is not a and not b.get("hidden_reason")
-                     and not (is_hub_discovered(b) and not is_hub_discovered(a))), None)
+                     and not (is_hub_discovered(b) and not is_hub_discovered(a))
+                     and not _two_calls_on_one_form(a, b)), None)
         if twin is not None:
             lifecycle.transition(a, lifecycle.HIDDEN, now, reason="duplicate_same_category")
             a["duplicate_of"] = twin.get("programme_id")

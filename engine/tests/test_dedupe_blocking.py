@@ -39,6 +39,7 @@ def reference_dedupe_within_category(lake_rows: List[Dict], now: str) -> int:
                 continue
             twin = next((b for b in rows if b is not a and not b.get("hidden_reason") and aa
                          and not (core.is_hub_discovered(b) and not core.is_hub_discovered(a))
+                         and not core._two_calls_on_one_form(a, b)
                          and norm(b.get("application_url") or b.get("official_url")) == aa), None)
             if twin is not None:
                 lifecycle.transition(a, lifecycle.HIDDEN, now, reason="duplicate_same_category")

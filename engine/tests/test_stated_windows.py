@@ -186,6 +186,12 @@ class NotADateNotOpen(unittest.TestCase):
         self.assertEqual(self.windows("Collegiate Awards Deadline: October 24-27, 2027."), [])
         self.assertEqual(self.windows("Collegiate Awards Deadline: October 24, 2027."), [("2027-10-24", "2027-10-24", True)])
 
+    def test_days_of_an_event_are_not_days_to_apply(self):
+        for text in ("Applications opening December 2026. Program Starts: April 1st 2027. Immersive one. April 1st-3rd 2027.",
+                     "April 12-16, 2027, online. April 26-30, 2027, Luxembourg. The LHoFT. House of Financial Technology. Applications open! Apply now!"):
+            self.assertFalse([w for w in self.windows(text) if w[1] > "2027-03"], text)
+        self.assertEqual(self.windows("Applications are accepted April 1-5, 2027."), [("2027-04-01", "2027-04-05", False)])
+
     def test_opening_with_each_cohort_is_not_open_now(self):
         self.assertFalse(opportunity_text._open_now("Applications open with each new cohort through our website."))
         self.assertTrue(opportunity_text._open_now("Applications are open for the spring cohort."))

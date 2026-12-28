@@ -65,6 +65,14 @@ class OneProgramme(unittest.TestCase):
         self.assertFalse(core.same_named_programme(a, row(full, "https://other.org/accelerate/")))
         self.assertFalse(core.same_named_programme(a, row("Another Council", "https://acore.org/x/")))
 
+    def test_two_calls_of_one_studio_on_one_form(self):
+        form = "https://airtable.com/app1/form"
+        a = {"programme_name": "CoFonderie", "official_url": "https://cofonderie.ca", "application_url": form, "deadline": "2027-01-13"}
+        b = {"programme_name": "CESI", "official_url": "https://www.v1.studio/venture-program", "application_url": form, "deadline": "2027-02-05"}
+        self.assertEqual(core._hide_homepage_twins([a, b], "2026-12-28T00:00:00+00:00"), 0)
+        b["deadline"] = "2027-01-13"
+        self.assertEqual(core._hide_homepage_twins([a, b], "2026-12-28T00:00:00+00:00"), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

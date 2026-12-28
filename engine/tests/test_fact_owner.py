@@ -104,6 +104,12 @@ class SiteBanner(unittest.TestCase):
         self.assertFalse(fact_owner.other_programmes_banner(self.PAGE + " Our dates. " + self.QUOTE, self.QUOTE, "Veterans Business Battle"))
         self.assertFalse(fact_owner.other_programmes_banner("Applications for the fellowship are open. " + self.QUOTE, self.QUOTE, "Veterans Battle"))
 
+    def test_a_sibling_programme_is_open(self):
+        for quote, want in (("Applications are open for the second edition of Fit 4 Scale.", True),
+                            ("Applications are open for the second edition of Fit 4 Start.", False),
+                            ("Applications are open for Fit 4 2027.", False), ("Applications are open for the spring cohort.", False)):
+            self.assertEqual(fact_owner.opens_sibling("Fit 4 Start", quote), want, quote)
+
 
 if __name__ == "__main__":
     unittest.main()

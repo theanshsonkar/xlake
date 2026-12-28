@@ -90,6 +90,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-archgrants-org-f3b64d5c",
+  "programme_id": "grants-found-archgrants-org-f3b64d5c",
+  "programme_name": "Arch Grants Startup Competition",
+  "organizer": "Arch Grants",
+  "official_url": "https://archgrants.org/programs/startup-competition/",
+  "allowed_path_hints": [
+   "programs/startup-competition"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-birac-nic-in-13adabd2",
   "programme_id": "grants-found-birac-nic-in-13adabd2",
   "programme_name": "BIRAC E-YUVA (Empowering Youth for Translational Research)",
@@ -180,6 +195,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-commerce-mt-gov-f5a22d4b",
+  "programme_id": "grants-found-commerce-mt-gov-f5a22d4b",
+  "programme_name": "Indian Equity Fund Small Business Grant",
+  "organizer": "Montana Department of Commerce",
+  "official_url": "https://commerce.mt.gov/Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant",
+  "allowed_path_hints": [
+   "Business/Indian-Country/Indian-Country-Financial-Assistance/The-Indian-Equity-Fund-Small-Business-Grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-d-prize-org-34b16239",
   "programme_id": "grants-found-d-prize-org-34b16239",
   "programme_name": "D-Prize Global Competition",
@@ -235,6 +265,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-fondzainovacije-me-9dbcd743",
+  "programme_id": "grants-found-fondzainovacije-me-9dbcd743",
+  "programme_name": "Montenegro Proof of Innovative Concept Programme",
+  "organizer": "Innovation Fund of Montenegro",
+  "official_url": "https://fondzainovacije.me/en/programs/investment-cycle-2026-proof-of-innovative-concept-programme/",
+  "allowed_path_hints": [
+   "en/programs/investment-cycle-2026-proof-of-innovative-concept-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "ME",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -355,6 +400,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "BD",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-iedc-in-gov-8b04a76d",
+  "programme_id": "grants-found-iedc-in-gov-8b04a76d",
+  "programme_name": "Indiana SBIR/STTR Matching Grants",
+  "organizer": "Indiana Economic Development Corporation",
+  "official_url": "https://iedc.in.gov/sbir/home",
+  "allowed_path_hints": [
+   "sbir/home"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -540,6 +600,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-naacp-org-408284fa",
+  "programme_id": "grants-found-naacp-org-408284fa",
+  "programme_name": "NAACP Powershift Entrepreneur Grant",
+  "organizer": "NAACP",
+  "official_url": "https://naacp.org/find-resources/grants/powershift-entrepreneur-grant",
+  "allowed_path_hints": [
+   "find-resources/grants/powershift-entrepreneur-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-newmusicusa-org-a30fa699",
   "programme_id": "grants-found-newmusicusa-org-a30fa699",
   "programme_name": "New Music Creator Fund",
@@ -615,6 +690,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-oklahoma-gov-6863a002",
+  "programme_id": "grants-found-oklahoma-gov-6863a002",
+  "programme_name": "OCAST Industry Innovation Program",
+  "organizer": "Oklahoma Center for the Advancement of Science and Technology",
+  "official_url": "https://oklahoma.gov/ocast/funding-opportunities/oklahoma-applied-research-support.html",
+  "allowed_path_hints": [
+   "ocast/funding-opportunities/oklahoma-applied-research-support.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-opportunity-nebraska-gov-19f84b42",
+  "programme_id": "grants-found-opportunity-nebraska-gov-19f84b42",
+  "programme_name": "Nebraska Academic Research and Development Grant",
+  "organizer": "Nebraska Department of Economic Development",
+  "official_url": "https://opportunity.nebraska.gov/programs/business/nebraska-academic-research-and-development-grant/",
+  "allowed_path_hints": [
+   "programs/business/nebraska-academic-research-and-development-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-opportunityiowa-gov-265b537f",
+  "programme_id": "grants-found-opportunityiowa-gov-265b537f",
+  "programme_name": "America's Seed Fund: Iowa Program (SBIR/STTR matching)",
+  "organizer": "Iowa Economic Development Authority",
+  "official_url": "https://opportunityiowa.gov/business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program",
+  "allowed_path_hints": [
+   "business/small-business-entrepreneurs/small-business-resources/americas-seed-fund-iowa-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-rifoundation-org-052f9624",
   "programme_id": "grants-found-rifoundation-org-052f9624",
   "programme_name": "Michael P. Metcalf Memorial Fund and Christine T. Grinavic Adventurer's Fund",
@@ -640,6 +760,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-scra-org-03eb2c5b",
+  "programme_id": "grants-found-scra-org-03eb2c5b",
+  "programme_name": "SCRA Startup Grant",
+  "organizer": "South Carolina Research Authority",
+  "official_url": "https://scra.org/get-support/get-startup-funding/",
+  "allowed_path_hints": [
+   "get-support/get-startup-funding"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1005,6 +1140,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-commerce-nd-gov-6aab8e8f",
+  "programme_id": "grants-found-www-commerce-nd-gov-6aab8e8f",
+  "programme_name": "Innovate ND",
+  "organizer": "North Dakota Department of Commerce",
+  "official_url": "https://www.commerce.nd.gov/economic-development-finance/finance-and-incentives/finance-programs/innovate-nd",
+  "allowed_path_hints": [
+   "economic-development-finance/finance-and-incentives/finance-programs/innovate-nd"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-cosmos-institute-org-d80ea47e",
   "programme_id": "grants-found-www-cosmos-institute-org-d80ea47e",
   "programme_name": "Cosmos Grants",
@@ -1215,6 +1365,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "grants-found-www-motorcitymatch-com-72c5936c",
+  "programme_id": "grants-found-www-motorcitymatch-com-72c5936c",
+  "programme_name": "Motor City Match",
+  "organizer": "City of Detroit and Detroit Economic Growth Corporation",
+  "official_url": "https://www.motorcitymatch.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-www-nasa-gov-94658605",
   "programme_id": "grants-found-www-nasa-gov-94658605",
   "programme_name": "NASA AMPERE Challenge (Advanced Mid-Power Electric Rocket)",
@@ -1375,6 +1540,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-www-northforge-ca-c2c7cbeb",
+  "programme_id": "grants-found-www-northforge-ca-c2c7cbeb",
+  "programme_name": "North Forge ElevateIP (IP strategy funding)",
+  "organizer": "North Forge",
+  "official_url": "https://www.northforge.ca/elevateip",
+  "allowed_path_hints": [
+   "elevateip"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

@@ -1131,13 +1131,20 @@ def last_occurrence(window: Dict, today: date, horizon_days: int) -> Dict:
     return dict(window, start=back(window["start"]), end=back(window["end"]))
 
 
-def _deadline_of_days(window: Dict) -> bool:
-    """"Collegiate Awards Deadline: October 24-27, 2027": a deadline is one day. A label run into the next line's
-    event dates (a timeline read as text) says nothing about when applications close."""
+# Words that make a few days in a row days to apply on, not days of an event.
+_APPLYING = re.compile(r"\b(?:appl(?:y|ying|ications?)|submi(?:t|ssions?)|nominat\w+|regist(?:er|ration)|entries|proposals?|call|window|portal)\b", re.I)
+
+
+def _event_days(window: Dict) -> bool:
+    """A few days in a row are an event's: "Collegiate Awards Deadline: October 24-27, 2027" (a deadline is one day; a
+    label ran into the next line's dates), "Immersive one. April 1st-3rd 2027", "April 12-16, 2027, online" beside an
+    "Apply now" button. They say nothing about when applications close, unless the words right around them do."""
     if window["start"] == window["end"] or window.get("opening_paired") or (window["end"] - window["start"]).days > 6:
         return False
-    before = str(window["quote"]).split(str(window.get("date_quote")).strip())[0]
-    return bool(re.search(r"\bdeadline\s*:?\s*$", before, re.I))
+    before, _, behind = str(window["quote"]).partition(str(window.get("date_quote")).strip())
+    if re.search(r"\bdeadline\s*:?\s*$", before, re.I):
+        return True
+    return not (_APPLYING.search(before[-60:]) or _APPLYING.search(behind[:60]))
 
 
 def detect_applicant_windows(text: str, today: Optional[date] = None,
@@ -1374,7 +1381,7 @@ def detect_applicant_windows(text: str, today: Optional[date] = None,
                                           and (w["start"].month, w["start"].day) in paired)]
     if page_year is None:  # a caller trying out a page's year (core.date_rejudge) must see that year fail
         windows = [_in_order(w) for w in windows]
-    windows = [w for w in windows if not _deadline_of_days(w)]
+    windows = [w for w in windows if not _event_days(w)]
     # An opening date is never a close: windows that have one come first.
     return [w for w in windows if not w.get("opening_only")] + [w for w in windows if w.get("opening_only")]
 

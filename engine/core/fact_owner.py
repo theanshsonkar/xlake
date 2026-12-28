@@ -162,3 +162,16 @@ def other_programmes_banner(text: str, quote: str, title: Optional[str]) -> bool
         named = [w for w in words if w[0].isupper()]
         return len(named) >= 2 and not own & {w.lower() for w in named}
     return all(map(banner, at))
+
+
+# "Applications are open for the second edition of Fit 4 Scale." on the page of Fit 4 Start.
+_OPEN_FOR = re.compile(r"\bopen\s+for\s+(?:the\s+)?(?:[\w-]+\s+edition\s+of\s+)?(?P<name>[A-Z][\w'’&-]*(?:\s+[A-Z0-9][\w'’&-]*)+)")
+
+
+def opens_sibling(title: Optional[str], quote: Optional[str]) -> bool:
+    """``quote`` opens a programme whose name is ``title``'s but for its last word (never a number or a year)."""
+    found = _OPEN_FOR.search(quote or "")
+    own = re.findall(r"\w+", re.sub(r"\([^)]*\)", " ", title or "").lower())
+    named = re.findall(r"\w+", found.group("name").lower()) if found else []
+    return (len(named) == len(own) >= 2 and named[:-1] == own[:-1] and named[-1] != own[-1]
+            and named[-1].isalpha() and own[-1].isalpha())

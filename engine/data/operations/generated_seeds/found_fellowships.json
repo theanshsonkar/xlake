@@ -60,6 +60,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-cofonderie-ca-14a14cf6",
+  "programme_id": "fellowships-found-cofonderie-ca-14a14cf6",
+  "programme_name": "CoFonderie",
+  "organizer": "V1 Studio",
+  "official_url": "https://cofonderie.ca",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-dogpatchlabs-com-d6a979dd",
   "programme_id": "fellowships-found-dogpatchlabs-com-d6a979dd",
   "programme_name": "FCAT Fellowship at Dogpatch Labs",
@@ -370,6 +385,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-sheraa-ae-7b91abdc",
+  "programme_id": "fellowships-found-sheraa-ae-7b91abdc",
+  "programme_name": "Sharjah Women Impact Fellowship (SWIF)",
+  "organizer": "Sharjah Entrepreneurship Center (Sheraa)",
+  "official_url": "https://sheraa.ae/SWIF",
+  "allowed_path_hints": [
+   "SWIF"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "AE",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -955,6 +985,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-v1-studio-659fdc5e",
+  "programme_id": "fellowships-found-www-v1-studio-659fdc5e",
+  "programme_name": "Scientific and Innovative Venture Program (CESI)",
+  "organizer": "V1 Studio with Fonds de recherche du Québec",
+  "official_url": "https://www.v1.studio/scientific-venture-program",
+  "allowed_path_hints": [
+   "scientific-venture-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "CA",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
