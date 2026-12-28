@@ -296,6 +296,21 @@
    "state": "named",
    "url": "https://apnic.foundation/"
   },
+  "apply-for-innovation-funding.service.gov.uk": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 120,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://apply-for-innovation-funding.service.gov.uk/images/govuk-apple-touch-icon.png"
+   },
+   "name": "Innovation Funding Service",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://auth.apply-for-innovation-funding.service.gov.uk/idp/profile/SAML2/Redirect/SSO?execution=e1s1"
+  },
   "apply.ruffordsmallgrants.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -727,6 +742,20 @@
    "state": "named",
    "url": "https://catapultfilmfund.org/"
   },
+  "centralfloridatechgrove.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 1894,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://centralfloridatechgrove.org/wp-content/uploads/2025/06/UCF-TechGrove_Logo-Color-Vertical-scaled.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://centralfloridatechgrove.org/"
+  },
   "cfhfoundation.grantsmanagement08.com": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -787,6 +816,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.charleswallaceindiatrust.com/"
+  },
+  "chips-dli.gov.in": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "rejected": {
+     "https://chips-dli.gov.in/DLI/resources/app_srv/msip/gl/images/apple-icons/apple-touch-icon-144x144-precomposed.png": "http_404",
+     "https://chips-dli.gov.in/DLI/resources/app_srv/msip/gl/images/apple-icons/apple-touch-icon-precomposed.png": "http_404"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://chips-dli.gov.in/DLI/HomePage"
   },
   "churchillfellowship.org": {
    "checked_at": "2026-12-22",
@@ -1535,6 +1579,39 @@
    "state": "named",
    "url": "https://fij.org/"
   },
+  "flinn.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 500,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.flinn.org/wp-content/uploads/2025/07/flinn-logo.webp"
+   },
+   "name": "Flinn Foundation",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.flinn.org/"
+  },
+  "floridahightech.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "rejected": {
+     "https://floridahightech.com/wp-content/uploads/2022/02/cropped-htc-asterisk-cropped.png": "http_404"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://floridahightech.com/wp-content/uploads/2025/06/HTC-Logo-Green-RGB-sized-01.svg"
+   },
+   "name": "Florida High Tech Corridor",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://floridahightech.com/"
+  },
   "fondationfyssen.fr": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1639,6 +1716,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.foundationforcontemporaryarts.org/"
+  },
+  "foundersfirstcdc.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://foundersfirstcdc.org/wp-content/uploads/2021/02/cropped-Flavicon-Blue-16x16-01-180x180.png"
+   },
+   "name": "Founders First CDC",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://foundersfirstcdc.org/"
   },
   "freedfellowship.com": {
    "checked_at": "2026-12-22",
@@ -1773,6 +1865,21 @@
    "state": "named",
    "url": "https://futureoflife.org/"
   },
+  "fuzehub.com": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://fuzehub.com/wp-content/uploads/2021/03/logotype.svg"
+   },
+   "name": "FuzeHub",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://fuzehub.com/"
+  },
   "fwf.ac.at": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1787,6 +1894,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.fwf.ac.at/"
+  },
+  "galaxyofstars.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 875,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "http://galaxyofstars.org/wp-content/uploads/2025/05/galaxy-logos-1.png"
+   },
+   "name": "Galaxy of Stars",
+   "retry_after": "2027-06-26",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://galaxyofstars.org/"
   },
   "gatesfoundation.org": {
    "checked_at": "2026-12-18",
@@ -2370,6 +2492,24 @@
    "state": "named",
    "url": "https://www.isocfoundation.org/"
   },
+  "itida.gov.eg": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 218,
+    "rejected": {
+     "https://itida.gov.eg/PublishingImages/logo/itida-it-license-logo.jfif": "type"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://itida.gov.eg/PublishingImages/logo/itida-logo.png"
+   },
+   "name": "ITIDA",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://itida.gov.eg/English/Pages/default.aspx"
+  },
   "itvs.org": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -2895,6 +3035,20 @@
    "source": "home_title",
    "state": "named",
    "url": "https://nlnet.nl/"
+  },
+  "nourishchallenge.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 297,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.nourishchallenge.org/wp-content/uploads/2025/09/NOURISH-NIH-For-survey1.png?w=300"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.nourishchallenge.org/"
   },
   "npp.orau.org": {
    "checked_at": "2026-12-20",
@@ -3856,6 +4010,21 @@
    "state": "no_name",
    "url": "https://sshrc-crsh.canada.ca/"
   },
+  "stac.ri.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 2560,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://stac.ri.gov/wp-content/uploads/2023/07/STAC_Logo_2023-scaled.png"
+   },
+   "name": "RI Science & Technology Advisory Council",
+   "retry_after": "2027-06-26",
+   "source": "home_ld_website",
+   "state": "named",
+   "url": "https://stac.ri.gov/"
+  },
   "standict.eu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -4163,6 +4332,20 @@
    "state": "named",
    "url": "https://www.tonyelumelufoundation.org/"
   },
+  "tools-competition.org": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 284,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://tools-competition.org/wp-content/uploads/2022/11/tools-com-logo.png"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://tools-competition.org/"
+  },
   "trelis.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4207,6 +4390,35 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.trumanlibraryinstitute.org/"
+  },
+  "tts.gsa.gov": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 865,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://tts.gsa.gov/img/tOPnRnpWHB-865.png"
+   },
+   "name": "Technology Transformation Services",
+   "retry_after": "2027-06-26",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://tts.gsa.gov/"
+  },
+  "tubitak.gov.tr": {
+   "checked_at": "2026-12-28",
+   "logo": {
+    "checked_at": "2026-12-28",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://tubitak.gov.tr/sites/default/files/2025-02/TUBITAK-Logo_0.svg"
+   },
+   "retry_after": "2027-02-26",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://tubitak.gov.tr/tr"
   },
   "ukri.org": {
    "checked_at": "2026-12-18",
