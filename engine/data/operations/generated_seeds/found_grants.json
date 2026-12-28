@@ -1,5 +1,35 @@
 [
  {
+  "source_id": "grants-found-birac-nic-in-13adabd2",
+  "programme_id": "grants-found-birac-nic-in-13adabd2",
+  "programme_name": "BIRAC E-YUVA (Empowering Youth for Translational Research)",
+  "organizer": "BIRAC (DBT)",
+  "official_url": "https://birac.nic.in/e_yuva.php",
+  "allowed_path_hints": [
+   "e_yuva.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-birac-nic-in-c8ffc030",
+  "programme_id": "grants-found-birac-nic-in-c8ffc030",
+  "programme_name": "BIRAC PACE (Promoting Academic Research Conversion to Enterprise)",
+  "organizer": "BIRAC (DBT)",
+  "official_url": "https://birac.nic.in/pace.php",
+  "allowed_path_hints": [
+   "pace.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "grants-found-build-avax-network-d31e84a3",
   "programme_id": "grants-found-build-avax-network-d31e84a3",
   "programme_name": "Avalanche Builder Grants",
@@ -55,6 +85,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "grants-found-idea-gov-bd-fcccd539",
+  "programme_id": "grants-found-idea-gov-bd-fcccd539",
+  "programme_name": "iDEA Grant for SME Entrepreneurs",
+  "organizer": "iDEA Project, ICT Division, Bangladesh",
+  "official_url": "https://idea.gov.bd/service-single/29/grant-for-sme-entrepreneurs",
+  "allowed_path_hints": [
+   "service-single/29/grant-for-sme-entrepreneurs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BD",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

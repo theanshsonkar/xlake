@@ -3,7 +3,7 @@ from datetime import date, datetime, timezone
 
 from categories.fellowships import fellowships
 from pipeline import rowshape
-from core import main_content
+from core import main_content, opportunity_text
 from core.opportunity_text import classify_status, detect_applicant_windows, final_date, not_yet_open_statement, soonest_of_groups
 
 TODAY = date(2026, 12, 25)
@@ -118,6 +118,19 @@ class LabelledWindowTest(unittest.TestCase):
         text = "Application Windows: April 1 - June 30 and October 1 - December 31."
         window = detect_applicant_windows(text, date(2026, 8, 1))[0]
         self.assertEqual((window["start"], window["end"]), (date(2026, 10, 1), date(2026, 12, 31)))
+
+
+class NotADateNotOpen(unittest.TestCase):
+    def test_day_in_a_picture_name(self):
+        text = "/as/home-banner-25-Sep-2026.jpg?height=1333&width=750 Apply now"
+        self.assertEqual(opportunity_text.parse_dates(text), [])
+        found = opportunity_text.parse_dates(text + " by 3 March 2027")
+        self.assertEqual([d["start"].isoformat() for d in found], ["2027-03-03"])
+        self.assertEqual((text + " by 3 March 2027")[slice(*found[0]["span"])].strip(), "3 March 2027")
+
+    def test_opening_with_each_cohort_is_not_open_now(self):
+        self.assertFalse(opportunity_text._open_now("Applications open with each new cohort through our website."))
+        self.assertTrue(opportunity_text._open_now("Applications are open for the spring cohort."))
 
 
 if __name__ == "__main__":

@@ -45,6 +45,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-birac-nic-in-63a6d979",
+  "programme_id": "fellowships-found-birac-nic-in-63a6d979",
+  "programme_name": "BIRAC SPARSH (Social Innovation Programme)",
+  "organizer": "BIRAC (DBT)",
+  "official_url": "https://birac.nic.in/siip.php",
+  "allowed_path_hints": [
+   "siip.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-entsoc-org-1d6a4099",
   "programme_id": "fellowships-found-entsoc-org-1d6a4099",
   "programme_name": "ESA Science Policy Fellows",
@@ -255,6 +270,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "fellowships-found-pieds-bitspilani-org-79198fbb",
+  "programme_id": "fellowships-found-pieds-bitspilani-org-79198fbb",
+  "programme_name": "Hardware Prototyping EiR at BITS Pilani",
+  "organizer": "PIEDS, BITS Pilani",
+  "official_url": "https://pieds-bitspilani.org/program/srishti/",
+  "allowed_path_hints": [
+   "program/srishti"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "fellowships-found-robinhood-org-9bd8d81c",
   "programme_id": "fellowships-found-robinhood-org-9bd8d81c",
   "programme_name": "Blue Ridge Labs Founder Fellowship",
@@ -400,6 +430,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "fellowships-found-www-artpark-in-a5b37b44",
+  "programme_id": "fellowships-found-www-artpark-in-a5b37b44",
+  "programme_name": "ARTPARK Technology Innovator in Residence",
+  "organizer": "ARTPARK, IISc Bengaluru",
+  "official_url": "https://www.artpark.in/about/programs/tir",
+  "allowed_path_hints": [
+   "about/programs/tir"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

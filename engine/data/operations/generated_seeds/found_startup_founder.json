@@ -75,6 +75,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-actgrants-in-027b4854",
+  "programme_id": "startup_founder-found-actgrants-in-027b4854",
+  "programme_name": "ACT Grants",
+  "organizer": "ACT For Social Impact",
+  "official_url": "https://actgrants.in/apply",
+  "allowed_path_hints": [
+   "apply"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-aglaunch-com-f691ca76",
   "programme_id": "startup_founder-found-aglaunch-com-f691ca76",
   "programme_name": "AgLaunch365",
@@ -85,6 +100,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-aicbanasthali-org-b3ac6c7e",
+  "programme_id": "startup_founder-found-aicbanasthali-org-b3ac6c7e",
+  "programme_name": "AIC Banasthali Incubation",
+  "organizer": "Atal Incubation Centre, Banasthali Vidyapith",
+  "official_url": "https://aicbanasthali.org/incubation",
+  "allowed_path_hints": [
+   "incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -165,6 +195,51 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-birac-nic-in-479e78eb",
+  "programme_id": "startup_founder-found-birac-nic-in-479e78eb",
+  "programme_name": "BIRAC SEED Fund",
+  "organizer": "BIRAC (DBT)",
+  "official_url": "https://birac.nic.in/seedFundNew.php",
+  "allowed_path_hints": [
+   "seedFundNew.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-birac-nic-in-7d891f59",
+  "programme_id": "startup_founder-found-birac-nic-in-7d891f59",
+  "programme_name": "BIRAC LEAP Fund",
+  "organizer": "BIRAC (DBT)",
+  "official_url": "https://birac.nic.in/leapFundNew.php",
+  "allowed_path_hints": [
+   "leapFundNew.php"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-brigadereap-com-e645a12b",
+  "programme_id": "startup_founder-found-brigadereap-com-e645a12b",
+  "programme_name": "Brigade REAP Accelerator",
+  "organizer": "Brigade REAP",
+  "official_url": "https://brigadereap.com/programme",
+  "allowed_path_hints": [
+   "programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-cancerx-health-39e508b7",
   "programme_id": "startup_founder-found-cancerx-health-39e508b7",
   "programme_name": "CancerX Accelerator",
@@ -175,6 +250,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-cie-iiit-ac-in-3ac585b6",
+  "programme_id": "startup_founder-found-cie-iiit-ac-in-3ac585b6",
+  "programme_name": "Avishkar Accelerator",
+  "organizer": "CIE IIIT Hyderabad",
+  "official_url": "https://cie.iiit.ac.in/avishkar/",
+  "allowed_path_hints": [
+   "avishkar"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-cie-iiit-ac-in-8f3e10e7",
+  "programme_id": "startup_founder-found-cie-iiit-ac-in-8f3e10e7",
+  "programme_name": "AIC-IIITH Incubation Program",
+  "organizer": "AIC IIIT-H Foundation",
+  "official_url": "https://cie.iiit.ac.in/aic/",
+  "allowed_path_hints": [
+   "aic"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -310,6 +415,66 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deshpandestartups-org-17827f5c",
+  "programme_id": "startup_founder-found-deshpandestartups-org-17827f5c",
+  "programme_name": "GENESIS Pilot 2.0 (Deshpande Startups)",
+  "organizer": "Deshpande Startups (MeitY)",
+  "official_url": "https://deshpandestartups.org/meity-genesis-pilot/",
+  "allowed_path_hints": [
+   "meity-genesis-pilot"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deshpandestartups-org-2cb7b674",
+  "programme_id": "startup_founder-found-deshpandestartups-org-2cb7b674",
+  "programme_name": "Deshpande Startups Acceleration",
+  "organizer": "Deshpande Startups",
+  "official_url": "https://deshpandestartups.org/acceleration/",
+  "allowed_path_hints": [
+   "acceleration"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deshpandestartups-org-e8b5979b",
+  "programme_id": "startup_founder-found-deshpandestartups-org-e8b5979b",
+  "programme_name": "WE-Build for Women Co-founded Startups",
+  "organizer": "Deshpande Startups",
+  "official_url": "https://deshpandestartups.org/we-build/",
+  "allowed_path_hints": [
+   "we-build"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-deshpandestartups-org-ec7c3628",
+  "programme_id": "startup_founder-found-deshpandestartups-org-ec7c3628",
+  "programme_name": "YUVA Validate",
+  "organizer": "Deshpande Startups",
+  "official_url": "https://deshpandestartups.org/yuva-validate/",
+  "allowed_path_hints": [
+   "yuva-validate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -510,6 +675,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-ginserv-com-0696e24b",
+  "programme_id": "startup_founder-found-ginserv-com-0696e24b",
+  "programme_name": "GINSERV Incubation (Pre-incubation, ASCENT, Elevate WomEN)",
+  "organizer": "GINSERV",
+  "official_url": "https://ginserv.com/incubation/",
+  "allowed_path_hints": [
+   "incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-greylock-com-aed460ba",
   "programme_id": "startup_founder-found-greylock-com-aed460ba",
   "programme_name": "Greylock Edge",
@@ -535,6 +715,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-gusec-edu-in-76dd0acd",
+  "programme_id": "startup_founder-found-gusec-edu-in-76dd0acd",
+  "programme_name": "Startup Gujarat Scheme",
+  "organizer": "Industries Commissionerate, Government of Gujarat (via GUSEC)",
+  "official_url": "https://gusec.edu.in/startup-gujarat-scheme/",
+  "allowed_path_hints": [
+   "startup-gujarat-scheme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-gusec-edu-in-f9f17d96",
+  "programme_id": "startup_founder-found-gusec-edu-in-f9f17d96",
+  "programme_name": "Women Acceleration Programme under RAMP (GUSEC)",
+  "organizer": "GUSEC, Gujarat University",
+  "official_url": "https://gusec.edu.in/msme-ramp/",
+  "allowed_path_hints": [
+   "msme-ramp"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -615,6 +825,261 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-i-venture-org-034d5749",
+  "programme_id": "startup_founder-found-i-venture-org-034d5749",
+  "programme_name": "Investment Readiness Accelerator",
+  "organizer": "ISB I-Venture",
+  "official_url": "https://i-venture.org/investment-readiness-accelerator/",
+  "allowed_path_hints": [
+   "investment-readiness-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-i-venture-org-1bc11c8d",
+  "programme_id": "startup_founder-found-i-venture-org-1bc11c8d",
+  "programme_name": "ISB I-Venture Cleantech Accelerator (with Siemens)",
+  "organizer": "AIC at the Indian School of Business",
+  "official_url": "https://i-venture.org/cleantech-accelerator/",
+  "allowed_path_hints": [
+   "cleantech-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-i-venture-org-beab2681",
+  "programme_id": "startup_founder-found-i-venture-org-beab2681",
+  "programme_name": "Women in Innovation Accelerator",
+  "organizer": "ISB I-Venture",
+  "official_url": "https://i-venture.org/programs/",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-i-venture-org-e52b68ca",
+  "programme_id": "startup_founder-found-i-venture-org-e52b68ca",
+  "programme_name": "LoopX Circular Economy Accelerator",
+  "organizer": "ISB I-Venture (DLabs) with Tavasya Capital",
+  "official_url": "https://i-venture.org/loopx-accelerator/",
+  "allowed_path_hints": [
+   "loopx-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-idea-gov-bd-0d08decd",
+  "programme_id": "startup_founder-found-idea-gov-bd-0d08decd",
+  "programme_name": "iDEA Pre-Seed Startup Grant",
+  "organizer": "iDEA Project, ICT Division, Bangladesh",
+  "official_url": "https://idea.gov.bd/service-single/28/pre-seed-startup-grant",
+  "allowed_path_hints": [
+   "service-single/28/pre-seed-startup-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BD",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-ignite-org-pk-3706b9c3",
+  "programme_id": "startup_founder-found-ignite-org-pk-3706b9c3",
+  "programme_name": "Pakistan Startup Fund grants",
+  "organizer": "Ignite National Technology Fund",
+  "official_url": "https://ignite.org.pk/pakistan-startup-fund/",
+  "allowed_path_hints": [
+   "pakistan-startup-fund"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-009e1d68",
+  "programme_id": "startup_founder-found-iimaventures-com-009e1d68",
+  "programme_name": "Studio by IIMA Ventures",
+  "organizer": "IIMA Ventures",
+  "official_url": "https://iimaventures.com/programs/studio-by-iima-ventures/",
+  "allowed_path_hints": [
+   "programs/studio-by-iima-ventures"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-3765b01f",
+  "programme_id": "startup_founder-found-iimaventures-com-3765b01f",
+  "programme_name": "Swanari TechSprint 4.0",
+  "organizer": "IIMA Ventures and RBIH",
+  "official_url": "https://iimaventures.com/programs/swanari-techsprint-4-0-building-financial-systems-for-shg-women/",
+  "allowed_path_hints": [
+   "programs/swanari-techsprint-4-0-building-financial-systems-for-shg-women"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-423610eb",
+  "programme_id": "startup_founder-found-iimaventures-com-423610eb",
+  "programme_name": "IIMAvericks student entrepreneurship programme",
+  "organizer": "IIMA Ventures",
+  "official_url": "https://iimaventures.com/programs/iimavericks/",
+  "allowed_path_hints": [
+   "programs/iimavericks"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-527ddaf5",
+  "programme_id": "startup_founder-found-iimaventures-com-527ddaf5",
+  "programme_name": "Himalayan Enterprise Growth Lab (HEGL)",
+  "organizer": "IIMA Ventures with SAP",
+  "official_url": "https://iimaventures.com/programs/himalayan-enterprise-growth-lab-hegl/",
+  "allowed_path_hints": [
+   "programs/himalayan-enterprise-growth-lab-hegl"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-6fa1519b",
+  "programme_id": "startup_founder-found-iimaventures-com-6fa1519b",
+  "programme_name": "Bharat Climatetech Initiative",
+  "organizer": "IIMA Ventures",
+  "official_url": "https://iimaventures.com/programs/bharat-climatetech-initiative/",
+  "allowed_path_hints": [
+   "programs/bharat-climatetech-initiative"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-8ea0dc8f",
+  "programme_id": "startup_founder-found-iimaventures-com-8ea0dc8f",
+  "programme_name": "North East Growth Lab",
+  "organizer": "IIMA Ventures",
+  "official_url": "https://iimaventures.com/programs/north-east-growth-labs-2026/",
+  "allowed_path_hints": [
+   "programs/north-east-growth-labs-2026"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimaventures-com-cf52c83f",
+  "programme_id": "startup_founder-found-iimaventures-com-cf52c83f",
+  "programme_name": "Fintech for Women's Financial Inclusion",
+  "organizer": "IIMA Ventures",
+  "official_url": "https://iimaventures.com/programs/fintech-for-womens-financial-inclusion/",
+  "allowed_path_hints": [
+   "programs/fintech-for-womens-financial-inclusion"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimcip-org-14d5eb65",
+  "programme_id": "startup_founder-found-iimcip-org-14d5eb65",
+  "programme_name": "Prakriti Incubation Launchpad",
+  "organizer": "IIM Calcutta Innovation Park",
+  "official_url": "https://iimcip.org/prakriti-cohort-2/",
+  "allowed_path_hints": [
+   "prakriti-cohort-2"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimcip-org-46425749",
+  "programme_id": "startup_founder-found-iimcip-org-46425749",
+  "programme_name": "IDFC FIRST Bank IGNITE Incubation Programme (IIMCIP)",
+  "organizer": "IIM Calcutta Innovation Park with IDFC FIRST Bank",
+  "official_url": "https://iimcip.org/idfc-ignite/",
+  "allowed_path_hints": [
+   "idfc-ignite"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iimuic-org-eb3907fe",
+  "programme_id": "startup_founder-found-iimuic-org-eb3907fe",
+  "programme_name": "IIMUIC Deep Rural Impact Program",
+  "organizer": "IIM Udaipur Incubation Centre",
+  "official_url": "https://iimuic.org/deep-rural-impact-program",
+  "allowed_path_hints": [
+   "deep-rural-impact-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-iitmandicatalyst-in-103824a1",
+  "programme_id": "startup_founder-found-iitmandicatalyst-in-103824a1",
+  "programme_name": "IIT Mandi Catalyst Ignite",
+  "organizer": "IIT Mandi Catalyst",
+  "official_url": "https://iitmandicatalyst.in/ignite-program.html",
+  "allowed_path_hints": [
+   "ignite-program.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-innovatealabama-org-7aedb218",
   "programme_id": "startup_founder-found-innovatealabama-org-7aedb218",
   "programme_name": "Innovate Alabama Supplemental Grant Program",
@@ -682,6 +1147,21 @@
   "official_url": "https://kansascommerce.gov/kansas-sbir-sttr-matching-program/",
   "allowed_path_hints": [
    "kansas-sbir-sttr-matching-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-kiitincubator-in-f45736de",
+  "programme_id": "startup_founder-found-kiitincubator-in-f45736de",
+  "programme_name": "Boeing BUILD 2026 (University Innovation Leadership Development)",
+  "organizer": "Boeing India with incubator partners",
+  "official_url": "https://kiitincubator.in/boeing-5-o/",
+  "allowed_path_hints": [
+   "boeing-5-o"
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
@@ -960,6 +1440,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-mutbimanipal-org-725fa570",
+  "programme_id": "startup_founder-found-mutbimanipal-org-725fa570",
+  "programme_name": "MUTBI Incubation",
+  "organizer": "Manipal Universal Technology Business Incubator",
+  "official_url": "https://mutbimanipal.org/programs/incubation",
+  "allowed_path_hints": [
+   "programs/incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-nebius-com-c019460b",
   "programme_id": "startup_founder-found-nebius-com-c019460b",
   "programme_name": "Nebius for Startups",
@@ -985,6 +1480,66 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-nicat-pk-7eceb7d3",
+  "programme_id": "startup_founder-found-nicat-pk-7eceb7d3",
+  "programme_name": "NICAT Incubation Programme",
+  "organizer": "National Incubation Center for Aerospace Technologies",
+  "official_url": "https://nicat.pk/programme",
+  "allowed_path_hints": [
+   "programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-nichyderabad-com-fd217065",
+  "programme_id": "startup_founder-found-nichyderabad-com-fd217065",
+  "programme_name": "NIC Hyderabad Incubation",
+  "organizer": "National Incubation Center Hyderabad (Sindh)",
+  "official_url": "https://nichyderabad.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-nickarachi-com-551a9d34",
+  "programme_id": "startup_founder-found-nickarachi-com-551a9d34",
+  "programme_name": "NIC Karachi Acceleration Program",
+  "organizer": "National Incubation Center Karachi with Orbit Ventures",
+  "official_url": "https://nickarachi.com/acceleration/",
+  "allowed_path_hints": [
+   "acceleration"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-nicpeshawar-pk-3c91b2cb",
+  "programme_id": "startup_founder-found-nicpeshawar-pk-3c91b2cb",
+  "programme_name": "NIC Peshawar Incubation",
+  "organizer": "National Incubation Center Peshawar",
+  "official_url": "https://nicpeshawar.pk/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PK",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1075,6 +1630,201 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-052a5de3",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-052a5de3",
+  "programme_name": "BITS Pilani Alumni Startup Seed Fund",
+  "organizer": "PIEDS, BITS Pilani",
+  "official_url": "https://pieds-bitspilani.org/program/alumni-startup-seed-fund/",
+  "allowed_path_hints": [
+   "program/alumni-startup-seed-fund"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-83628ae1",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-83628ae1",
+  "programme_name": "Susventures Climate Residency",
+  "organizer": "PIEDS, BITS Pilani",
+  "official_url": "https://pieds-bitspilani.org/program/susventures-climate-residency/",
+  "allowed_path_hints": [
+   "program/susventures-climate-residency"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-841e4890",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-841e4890",
+  "programme_name": "IDFC FIRST Bank IGNITE Accelerator (PIEDS, BITS Pilani)",
+  "organizer": "PIEDS, BITS Pilani",
+  "official_url": "https://pieds-bitspilani.org/program/idfc-first-bank-ignite/",
+  "allowed_path_hints": [
+   "program/idfc-first-bank-ignite"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-9ef33bad",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-9ef33bad",
+  "programme_name": "Samvardhan Healthcare Hardware Accelerator",
+  "organizer": "PIEDS, BITS Pilani with Studio Carbon",
+  "official_url": "https://pieds-bitspilani.org/program/samvardhan/",
+  "allowed_path_hints": [
+   "program/samvardhan"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-a71757c3",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-a71757c3",
+  "programme_name": "PIEDS Ideate Create Pre-Incubation (Pilani)",
+  "organizer": "PIEDS, BITS Pilani",
+  "official_url": "https://pieds-bitspilani.org/program/ideate-create-pilani-campus/",
+  "allowed_path_hints": [
+   "program/ideate-create-pilani-campus"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-d21e2ef5",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-d21e2ef5",
+  "programme_name": "PIEDS x SusMafia Sustainability Accelerator",
+  "organizer": "PIEDS, BITS Pilani and SusMafia",
+  "official_url": "https://pieds-bitspilani.org/program/sustainability-accelerator/",
+  "allowed_path_hints": [
+   "program/sustainability-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-e1c64ca9",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-e1c64ca9",
+  "programme_name": "Womenpreneurs for Bharat",
+  "organizer": "PIEDS, BITS Pilani",
+  "official_url": "https://pieds-bitspilani.org/program/womenpreneur-for-bharat/",
+  "allowed_path_hints": [
+   "program/womenpreneur-for-bharat"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pieds-bitspilani-org-ecae3543",
+  "programme_id": "startup_founder-found-pieds-bitspilani-org-ecae3543",
+  "programme_name": "Aarogyam Digital Healthcare Accelerator",
+  "organizer": "PIEDS, BITS Pilani (DST NIDHI)",
+  "official_url": "https://pieds-bitspilani.org/program/aarogyam-digital-healthcare-accelerator/",
+  "allowed_path_hints": [
+   "program/aarogyam-digital-healthcare-accelerator"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pusakrishi-in-41b815f6",
+  "programme_id": "startup_founder-found-pusakrishi-in-41b815f6",
+  "programme_name": "BEEJ pre-incubation",
+  "organizer": "Pusa Krishi, ICAR-IARI",
+  "official_url": "https://pusakrishi.in/programs_categories/beej/",
+  "allowed_path_hints": [
+   "programs_categories/beej"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pusakrishi-in-b56d2561",
+  "programme_id": "startup_founder-found-pusakrishi-in-b56d2561",
+  "programme_name": "SHITIJ incubation programme",
+  "organizer": "Pusa Krishi, ICAR-IARI",
+  "official_url": "https://pusakrishi.in/programs_categories/shitij/",
+  "allowed_path_hints": [
+   "programs_categories/shitij"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pusakrishi-in-cc91f6c2",
+  "programme_id": "startup_founder-found-pusakrishi-in-cc91f6c2",
+  "programme_name": "ICAR SHITIJ 2.0 Incubation Programme",
+  "organizer": "Pusa Krishi, ICAR-IARI",
+  "official_url": "https://pusakrishi.in/programs_categories/icar-shitij-2-0/",
+  "allowed_path_hints": [
+   "programs_categories/icar-shitij-2-0"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pusakrishi-in-eedd096d",
+  "programme_id": "startup_founder-found-pusakrishi-in-eedd096d",
+  "programme_name": "Arise incubation programme",
+  "organizer": "Pusa Krishi, ICAR-IARI",
+  "official_url": "https://pusakrishi.in/programs_categories/arise/",
+  "allowed_path_hints": [
+   "programs_categories/arise"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-pusakrishi-in-f71b9bf3",
+  "programme_id": "startup_founder-found-pusakrishi-in-f71b9bf3",
+  "programme_name": "UPJA incubation programme",
+  "organizer": "Pusa Krishi, ICAR-IARI",
+  "official_url": "https://pusakrishi.in/programs_categories/upja/",
+  "allowed_path_hints": [
+   "programs_categories/upja"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1230,6 +1980,66 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-startupmission-kerala-gov-in-31a5aa1a",
+  "programme_id": "startup_founder-found-startupmission-kerala-gov-in-31a5aa1a",
+  "programme_name": "KSUM Productisation Grant",
+  "organizer": "Kerala Startup Mission",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/productisation-grant",
+  "allowed_path_hints": [
+   "schemes/productisation-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmission-kerala-gov-in-32b5cc69",
+  "programme_id": "startup_founder-found-startupmission-kerala-gov-in-32b5cc69",
+  "programme_name": "KSUM BCDD Funding Support Scheme",
+  "organizer": "Kerala Startup Mission with Backward Classes Development Department",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/bcdd-grant",
+  "allowed_path_hints": [
+   "schemes/bcdd-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmission-kerala-gov-in-af09074a",
+  "programme_id": "startup_founder-found-startupmission-kerala-gov-in-af09074a",
+  "programme_name": "KSUM Women/Transgender Productisation Grant",
+  "organizer": "Kerala Startup Mission",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/productisation-grant-women-transgender",
+  "allowed_path_hints": [
+   "schemes/productisation-grant-women-transgender"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-startupmission-kerala-gov-in-c541b342",
+  "programme_id": "startup_founder-found-startupmission-kerala-gov-in-c541b342",
+  "programme_name": "KSUM Market Acceleration Grant",
+  "organizer": "Kerala Startup Mission",
+  "official_url": "https://startupmission.kerala.gov.in/schemes/market-acceleration-grant",
+  "allowed_path_hints": [
+   "schemes/market-acceleration-grant"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-surrealdb-com-9ad11f39",
   "programme_id": "startup_founder-found-surrealdb-com-9ad11f39",
   "programme_name": "SurrealDB Startup Programme",
@@ -1300,6 +2110,51 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-tides-iitr-ac-in-213e970e",
+  "programme_id": "startup_founder-found-tides-iitr-ac-in-213e970e",
+  "programme_name": "TIDES Ignition Program (TIP)",
+  "organizer": "TIDES IIT Roorkee",
+  "official_url": "https://tides.iitr.ac.in/programs/tip-tides-ignition-program",
+  "allowed_path_hints": [
+   "programs/tip-tides-ignition-program"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-tides-iitr-ac-in-913fa251",
+  "programme_id": "startup_founder-found-tides-iitr-ac-in-913fa251",
+  "programme_name": "SIDBI Seed Fund Programme (TIDES IIT Roorkee)",
+  "organizer": "TIDES IIT Roorkee with SIDBI",
+  "official_url": "https://tides.iitr.ac.in/programs/sidbi-seed-fund-programme",
+  "allowed_path_hints": [
+   "programs/sidbi-seed-fund-programme"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-tiehyderabad-org-96828664",
+  "programme_id": "startup_founder-found-tiehyderabad-org-96828664",
+  "programme_name": "TiE Women Hyderabad Program",
+  "organizer": "TiE Hyderabad",
+  "official_url": "https://tiehyderabad.org/programs/tie-women",
+  "allowed_path_hints": [
+   "programs/tie-women"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1390,6 +2245,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-villgro-org-8415efd8",
+  "programme_id": "startup_founder-found-villgro-org-8415efd8",
+  "programme_name": "Villgro Incubation",
+  "organizer": "Villgro",
+  "official_url": "https://villgro.org/incubation/",
+  "allowed_path_hints": [
+   "incubation"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-villgro-org-ed4d7577",
+  "programme_id": "startup_founder-found-villgro-org-ed4d7577",
+  "programme_name": "TVARAN 3.0 Maharashtra Tech Accelerator Project (T-MAP)",
+  "organizer": "Villgro",
+  "official_url": "https://villgro.org/programs/tvaran-3-0-maharashtra-tech-accelerator-project-t-map/",
+  "allowed_path_hints": [
+   "programs/tvaran-3-0-maharashtra-tech-accelerator-project-t-map"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1500,6 +2385,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-artpark-in-e774532d",
+  "programme_id": "startup_founder-found-www-artpark-in-e774532d",
+  "programme_name": "ARTPARK Venture Incubation Programme",
+  "organizer": "ARTPARK, IISc Bengaluru",
+  "official_url": "https://www.artpark.in/about/programs/vip",
+  "allowed_path_hints": [
+   "about/programs/vip"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-atlassian-com-f26ff488",
   "programme_id": "startup_founder-found-www-atlassian-com-f26ff488",
   "programme_name": "Atlassian for Startups",
@@ -1585,6 +2485,66 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "Global",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-ccamp-res-in-7eac3b5a",
+  "programme_id": "startup_founder-found-www-ccamp-res-in-7eac3b5a",
+  "programme_name": "WE-Bio (Women Entrepreneurs in Biotechnology)",
+  "organizer": "C-CAMP with Government of Karnataka",
+  "official_url": "https://www.ccamp.res.in/we-escalate",
+  "allowed_path_hints": [
+   "we-escalate"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-ccamp-res-in-915a2276",
+  "programme_id": "startup_founder-found-www-ccamp-res-in-915a2276",
+  "programme_name": "C-CAMP Wadhwani Innovation Network Centre of Excellence",
+  "organizer": "C-CAMP and Wadhwani Foundation",
+  "official_url": "https://www.ccamp.res.in/seed-funding-win-coe",
+  "allowed_path_hints": [
+   "seed-funding-win-coe"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-ccamp-res-in-a30e62e9",
+  "programme_id": "startup_founder-found-www-ccamp-res-in-a30e62e9",
+  "programme_name": "C-CAMP BFI-Biome Programme",
+  "organizer": "C-CAMP and Blockchain for Impact",
+  "official_url": "https://www.ccamp.res.in/seed-funding-bfi-biome",
+  "allowed_path_hints": [
+   "seed-funding-bfi-biome"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-ccamp-res-in-b6447530",
+  "programme_id": "startup_founder-found-www-ccamp-res-in-b6447530",
+  "programme_name": "C-CAMP Discovery to Innovation Accelerator",
+  "organizer": "C-CAMP",
+  "official_url": "https://www.ccamp.res.in/dia",
+  "allowed_path_hints": [
+   "dia"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1735,6 +2695,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-dhi-bt-d0ffe68f",
+  "programme_id": "startup_founder-found-www-dhi-bt-d0ffe68f",
+  "programme_name": "DHI BizAP Entrepreneurship Acceleration Program",
+  "organizer": "Druk Holding and Investments",
+  "official_url": "https://www.dhi.bt/opportunity/bizap",
+  "allowed_path_hints": [
+   "opportunity/bizap"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "BT",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1935,6 +2910,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-hatch-lk-2a3e8894",
+  "programme_id": "startup_founder-found-www-hatch-lk-2a3e8894",
+  "programme_name": "Hatch AccelerateHer",
+  "organizer": "Hatch",
+  "official_url": "https://www.hatch.lk/programs",
+  "allowed_path_hints": [
+   "programs"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "LK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-helpscout-com-efb7899d",
   "programme_id": "startup_founder-found-www-helpscout-com-efb7899d",
   "programme_name": "Help Scout for Startups",
@@ -1945,6 +2935,66 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-heroforstartups-com-39aa8982",
+  "programme_id": "startup_founder-found-www-heroforstartups-com-39aa8982",
+  "programme_name": "Hero for Startups",
+  "organizer": "Hero MotoCorp",
+  "official_url": "https://www.heroforstartups.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-icreate-org-in-4ae1f952",
+  "programme_id": "startup_founder-found-www-icreate-org-in-4ae1f952",
+  "programme_name": "iCreate Idea Catalyst (iIC)",
+  "organizer": "iCreate",
+  "official_url": "https://www.icreate.org.in/program_listing/icreate-idea-catalyst-iic/",
+  "allowed_path_hints": [
+   "program_listing/icreate-idea-catalyst-iic"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-iimklive-org-bc504b62",
+  "programme_id": "startup_founder-found-www-iimklive-org-bc504b62",
+  "programme_name": "IIMK LIVE Capital Catalyst Program",
+  "organizer": "IIMK LIVE, IIM Kozhikode",
+  "official_url": "https://www.iimklive.org/liveprograms",
+  "allowed_path_hints": [
+   "liveprograms"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-iitgtic-com-e03bfe4d",
+  "programme_id": "startup_founder-found-www-iitgtic-com-e03bfe4d",
+  "programme_name": "IIT Guwahati Technology Incubation Centre incubation",
+  "organizer": "IITG-TIC",
+  "official_url": "https://www.iitgtic.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -1995,6 +3045,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-marutisuzukiinnovation-com-007282aa",
+  "programme_id": "startup_founder-found-www-marutisuzukiinnovation-com-007282aa",
+  "programme_name": "Maruti Suzuki Innovation Platform (Nurture, Incubation, Accelerator)",
+  "organizer": "Maruti Suzuki",
+  "official_url": "https://www.marutisuzukiinnovation.com/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-mongodb-com-fe2f896e",
   "programme_id": "startup_founder-found-www-mongodb-com-fe2f896e",
   "programme_name": "MongoDB for Startups",
@@ -2005,6 +3070,36 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-niclahore-com-03d54103",
+  "programme_id": "startup_founder-found-www-niclahore-com-03d54103",
+  "programme_name": "NIC Lahore Acceleration",
+  "organizer": "National Incubation Center Lahore",
+  "official_url": "https://www.niclahore.com/programs/acceleration.html",
+  "allowed_path_hints": [
+   "programs/acceleration.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PK",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-niclahore-com-b226306b",
+  "programme_id": "startup_founder-found-www-niclahore-com-b226306b",
+  "programme_name": "NIC Lahore Incubation Program",
+  "organizer": "National Incubation Center Lahore",
+  "official_url": "https://www.niclahore.com/programs/incubation.html",
+  "allowed_path_hints": [
+   "programs/incubation.html"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "PK",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2130,6 +3225,21 @@
   "fact_policy": "strong"
  },
  {
+  "source_id": "startup_founder-found-www-socialalpha-org-16be6e74",
+  "programme_id": "startup_founder-found-www-socialalpha-org-16be6e74",
+  "programme_name": "Techtonic",
+  "organizer": "Social Alpha",
+  "official_url": "https://www.socialalpha.org/techtonic/",
+  "allowed_path_hints": [
+   "techtonic"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
   "source_id": "startup_founder-found-www-startupworldcup-io-d38a8d5e",
   "programme_id": "startup_founder-found-www-startupworldcup-io-d38a8d5e",
   "programme_name": "Startup World Cup",
@@ -2155,6 +3265,21 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-tatasechallenge-org-c2a7391c",
+  "programme_id": "startup_founder-found-www-tatasechallenge-org-c2a7391c",
+  "programme_name": "TATA Social Enterprise Challenge",
+  "organizer": "Tata Sons and IIM Calcutta",
+  "official_url": "https://www.tatasechallenge.org/",
+  "allowed_path_hints": [
+   ""
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"
@@ -2230,6 +3355,66 @@
   ],
   "check_cadence": "monthly",
   "region_hint": "US",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-venturecenter-co-in-82db04dc",
+  "programme_id": "startup_founder-found-www-venturecenter-co-in-82db04dc",
+  "programme_name": "Leap Global Accelerator",
+  "organizer": "Venture Center",
+  "official_url": "https://www.venturecenter.co.in/incubation-support/accelerators",
+  "allowed_path_hints": [
+   "incubation-support/accelerators"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-venturecenter-co-in-8ef696cf",
+  "programme_id": "startup_founder-found-www-venturecenter-co-in-8ef696cf",
+  "programme_name": "Lab2Mkt Spin-out Program",
+  "organizer": "Venture Center",
+  "official_url": "https://www.venturecenter.co.in/programs/lab2mkt",
+  "allowed_path_hints": [
+   "programs/lab2mkt"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-venturecenter-co-in-bbd83271",
+  "programme_id": "startup_founder-found-www-venturecenter-co-in-bbd83271",
+  "programme_name": "BFI NAMAH MedTech Acceleration Hub",
+  "organizer": "Venture Center and Blockchain for Impact",
+  "official_url": "https://www.venturecenter.co.in/bfi-namah",
+  "allowed_path_hints": [
+   "bfi-namah"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
+  "seed_origin": "research_found",
+  "source_kind": "official",
+  "fact_policy": "strong"
+ },
+ {
+  "source_id": "startup_founder-found-www-venturecenter-co-in-d05423c2",
+  "programme_id": "startup_founder-found-www-venturecenter-co-in-d05423c2",
+  "programme_name": "mc2+ IGNITE Energy Innovation Accelerator",
+  "organizer": "Ministry of Petroleum and Natural Gas (MoPNG), with Venture Center as node",
+  "official_url": "https://www.venturecenter.co.in/PMU/mc-node",
+  "allowed_path_hints": [
+   "PMU/mc-node"
+  ],
+  "check_cadence": "monthly",
+  "region_hint": "India",
   "seed_origin": "research_found",
   "source_kind": "official",
   "fact_policy": "strong"

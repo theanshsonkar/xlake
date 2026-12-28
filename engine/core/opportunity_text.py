@@ -454,6 +454,10 @@ def numeric_date_order(url: Optional[str], text: Optional[str] = None) -> str:
     return DAY_FIRST if tld in DAY_FIRST_TLDS else MONTH_FIRST if tld in MONTH_FIRST_TLDS else ORDER_UNKNOWN
 
 
+# "home-banner-25-Sep-2026.jpg" printed on a page: the day a picture was made.
+_PICTURE_FILE = re.compile(r"\S+\.(?:jpe?g|png|webp|gif|svg|avif)\b(?:\?\S*)?", re.I)
+
+
 def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date] = None,
                 past_hint: Optional[bool] = None, order: str = MONTH_FIRST) -> List[Dict]:
     """Parse supported dates/ranges into ``start``, ``end`` and exactness.
@@ -467,6 +471,7 @@ def parse_dates(text: str, nearby_year: NearbyYear = None, today: Optional[date]
     inferred as the next occurrence, or the last one for past-tense text.
     """
     results: List[Dict] = []
+    text = _PICTURE_FILE.sub(lambda m: " " * len(m.group(0)), text or "")  # same length: spans stay true
     if past_hint is None:
         past_hint = bool(_PAST_HINT.search(text or ""))
     if order == ORDER_UNKNOWN:
@@ -1552,12 +1557,15 @@ _OPENS_FROM_DAY = re.compile(
     rf"\b(?<!now )(?<!currently )open(?:s|ing)?\s+(?:(?:yearly|annually|each\s+year|every\s+year)\s+)?(?:beginning|starting)\s+"
     rf"(?:on\s+)?(?=(?:{MONTH_PATTERN})\s+\d)", re.I)
 
+# "Applications open with each new cohort": when they open, not that they are open.
+_OPENS_BY_ROUND = re.compile(r"\bapplications?\s+opens?\s+(?:with|for|before|at\s+the\s+start\s+of)\s+(?:each|every)\b", re.I)
+
 _OPEN_UNTIL = re.compile(r"\bopen(?:\s+(?:until|till)\b|\s+and\s+will\s+(?:close|run|remain)\b)", re.I)
 
 def _open_now_sentence(sentence: str) -> bool:
     # "Applications are open until 15 January" (or "and will close on") is open today; "not open until ..." still holds a "not".
     return any(p.search(sentence) for p in _OPEN_NOW_PATTERNS) \
-        and not _OPEN_NEGATION.search(_OPEN_UNTIL.sub("open", sentence))
+        and not _OPEN_NEGATION.search(_OPEN_UNTIL.sub("open", sentence)) and not _OPENS_BY_ROUND.search(sentence)
 
 def _open_now(text: str) -> bool:
     return any(_open_now_sentence(sentence) for _, _, sentence in _sentences(text))
