@@ -63860,10 +63860,12 @@
  {
   "platform": "workday",
   "token": "nba.wd108.myworkdayjobs.com|nba|nbacareers",
-  "company": "nba.wd108.myworkdayjobs.com|nba|nbacareers",
+  "company": "NBE NBA Entertainment",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 45 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 45 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-29"
  },
  {
   "platform": "workday",
@@ -66299,5 +66301,36 @@
   "evidence": "(discovery-cache boards_workday.json, verified 12 live jobs)",
   "name_source": "workday-hiring-org",
   "name_checked": "2026-12-28"
+ },
+ {
+  "platform": "gem",
+  "token": "rootly",
+  "company": "Rootly",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "jobs.gem.com/rootly (company-list:yc via https://rootly.com/careers, verified 12 live jobs)",
+  "company_domain": "rootly.com",
+  "name_source": "gem-board-name",
+  "name_checked": "2026-12-29"
+ },
+ {
+  "platform": "workday",
+  "token": "kellyservices.wd503.myworkdayjobs.com|kellyservices|corporatecareers-kellyservices-com",
+  "company": "Kelly Services, Inc",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 110 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-29"
+ },
+ {
+  "platform": "workday",
+  "token": "paqinc.wd504.myworkdayjobs.com|paqinc|paq_careers",
+  "company": "PAQ, Inc",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 95 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-29"
  }
 ]
