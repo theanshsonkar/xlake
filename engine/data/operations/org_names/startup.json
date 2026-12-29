@@ -481,9 +481,9 @@
    "url": "https://amaltea-project.eu/"
   },
   "amd.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-28",
-   "retry_after": "2026-12-29",
+   "fail_count": 2,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://www.amd.com/"
   },
@@ -548,10 +548,19 @@
    "url": "https://anid.cl/"
   },
   "anii.org.uy": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-28",
-   "retry_after": "2026-12-29",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "rejected": {
+     "https://anii.org.uy/html/img/frontend/touch-icon-ipad.png": "http_404",
+     "https://anii.org.uy/html/img/frontend/touch-icon-iphone.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "ANII",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
    "url": "https://anii.org.uy/"
   },
   "antler.co": {
@@ -1014,6 +1023,71 @@
    "state": "named",
    "url": "https://www.braintrust.dev/"
   },
+  "brigadereap.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "rejected": {
+     "https://brigadereap.com/apple-touch-icon.png": "http_404",
+     "https://brigadereap.com/favicon.ico": "small_48",
+     "https://brigadereap.com/favicon.ico?favicon.2f50005a.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Brigade Reap",
+   "retry_after": "2027-06-27",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://brigadereap.com/"
+  },
+  "bsgn.esa.int": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "rejected": {
+     "https://bsgn.esa.int/wp-content/uploads/2026/02/ESA-favicon.png": "small_16"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://bsgn.esa.int/wp-content/uploads/2026/12/ESA_Logo-1.svg"
+   },
+   "name": "BSGN",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://bsgn.esa.int/"
+  },
+  "buildersandbackers.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/681d16f612e8663332cb4939/77334bbf-edd8-42fe-a386-fd3f022a1d8a/favicon.ico?format=100w"
+   },
+   "name": "Builders + Backers",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.buildersandbackers.com/"
+  },
+  "business.aucegypt.edu": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "rejected": {
+     "https://business.aucegypt.edu/themes/custom/schools/favicon.ico": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "AUC Onsi Sawiris School of Business",
+   "retry_after": "2027-06-27",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://business.aucegypt.edu/"
+  },
   "business.gov.au": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1028,6 +1102,36 @@
    "source": "home_title",
    "state": "named",
    "url": "https://business.gov.au/"
+  },
+  "business.rice.edu": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 700,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://business.rice.edu/sites/default/files/2024-12/rice-business-virani-700x400.jpg"
+   },
+   "name": "The business school at Rice University (Rice Business)",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://business.rice.edu/"
+  },
+  "business.sa.gov.au": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://business.sa.gov.au/favicons/small-and-family-business/apple-touch-icon.png"
+   },
+   "name": "Small and Family Business",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://business.sa.gov.au/"
   },
   "businessfinland.fi": {
    "checked_at": "2026-12-28",
@@ -1046,6 +1150,20 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://www.businessfinland.fi/"
+  },
+  "bwtech.umbc.edu": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 1080,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://bwtech.umbc.edu/wp-content/uploads/2021/06/bwtech_logo_01_color.png"
+   },
+   "retry_after": "2027-02-27",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://bwtech.umbc.edu/"
   },
   "c2s.gov.in": {
    "checked_at": "2026-12-18",
@@ -1077,6 +1195,21 @@
    "state": "named",
    "url": "https://canadasmusicincubator.com/"
   },
+  "cancerx.health": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 2075,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cancerx.health/hs-fs/hubfs/CancerX%20logo%20white%20transparent.png?width=2075&height=561&name=CancerX%20logo%20white%20transparent.png"
+   },
+   "name": "CancerX",
+   "retry_after": "2027-06-27",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://cancerx.health/"
+  },
   "capitalfactory.com": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -1106,6 +1239,82 @@
    "state": "no_name",
    "url": "https://carbonthirteen.com/"
   },
+  "carlsonschool.umn.edu": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "rejected": {
+     "https://carlsonschool.umn.edu/sites/carlsonschool.umn.edu/files/favicon_carlson.ico": "unreadable",
+     "https://carlsonschool.umn.edu/sites/carlsonschool.umn.edu/themes/custom/barrio_carlson/images/logo.png": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Regents of the University of Minnesota",
+   "retry_after": "2027-06-27",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://carlsonschool.umn.edu/"
+  },
+  "cartesia.ai": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.cartesia.ai/brand/cartesia-logo-black.svg"
+   },
+   "name": "Cartesia",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cartesia.ai/"
+  },
+  "cassini.eu": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 256,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://www.cassini.eu/themes/custom/cassini/favicon.ico"
+   },
+   "name": "Cassini",
+   "retry_after": "2027-06-27",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cassini.eu/cassini-initiative"
+  },
+  "catalysr.com.au": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/572d8e838a65e2444c0b9a59/1550188032276-AQBH9X6DYY3T946UXE3N/favicon.ico?format=100w"
+   },
+   "name": "Catalysr",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://catalysr.com.au/"
+  },
+  "catalyze-impact.org": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://catalyze-impact.org/favicon.svg"
+   },
+   "name": "Catalyze Impact",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://catalyze-impact.org/"
+  },
   "ccamp.res.in": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1122,6 +1331,85 @@
    "state": "named",
    "url": "https://ccamp.res.in/"
   },
+  "cchub.africa": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "state": "failed"
+   },
+   "name": "Co-creation HUB Africa (CcHUB)",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cchub.africa/"
+  },
+  "centech.co": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 180,
+    "rejected": {
+     "https://centech.co/": "type"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://centech.co/wp-content/uploads/2022/05/cropped-favicon-180x180.png"
+   },
+   "name": "Centech",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://centech.co/"
+  },
+  "cep.mit.edu": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 873,
+    "rejected": {
+     "https://assets.squarespace.com/universal/default-favicon.ico": "type"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://static1.squarespace.com/static/57127fda86db434acc69a4db/t/692684b35156ba24be1330a4/1764132019802/MIT+CEP+Logo_White.png?format=1500w"
+   },
+   "retry_after": "2027-02-27",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://cep.mit.edu/"
+  },
+  "cesah.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://cesah.com/images/logos/Cesah_logo_landscape_withBuffer.svg"
+   },
+   "retry_after": "2027-02-27",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://cesah.com/"
+  },
+  "cflouisville.org": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 180,
+    "rejected": {
+     "https://www.cflouisville.org/": "type"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cflouisville.org/wp-content/themes/cfl/img/icons/apple-touch-icon-180x180.png"
+   },
+   "name": "Community Foundation of Louisville",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cflouisville.org/"
+  },
   "chalmersventures.com": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -1136,6 +1424,39 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://chalmersventures.com/"
+  },
+  "chargebee.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 192,
+    "rejected": {
+     "https://www.chargebee.com/static/resources/brand/chargebee-logo.svg": "http_404"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.chargebee.com/static/resources/brand/apple-touch-icon.png?v=1"
+   },
+   "name": "Chargebee",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.chargebee.com:443/"
+  },
+  "cicadainnovations.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cicadainnovations.com/favicon/apple-touch-icon.png"
+   },
+   "name": "Cicada Innovations",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.cicadainnovations.com/"
   },
   "cie.iiit.ac.in": {
    "checked_at": "2026-12-18",
@@ -1152,6 +1473,21 @@
    "state": "named",
    "url": "https://cie.iiit.ac.in/"
   },
+  "cietec.org.br": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 130,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cietec.org.br/wp-content/uploads/2023/06/logo.png"
+   },
+   "name": "CIETEC",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://cietec.org.br/"
+  },
   "cintrifuse.com": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1167,6 +1503,103 @@
    "state": "named",
    "url": "https://cintrifuse.com/"
   },
+  "circleci.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 400,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://d2qm0z2kzhiwa.cloudfront.net/assets/circleci-logo-stacked-fb-d935075860d0f00f19fe71f0cec05899.png"
+   },
+   "name": "CircleCI",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://circleci.com/"
+  },
+  "civo.com": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-28",
+   "state": "robots_blocked",
+   "url": "https://civo.com/"
+  },
+  "clickup.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 5906,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://clickup.com/assets/brand/clickup-logo-text.png"
+   },
+   "name": "ClickUp",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://clickup.com/"
+  },
+  "climaccelerator.climate-kic.org": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 1280,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.climate-kic.org/wp-content/uploads/2025/02/ck.png"
+   },
+   "name": "Climate KIC",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.climate-kic.org/programmes/climate-entrepreneurship/climaccelerator/"
+  },
+  "climatelaunchpad.org": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://climatelaunchpad.org/favicon.svg"
+   },
+   "name": "ClimateLaunchpad",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://climatelaunchpad.org/"
+  },
+  "colabs.com.au": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 120,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://colabs.com.au/favicon.png"
+   },
+   "name": "Colabs",
+   "retry_after": "2027-06-27",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://colabs.com.au/"
+  },
+  "commerce.nc.gov": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 1090,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://files.nc.gov/commerce/NC-Commerce-Logo-Horizontal.png?VersionId=A2VRmRXLaxrdkgqEgWFwnf6MNoVotoOR"
+   },
+   "name": "NC Commerce",
+   "retry_after": "2027-06-27",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.commerce.nc.gov/"
+  },
   "commerceri.com": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1181,6 +1614,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://commerceri.com/"
+  },
+  "communitech.ca": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://communitech.ca/assets/themes/communitech/img/logos/Communitech-Logo-RGB-Primary.svg"
+   },
+   "name": "Communitech",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://communitech.ca/"
   },
   "community.raise.sg": {
    "checked_at": "2026-12-28",
@@ -1212,6 +1660,66 @@
    "state": "named",
    "url": "https://www.conceptionx.org/"
   },
+  "concordium.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/67d7fbcd510cf4a3a6267957/68e3f4533061633d72effef3_Concordium%20Logo_Black.svg"
+   },
+   "name": "Concordium",
+   "retry_after": "2027-06-27",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.concordium.com/"
+  },
+  "confluent.io": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://images.ctfassets.net/8vofjvai1hpv/3YxxHIezkZt1v5mroo76ym/47e73d34ed8b7218d172a1f79d2da2b3/Confluent__Inc._logo_1.svg"
+   },
+   "name": "Confluent",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.confluent.io/"
+  },
+  "convergechallenge.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 150,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.convergechallenge.com/wp-content/uploads/2020/10/ConvergeLogoSquare.png"
+   },
+   "name": "Converge",
+   "retry_after": "2027-06-27",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.convergechallenge.com/"
+  },
+  "convex.dev": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.convex.dev/logo-color.svg"
+   },
+   "name": "Convex",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.convex.dev/"
+  },
   "corfo.gob.cl": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1226,6 +1734,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.corfo.gob.cl/sites/cpp/"
+  },
+  "coxcleantech.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 1534,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://coxcleantech.com/wp-content/uploads/2025/04/CoxCleantech-Logo-Horizontal-Blue-1.png?fit=1534%2C220"
+   },
+   "name": "Cox Cleantech",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://coxcleantech.com/"
   },
   "cradle.com.my": {
    "checked_at": "2026-12-28",
@@ -1271,6 +1794,24 @@
    "state": "named",
    "url": "https://create-x.gatech.edu/"
   },
+  "createdatmays.tamu.edu": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "rejected": {
+     "https://mays.tamu.edu/wp-content/uploads/2023/06/mays-business-school.png": "http_404"
+    },
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://mays.tamu.edu/wp-content/themes/aux-wordpress/images/tamu-icons/TAM-maroon.svg"
+   },
+   "name": "Mays Business School",
+   "retry_after": "2027-06-27",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://mays.tamu.edu/news/?s=&filter%5Bcategory_name%5D=research"
+  },
   "creativedestructionlab.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1300,6 +1841,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://creativehq.co.nz/"
+  },
+  "csaccelerator.com": {
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://s3.amazonaws.com/webflow-prod-assets/69d487fc8174a3bb4d2880aa/69d487fc8174a3bb4d2880f9_CS_AcceleratorPlus_Logo-.svg"
+   },
+   "name": "Cedars-Sinai Accelerator+",
+   "retry_after": "2027-06-27",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.csaccelerator.com/"
   },
   "customer.io": {
    "checked_at": "2026-12-28",
@@ -3072,9 +3628,9 @@
    "url": "https://seedstars.com/"
   },
   "sercotec.cl": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-28",
-   "retry_after": "2026-12-29",
+   "fail_count": 2,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://sercotec.cl/"
   },
@@ -3157,9 +3713,9 @@
    "url": "https://www.southparkcommons.com/"
   },
   "southsummit.io": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-28",
-   "retry_after": "2026-12-29",
+   "fail_count": 2,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2026-12-31",
    "state": "fetch_failed",
    "url": "https://southsummit.io/"
   },
