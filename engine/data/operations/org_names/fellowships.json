@@ -3902,9 +3902,9 @@
    "url": "https://www.genome.gov/"
   },
   "geoprisms.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-29",
+   "fail_count": 4,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-06",
    "state": "fetch_failed",
    "url": "https://www.geoprisms.org/"
   },
@@ -5229,8 +5229,8 @@
    "url": "https://imprs-aps.mpg.de/"
   },
   "imprs-astro.mpg.de": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-29",
    "logo": {
     "checked_at": "2026-12-19",
     "px": 171,
@@ -5238,7 +5238,7 @@
     "state": "crisp",
     "url": "https://www.imprs-astro.mpg.de/sites/default/files/imprs_logo.png"
    },
-   "retry_after": "2026-12-29",
+   "retry_after": "2027-01-06",
    "state": "fetch_failed",
    "url": "https://imprs-astro.mpg.de/"
   },
@@ -9054,9 +9054,9 @@
    "url": "https://seagrant.uconn.edu/"
   },
   "seagrant.umaine.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-29",
+   "fail_count": 4,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-06",
    "state": "fetch_failed",
    "url": "https://seagrant.umaine.edu/"
   },
@@ -9268,9 +9268,9 @@
    "url": "https://snapresearchfs.splashthat.com/"
   },
   "socfell.fas.harvard.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-29",
+   "fail_count": 4,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-06",
    "state": "fetch_failed",
    "url": "https://socfell.fas.harvard.edu/"
   },
@@ -9466,9 +9466,9 @@
    "url": "https://students.aip.org/sps"
   },
   "src.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-23",
-   "retry_after": "2026-12-25",
+   "fail_count": 4,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-06",
    "state": "fetch_failed",
    "url": "https://src.org/"
   },
@@ -10349,9 +10349,9 @@
    "url": "https://vanier.gc.ca/"
   },
   "vectorinstitute.ai": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2026-12-29",
+   "fail_count": 4,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-06",
    "state": "fetch_failed",
    "url": "https://vectorinstitute.ai/"
   },
