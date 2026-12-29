@@ -1370,5 +1370,12 @@
   "company": "Chase- Candidate Experience page",
   "count": 6247,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "workday",
+  "token": "ufpi.wd503.myworkdayjobs.com|ufpi|ufpi",
+  "company": "ufpi.wd503.myworkdayjobs.com|ufpi|ufpi",
+  "count": 410,
+  "reason": "outlier_count>=200"
  }
 ]

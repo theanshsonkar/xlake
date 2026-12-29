@@ -66287,10 +66287,12 @@
  {
   "platform": "workday",
   "token": "condenast.wd115.myworkdayjobs.com|condenast|CondeCareers",
-  "company": "condenast.wd115.myworkdayjobs.com|condenast|CondeCareers",
+  "company": "Advance Magazine Publishers Inc.",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 144 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 144 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-29"
  },
  {
   "platform": "workday",
@@ -66330,6 +66332,42 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "(discovery-cache boards_workday.json, verified 95 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-29"
+ },
+ {
+  "platform": "oracle",
+  "token": "elhr.fa.us2.oraclecloud.com|CX_1001",
+  "company": "elhr.fa.us2.oraclecloud.com|CX_1001",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://elhr.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/ (discovery-cache boards_oracle.json, verified 131 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com|CX_1IOM",
+  "company": "fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com|CX_1IOM",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://fa-evlj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1IOM/ (discovery-cache boards_oracle.json, verified 181 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "medable.wd503.myworkdayjobs.com|medable|explore-career-opportunities",
+  "company": "Medable, Inc.",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 6 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-29"
+ },
+ {
+  "platform": "workday",
+  "token": "toyota.wd503.myworkdayjobs.com|toyota|TLAC",
+  "company": "TDB-SOR Toyota do Brasil Ltda (Sorocaba) Company",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 109 live jobs)",
   "name_source": "workday-hiring-org",
   "name_checked": "2026-12-29"
  }
