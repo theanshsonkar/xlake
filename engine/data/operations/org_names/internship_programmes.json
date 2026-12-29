@@ -34,9 +34,9 @@
    "url": "https://aaas.stanford.edu/"
   },
   "aei.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.aei.org/"
   },
@@ -230,9 +230,9 @@
    "url": "https://aqua.org/"
   },
   "artic.edu": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.artic.edu/"
   },
@@ -1644,9 +1644,9 @@
    "url": "https://www.getty.edu/"
   },
   "giss.nasa.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://giss.nasa.gov/"
   },
@@ -2160,9 +2160,9 @@
    "url": "https://iquist.illinois.edu/"
   },
   "isec.ac.in": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://isec.ac.in/"
   },
@@ -3682,9 +3682,9 @@
    "url": "https://scspacegrant.charleston.edu/"
   },
   "sdcda.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://sdcda.org/"
   },
@@ -4252,9 +4252,9 @@
    "url": "https://www.uvm.edu/"
   },
   "vanhollen.senate.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://vanhollen.senate.gov/"
   },
@@ -4457,9 +4457,9 @@
    "url": "https://wyomingspacegrant.org/"
   },
   "young.senate.gov": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://young.senate.gov/"
   },
