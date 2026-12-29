@@ -13,8 +13,8 @@
  },
  "research-allen-institute-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-allen-school-undergraduate-research-opportunities": {
@@ -660,8 +660,8 @@
  },
  "research-embo-scientific-exchange-grants": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-epa-orise": {
@@ -993,6 +993,13 @@
   "retry_after": "2027-01-09",
   "method": 2
  },
+ "research-found-unclineberger-org-033d7258": {
+  "outcome": "blocked",
+  "checked_on": "2026-12-29",
+  "retry_after": "2026-12-30",
+  "method": 2,
+  "fail_count": 1
+ },
  "research-found-undergraduateresearch-duke-edu-5975157f": {
   "outcome": "not_found",
   "checked_on": "2026-12-26",
@@ -1135,8 +1142,8 @@
  },
  "research-graduate-research-opportunities-worldwide-india": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-harvard-amgen-scholars-program": {
@@ -1147,8 +1154,8 @@
  },
  "research-harvard-seas-summer-research-programs-for-undergraduate": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-hbcse-nius": {
@@ -1498,8 +1505,8 @@
  },
  "research-hub-hsrpkm-bwh-harvard-edu-dd832a": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2026-12-30",
   "method": 2,
   "url": "https://hsrpkm.bwh.harvard.edu/program/"
  },
@@ -1877,8 +1884,8 @@
  },
  "research-hub-sfp-caltech-edu-undergraduate-research-programs-5622a9": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2026-12-30",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information"
  },
@@ -1902,8 +1909,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2026-12-30",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -2137,10 +2144,10 @@
  },
  "research-hub-www-auburn-edu-cosam-departments-fccf71": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-06",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hub-www-augusta-edu-gradstudies-star-831591": {
   "outcome": "not_found",
@@ -2547,10 +2554,10 @@
  },
  "research-hub-www-iitgoa-ac-in-intern-form-php-d409b9": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-06",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-hub-www-imperial-ac-uk-urop-what-is-urop-7cf1b5": {
   "outcome": "not_found",
@@ -2603,8 +2610,8 @@
  },
  "research-hub-www-isical-ac-in-rcbose-internship-f53b91": {
   "outcome": "not_found",
-  "checked_on": "2026-12-09",
-  "retry_after": "2026-12-23",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-hub-www-itri-org-tw-english-liststyle-aspx-9c17fa": {
@@ -2948,8 +2955,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2026-12-30",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -3108,8 +3115,8 @@
  },
  "research-iia-summer-internship-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-iia-summer-school": {
@@ -3433,20 +3440,20 @@
  },
  "research-iusstf-research-internships-in-science-and-engineering": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-jncasr-graduate-research-internship-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-jncasr-north-east-summer-research-fellowship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-jncasr-project-oriented-biological-education": {
@@ -3457,8 +3464,8 @@
  },
  "research-jncasr-short-term-visiting-students-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-jncasr-srfp-node": {
@@ -3475,8 +3482,8 @@
  },
  "research-johns-hopkins-apl-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-jsps-summer": {
@@ -3952,8 +3959,8 @@
  },
  "research-nih-academic-internship-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-nih-additional-summer-programs": {
@@ -3970,14 +3977,14 @@
  },
  "research-nih-graduate-partnerships-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-nih-postbaccalaureate-research-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-nii-international-advanced-lectures-series-on-ict": {
@@ -4158,8 +4165,8 @@
  },
  "research-raman-research-institute-visiting-students-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-29",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-research-experiences-for-undergraduates-in-software-engineering-reuse": {
@@ -4731,8 +4738,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-28",
-  "retry_after": "2026-12-29",
+  "checked_on": "2026-12-29",
+  "retry_after": "2026-12-30",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
@@ -4775,8 +4782,8 @@
  },
  "research-reu-2548111-biology-uiowa-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-29",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-reu-2548115-shorereu-engin-umich-edu": {
@@ -5055,8 +5062,8 @@
  },
  "research-s-n-bose-scholars-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-santa-fe-institute-complex-systems-summer-school": {
@@ -5067,8 +5074,8 @@
  },
  "research-serb-international-research-experience": {
   "outcome": "not_found",
-  "checked_on": "2026-12-14",
-  "retry_after": "2026-12-28",
+  "checked_on": "2026-12-29",
+  "retry_after": "2027-01-12",
   "method": 2
  },
  "research-sicc-asean-internship-programme-sutd": {
