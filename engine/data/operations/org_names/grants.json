@@ -2087,10 +2087,17 @@
    "url": "https://grail-robotics.ai/"
   },
   "grants.draknek.org": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-28",
-   "retry_after": "2026-12-29",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://grants.draknek.org/favicon.svg"
+   },
+   "retry_after": "2027-02-27",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://grants.draknek.org/"
   },
   "grants.gov": {
@@ -2457,10 +2464,18 @@
    "url": "https://www.immunology.org/"
   },
   "indie-fund.com": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-28",
-   "retry_after": "2026-12-29",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-29",
+   "logo": {
+    "checked_at": "2026-12-29",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://indie-fund.com/assets/favicon/apple-touch-icon.png?v=oLBGGGeXW8"
+   },
+   "name": "Indie Fund",
+   "retry_after": "2027-06-27",
+   "source": "home_title",
+   "state": "named",
    "url": "https://indie-fund.com/"
   },
   "informs.org": {
@@ -4381,9 +4396,9 @@
    "url": "https://www.the-sse.org/"
   },
   "thehabitatstrust.org": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-29",
+   "fail_count": 3,
+   "last_attempt": "2026-12-29",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://thehabitatstrust.org/"
   },
