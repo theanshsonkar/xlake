@@ -436,6 +436,96 @@
  },
  {
   "allowed_path_hints": [
+   "competition/2637/overview/4d93a43c-dbab-410e-b906-ab74aeacb882"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:innovate-uk-competitions",
+  "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2637/overview/4d93a43c-dbab-410e-b906-ab74aeacb882",
+  "organizer": "Innovate UK",
+  "programme_id": "grants-list-hub-innovate-uk-competitions-commercialising-knowledge-assets-fund-ck-27d2d9ba",
+  "programme_name": "Commercialising Knowledge Assets Fund (CKAF) Spring",
+  "region_hint": "GB",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-innovate-uk-competitions-commercialising-knowledge-assets-fund-ck-27d2d9ba",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "competition/2610/overview/5ad49b4c-d1cd-49ed-8fdd-bb31bef22460"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:innovate-uk-competitions",
+  "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2610/overview/5ad49b4c-d1cd-49ed-8fdd-bb31bef22460",
+  "organizer": "Innovate UK",
+  "programme_id": "grants-list-hub-innovate-uk-competitions-drive35-scale-up-fund-drawdown-6-64cf220c",
+  "programme_name": "DRIVE35 Scale-up Fund Drawdown 6",
+  "region_hint": "GB",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-innovate-uk-competitions-drive35-scale-up-fund-drawdown-6-64cf220c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "competition/2627/overview/45b67f8e-8e94-4009-9fe6-4febc5fa4878"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:innovate-uk-competitions",
+  "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2627/overview/45b67f8e-8e94-4009-9fe6-4febc5fa4878",
+  "organizer": "Innovate UK",
+  "programme_id": "grants-list-hub-innovate-uk-competitions-engineering-biology-infrastructure-scale-6129dd5e",
+  "programme_name": "Engineering Biology Infrastructure Scale-Up Fund: Phase 1 Design",
+  "region_hint": "GB",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-innovate-uk-competitions-engineering-biology-infrastructure-scale-6129dd5e",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "competition/2625/overview/e0d8552f-b8a5-4435-98fd-a9fe8821ead3"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:innovate-uk-competitions",
+  "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2625/overview/e0d8552f-b8a5-4435-98fd-a9fe8821ead3",
+  "organizer": "Innovate UK",
+  "programme_id": "grants-list-hub-innovate-uk-competitions-full-adopt-grant-round-11-1359bcb3",
+  "programme_name": "Full ADOPT Grant: Round 11",
+  "region_hint": "GB",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-innovate-uk-competitions-full-adopt-grant-round-11-1359bcb3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "competition/2620/overview/fd2c7a8b-81ba-4661-9514-7083974057a3"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:innovate-uk-competitions",
+  "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2620/overview/fd2c7a8b-81ba-4661-9514-7083974057a3",
+  "organizer": "Innovate UK",
+  "programme_id": "grants-list-hub-innovate-uk-competitions-icure-exploit-fy-27-28-fy29-30-ca2d41de",
+  "programme_name": "ICURe Exploit FY 27/28 - FY29/30",
+  "region_hint": "GB",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-innovate-uk-competitions-icure-exploit-fy-27-28-fy29-30-ca2d41de",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "competition/2605/overview/4b82d27a-2794-457c-8dc7-7ec4f6911c84"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:innovate-uk-competitions",
+  "official_url": "https://apply-for-innovation-funding.service.gov.uk/competition/2605/overview/4b82d27a-2794-457c-8dc7-7ec4f6911c84",
+  "organizer": "Innovate UK",
+  "programme_id": "grants-list-hub-innovate-uk-competitions-knowledge-transfer-partnership-ktp-2026-dffd7315",
+  "programme_name": "Knowledge Transfer Partnership (KTP): 2026 - 2027 Round 4",
+  "region_hint": "GB",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-innovate-uk-competitions-knowledge-transfer-partnership-ktp-2026-dffd7315",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "en-us/research/collaboration/accelerating-foundation-models-research"
   ],
   "check_cadence": "monthly",
@@ -642,6 +732,126 @@
   "region_hint": "Europe",
   "seed_origin": "programme_hub",
   "source_id": "grants-list-hub-sovereign-tech-agency-sovereign-tech-standards-6b93a71c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/acl-caregiver-ai-prize"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/acl-caregiver-ai-prize/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-acl-caregiver-ai-prize-challenge-137e1723",
+  "programme_name": "ACL Caregiver AI Prize Challenge",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-acl-caregiver-ai-prize-challenge-137e1723",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/acl-cultivating-connected-communities"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/acl-cultivating-connected-communities/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-acl-cultivating-connected-communities-ch-84464148",
+  "programme_name": "ACL Cultivating Connected Communities Challenge",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-acl-cultivating-connected-communities-ch-84464148",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/cto-challenge"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/cto-challenge/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-connecting-talent-to-opportunity-challen-34d69a4c",
+  "programme_name": "Connecting Talent to Opportunity Challenge",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-connecting-talent-to-opportunity-challen-34d69a4c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/documentation-and-decision-support-sprint"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/documentation-and-decision-support-sprint/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-documentation-and-decision-support-sprin-8e0e7a82",
+  "programme_name": "Documentation and Decision Support Sprint",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-documentation-and-decision-support-sprin-8e0e7a82",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/nasa-gateways-blue-skies"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/nasa-gateways-blue-skies/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-nasa-s-gateways-to-blue-skies-gbs-compet-114386b3",
+  "programme_name": "NASA's Gateways to Blue Skies (GBS) Competition",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-nasa-s-gateways-to-blue-skies-gbs-compet-114386b3",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/nasa-human-lander-challenge"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/nasa-human-lander-challenge/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-nasa-s-human-lander-challenge-hulc-b18b2db1",
+  "programme_name": "NASA's Human Lander Challenge (HuLC)",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-nasa-s-human-lander-challenge-hulc-b18b2db1",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/nih-new-approach-methodologies-nams"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/nih-new-approach-methodologies-nams/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-nih-complement-animal-research-in-experi-c495d314",
+  "programme_name": "NIH Complement Animal Research in Experimentation NAMs Reduction to Practice Challenge",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-nih-complement-animal-research-in-experi-c495d314",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "challenges/nih-quantum-enabled-nams"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:us-federal-challenges",
+  "official_url": "https://tts.gsa.gov/challenges/nih-quantum-enabled-nams/",
+  "organizer": "U.S. federal agencies",
+  "programme_id": "grants-list-hub-us-federal-challenges-nih-nasa-qusafe-quantum-enabled-predicti-d51e8389",
+  "programme_name": "NIH-NASA QuSAFE: Quantum- Enabled Predictive Preclinical NAMs",
+  "region_hint": "US",
+  "seed_origin": "programme_hub",
+  "source_id": "grants-list-hub-us-federal-challenges-nih-nasa-qusafe-quantum-enabled-predicti-d51e8389",
   "source_kind": "official"
  },
  {

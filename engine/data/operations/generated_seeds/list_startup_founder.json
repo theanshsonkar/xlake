@@ -31,6 +31,111 @@
  },
  {
   "allowed_path_hints": [
+   "grants-and-programs/accelerating-commercialisation"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:australia-founder-programmes",
+  "official_url": "https://business.gov.au/grants-and-programs/accelerating-commercialisation",
+  "organizer": "Australian Government",
+  "programme_id": "startup_founder-list-hub-australia-founder-programmes-accelerating-commercialisation-729edeeb",
+  "programme_name": "Accelerating Commercialisation",
+  "region_hint": "AU",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-australia-founder-programmes-accelerating-commercialisation-729edeeb",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "grants-and-programs/commercialisation-bridge-grant-wa"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:australia-founder-programmes",
+  "official_url": "https://business.gov.au/grants-and-programs/commercialisation-bridge-grant-wa",
+  "organizer": "Australian Government",
+  "programme_id": "startup_founder-list-hub-australia-founder-programmes-commercialisation-bridge-grant-wa-2a235358",
+  "programme_name": "Commercialisation Bridge Grant WA",
+  "region_hint": "AU",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-australia-founder-programmes-commercialisation-bridge-grant-wa-2a235358",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "grants-and-programs/female-founders-coinvestment-fund-qld"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:australia-founder-programmes",
+  "official_url": "https://business.gov.au/grants-and-programs/female-founders-coinvestment-fund-qld",
+  "organizer": "Australian Government",
+  "programme_id": "startup_founder-list-hub-australia-founder-programmes-female-founders-co-investment-fund-qld-4443224c",
+  "programme_name": "Female Founders Co-Investment Fund QLD",
+  "region_hint": "AU",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-australia-founder-programmes-female-founders-co-investment-fund-qld-4443224c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "grants-and-programs/growth-accelerator-program-sa"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:australia-founder-programmes",
+  "official_url": "https://business.gov.au/grants-and-programs/growth-accelerator-program-sa",
+  "organizer": "Australian Government",
+  "programme_id": "startup_founder-list-hub-australia-founder-programmes-growth-accelerator-program-sa-9265f332",
+  "programme_name": "Growth Accelerator Program SA",
+  "region_hint": "AU",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-australia-founder-programmes-growth-accelerator-program-sa-9265f332",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "grants-and-programs/nsw-flip-diversity-preaccelerator-program"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:australia-founder-programmes",
+  "official_url": "https://business.gov.au/grants-and-programs/nsw-flip-diversity-preaccelerator-program",
+  "organizer": "Australian Government",
+  "programme_id": "startup_founder-list-hub-australia-founder-programmes-nsw-flip-diversity-pre-accelerator-progr-7b65b18c",
+  "programme_name": "NSW FLIP – Diversity Pre-Accelerator Program",
+  "region_hint": "AU",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-australia-founder-programmes-nsw-flip-diversity-pre-accelerator-progr-7b65b18c",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "grants-and-programs/women-in-stem-and-entrepreneurship"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:australia-founder-programmes",
+  "official_url": "https://business.gov.au/grants-and-programs/women-in-stem-and-entrepreneurship",
+  "organizer": "Australian Government",
+  "programme_id": "startup_founder-list-hub-australia-founder-programmes-women-in-stem-and-entrepreneurship-round-dcf231e6",
+  "programme_name": "Women in STEM and Entrepreneurship Round 4",
+  "region_hint": "AU",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-australia-founder-programmes-women-in-stem-and-entrepreneurship-round-dcf231e6",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
+   "grants-and-programs/women-in-stem-and-entrepreneurship-round-5"
+  ],
+  "check_cadence": "monthly",
+  "discovered_from": "programme_hub:australia-founder-programmes",
+  "official_url": "https://business.gov.au/grants-and-programs/women-in-stem-and-entrepreneurship-round-5",
+  "organizer": "Australian Government",
+  "programme_id": "startup_founder-list-hub-australia-founder-programmes-women-in-stem-and-entrepreneurship-round-f59044ff",
+  "programme_name": "Women in STEM and Entrepreneurship Round 5",
+  "region_hint": "AU",
+  "seed_origin": "programme_hub",
+  "source_id": "startup_founder-list-hub-australia-founder-programmes-women-in-stem-and-entrepreneurship-round-f59044ff",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "biohealth-track"
   ],
   "check_cadence": "monthly",
@@ -406,21 +511,6 @@
  },
  {
   "allowed_path_hints": [
-   "item/social-impact-internship-fund"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:cornell-eship-competitions",
-  "official_url": "https://eship.cornell.edu/item/social-impact-internship-fund/",
-  "organizer": "Cornell Entrepreneurship",
-  "programme_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-social-impac-a59b41f3",
-  "programme_name": "Entrepreneurship at Cornell: Social Impact Internship Fund",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-social-impac-a59b41f3",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "item/gene-susan-resnick-eship-prize"
   ],
   "check_cadence": "monthly",
@@ -447,51 +537,6 @@
   "region_hint": "US",
   "seed_origin": "programme_hub",
   "source_id": "startup_founder-list-hub-cornell-eship-competitions-entrepreneurship-at-cornell-vrinda-kadiy-803b1f33",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "launch"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:gatech-create-x",
-  "official_url": "https://create-x.gatech.edu/launch",
-  "organizer": "Georgia Tech CREATE-X",
-  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-launch-55a17ed3",
-  "programme_name": "CREATE-X LAUNCH",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-launch-55a17ed3",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "quadrant-i-startup-launch"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:gatech-create-x",
-  "official_url": "https://create-x.gatech.edu/quadrant-i-startup-launch",
-  "organizer": "Georgia Tech CREATE-X",
-  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
-  "programme_name": "CREATE-X: Quadrant-i Startup Launch",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-quadrant-i-startup-launch-f0d23dfc",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "learn/startup-lab"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:gatech-create-x",
-  "official_url": "https://create-x.gatech.edu/learn/startup-lab",
-  "organizer": "Georgia Tech CREATE-X",
-  "programme_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
-  "programme_name": "CREATE-X: Startup Lab",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-gatech-create-x-create-x-startup-lab-d2da4c6b",
   "source_kind": "official"
  },
  {
@@ -987,21 +1032,6 @@
   "region_hint": "US",
   "seed_origin": "programme_hub",
   "source_id": "startup_founder-list-hub-mit-trust-center-startmit-83c99e51",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "startmit-undergrads-sf-trek"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "programme_hub:mit-trust-center",
-  "official_url": "https://entrepreneurship.mit.edu/startmit-undergrads-sf-trek/",
-  "organizer": "MIT Martin Trust Center for Entrepreneurship",
-  "programme_id": "startup_founder-list-hub-mit-trust-center-startmit-undergrads-sf-trek-6e2d4da0",
-  "programme_name": "StartMIT Undergrads: SF Trek",
-  "region_hint": "US",
-  "seed_origin": "programme_hub",
-  "source_id": "startup_founder-list-hub-mit-trust-center-startmit-undergrads-sf-trek-6e2d4da0",
   "source_kind": "official"
  },
  {

@@ -40364,15 +40364,6 @@
    "tech_word": "not_tech",
    "url": "https://www.sydney.edu.au/scholarships/a/business-school-all-round-excellence.html"
   },
-  "sydney.edu.au/scholarships/a/business-school-post-submission-award.html": {
-   "db": "sydney",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
-  },
   "sydney.edu.au/scholarships/a/business-school-research-scholarship.html": {
    "db": "sydney",
    "incoming": true,
@@ -76642,6 +76633,198 @@
    "tech_why": "none",
    "url": "https://amgenscholars.com/university/yale-university/"
   },
+  "apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Eureka collaborative R&D: Globalstars Japan 2027",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_any_field",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2586/overview/d9e61ae4-6e56-4f38-9206-5d91ef98c916"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Healthy Soils and Water for a Sustainable Environment",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_any_field",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2604/overview/0a26a044-e3c5-4fa0-8556-b382497374df"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2605/overview/4b82d27a-2794-457c-8dc7-7ec4f6911c84": {
+   "audience": "internal",
+   "db": "innovate-uk-competitions",
+   "name": "Knowledge Transfer Partnership (KTP): 2026 - 2027 Round 4",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_general",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2605/overview/4b82d27a-2794-457c-8dc7-7ec4f6911c84"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Testing and validating underground hydrogen storage components",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_general",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2606/overview/52a725a1-ecfe-4eec-a30a-ac6d4078c350"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Underground hydrogen storage demonstrator DEVEX support",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_any_field",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2608/overview/edd17e49-cb74-4ae3-89ee-0ceed80c4618"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "UK-Netherlands Co-Innovation for Quantum Technology 2026",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:quantum",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2609/overview/abb7b168-af66-4a29-956b-41b058d01a9b"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2610/overview/5ad49b4c-d1cd-49ed-8fdd-bb31bef22460": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "DRIVE35 Scale-up Fund Drawdown 6",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_general",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2610/overview/5ad49b4c-d1cd-49ed-8fdd-bb31bef22460"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Scaling Interoperable V2X: bidirectional charging",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_general",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2613/overview/3969a0d0-2372-4bcf-b783-8d0c0bda8169"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2616/overview/d8e92206-e9dc-43d5-8d52-4fbfbd78339c": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Investor Partnerships - National Materials Innovation Programme 1",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_general",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2616/overview/d8e92206-e9dc-43d5-8d52-4fbfbd78339c"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2620/overview/fd2c7a8b-81ba-4661-9514-7083974057a3": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "ICURe Exploit FY 27/28 - FY29/30",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_general",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2620/overview/fd2c7a8b-81ba-4661-9514-7083974057a3"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2623/overview/56eca707-9b29-493a-b192-a2b19bcdf7ce": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Increasing Energy Efficiency of AI Systems Strand 1",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2623/overview/56eca707-9b29-493a-b192-a2b19bcdf7ce"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2624/overview/0d597772-a841-4b82-ab80-51c09cda2206": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Increasing Energy Efficiency of AI Systems Strand 2",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2624/overview/0d597772-a841-4b82-ab80-51c09cda2206"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2625/overview/e0d8552f-b8a5-4435-98fd-a9fe8821ead3": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Full ADOPT Grant: Round 11",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_any_field",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2625/overview/e0d8552f-b8a5-4435-98fd-a9fe8821ead3"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2627/overview/45b67f8e-8e94-4009-9fe6-4febc5fa4878": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Engineering Biology Infrastructure Scale-Up Fund: Phase 1 Design",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:engineering",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2627/overview/45b67f8e-8e94-4009-9fe6-4febc5fa4878"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2637/overview/4d93a43c-dbab-410e-b906-ab74aeacb882": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Commercialising Knowledge Assets Fund (CKAF) Spring",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_any_field",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2637/overview/4d93a43c-dbab-410e-b906-ab74aeacb882"
+  },
+  "apply-for-innovation-funding.service.gov.uk/competition/2638/overview/4be1822b-bddc-40e9-a508-00075dd91e6c": {
+   "audience": "unknown",
+   "db": "innovate-uk-competitions",
+   "name": "Engineering Biology Value Chain Growth Fund: Pilot",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:engineering",
+   "url": "https://apply-for-innovation-funding.service.gov.uk/competition/2638/overview/4be1822b-bddc-40e9-a508-00075dd91e6c"
+  },
   "asanet.org/academic-professional-resources/asa-grants-and-fellowships/annual-meeting-travel-fund-awards": {
    "audience": "unknown",
    "db": "asa-grants-fellowships",
@@ -76962,6 +77145,183 @@
    "tech": false,
    "tech_why": "none",
    "url": "https://www.broadinstitute.org/node/8641"
+  },
+  "business.gov.au/grants-and-programs/accelerating-commercialisation": {
+   "audience": "external",
+   "db": "australia-founder-programmes",
+   "name": "Accelerating Commercialisation",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "text_general",
+   "url": "https://business.gov.au/grants-and-programs/accelerating-commercialisation"
+  },
+  "business.gov.au/grants-and-programs/commercialisation-bridge-grant-wa": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Commercialisation Bridge Grant WA",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/commercialisation-bridge-grant-wa"
+  },
+  "business.gov.au/grants-and-programs/early-stage-translation-and-commercialisation": {
+   "audience": "internal",
+   "db": "australia-founder-programmes",
+   "name": "MRFF 2020 Early Stage Translation and Commercialisation Support Grant Opportunity",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/early-stage-translation-and-commercialisation"
+  },
+  "business.gov.au/grants-and-programs/entrepreneurs-programme": {
+   "db": "australia-founder-programmes",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "business.gov.au/grants-and-programs/female-founders-coinvestment-fund-qld": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Female Founders Co-Investment Fund QLD",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/female-founders-coinvestment-fund-qld"
+  },
+  "business.gov.au/grants-and-programs/female-founders-investment-readiness-capability-qld": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Female Founders Investment Readiness – Capability QLD",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/female-founders-investment-readiness-capability-qld"
+  },
+  "business.gov.au/grants-and-programs/female-founders-investment-readiness-first-deals-11000-customers": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Female Founders Investment Readiness – First Deals: 1–1000 Customers",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/female-founders-investment-readiness-first-deals-11000-customers"
+  },
+  "business.gov.au/grants-and-programs/female-founders-investment-readiness-first-deals-supply-chain-readiness": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Female Founders Investment Readiness – First Deals: Supply Chain Readiness",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/female-founders-investment-readiness-first-deals-supply-chain-readiness"
+  },
+  "business.gov.au/grants-and-programs/first-nations-preaccelerator-nsw": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "First Nations Pre-Accelerator NSW",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/first-nations-preaccelerator-nsw"
+  },
+  "business.gov.au/grants-and-programs/first-nations-womens-diversity-preaccelerator-program-nsw": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "First Nations Women's Diversity Pre-Accelerator Program NSW",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/first-nations-womens-diversity-preaccelerator-program-nsw"
+  },
+  "business.gov.au/grants-and-programs/growth-accelerator-program-sa": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Growth Accelerator Program SA",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/growth-accelerator-program-sa"
+  },
+  "business.gov.au/grants-and-programs/nsw-flip-diversity-preaccelerator-program": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "NSW FLIP – Diversity Pre-Accelerator Program",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/nsw-flip-diversity-preaccelerator-program"
+  },
+  "business.gov.au/grants-and-programs/research-commercialisation-and-startup-fund-sa": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Seed-Start Grant SA",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://business.gov.au/grants-and-programs/research-commercialisation-and-startup-fund-sa"
+  },
+  "business.gov.au/grants-and-programs/women-in-stem-and-entrepreneurship": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Women in STEM and Entrepreneurship Round 4",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:stem",
+   "url": "https://business.gov.au/grants-and-programs/women-in-stem-and-entrepreneurship"
+  },
+  "business.gov.au/grants-and-programs/women-in-stem-and-entrepreneurship-round-5": {
+   "audience": "unknown",
+   "db": "australia-founder-programmes",
+   "name": "Women in STEM and Entrepreneurship Round 5",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:stem",
+   "url": "https://business.gov.au/grants-and-programs/women-in-stem-and-entrepreneurship-round-5"
   },
   "careers.cern/programmes/administrative-studentship": {
    "audience": "unknown",
@@ -80981,30 +81341,6 @@
    "tech": false,
    "tech_why": "none",
    "url": "https://create-x.gatech.edu/launch/startup-launch"
-  },
-  "create-x.gatech.edu/learn/startup-lab": {
-   "audience": "unknown",
-   "db": "gatech-create-x",
-   "name": "CREATE-X: Startup Lab",
-   "programme": true,
-   "read_at": "2026-12-28",
-   "rule": "apply",
-   "rules": 2,
-   "tech": false,
-   "tech_why": "none",
-   "url": "https://create-x.gatech.edu/learn/startup-lab"
-  },
-  "create-x.gatech.edu/quadrant-i-startup-launch": {
-   "audience": "unknown",
-   "db": "gatech-create-x",
-   "name": "CREATE-X: Quadrant-i Startup Launch",
-   "programme": true,
-   "read_at": "2026-12-28",
-   "rule": "apply",
-   "rules": 2,
-   "tech": false,
-   "tech_why": "none",
-   "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
   },
   "csac.ca.gov/cal-grant": {
    "audience": "unknown",
@@ -87805,6 +88141,19 @@
    "tech_why": "none",
    "url": "https://mtcf.org/scholarship/builders-exchange-of-billings-scholarship"
   },
+  "mtcf.org/scholarship/capital-high-school-class-of-1977-memorial-scholarship": {
+   "audience": "internal",
+   "db": "montana-cf-scholarships",
+   "name": "Capital High School Class of 1977 Memorial Scholarship",
+   "one_school": true,
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://mtcf.org/scholarship/capital-high-school-class-of-1977-memorial-scholarship"
+  },
   "mtcf.org/scholarship/cowboy-christmas-ball-scholarship": {
    "audience": "internal",
    "db": "montana-cf-scholarships",
@@ -87880,19 +88229,6 @@
    "tech": false,
    "tech_why": "none",
    "url": "https://mtcf.org/scholarship/sam-hulda-clark-scholarship"
-  },
-  "mtcf.org/scholarship/steve-frankino-capital-high-school-class-of-1977-scholarship": {
-   "audience": "internal",
-   "db": "montana-cf-scholarships",
-   "name": "Capital High School Class of 1977 Memorial Scholarship",
-   "one_school": true,
-   "programme": true,
-   "read_at": "2026-12-25",
-   "rule": "apply",
-   "rules": 2,
-   "tech": false,
-   "tech_why": "none",
-   "url": "https://mtcf.org/scholarship/steve-frankino-capital-high-school-class-of-1977-scholarship"
   },
   "nationalacademies.org/programs/DELS-NRSB-24-01": {
    "audience": "unknown",
@@ -93403,6 +93739,174 @@
    "tech_why": "text_general",
    "url": "https://www.training.nih.gov/research-training/pb/ugsp/"
   },
+  "tts.gsa.gov/challenges/acl-caregiver-ai-prize": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "ACL Caregiver AI Prize Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:ai",
+   "url": "https://tts.gsa.gov/challenges/acl-caregiver-ai-prize/"
+  },
+  "tts.gsa.gov/challenges/acl-cultivating-connected-communities": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "ACL Cultivating Connected Communities Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://tts.gsa.gov/challenges/acl-cultivating-connected-communities/"
+  },
+  "tts.gsa.gov/challenges/cto-challenge": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "Connecting Talent to Opportunity Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://tts.gsa.gov/challenges/cto-challenge/"
+  },
+  "tts.gsa.gov/challenges/darpa-surgical-competition": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "DARPA Surgical Competition",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:software",
+   "url": "https://tts.gsa.gov/challenges/darpa-surgical-competition/"
+  },
+  "tts.gsa.gov/challenges/documentation-and-decision-support-sprint": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "Documentation and Decision Support Sprint",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:algorithm",
+   "url": "https://tts.gsa.gov/challenges/documentation-and-decision-support-sprint/"
+  },
+  "tts.gsa.gov/challenges/gtead-sefaf-af": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "GTEAD SETAF-AF ACE: 27-01 Powered by xTech",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://tts.gsa.gov/challenges/gtead-sefaf-af/"
+  },
+  "tts.gsa.gov/challenges/halt-the-hitchhiker-invasive-species": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "Halt the Hitchhiker: Invasive Species Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://tts.gsa.gov/challenges/halt-the-hitchhiker-invasive-species/"
+  },
+  "tts.gsa.gov/challenges/maring-corps-wargaming-prize-challenge": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "Marine Corps Wargaming Prize Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:software",
+   "url": "https://tts.gsa.gov/challenges/maring-corps-wargaming-prize-challenge/"
+  },
+  "tts.gsa.gov/challenges/nasa-gateways-blue-skies": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "NASA's Gateways to Blue Skies (GBS) Competition",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://tts.gsa.gov/challenges/nasa-gateways-blue-skies/"
+  },
+  "tts.gsa.gov/challenges/nasa-human-lander-challenge": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "NASA's Human Lander Challenge (HuLC)",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://tts.gsa.gov/challenges/nasa-human-lander-challenge/"
+  },
+  "tts.gsa.gov/challenges/nih-new-approach-methodologies-nams": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "NIH Complement Animal Research in Experimentation NAMs Reduction to Practice Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:computer",
+   "url": "https://tts.gsa.gov/challenges/nih-new-approach-methodologies-nams/"
+  },
+  "tts.gsa.gov/challenges/nih-quantum-enabled-nams": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "NIH-NASA QuSAFE: Quantum- Enabled Predictive Preclinical NAMs",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:quantum",
+   "url": "https://tts.gsa.gov/challenges/nih-quantum-enabled-nams/"
+  },
+  "tts.gsa.gov/challenges/nourish-autoimmunity-challenge": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "NOURISH: Autoimmunity Digital Health Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "text:software",
+   "url": "https://tts.gsa.gov/challenges/nourish-autoimmunity-challenge/"
+  },
+  "tts.gsa.gov/challenges/nsf-quantum-x-grand-research-challenge": {
+   "audience": "unknown",
+   "db": "us-federal-challenges",
+   "name": "NSF Quantum+X Grand Research Challenge",
+   "programme": true,
+   "read_at": "2026-12-29",
+   "rule": "apply",
+   "rules": 2,
+   "tech": true,
+   "tech_why": "name:quantum",
+   "url": "https://tts.gsa.gov/challenges/nsf-quantum-x-grand-research-challenge/"
+  },
   "ukri.org/opportunity/capacity-building-clinical-research-training-fellowship": {
    "audience": "internal",
    "db": "ukri-fellowships",
@@ -98150,6 +98654,123 @@
    "tech": false,
    "tech_why": "none",
    "url": "https://wycf.org/wyoming-daughters-of-the-american-revolution"
+  },
+  "xtech.army.mil/competition/g-tead-setaf-af-ace-27-01-c-uas-fly-away-kit-powered-by-xtech": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/g-tead-usareur-af-ace-27-02-spectrum-enabled-warfare-powered-by-xtech": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/g-tead-usarpac-ace-27-01": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechadaptivestrike": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechapex-intercept": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechdismounted-intercept": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechdisrupt-endurance": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechdisrupt-fires": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechhumanoid": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechinversion": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechkinetic-reach": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechlive-at-ces-2027": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
+  },
+  "xtech.army.mil/competition/xtechsearch10": {
+   "db": "us-army-xtech",
+   "programme": false,
+   "read_at": "2026-12-29",
+   "rule": "no_apply_signal",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none"
   }
  },
  "sources": {
@@ -98171,7 +98792,7 @@
     "stirling": 64,
     "surrey": 93,
     "swinburne": 80,
-    "sydney": 1116,
+    "sydney": 1115,
     "ucalgary": 217,
     "ucc": 445,
     "uea": 84,
@@ -98183,12 +98804,12 @@
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6983,
-   "read_at": "2026-12-28"
+   "leads": 6982,
+   "read_at": "2026-12-29"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2026-12-28"
+   "read_at": "2026-12-29"
   },
   "daad": {
    "leads": 145,
@@ -98196,11 +98817,11 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2026-12-28"
+   "read_at": "2026-12-29"
   },
   "eu_cascade": {
-   "leads": 167,
-   "read_at": "2026-12-28"
+   "leads": 165,
+   "read_at": "2026-12-29"
   },
   "hubs": {
    "dbs": {
@@ -98214,6 +98835,7 @@
     "asa-grants-fellowships": 3,
     "asme-scholarships": 3,
     "astar-scholarships": 7,
+    "australia-founder-programmes": 15,
     "avmf-scholarships": 16,
     "berkeley-skydeck": 4,
     "broad-students": 5,
@@ -98236,7 +98858,7 @@
     "fossunited-grants": 4,
     "fulbright-us-student": 325,
     "gafutures-state-aid": 8,
-    "gatech-create-x": 4,
+    "gatech-create-x": 2,
     "google-for-startups": 53,
     "google-research-faculty": 3,
     "google-research-programs-sitemap": 18,
@@ -98249,6 +98871,7 @@
     "icts-academic": 5,
     "ieee-cs-scholarships": 4,
     "indiana-che-aid": 19,
+    "innovate-uk-competitions": 16,
     "jane-street-programs": 9,
     "jax-students": 4,
     "jkcf-scholarships": 3,
@@ -98303,6 +98926,8 @@
     "techstars-accelerators": 16,
     "tn-tsac-state-aid": 10,
     "ukri-fellowships": 9,
+    "us-army-xtech": 13,
+    "us-federal-challenges": 14,
     "usenix-student-grants": 10,
     "usgs-students": 9,
     "ut-ushe-state-aid": 9,
@@ -98313,8 +98938,8 @@
     "wv-cfwv-state-aid": 8,
     "wyoming-cf-scholarships": 33
    },
-   "leads": 1908,
-   "read_at": "2026-12-28"
+   "leads": 1964,
+   "read_at": "2026-12-29"
   }
  }
 }
