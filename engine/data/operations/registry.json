@@ -66374,9 +66374,11 @@
  {
   "platform": "workday",
   "token": "risepoint.wd503.myworkdayjobs.com|risepoint|Risepoint",
-  "company": "risepoint.wd503.myworkdayjobs.com|risepoint|Risepoint",
+  "company": "Risepoint Australia Holdings PTY",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 28 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 28 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-30"
  }
 ]
