@@ -2970,9 +2970,9 @@
    "url": "https://dogpatchlabs.com/"
   },
   "dot.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
+   "fail_count": 4,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2027-01-07",
    "state": "fetch_failed",
    "url": "https://www.dot.gov"
   },
@@ -3592,9 +3592,9 @@
    "url": "https://fftf.slb.com/"
   },
   "fhwa.dot.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
+   "fail_count": 4,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2027-01-07",
    "state": "fetch_failed",
    "url": "https://fhwa.dot.gov/"
   },
