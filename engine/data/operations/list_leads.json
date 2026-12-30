@@ -34965,15 +34965,6 @@
    "tech_word": "not_tech",
    "url": "https://scholarships.uq.edu.au/scholarship/florence-davey-pianoforte-scholarship"
   },
-  "scholarships.uq.edu.au/scholarship/ford-memorial-prize": {
-   "db": "uq",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "prize",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
-  },
   "scholarships.uq.edu.au/scholarship/fourth-year-engineering-travelling-fund": {
    "db": "uq",
    "incoming": false,
@@ -35042,15 +35033,6 @@
    "incoming": false,
    "read_at": "2026-12-19",
    "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
-  },
-  "scholarships.uq.edu.au/scholarship/geoffrey-joseph-kuskie-prize": {
-   "db": "uq",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "prize",
    "rules": 4,
    "tech": false,
    "tech_word": "not_tech"
@@ -35576,15 +35558,6 @@
    "incoming": false,
    "read_at": "2026-12-19",
    "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
-  },
-  "scholarships.uq.edu.au/scholarship/kingshott-cassidy-poetry-award": {
-   "db": "uq",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "later_year",
    "rules": 4,
    "tech": false,
    "tech_word": "not_tech"
@@ -81342,6 +81315,30 @@
    "tech_why": "none",
    "url": "https://create-x.gatech.edu/launch/startup-launch"
   },
+  "create-x.gatech.edu/learn/startup-lab": {
+   "audience": "unknown",
+   "db": "gatech-create-x",
+   "name": "CREATE-X: Startup Lab",
+   "programme": true,
+   "read_at": "2026-12-30",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://create-x.gatech.edu/learn/startup-lab"
+  },
+  "create-x.gatech.edu/quadrant-i-startup-launch": {
+   "audience": "unknown",
+   "db": "gatech-create-x",
+   "name": "CREATE-X: Quadrant-i Startup Launch",
+   "programme": true,
+   "read_at": "2026-12-30",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+  },
   "csac.ca.gov/cal-grant": {
    "audience": "unknown",
    "db": "csac-programs",
@@ -98799,17 +98796,17 @@
     "unb": 764,
     "unsw": 88,
     "uow": 57,
-    "uq": 423,
+    "uq": 420,
     "uts": 174,
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6982,
-   "read_at": "2026-12-29"
+   "leads": 6979,
+   "read_at": "2026-12-30"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2026-12-29"
+   "read_at": "2026-12-30"
   },
   "daad": {
    "leads": 145,
@@ -98817,11 +98814,11 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2026-12-29"
+   "read_at": "2026-12-30"
   },
   "eu_cascade": {
    "leads": 165,
-   "read_at": "2026-12-29"
+   "read_at": "2026-12-30"
   },
   "hubs": {
    "dbs": {
@@ -98858,7 +98855,7 @@
     "fossunited-grants": 4,
     "fulbright-us-student": 325,
     "gafutures-state-aid": 8,
-    "gatech-create-x": 2,
+    "gatech-create-x": 4,
     "google-for-startups": 53,
     "google-research-faculty": 3,
     "google-research-programs-sitemap": 18,
@@ -98938,8 +98935,8 @@
     "wv-cfwv-state-aid": 8,
     "wyoming-cf-scholarships": 33
    },
-   "leads": 1964,
-   "read_at": "2026-12-29"
+   "leads": 1965,
+   "read_at": "2026-12-30"
   }
  }
 }

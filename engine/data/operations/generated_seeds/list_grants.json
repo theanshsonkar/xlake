@@ -121,6 +121,21 @@
  },
  {
   "allowed_path_hints": [
+   "open-call"
+  ],
+  "check_cadence": "weekly",
+  "discovered_from": "eu_cascade:funding-tenders-portal",
+  "official_url": "https://greenbeatnexus.eu/open-call/",
+  "organizer": "Transitioning Europe's Music Ecosystem Toward Sustainable and Desirable Futures",
+  "programme_id": "grants-list-eu-cascade-greenbeat-nexus-first-open-call-for-proj-36b3f0b8",
+  "programme_name": "GreenBeat Nexus - First Open Call for Projects",
+  "region_hint": "Europe",
+  "seed_origin": "eu_cascade",
+  "source_id": "grants-list-eu-cascade-greenbeat-nexus-first-open-call-for-proj-36b3f0b8",
+  "source_kind": "official"
+ },
+ {
+  "allowed_path_hints": [
    "opportunity/innovation-validation"
   ],
   "check_cadence": "weekly",
