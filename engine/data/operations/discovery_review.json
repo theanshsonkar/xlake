@@ -1384,5 +1384,68 @@
   "company": "Netflix",
   "count": 450,
   "reason": "outlier_count>=200"
+ },
+ {
+  "platform": "breezy",
+  "token": "deep-end-talent-strategies",
+  "company": "Deep End Talent Strategies",
+  "count": 11,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "tofu-sandbox",
+  "company": "tofu-sandbox",
+  "count": 4,
+  "reason": "restricted_board_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "7shifts-sandbox",
+  "company": "7shifts (Sandbox)",
+  "count": 3,
+  "reason": "restricted_board_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "merge-sandbox",
+  "company": "Merge [Sandbox]",
+  "count": 2,
+  "reason": "restricted_board_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "onetrust-llc-sandbox",
+  "company": "OneTrust LLC [Sandbox]",
+  "count": 5,
+  "reason": "restricted_board_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "zealous-consultancy",
+  "company": "Zealous Consultancy",
+  "count": 1,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "openreqstaffing",
+  "company": "Deploy Talent",
+  "count": 33,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "vesseltalent-com",
+  "company": "Vesseltalent",
+  "count": 1,
+  "reason": "agency_pattern"
+ },
+ {
+  "platform": "gem",
+  "token": "blazetalent",
+  "company": "Blaze Talent",
+  "count": 17,
+  "reason": "agency_pattern"
  }
 ]
