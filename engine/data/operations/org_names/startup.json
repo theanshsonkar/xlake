@@ -1857,6 +1857,43 @@
    "state": "named",
    "url": "https://www.csaccelerator.com/"
   },
+  "cta.tech": {
+   "fail_count": 1,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2026-12-31",
+   "state": "fetch_failed",
+   "url": "https://cta.tech/"
+  },
+  "cultivator.ca": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.cultivator.ca/apple-touch-icon.png"
+   },
+   "name": "Cultivator",
+   "retry_after": "2027-06-28",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.cultivator.ca/"
+  },
+  "curql.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 484,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://21855067.fs1.hubspotusercontent-na1.net/hubfs/21855067/TextLogoCurql-PINK-120px.webp"
+   },
+   "name": "Curql Collective",
+   "retry_after": "2027-06-28",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://curql.com/"
+  },
   "customer.io": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1902,6 +1939,36 @@
    "state": "named",
    "url": "https://danmarksinnovationsfond.dk/da/"
   },
+  "datadoghq.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://corp.dd-static.net/img/favicons/apple-touch-icon.png"
+   },
+   "name": "Datadog",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.datadoghq.com/"
+  },
+  "daytona.io": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.daytona.com/icon-512.png"
+   },
+   "name": "Daytona",
+   "retry_after": "2027-06-28",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.daytona.com/"
+  },
   "dbx4startups.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -1915,6 +1982,65 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://dbx4startups.com/"
+  },
+  "dcamp.kr": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://dcamp.kr/favicon.svg"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://dcamp.kr/"
+  },
+  "dceo.illinois.gov": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://dceo.illinois.gov/content/dam/soi/en/web/global/images/logos/header-logo.svg"
+   },
+   "name": "Illinois Department of Commerce and Economic Opportunity",
+   "retry_after": "2027-06-28",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dceo.illinois.gov/"
+  },
+  "deel.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 4432,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://website-media.deel.com/Logo_Deel_Black_Transparent_bg_12c9cb1e3a.png"
+   },
+   "name": "Deel",
+   "retry_after": "2027-06-28",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.deel.com/"
+  },
+  "deepgram.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.sanity.io/images/zf5tfwjf/production/3818f1627afb5c56de70f59470f7548165f0e1cc-500x500.svg"
+   },
+   "name": "Deepgram",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://deepgram.com/"
   },
   "deied.bhtpa.gov.bd": {
    "checked_at": "2026-12-28",
@@ -1931,6 +2057,21 @@
    "state": "named",
    "url": "https://deied.bhtpa.gov.bd/"
   },
+  "delawareruralhealth.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.delawareruralhealth.com/favicon.svg"
+   },
+   "name": "Delaware Prosperity Partnership",
+   "retry_after": "2027-06-28",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.delawareruralhealth.com/"
+  },
   "deshpandestartups.org": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1945,6 +2086,54 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://deshpandestartups.org/"
+  },
+  "developpp.de": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.developpp.de/assets/favicon/apple-icon-180x180.png"
+   },
+   "name": "develoPPP",
+   "retry_after": "2027-06-28",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.developpp.de/"
+  },
+  "devigier.ch": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 236,
+    "rejected": {
+     "https://devigier.ch/wp-content/uploads/2018/08/favicon-devigier-57.png": "http_404"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://devigier.ch/wp-content/uploads/2023/10/logo-devigier-startup-schweiz-60.png"
+   },
+   "name": "W.A. de Vigier Stiftung",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://devigier.ch/"
+  },
+  "dhi.bt": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 3508,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://dhi.bt/images/logo/logo.webp"
+   },
+   "name": "Druk Holding and Investments",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://dhi.bt/"
   },
   "diamondchallenge.org": {
    "checked_at": "2026-12-20",
@@ -1961,6 +2150,21 @@
    "state": "named",
    "url": "https://diamondchallenge.org/"
   },
+  "diana.nato.int": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.diana.nato.int/etc.clientlibs/diana/clientlibs/clientlib-site/resources/images/favicons/favicon.svg"
+   },
+   "name": "NATO DIANA",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.diana.nato.int/en"
+  },
   "digitalhealthaccelerator.com": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -1976,6 +2180,21 @@
    "state": "named",
    "url": "https://bavida.com/t/y1pdqsbp2rk8sspwbn94/"
   },
+  "district3.co": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 321,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/669eaf79c66ae7f2040f1444/670fda11419eadef9694ba27_d310yearlight.webp"
+   },
+   "name": "District 3",
+   "retry_after": "2027-06-28",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.district3.co/"
+  },
   "dmz.torontomu.ca": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -1990,6 +2209,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://dmz.torontomu.ca/"
+  },
+  "dogoodx.org": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 269,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://dogoodx.org/images/site/logo-dark.png"
+   },
+   "name": "DO GOOD X",
+   "retry_after": "2027-06-28",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://dogoodx.org/"
   },
   "dormroomfund.com": {
    "checked_at": "2026-12-18",
@@ -2012,6 +2246,36 @@
    "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://www.dsir.gov.in/"
+  },
+  "dubaifuture.ae": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 858,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.dubaifuture.ae/wp-content/uploads/2021/01/Dubai_Future_Foundation.png"
+   },
+   "name": "Dubai Future Foundation",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.dubaifuture.ae/"
+  },
+  "e2b.dev": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://e2b.dev/brand/e2b-logotype-black-l.svg"
+   },
+   "name": "E2B",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://e2b.dev/"
   },
   "edd.newmexico.gov": {
    "checked_at": "2026-12-28",
@@ -2088,6 +2352,21 @@
    "state": "named",
    "url": "https://eitjumpstarter.eu/"
   },
+  "elementalimpact.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 2351,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://elementalimpact.com/wp-content/uploads/2024/09/Elemental_Logo_Primary_FullLockup_Color.png"
+   },
+   "name": "Elemental Impact",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://elementalimpact.com/"
+  },
   "elmspringaccelerator.com": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2117,6 +2396,21 @@
    "source": "home_title",
    "state": "named",
    "url": "https://energylab.org.au/"
+  },
+  "enterprise-ireland.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 615,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.enterprise-ireland.com/resource/blob/4702/36703afbf2f4525c847087b940ca9574/enterprise-ireland-logo-picture--data.png"
+   },
+   "name": "Enterprise Ireland",
+   "retry_after": "2027-06-28",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.enterprise-ireland.com/en/"
   },
   "enterprisehub.raeng.org.uk": {
    "checked_at": "2026-12-22",
@@ -2180,6 +2474,51 @@
    "state": "no_name",
    "url": "https://entrepreneurship.wharton.upenn.edu/"
   },
+  "entrepreneurshipworldcup.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 500,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://entrepreneurshipworldcup.com/brand/ewc-logo-square.png"
+   },
+   "name": "Entrepreneurship World Cup",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://entrepreneurshipworldcup.com/"
+  },
+  "envolveglobal.org": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://envolveglobal.org/wp-content/uploads/2023/08/Circle-Blue-Orange-300x300.png"
+   },
+   "name": "Envolve",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://envolveglobal.org/"
+  },
+  "eonetwork.org": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://eonetwork.org/images/apple-touch-icon.png"
+   },
+   "name": "Entrepreneurs' Organization",
+   "retry_after": "2027-06-28",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://eonetwork.org/"
+  },
   "epfl.ch": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2210,6 +2549,20 @@
    "state": "named",
    "url": "https://www.eranyc.com/"
   },
+  "esa-bic-bw.de": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.esa-bic-bw.de/files/esa-bic-bw/layout/favicons/apple-touch-icon.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.esa-bic-bw.de/"
+  },
   "esa-bic.cz": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -2223,6 +2576,235 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.esa-bic.cz/"
+  },
+  "esa-bic.de": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esa-bic.de/wp-content/uploads/2018/10/cropped-azo_180x180px-180x180.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esa-bic.de/"
+  },
+  "esa-bic.gr": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esa-bic.gr/wp-content/uploads/2021/04/cropped-ESA_S2_Logo_RGB_DeepSpace-180x180.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esa-bic.gr/"
+  },
+  "esa-bic.org.uk": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 1106,
+    "rejected": {
+     "https://www.esa-bic.org.uk/wp-content/uploads/2022/03/favicon-1.png": "small_53"
+    },
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.esa-bic.org.uk/wp-content/uploads/2022/04/ESA_BIC_UnitedKingdom_Logo.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.esa-bic.org.uk:443/"
+  },
+  "esa-bic.se": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/5641b18ae4b047c0f3f78dd0/5378b0f3-df0a-4818-a213-947dd284da8a/favicon.ico?format=100w"
+   },
+   "name": "ESA BIC",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.esa-bic.se/"
+  },
+  "esabic-andalusia.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 200,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esabic-andalusia.com/wp-content/uploads/favicon-200x200.png"
+   },
+   "name": "ESA BIC Andalusia",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://esabic-andalusia.com/"
+  },
+  "esabic-brindisi.it": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 1080,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/90c442_6541603d3f9741bdafbc7c38e3a9d951~mv2.webp"
+   },
+   "name": "ESA BIC Brindisi",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.esabic-brindisi.it/"
+  },
+  "esabic-padua.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 4522,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.esabic-padua.com/wp-content/uploads/2023/08/esabic_padua_logo_front-black.png"
+   },
+   "name": "Esabic-padua",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.esabic-padua.com/"
+  },
+  "esabic.aeroportcastello.com": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esabic.aeroportcastello.com/wp-content/uploads/2024/05/cropped-favicon-180x180.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esabic.aeroportcastello.com/"
+  },
+  "esabic.ch": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "state": "failed"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esabic.ch/"
+  },
+  "esabic.fi": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esabic.fi/wp-content/uploads/2025/08/cropped-favicon-32x32-1-180x180.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esabic.fi/"
+  },
+  "esabic.lt": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esabic.lt/wp-content/uploads/2023/02/cropped-favicon-180x180.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esabic.lt/"
+  },
+  "esabic.lv": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/2c2829_67164290df7c4756bdb2b89c3fe0ddce%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/2c2829_67164290df7c4756bdb2b89c3fe0ddce%7Emv2.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.esabic.lv/"
+  },
+  "esabic.no": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 64,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_64,w_64,q_auto/2714702/46467_148852.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.esabic.no/"
+  },
+  "esabic.pl": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esabic.pl/wp-content/uploads/2022/10/cropped-esa-favicon-deep-space-only-180x180.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esabic.pl/"
+  },
+  "esabic.si": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esabic.si/wp-content/uploads/2026/12/esa-bic-slovenia-site-icon-300x300.png"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://esabic.si/"
+  },
+  "esabicbarcelona.pmt.es": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://esabicbarcelona.pmt.es/wp-content/uploads/2023/01/cropped-black-180x180.png"
+   },
+   "name": "esabicbarcelona",
+   "retry_after": "2027-06-28",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://esabicbarcelona.pmt.es/"
   },
   "eship.cornell.edu": {
    "checked_at": "2026-12-20",
