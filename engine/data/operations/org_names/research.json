@@ -12644,6 +12644,20 @@
    "state": "named",
    "url": "https://iitk.ac.in:443/ooa/surge/"
   },
+  "suroc.web.unc.edu": {
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "rejected": {
+     "https://suroc.web.unc.edu/wp-content/themes/heelium/assets/img/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-02-28",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://suroc.web.unc.edu/"
+  },
   "sussex.ac.uk": {
    "checked_at": "2026-12-22",
    "logo": {

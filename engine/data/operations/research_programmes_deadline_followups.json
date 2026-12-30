@@ -679,8 +679,8 @@
  },
  "research-epcc-hpc-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-epfl-summer-in-the-lab": {
@@ -1180,8 +1180,8 @@
  },
  "research-hebrew-university-applied-physics-institute-reu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-heidelberg-laureate-forum-young-researchers": {
@@ -2647,8 +2647,8 @@
  },
  "research-hub-www-k-u-tokyo-ac-jp-en-education-5ce252": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://www.k.u-tokyo.ac.jp:443/en/education/for_undergraduate/how_to_apply/"
  },
@@ -2855,8 +2855,8 @@
  },
  "research-hub-www-santafe-edu-engage-learn-e272ae": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://www.santafe.edu/engage/learn/programs/undergraduate-complexity-research/faq"
  },
@@ -2912,8 +2912,8 @@
  },
  "research-hub-www-televisionacademy-com-foundation-programs-f25784": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://www.televisionacademy.com/foundation/programs/internships/summer"
  },
@@ -3793,10 +3793,11 @@
   "method": 2
  },
  "research-lms-undergraduate-research-bursaries": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
-  "method": 2
+  "outcome": "found",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
+  "method": 2,
+  "url": "https://www.lms.ac.uk/grants/undergraduate-research-bursaries/applications"
  },
  "research-maine-space-grant-undergraduate-research-experiences": {
   "outcome": "not_found",
@@ -3850,8 +3851,8 @@
  },
  "research-missouri-quantum-innovation-center-internship-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-mit-beaver-works-summer-institute": {
@@ -4179,8 +4180,8 @@
  },
  "research-purdue-summer-research-opportunity-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-quantumsurf": {
@@ -5093,8 +5094,8 @@
  },
  "research-rutgers-dimacs-reu": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://dimacs.rutgers.edu/apply-to-the-dimacs-reu"
  },
