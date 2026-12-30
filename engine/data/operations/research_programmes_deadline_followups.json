@@ -1,14 +1,20 @@
 {
+ "research-a-star-computing-and-information-science-acis-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
+  "method": 2
+ },
  "research-ai2-predoctoral-young-investigators-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ai4all-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-allen-institute-internships": {
@@ -19,8 +25,8 @@
  },
  "research-allen-school-undergraduate-research-opportunities": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-amgen-scholars": {
@@ -37,8 +43,8 @@
  },
  "research-amgen-scholars-at-duke": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-amgen-scholars-australia": {
@@ -91,14 +97,14 @@
  },
  "research-anu-mathematical-sciences-institute-summer-research-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-asbmb-summer-research-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-bench-biosciences-stanford-edu-e63969": {
@@ -201,14 +207,14 @@
  },
  "research-berkeley-eecs-undergraduate-summer-research": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-berkeley-lab-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-bnl-suli": {
@@ -226,8 +232,8 @@
  },
  "research-brunel-robotics-and-engineering-international-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-bsip-short-term-training-programme": {
@@ -259,14 +265,14 @@
  },
  "research-caltech-ligo-surf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-caltech-off-campus-surf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-caltech-summer-undergraduate-research-fellowships-surf": {
@@ -299,8 +305,8 @@
  },
  "research-canada-usa-mathcamp": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cc-aamu-edu-2e450b06": {
@@ -346,10 +352,11 @@
   "method": 2
  },
  "research-cc-csd-cmu-edu-39c7d581": {
-  "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
-  "method": 2
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
+  "method": 2,
+  "fail_count": 1
  },
  "research-cc-cse-wwu-edu-c6c474f8": {
   "outcome": "not_found",
@@ -389,8 +396,8 @@
  },
  "research-cc-ntu-edu-sg-b680fd9e": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cc-reu-eng-ua-edu-7a30aabe": {
@@ -413,14 +420,14 @@
  },
  "research-cdc-fellowships-training": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cern-administrative-studentship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cern-doctoral": {
@@ -431,8 +438,8 @@
  },
  "research-cern-doctoral-studentship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cern-openlab-prog": {
@@ -443,8 +450,8 @@
  },
  "research-cern-short-term-internship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cern-summer-student": {
@@ -455,8 +462,8 @@
  },
  "research-cern-summer-studentship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cern-technical-student": {
@@ -467,26 +474,26 @@
  },
  "research-cifar-deep-learning-and-reinforcement-learning-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cispa-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cohere-labs-catalyst-grants": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-computer-and-cognition-tubingen-summer-internship-cactus": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cornell-ai-mi-surp": {
@@ -503,8 +510,8 @@
  },
  "research-cornell-cropps-research-experience-for-undergraduates": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cqiqc-undergraduate-summer-research-program": {
@@ -515,38 +522,38 @@
  },
  "research-cra-outstanding-undergraduate-researcher-award": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-cshl-summer-research-internship-for-medical-students-srims": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-csir-cbri-vocational-training": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-csir-cdri-short-term-training-and-dissertation-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-csir-cimfr-internship-and-training-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-csir-csio-training-and-apprenticeship-cell": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-daad-internships-and-short-term-programmes-india": {
@@ -575,20 +582,20 @@
  },
  "research-data-science-africa-dsa": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-data-science-for-social-good-university-of-washington-escience": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-dbt-ils-training-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-deep-learning-indaba": {
@@ -599,8 +606,8 @@
  },
  "research-desy-summer-student-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-doe-csgf": {
@@ -617,14 +624,14 @@
  },
  "research-duke-medical-school-summer-undergraduate-research": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-eastern-european-machine-learning-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-edinburgh-mathematics-vacation-scholarships-for-students-from-outside-edinburgh": {
@@ -635,8 +642,8 @@
  },
  "research-ellis-machine-learning-summer-school-on-reliability-and-safety": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-embl-ebi-internships": {
@@ -654,8 +661,8 @@
  },
  "research-embl-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-embo-scientific-exchange-grants": {
@@ -678,56 +685,56 @@
  },
  "research-epfl-summer-in-the-lab": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-academy": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-academy-earth-observation-satellite-systems-design-training": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-drop-your-thesis": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-fly-your-thesis": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-orbit-your-thesis": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-space-science-faculty-traineeships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-spin-your-thesis": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-esa-student-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-eso-summer-research-programme": {
@@ -751,8 +758,8 @@
  },
  "research-excellence-research-internship-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-find-auth0-com-d4c671": {
@@ -769,8 +776,8 @@
  },
  "research-florida-space-grant-esmd-summer-research": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-found-agsci-colostate-edu-61aa03c6": {
@@ -1130,14 +1137,14 @@
  },
  "research-girls-who-code-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-google-student-engagement-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-graduate-research-opportunities-worldwide-india": {
@@ -1200,8 +1207,8 @@
  },
  "research-hkust-undergraduate-research-opportunities-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-hub-acousticalsociety-org-suriea-c931cd": {
@@ -1370,8 +1377,8 @@
  },
  "research-hub-dssg-uchicago-edu-b0d723": {
   "outcome": "not_found",
-  "checked_on": "2026-12-13",
-  "retry_after": "2026-12-27",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-hub-ed-fnal-gov-interns-programs-912e5a": {
@@ -1511,8 +1518,8 @@
  },
  "research-hub-hsrpkm-bwh-harvard-edu-dd832a": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://hsrpkm.bwh.harvard.edu/program/"
  },
@@ -1890,8 +1897,8 @@
  },
  "research-hub-sfp-caltech-edu-undergraduate-research-programs-5622a9": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information"
  },
@@ -1915,8 +1922,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -2478,8 +2485,8 @@
  },
  "research-hub-www-hzdr-de-db-cms-013d3e": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://www.hzdr.de/db/Cms?pNid=2538"
  },
@@ -2961,8 +2968,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -3103,14 +3110,14 @@
  },
  "research-icmr-nirt-internship-and-dissertation-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ictp-postgraduate-diploma-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-icts-summer-programs": {
@@ -3121,8 +3128,8 @@
  },
  "research-icts-summer-research-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iia-summer-internship-programme": {
@@ -3133,8 +3140,8 @@
  },
  "research-iia-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iiit-delhi-visiting-students-programme": {
@@ -3145,8 +3152,8 @@
  },
  "research-iisc-centre-for-networked-intelligence-summer-schools": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iiser-bhopal-internship-programme": {
@@ -3178,20 +3185,20 @@
  },
  "research-iit-gandhinagar-summer-research-internship-program-srip": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iit-indore-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iit-ism-dhanbad-summer-research-internship-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iit-kanpur-internship-opportunities": {
@@ -3250,8 +3257,8 @@
  },
  "research-imperial-personal-robotics-lab-undergraduate-research": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-imperial-robotics-summer-school": {
@@ -3280,8 +3287,8 @@
  },
  "research-in-aries-visiting-student-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-csir-cftri-internship": {
@@ -3298,26 +3305,26 @@
  },
  "research-in-csir-serc-professor-g-s-ramaswamy-internship-for-undergraduate-dual-degree-stude": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-fossee-summer-fellowship-2026": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-iiit-sri-city-summer-internship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-iiit-vadodara-research-internship-for-external-students": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-iisc-cense-summer-and-winter-school": {
@@ -3329,14 +3336,14 @@
  },
  "research-in-iit-bombay-internship-programmes-academic-office": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-iit-hyderabad-sure-internship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-iit-madras-ambe-internship-opportunities": {
@@ -3347,20 +3354,20 @@
  },
  "research-in-inst-mohali-internship-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-inst-mohali-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-nit-silchar-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-in-nit-silchar-satyendra-nath-bose-summer-internship-programme": {
@@ -3372,26 +3379,26 @@
  },
  "research-in-nit-tiruchirappalli-internship-ug-and-pg": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-inria-chile-summer-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-insait-summer-undergraduate-research-fellowship-surf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-institute-of-science-and-technology-austria-internships-at-ista": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-international-computer-vision-summer-school-icvss": {
@@ -3403,50 +3410,50 @@
  },
  "research-international-hpc-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ipam-summer-schools": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iqc-mitacs-internship-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-iqc-undergraduate-research-award": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-isi-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-isi-research-fellowships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ista-internship-and-scholarship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ista-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://phd.pages.ista.ac.at/apply/"
  },
@@ -3512,14 +3519,14 @@
  },
  "research-kaist-summer-individual-research-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-kaust-cemse-internship-opportunities": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-kaust-vsrp": {
@@ -3531,20 +3538,20 @@
  },
  "research-keio-research-internship-at-science-and-technology": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-kode-with-klossy": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-kth-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-leeds-summer-research-programme": {
@@ -3781,8 +3788,8 @@
  },
  "research-llnl-student-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-lms-undergraduate-research-bursaries": {
@@ -3793,14 +3800,14 @@
  },
  "research-maine-space-grant-undergraduate-research-experiences": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-maryland-sea-grant-research-experiences-for-undergraduates-reu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-mayo-clinic-nusurf": {
@@ -3812,8 +3819,8 @@
  },
  "research-md-anderson-catalyst-summer-research-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-michigan-robotics-sure": {
@@ -3825,8 +3832,8 @@
  },
  "research-microsoft-research-academic-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-microsoft-research-india-internship": {
@@ -3837,8 +3844,8 @@
  },
  "research-microsoft-research-india-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-missouri-quantum-innovation-center-internship-program": {
@@ -3849,21 +3856,21 @@
  },
  "research-mit-beaver-works-summer-institute": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-mit-primes": {
   "outcome": "found",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-24",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://math.mit.edu/research/highschool/primes/program/apply.html"
  },
  "research-mit-superurop": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-mitacs-accelerate": {
@@ -3874,20 +3881,20 @@
  },
  "research-mitacs-accelerate-fellowship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-mitacs-accelerate-international": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-mitacs-business-strategy-internship": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-mitacs-rise-globalink-research-internship": {
@@ -3898,8 +3905,8 @@
  },
  "research-mote-marine-laboratory-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-msr-india-academic": {
@@ -3917,8 +3924,8 @@
  },
  "research-nasa-l-space-academy": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nasa-nspires": {
@@ -3929,14 +3936,14 @@
  },
  "research-nbrc-summer-training": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nc-state-aeris-lab-reu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ncar-siparcs": {
@@ -3947,14 +3954,14 @@
  },
  "research-nccs-project-trainee-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nccs-summer-training-programme": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ncra-visiting-students-research-programme-vsrp": {
@@ -3972,8 +3979,8 @@
  },
  "research-nibmg-short-term-training": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nih-academic-internship-program": {
@@ -3984,8 +3991,8 @@
  },
  "research-nih-additional-summer-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nih-cc-sip": {
@@ -4008,8 +4015,8 @@
  },
  "research-nii-international-advanced-lectures-series-on-ict": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nist-surf": {
@@ -4020,8 +4027,8 @@
  },
  "research-nit-surathkal-student-internship-under-isea-project": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-noaa-epp-msi": {
@@ -4033,8 +4040,8 @@
  },
  "research-nordic-probabilistic-ai-school-probai": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-northwestern-summer-research-opportunity-program": {
@@ -4045,8 +4052,8 @@
  },
  "research-nrsc-student-projects-and-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nserc-usra": {
@@ -4057,20 +4064,20 @@
  },
  "research-nsf-astronomy-reu-sites": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nsf-chemistry-reu-sites": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nsf-cise-reu-sites": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-nsf-ire": {
@@ -4099,8 +4106,8 @@
  },
  "research-ntu-ccds-global-attachment-programmes": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ntu-ccds-short-term-internship-for-overseas-undergraduates": {
@@ -4112,14 +4119,14 @@
  },
  "research-ohio-supercomputer-center-ai-research-experience-for-undergraduates": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-okinawa-institute-of-science-and-technology-oist-s-visiting-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-orise-programs": {
@@ -4136,14 +4143,14 @@
  },
  "research-oxford-machine-learning-school-oxml": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-pku-school-of-computer-science-international-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-pnnl-internships": {
@@ -4154,14 +4161,14 @@
  },
  "research-postech-summer-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-prace-summer-of-hpc-at-juelich": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-prl-summer-internship-programme": {
@@ -4178,8 +4185,8 @@
  },
  "research-quantumsurf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-raman-research-institute-visiting-students-programme": {
@@ -4662,6 +4669,12 @@
   "retry_after": "2027-01-09",
   "method": 2
  },
+ "research-reu-2447314-datascience-uchicago-edu": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
+  "method": 2
+ },
  "research-reu-2447323-wisp-physics-wisc-edu": {
   "outcome": "not_found",
   "checked_on": "2026-12-18",
@@ -4701,8 +4714,8 @@
  },
  "research-reu-2447660-www-marshall-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-reu-2447669-med-und-edu": {
@@ -4725,8 +4738,8 @@
  },
  "research-reu-2447734-physics-osu-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-reu-2447752-sites-uwm-edu": {
@@ -4738,8 +4751,8 @@
  },
  "research-reu-2447895-www-seti-org": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-reu-2447896-www-soest-hawaii-edu": {
@@ -4763,8 +4776,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2026-12-31",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
@@ -5038,14 +5051,14 @@
  },
  "research-riken-early-career-leaders-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-riken-international-program-associate": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-riken-ipa": {
@@ -5062,14 +5075,14 @@
  },
  "research-riken-r-ccs-internship-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-rochester-reu-computational-methods-for-understanding-music-media-and-minds": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ross-mathematics-program": {
@@ -5119,8 +5132,8 @@
  },
  "research-simons-machine-learning-for-beginners-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-simons-summer-research-program": {
@@ -5139,8 +5152,8 @@
  },
  "research-sjtu-summer-research-internship-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-snbncbs-srp": {
@@ -5157,8 +5170,8 @@
  },
  "research-snu-international-summer-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-spar-research": {
@@ -5169,14 +5182,14 @@
  },
  "research-sparc-scheme-for-promotion-of-academic-and-research-collabor": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-spuds-harvard-data-science-initiative": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-srfp-indian-academies": {
@@ -5226,8 +5239,8 @@
  },
  "research-summer-research-internships-warwick-statistics": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-suny-buffalo-reu-frontier-technologies-in-biometrics-and-authentication": {
@@ -5258,8 +5271,8 @@
  },
  "research-sussex-physics-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-technion-summer-research-program-in-science-and-engineering": {
@@ -5271,26 +5284,26 @@
  },
  "research-technovation-girls": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-tohoku-university-stem-research-internship-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-tsinghua-global-summer-school": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ucar-soars-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-ucar-sparc": {
@@ -5307,14 +5320,20 @@
  },
  "research-uiowa-medicine-summer-undergraduate-research-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-uiowa-summer-research-opportunities-program": {
   "outcome": "not_found",
   "checked_on": "2026-12-16",
   "retry_after": "2026-12-30",
+  "method": 2
+ },
+ "research-umd-bsos-summer-research-initiative": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-umd-summer-research-opportunities-programs": {
@@ -5338,8 +5357,8 @@
  },
  "research-university-of-southern-mississippi-mathematics-reu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-university-of-sydney-engineering-vacation-research-internship-program": {
@@ -5350,8 +5369,8 @@
  },
  "research-unsw-science-summer-vacation-research-scholarships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-useqip-undergraduate-school-on-experimental-quantum-information-processing": {
@@ -5380,14 +5399,14 @@
  },
  "research-weill-cornell-access-summer-internship-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-weill-cornell-undergraduate-summer-research-programs": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-weizmann-kupcinet-getz-international-summer-program": {
@@ -5410,14 +5429,14 @@
  },
  "research-wids-datathon": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-wids-worldwide-datathon": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-30",
+  "retry_after": "2027-01-13",
   "method": 2
  },
  "research-wihg-dissertation-work-and-internship-programme": {

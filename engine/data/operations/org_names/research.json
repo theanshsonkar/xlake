@@ -13678,11 +13678,19 @@
    "url": "https://www.unsw.edu.au/"
   },
   "unwomen.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
-   "state": "fetch_failed",
-   "url": "https://unwomen.org/"
+   "checked_at": "2026-12-30",
+   "logo": {
+    "checked_at": "2026-12-30",
+    "px": 275,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.unwomen.org/sites/default/files/2025-07/for_all_women_and_girls-lockup-full_color-en.png?t=1753111933"
+   },
+   "name": "UN Women",
+   "retry_after": "2027-06-28",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.unwomen.org/en"
   },
   "uofuhealth.utah.edu": {
    "checked_at": "2026-12-26",
@@ -14016,9 +14024,9 @@
    "url": "https://www.uwb.edu/"
   },
   "uwyo.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
+   "fail_count": 4,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2027-01-07",
    "state": "fetch_failed",
    "url": "https://uwyo.edu/"
   },
@@ -14137,9 +14145,9 @@
    "url": "https://vsrp.ncra.tifr.res.in/"
   },
   "vssc.gov.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
+   "fail_count": 4,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2027-01-07",
    "state": "fetch_failed",
    "url": "https://vssc.gov.in/"
   },
@@ -14211,9 +14219,9 @@
    "url": "https://water.wisc.edu/"
   },
   "web.bits-pilani.ac.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
+   "fail_count": 4,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2027-01-07",
    "state": "fetch_failed",
    "url": "https://web.bits-pilani.ac.in/"
   },
@@ -14315,9 +14323,9 @@
    "url": "https://www.widsworldwide.org/"
   },
   "wihg.res.in": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
+   "fail_count": 4,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2027-01-07",
    "state": "fetch_failed",
    "url": "https://wihg.res.in/"
   },
@@ -14430,9 +14438,9 @@
    "url": "https://www-math.umd.edu/"
   },
   "www7.nau.edu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-26",
-   "retry_after": "2026-12-30",
+   "fail_count": 4,
+   "last_attempt": "2026-12-30",
+   "retry_after": "2027-01-07",
    "state": "fetch_failed",
    "url": "https://www7.nau.edu/"
   },
