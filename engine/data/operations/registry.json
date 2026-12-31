@@ -68750,5 +68750,31 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "(discovery-cache boards_workday.json, verified 41 live jobs)"
+ },
+ {
+  "platform": "oracle",
+  "token": "eckb.fa.us2.oraclecloud.com|jobsearch",
+  "company": "eckb.fa.us2.oraclecloud.com|jobsearch",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "https://eckb.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/jobsearch/ (discovery-cache boards_oracle.json, verified 194 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "pipersandler.wd501.myworkdayjobs.com|pipersandler|Piper_Sandler_Careers",
+  "company": "Piper Sandler & Co.",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 42 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-31"
+ },
+ {
+  "platform": "workday",
+  "token": "stord.wd503.myworkdayjobs.com|stord|Stord_External_Career",
+  "company": "stord.wd503.myworkdayjobs.com|stord|Stord_External_Career",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 70 live jobs)"
  }
 ]
