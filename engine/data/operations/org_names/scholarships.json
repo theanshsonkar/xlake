@@ -252,9 +252,9 @@
    "url": "https://acis.pamplin.vt.edu/"
   },
   "acm.org": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-31",
+   "fail_count": 4,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-08",
    "state": "fetch_failed",
    "url": "https://acm.org/"
   },
@@ -11666,9 +11666,9 @@
    "url": "https://www.stdcheck.com/"
   },
   "stipendienstiftung-rlp.de": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-31",
+   "fail_count": 4,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-08",
    "state": "fetch_failed",
    "url": "https://stipendienstiftung-rlp.de/"
   },
@@ -12105,9 +12105,9 @@
    "url": "https://www.surrey.ac.uk/"
   },
   "sustagri-em.eu": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-31",
+   "fail_count": 4,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-08",
    "state": "fetch_failed",
    "url": "https://sustagri-em.eu/"
   },
@@ -12228,9 +12228,9 @@
    "url": "https://tatatrusts.org/"
   },
   "technion.ac.il": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-31",
+   "fail_count": 4,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-08",
    "state": "fetch_failed",
    "url": "https://technion.ac.il/"
   },
@@ -12420,10 +12420,17 @@
    "url": "https://tmcf.org/"
   },
   "tn.gov": {
-   "fail_count": 3,
-   "last_attempt": "2026-12-27",
-   "retry_after": "2026-12-31",
-   "state": "fetch_failed",
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "rejected": {
+     "https://www.tn.gov/etc/clientlibs/tncore/main/img/favicon.ico": "small_16"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-01",
+   "rules": 3,
+   "state": "no_name",
    "url": "https://www.tn.gov/"
   },
   "tntech.edu": {

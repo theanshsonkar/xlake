@@ -1048,10 +1048,10 @@
  },
  "scholarship-cybercorps-scholarship-for-service-at-marymount-university": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarship-cybercorps-scholarship-for-service-at-north-carolina-state-university": {
   "outcome": "not_found",
@@ -1940,8 +1940,8 @@
  },
  "scholarship-emjm-emmir": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "scholarship-emjm-emmnano": {
@@ -1977,8 +1977,8 @@
  },
  "scholarship-emjm-eph-plus": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://www.europubhealth.org/application-procedure/"
  },
@@ -2051,8 +2051,8 @@
  },
  "scholarship-emjm-geotech": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "scholarship-emjm-global-minds": {
@@ -2230,8 +2230,8 @@
  },
  "scholarship-emjm-minder": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "scholarship-emjm-misei": {
@@ -2436,10 +2436,10 @@
  },
  "scholarship-emjm-waves-plus": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "scholarship-emjm-wintour": {
   "outcome": "not_found",
@@ -4216,8 +4216,8 @@
  },
  "scholarship-nebraska-career-scholarship-at-community-colleges": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://ccpe.nebraska.gov/sites/default/files/NCS_Guidelines_Comm.Colleges.pdf"
  },
@@ -5072,8 +5072,8 @@
  },
  "scholarship-stipendium-hungaricum": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://apply.stipendiumhungaricum.hu"
  },
@@ -5206,8 +5206,8 @@
  },
  "scholarship-the-defne-muhtar-kent-education-foundation-scholarship-at-the-university-of-edinburgh": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "scholarship-the-sir-william-tyree-engineering-scholarship": {
@@ -7708,8 +7708,8 @@
  },
  "scholarships-hub-www-sbfi-admin-ch-en-swiss-government-excellence-scholarship-bee670": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://www.sbfi.admin.ch/en/faq-swiss-government-excellence-scholarships"
  },
@@ -7765,10 +7765,10 @@
  },
  "scholarships-hub-www-udacity-com-scholarships-474763": {
   "outcome": "blocked",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "scholarships-hub-www-us-irelandalliance-org-scholarships-31ccc1": {
   "outcome": "not_found",
@@ -14534,6 +14534,13 @@
   "method": 2,
   "fail_count": 3
  },
+ "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-cb7de5a0": {
+  "outcome": "fetch_failed",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
+  "method": 2,
+  "fail_count": 1
+ },
  "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-f11b8246": {
   "outcome": "fetch_failed",
   "checked_on": "2026-12-28",
@@ -14648,10 +14655,10 @@
  },
  "scholarships-list-award-unsw-sir-rupert-myers-scholarship-e1d7fb31": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-unsw-stga-postgraduate-award-in-education-fe663e78": {
   "outcome": "fetch_failed",
@@ -14669,10 +14676,10 @@
  },
  "scholarships-list-award-unsw-unsw-cyber-security-scholarship-c12a82f1": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-unsw-unsw-law-postgraduate-coursework-academi-1477f5de": {
   "outcome": "fetch_failed",
@@ -14690,10 +14697,10 @@
  },
  "scholarships-list-award-unsw-unsw-school-of-computer-science-engineer-38b4d0b0": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-unsw-unsw-veterans-scholarship-841565bc": {
   "outcome": "fetch_failed",
@@ -14704,10 +14711,10 @@
  },
  "scholarships-list-award-unsw-unsw-women-in-engineering-india-award-fo-6ae2415a": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "scholarships-list-award-uow-csiro-top-up-scholarships-3e421eed": {
   "outcome": "not_found",
@@ -15691,11 +15698,10 @@
   "method": 2
  },
  "scholarships-list-cb-1022": {
-  "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
+  "method": 2
  },
  "scholarships-list-cb-1038": {
   "outcome": "found",
@@ -15867,11 +15873,10 @@
   "method": 2
  },
  "scholarships-list-cb-140": {
-  "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
-  "method": 2,
-  "fail_count": 1
+  "outcome": "not_found",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
+  "method": 2
  },
  "scholarships-list-cb-1401": {
   "outcome": "not_found",
@@ -15984,10 +15989,10 @@
  },
  "scholarships-list-cb-1561": {
   "outcome": "blocked",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "scholarships-list-cb-1570": {
   "outcome": "not_found",
@@ -16144,8 +16149,8 @@
  },
  "scholarships-list-cb-1688": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "scholarships-list-cb-1689": {
@@ -16355,8 +16360,8 @@
  },
  "scholarships-list-daad-10000133": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://www.humboldt-foundation.de/en/apply/sponsorship-programmes/hezekiah-wardwell-fellowship"
  },
