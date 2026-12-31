@@ -19,6 +19,8 @@ name: crawl
 #   and restored by the next run's seeds stage, which re-queues feeds, budget-skipped
 #   items and stale opportunity pages (liveness re-check), then spreads to new sites
 #   through off-site opportunity links.
+# The jobs still hand their folders over as artifacts; each also goes to private S3 (scripts/run_handoff.sh),
+# and the compare job fails the run when the two copies differ or one cannot be read. Only those steps get the keys.
 on:
   schedule:
     - cron: "23 2,8,14,20 * * *"   # every 6 hours; per-site caps per run keep it polite
@@ -85,6 +87,16 @@ jobs:
           path: engine/out/seeds
           retention-days: 14
 
+      - name: Hand over through S3 too
+        if: always()
+        continue-on-error: true  # the compare job reports it
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: bash scripts/run_handoff.sh put crawl "crawl-seeds" "out/seeds"
+
   legs:
     needs: seeds
     runs-on: ubuntu-latest
@@ -126,6 +138,17 @@ jobs:
           path: engine/out/leg-${{ matrix.part }}
           retention-days: 14
           if-no-files-found: ignore
+
+      - name: Hand over through S3 too
+        if: always()
+        continue-on-error: true  # the compare job reports it
+        env:
+          PART: ${{ matrix.part }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: bash scripts/run_handoff.sh put crawl "crawl-leg-$PART" "out/leg-$PART"
 
   merge:
     needs: [seeds, legs]
@@ -189,6 +212,16 @@ jobs:
           name: crawl-result
           path: engine/out/result
           retention-days: 30
+
+      - name: Hand over through S3 too
+        if: always()
+        continue-on-error: true  # the compare job reports it
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: bash scripts/run_handoff.sh put crawl "crawl-result" "out/result"
 
   publish:
     needs: [merge]
@@ -258,3 +291,32 @@ jobs:
         with:
           path: engine/out/pending
           key: crawl-pending-${{ github.run_id }}
+
+  # Do the artifacts and private S3 hold the same folders? Nothing waits for this job.
+  compare:
+    needs: [seeds, legs, merge]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: crawl-*
+          path: engine/out/artifacts
+          merge-multiple: false
+
+      - name: Compare both places
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: >
+          bash scripts/run_handoff.sh same crawl out/artifacts crawl-seeds
+          crawl-leg-0 crawl-leg-1 crawl-leg-2 crawl-leg-3 crawl-leg-4 crawl-leg-5 crawl-leg-6 crawl-leg-7
+          crawl-result
