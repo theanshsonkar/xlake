@@ -68736,9 +68736,19 @@
  {
   "platform": "workday",
   "token": "9dot.wd503.myworkdayjobs.com|9dot|9Dot_Careers",
-  "company": "9dot.wd503.myworkdayjobs.com|9dot|9Dot_Careers",
+  "company": "Dot Education Solutions, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 1 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 1 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-31"
+ },
+ {
+  "platform": "workday",
+  "token": "outsystems.wd503.myworkdayjobs.com|outsystems|OutSystems",
+  "company": "outsystems.wd503.myworkdayjobs.com|outsystems|OutSystems",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 41 live jobs)"
  }
 ]
