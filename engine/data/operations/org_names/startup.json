@@ -481,9 +481,9 @@
    "url": "https://amaltea-project.eu/"
   },
   "amd.com": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-29",
-   "retry_after": "2026-12-31",
+   "fail_count": 3,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://www.amd.com/"
   },
@@ -1858,9 +1858,9 @@
    "url": "https://www.csaccelerator.com/"
   },
   "cta.tech": {
-   "fail_count": 1,
-   "last_attempt": "2026-12-30",
-   "retry_after": "2026-12-31",
+   "fail_count": 2,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://cta.tech/"
   },
@@ -2806,6 +2806,48 @@
    "state": "named",
    "url": "https://esabicbarcelona.pmt.es/"
   },
+  "esabichu.designterminal.org": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 722,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://esabichu.designterminal.org/images/logo/DT_logo_2024.png"
+   },
+   "name": "DESIGN TERMINAL",
+   "retry_after": "2027-06-29",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://esabichu.designterminal.org/hu"
+  },
+  "esabicnord.fr": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 425,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.esabicnord.fr/wp-content/uploads/2020/02/logo-horizontal-bleu.png"
+   },
+   "name": "ESA BIC Nord France",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.esabicnord.fr/"
+  },
+  "esd.ny.gov": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "state": "failed"
+   },
+   "name": "ESD",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://esd.ny.gov/"
+  },
   "eship.cornell.edu": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2817,6 +2859,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://eship.cornell.edu/"
+  },
+  "esric.lu": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "rejected": {
+     "https://www.esric.lu/_assets/d06e54f8a06e67d9b6af6e4b2f9d2d49/Images/faviconEsric.png": "small_32"
+    },
+    "state": "none"
+   },
+   "name": "European Space Resources Innovation Centre",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.esric.lu/"
   },
   "euratechnologies.com": {
    "checked_at": "2026-12-22",
@@ -2848,6 +2905,21 @@
    "state": "named",
    "url": "https://www.ewor.com/en-us"
   },
+  "exa.ai": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://exa.ai/icon-512.png"
+   },
+   "name": "Exa",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://exa.ai/"
+  },
   "exist.de": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -2862,6 +2934,21 @@
    "state": "no_name",
    "url": "https://exist.de/"
   },
+  "exponentialimpact.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 145,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://exponentialimpact.com/wp-content/uploads/2026/05/Logo_XI_exponent_white-lr.png"
+   },
+   "name": "Exponential Impact",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://exponentialimpact.com/"
+  },
   "f.inc": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -2875,6 +2962,50 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://f.inc/"
+  },
+  "f3tech.org": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://f3tech.org/wp-content/uploads/2023/08/cropped-tab-icon-180x180.jpg"
+   },
+   "retry_after": "2027-03-01",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://f3tech.org/"
+  },
+  "falling-walls.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://falling-walls.com/themes/custom/falling_walls/apple-touch-icon.png"
+   },
+   "name": "Falling Walls",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://falling-walls.com/"
+  },
+  "federation.edu.au": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.federation.edu.au/statics/fav/apple-touch-icon.png"
+   },
+   "name": "Federation University",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.federation.edu.au/"
   },
   "fedtech.io": {
    "checked_at": "2026-12-28",
@@ -2891,6 +3022,21 @@
    "state": "named",
    "url": "https://www.fedtech.io/"
   },
+  "ffwd.org": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 2700,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.sanity.io/images/4cwcet86/production/70cd0cc211f943a0e1af52259042b62c1c276551-2700x1418.png"
+   },
+   "name": "Fast Forward",
+   "retry_after": "2027-06-29",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.ffwd.org/"
+  },
   "fi.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -2905,6 +3051,36 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://fi.co/"
+  },
+  "fiftyyears.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/64b04b79bbe2227a482794c8/54d9ef7c-793a-4e32-8196-296ba998d68c/favicon.ico?format=100w"
+   },
+   "name": "Fifty Years",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://fiftyyears.com/"
+  },
+  "fintechinnovationlab.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 290,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://s24708.pcdn.co/wp-content/uploads/2026/10/fil-icon-square.png"
+   },
+   "name": "FinTech Innovation Lab",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fintechinnovationlab.com/"
   },
   "fintechsandbox.org": {
    "checked_at": "2026-12-28",
@@ -2935,6 +3111,22 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.firstport.org.uk/"
+  },
+  "fitci.org": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "rejected": {
+     "https://fitci.org/apple-touch-icon.png": "http_404",
+     "https://fitci.org/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "FITCI",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fitci.org/"
   },
   "fitt-iitd.in": {
    "checked_at": "2026-12-18",
@@ -2979,6 +3171,21 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://fly.io/"
+  },
+  "fondoemprender.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://fondoemprender.com/SiteAssets/FE%202020%20Home/img/apple-touch-icon.png"
+   },
+   "name": "Fondo Emprender",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://fondoemprender.com/SitePages/Home.aspx"
   },
   "founderfuel.com": {
    "checked_at": "2026-12-18",
@@ -3025,6 +3232,84 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://founderspad.com/"
+  },
+  "framer.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/s8byoJvwTkn7Gm2jKWNdTPv9F8Q.svg"
+   },
+   "name": "Framer",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.framer.com/"
+  },
+  "frontierclimate.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://frontierclimate.com/_next/static/media/favicon.a88e3534.svg"
+   },
+   "name": "Frontier",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://frontierclimate.com/"
+  },
+  "ftbi.nitrkl.ac.in": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 80,
+    "rejected": {
+     "https://ftbi.nitrkl.ac.in/assets/images/fav.png": "small_53"
+    },
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.nitrkl.ac.in/assets/images/logo1.png"
+   },
+   "name": "Foundation for Technology & Business Incubation (FTBI), NIT Rourkela",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ftbi.nitrkl.ac.in/"
+  },
+  "fuelaccelerator.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 1040,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/683f1fce14b41615a8c43235/1748967431941-8E3MRUG3VVL8LGZ0456W/Fuel-Logo-%28Reversed-Full-Color%29.png"
+   },
+   "name": "Fuel Accelerator",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.fuelaccelerator.com/"
+  },
+  "garagem.bndes.gov.br": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://garagem.bndes.gov.br/wp-content/uploads/2026/10/garagem-colorido-quadrado-300x300.png"
+   },
+   "name": "BNDES Garagem",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://garagem.bndes.gov.br/"
   },
   "gateway49.com": {
    "checked_at": "2026-12-22",
@@ -3086,6 +3371,36 @@
    "state": "named",
    "url": "https://www.genesiscentre.ca/"
   },
+  "genilem.ch": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 1832,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://genilem.ch/wp-content/uploads/2019/05/Genilem-logo-RVB-YELLOW.png"
+   },
+   "name": "Genilem",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://genilem.ch/"
+  },
+  "geovation.uk": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://geovation.uk/wp-content/uploads/2023/01/logo-geovationlockup-clearance-vibrant-transparent.png"
+   },
+   "name": "Geovation",
+   "retry_after": "2027-06-29",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://geovation.uk/"
+  },
   "germanaccelerator.com": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -3099,6 +3414,95 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://www.germanaccelerator.com/"
+  },
+  "ginserv.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 2000,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ginserv.com/wp-content/uploads/2025/04/GinservLogo.png"
+   },
+   "name": "Ginserv",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ginserv.com/"
+  },
+  "gopropeller.org": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://gopropeller.org/wp-content/uploads/2024/03/logo.svg"
+   },
+   "name": "Go Propeller",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://gopropeller.org/"
+  },
+  "greylock.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.sanity.io/images/uz672vkd/production/3289769f5f58045123dd9132f64e768dda4e74aa-168x32.svg"
+   },
+   "name": "Greylock",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://greylock.com/"
+  },
+  "grok.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://grok.com/images/favicon.svg"
+   },
+   "name": "Grok",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://grok.com/"
+  },
+  "grow-ny.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 792,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.grow-ny.com/wp-content/uploads/2021/02/GrowNY_Logo_4C_Wht_Registered-Trademark-01.png"
+   },
+   "name": "Grow-NY",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.grow-ny.com/"
+  },
+  "gruenderland.bayern": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.gruenderland.bayern/_assets/a0b9f2a7547112445b4fa47b9ad18ac7/Site/Gruenderland/Icons/apple-touch-icon-180x180.png"
+   },
+   "retry_after": "2027-03-01",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.gruenderland.bayern"
   },
   "gruenderstipendium.nrw": {
    "checked_at": "2026-12-22",
@@ -3130,6 +3534,20 @@
    "state": "named",
    "url": "https://www.gsb.stanford.edu/"
   },
+  "gulleggid.is": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://gulleggid.is/wp-content/uploads/2021/11/Gulleggid-logo-01.svg"
+   },
+   "retry_after": "2027-03-01",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://gulleggid.is/"
+  },
   "gusec.edu.in": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -3145,6 +3563,96 @@
    "state": "named",
    "url": "https://gusec.edu.in/"
   },
+  "halcyonfutures.org": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 350,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/75iMh2MxxXcMRwIT0YdY6judMyo.png"
+   },
+   "name": "Halcyon Futures",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://halcyonfutures.org/"
+  },
+  "halliburtonlabs.com": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 150,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://halliburtonlabs.com/content/dam/halliburtonlabs/icons/favicon.png"
+   },
+   "name": "Halliburton Labs",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://halliburtonlabs.com/"
+  },
+  "hankamer.baylor.edu": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://hankamer.baylor.edu/themes/custom/baylor_united_2/logo.svg"
+   },
+   "name": "Hankamer School of Business",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hankamer.baylor.edu/"
+  },
+  "hatch.blue": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/66b0af7e20c0e627b9880ee7/675b45b6ff6e632f169e88e9_Untitled%20design.png"
+   },
+   "name": "Hatch Blue",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hatch.blue/"
+  },
+  "hatch.lk": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://framerusercontent.com/images/LlNbux2gRiPnrSTQ9yF1cDwkmZA.png"
+   },
+   "name": "Hatch",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.hatch.lk/"
+  },
+  "hatchery.emory.edu": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://template.emory.edu/sites/standard-BS4-template/public/_includes/images/eu-logo-shield.svg"
+   },
+   "name": "Emory University",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://hatchery.emory.edu/"
+  },
   "hax.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3159,6 +3667,33 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://hax.co/"
+  },
+  "hbcufi.org": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/6082f62eec1919063f949787/f9e216e0-1b9a-4ab3-ae87-ed99410f10f8/favicon.ico?format=100w"
+   },
+   "name": "HBCU Founders Initiative",
+   "retry_after": "2027-06-29",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.hbcufi.org/"
+  },
+  "healthcapital.de": {
+   "checked_at": "2026-12-31",
+   "logo": {
+    "checked_at": "2026-12-31",
+    "state": "failed"
+   },
+   "name": "Healthcapital",
+   "retry_after": "2027-06-29",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.healthcapital.de/"
   },
   "hello-tomorrow.org": {
    "checked_at": "2026-12-18",
@@ -4210,9 +4745,9 @@
    "url": "https://seedstars.com/"
   },
   "sercotec.cl": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-29",
-   "retry_after": "2026-12-31",
+   "fail_count": 3,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://sercotec.cl/"
   },
@@ -4295,9 +4830,9 @@
    "url": "https://www.southparkcommons.com/"
   },
   "southsummit.io": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-29",
-   "retry_after": "2026-12-31",
+   "fail_count": 3,
+   "last_attempt": "2026-12-31",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://southsummit.io/"
   },
