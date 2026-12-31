@@ -238,10 +238,10 @@
  },
  "research-bsip-short-term-training-programme": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-27",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-08",
   "method": 2,
-  "fail_count": 3
+  "fail_count": 4
  },
  "research-btaa-srop": {
   "outcome": "not_found",
@@ -353,10 +353,10 @@
  },
  "research-cc-csd-cmu-edu-39c7d581": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-cc-cse-wwu-edu-c6c474f8": {
   "outcome": "not_found",
@@ -1002,10 +1002,10 @@
  },
  "research-found-unclineberger-org-033d7258": {
   "outcome": "blocked",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "research-found-undergraduateresearch-duke-edu-5975157f": {
   "outcome": "not_found",
@@ -1518,8 +1518,8 @@
  },
  "research-hub-hsrpkm-bwh-harvard-edu-dd832a": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://hsrpkm.bwh.harvard.edu/program/"
  },
@@ -1897,8 +1897,8 @@
  },
  "research-hub-sfp-caltech-edu-undergraduate-research-programs-5622a9": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information"
  },
@@ -1922,8 +1922,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -2968,8 +2968,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -3172,10 +3172,10 @@
  },
  "research-iist-internship-and-student-visits": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "research-iit-bhubaneswar-india-space-lab-winter-internship-and-technical-training-program": {
   "outcome": "not_found",
@@ -3452,8 +3452,8 @@
  },
  "research-ista-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://phd.pages.ista.ac.at/apply/"
  },
@@ -4777,8 +4777,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
