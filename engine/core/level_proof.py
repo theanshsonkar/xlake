@@ -65,6 +65,9 @@ _JOB_TITLE = re.compile(r"\b(?:(?:trained\s+)?(?:post[- ]?)?graduate\s+(?:teache
 # "Applicants must be beyond high school level": past it, not in it.
 _PAST_SCHOOL = re.compile(r"\b(?:beyond|above|past)\s+(?:the\s+)?high[- ]school(?:\s+level)?\b", _I)
 _PRE_AND_POST_DOC = re.compile(r"\bpre-?\s*(?:/|and|or|&)\s*post-?\s?doc", _I)
+# How a list item ends: "...degree; and.". Each character can be read in one way only: a contents page's long row
+# of dots must not be tried in every split (it froze whole runs, 2026-12-30).
+_LIST_ITEM_END = re.compile(r"(?<![\s;,.])\s*[;,.][\s;,.]*(?:(?:and|or)\s*[;,.][\s;,.]*)*(?:(?:and|or)\s*)?$")
 _CLASS_FIELD = re.compile(r"\bclass(?:\s+(?:year|level|standing))?\s*:\s*(?:sophomore|junior|senior|freshman)\b", _I)
 # A sentence that sets a rule or addresses an applicant; needed where nothing was stored to begin with. A list item
 # may open with the rule ("Be an incoming freshman", "1) Full-time undergraduate majoring in ...").
@@ -409,7 +412,7 @@ def _candidates(page: str):
             under = _HEADING_REACH
         item = sentence[:1].upper() + sentence[1:] if listed else sentence
         if listed:
-            item = re.sub(r"(?:\s*[;,.]+\s*(?:and|or)?)+\s*[;,.]*$", ".", item)  # "...degree; and."
+            item = _LIST_ITEM_END.sub(".", item)
         if intro:
             item = item.rstrip(" .:") + "."  # the introduction itself may name the level in full
         if (fact_quotes.is_fragment(item) or sentence.endswith("?") or fact_quotes._not_a_rule(sentence)
