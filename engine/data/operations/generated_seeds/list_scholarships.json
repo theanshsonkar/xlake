@@ -28705,18 +28705,18 @@
  },
  {
   "allowed_path_hints": [
-   "scholarships/id/1982"
+   "scholarships/id/1982/7470"
   ],
   "check_cadence": "monthly",
   "discovered_from": "award_database:unsw",
-  "official_url": "https://www.scholarships.unsw.edu.au/scholarships/id/1982",
+  "official_url": "https://www.scholarships.unsw.edu.au/scholarships/id/1982/7470",
   "organizer": "UNSW Sydney",
-  "programme_id": "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-f11b8246",
+  "programme_id": "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-cb7de5a0",
   "programme_name": "Academic Achievement Award (AAA) - 2027",
   "region_hint": "Australia",
   "scope": "institution_entrants",
   "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-f11b8246",
+  "source_id": "scholarships-list-award-unsw-academic-achievement-award-aaa-2027-cb7de5a0",
   "source_kind": "official"
  },
  {
@@ -30861,22 +30861,6 @@
   "scope": "institution_entrants",
   "seed_origin": "award_database",
   "source_id": "scholarships-list-award-uq-uq-international-high-achievers-scholars-7d0fd86d",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "scholarship/uq-lpdp-cooperative-scholarship"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "award_database:uq",
-  "official_url": "https://scholarships.uq.edu.au/scholarship/uq-lpdp-cooperative-scholarship",
-  "organizer": "The University of Queensland",
-  "programme_id": "scholarships-list-award-uq-uq-lpdp-cooperative-scholarship-95fd1f7c",
-  "programme_name": "UQ-LPDP Cooperative Scholarship",
-  "region_hint": "Australia",
-  "scope": "institution_entrants",
-  "seed_origin": "award_database",
-  "source_id": "scholarships-list-award-uq-uq-lpdp-cooperative-scholarship-95fd1f7c",
   "source_kind": "official"
  },
  {

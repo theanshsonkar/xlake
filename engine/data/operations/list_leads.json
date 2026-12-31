@@ -33100,17 +33100,17 @@
    "tech_word": "computer science",
    "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1981"
   },
-  "scholarships.unsw.edu.au/scholarships/id/1982": {
+  "scholarships.unsw.edu.au/scholarships/id/1982/7470": {
    "db": "unsw",
    "incoming": true,
    "name": "Academic Achievement Award (AAA) - 2027",
-   "read_at": "2026-12-25",
+   "read_at": "2026-12-31",
    "rule": "commencing",
    "rules": 4,
    "snippet": "Commencing Undergraduate",
    "tech": false,
    "tech_word": "not_tech",
-   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1982"
+   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1982/7470"
   },
   "scholarships.unsw.edu.au/scholarships/id/1983": {
    "db": "unsw",
@@ -35856,24 +35856,6 @@
    "tech": false,
    "tech_word": "not_tech"
   },
-  "scholarships.uq.edu.au/scholarship/mba-student-scholarship-full-time-or-part-time": {
-   "db": "uq",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
-  },
-  "scholarships.uq.edu.au/scholarship/mba-student-scholarship-indigenous": {
-   "db": "uq",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
-  },
   "scholarships.uq.edu.au/scholarship/mba-student-scholarship-international": {
    "db": "uq",
    "incoming": false,
@@ -35894,15 +35876,6 @@
    "tech": false,
    "tech_word": "not_tech",
    "url": "https://scholarships.uq.edu.au/scholarship/mba-student-scholarship-wandering-warriors"
-  },
-  "scholarships.uq.edu.au/scholarship/mba-student-scholarship-women": {
-   "db": "uq",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
   },
   "scholarships.uq.edu.au/scholarship/mccoll-family-medical-scholarship": {
    "db": "uq",
@@ -37232,18 +37205,6 @@
    "tech": false,
    "tech_word": "not_tech",
    "url": "https://scholarships.uq.edu.au/scholarship/uq-lifelong-learner-reduced-fees-uq-alumni"
-  },
-  "scholarships.uq.edu.au/scholarship/uq-lpdp-cooperative-scholarship": {
-   "db": "uq",
-   "incoming": true,
-   "name": "UQ-LPDP Cooperative Scholarship",
-   "read_at": "2026-12-19",
-   "rule": "prospective",
-   "rules": 4,
-   "snippet": "This scholarship is open to prospective PhD candidates who meet UQ's PhD entry requirements .",
-   "tech": false,
-   "tech_word": "not_tech",
-   "url": "https://scholarships.uq.edu.au/scholarship/uq-lpdp-cooperative-scholarship"
   },
   "scholarships.uq.edu.au/scholarship/uq-nursing-midwifery-and-social-work-leadership-engagement-and-diversity-lead-scholarship": {
    "db": "uq",
@@ -98796,17 +98757,17 @@
     "unb": 764,
     "unsw": 88,
     "uow": 57,
-    "uq": 420,
+    "uq": 416,
     "uts": 174,
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6979,
-   "read_at": "2026-12-30"
+   "leads": 6975,
+   "read_at": "2026-12-31"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2026-12-30"
+   "read_at": "2026-12-31"
   },
   "daad": {
    "leads": 145,
@@ -98814,11 +98775,11 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2026-12-30"
+   "read_at": "2026-12-31"
   },
   "eu_cascade": {
    "leads": 165,
-   "read_at": "2026-12-30"
+   "read_at": "2026-12-31"
   },
   "hubs": {
    "dbs": {
@@ -98935,8 +98896,8 @@
     "wv-cfwv-state-aid": 8,
     "wyoming-cf-scholarships": 33
    },
-   "leads": 1965,
-   "read_at": "2026-12-30"
+   "leads": 1966,
+   "read_at": "2026-12-31"
   }
  }
 }
