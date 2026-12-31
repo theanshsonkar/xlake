@@ -1,8 +1,8 @@
 name: reads-check
 
-# Do the private copies of the programme reads (S3) still hold exactly what the repo files hold, and does
-# each `latest` give the same answers (core/programme_reads)? Fails, so GitHub emails the owner, on any
-# difference or failed read. Reads S3 only, unless a new whole copy is asked for by hand.
+# Can the programme reads in private S3 be read, and does each `latest` give the same answers as the stored
+# runs (core/programme_reads)? A category still in both places is compared with its repo file too. Fails, so
+# GitHub emails the owner, on any difference or failed read. Reads S3 only, unless a new whole copy is asked for.
 on:
   schedule:
     - cron: "41 20 * * *"   # after the daily category runs

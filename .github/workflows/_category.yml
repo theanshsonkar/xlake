@@ -367,8 +367,8 @@ jobs:
         run: |
           python3 -m pipeline.commit_owned --owner category --category "$CAT" -m "$CAT: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
 
-      # This run's programme reads, also in private S3 (core/programme_reads), compared with the repo file.
-      # After the commit, so both places hold the same runs; a difference or a failed read fails the run.
+      # This run's programme reads, to private S3: the only place they are kept (core/programme_reads).
+      # Read back and compared; a failed read or write fails the run.
       - name: Save programme reads to S3
         if: ${{ !cancelled() && inputs.category != 'hackathons' && steps.finalize.outcome == 'success' && (inputs.dry_run || steps.commit.outcome == 'success') }}
         run: python3 -u -m pipeline.programme_reads_store save --category "$CAT" ${{ inputs.dry_run && '--dry-run' || '' }}

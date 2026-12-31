@@ -31,7 +31,7 @@ FILES: Dict[str, str] = {
     "startup": "startup_founder_programmes_observations.json",
     "internship_programmes": "internship_programmes_observations.json",
 }
-STAGE: Dict[str, str] = {category: BOTH for category in FILES}
+STAGE: Dict[str, str] = {category: PRIVATE for category in FILES}
 
 # On disk beside the lake, never committed: this run's reads, and S3's ``latest`` as downloaded for a reader.
 RUN_DIR = os.path.join(LAKE_DIR, "observations", "run")
