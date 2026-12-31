@@ -307,10 +307,10 @@
  },
  "internship-epa-student-opportunities": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "internship-europol-internships": {
   "outcome": "not_found",
@@ -671,8 +671,8 @@
  },
  "internship-found-www-pa-gov-a8d2ece6": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/pgc/documents/employment/internships/27_combined_sw-internship-announcement.pdf"
  },
@@ -807,10 +807,10 @@
  },
  "internship-guam-sea-grant-internships": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "internship-ill-internships-and-work-placements": {
   "outcome": "not_found",
@@ -874,8 +874,8 @@
  },
  "internship-in-fossee-semester-long-internship-2026": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "internship-in-goldman-sachs-india-summer-analyst-program": {
@@ -1475,10 +1475,10 @@
  },
  "internship-st-jude-internships": {
   "outcome": "blocked",
-  "checked_on": "2026-12-23",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "internship-stripe-internships": {
   "outcome": "not_found",
@@ -1488,10 +1488,10 @@
  },
  "internship-susquehanna-interns-and-co-ops-program": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "fail_count": 1
+  "fail_count": 2
  },
  "internship-tower-research-capital-internship-program": {
   "outcome": "not_found",
@@ -1669,8 +1669,8 @@
  },
  "internship_programmes-bench-www-whitehouse-gov-a16c75": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-01",
   "method": 2,
   "url": "https://whitehouse.gov/internships/apply"
  },
