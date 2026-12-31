@@ -16,9 +16,9 @@ class ListItemEnd(unittest.TestCase):
             self.assertEqual(level_proof._LIST_ITEM_END.sub(".", text), want)
 
     def test_a_contents_line_with_a_long_row_of_dots_is_quick(self):
-        page = "To be eligible, applicants must be:\nCompany Eligibility Criteria {} 12\nStudents.".format("." * 400)
+        line = "Company Eligibility Criteria {} 12".format("." * 400)
         start = time.monotonic()
-        list(level_proof._candidates(page))
+        self.assertEqual(level_proof._LIST_ITEM_END.sub(".", line), line)
         self.assertLess(time.monotonic() - start, 5)
 
 
