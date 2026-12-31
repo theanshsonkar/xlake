@@ -1447,5 +1447,12 @@
   "company": "Blaze Talent",
   "count": 17,
   "reason": "agency_pattern"
+ },
+ {
+  "platform": "workday",
+  "token": "sulzer.wd502.myworkdayjobs.com|sulzer|SulzerJobs",
+  "company": "sulzer.wd502.myworkdayjobs.com|sulzer|SulzerJobs",
+  "count": 445,
+  "reason": "outlier_count>=200"
  }
 ]

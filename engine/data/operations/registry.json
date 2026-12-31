@@ -68772,9 +68772,39 @@
  {
   "platform": "workday",
   "token": "stord.wd503.myworkdayjobs.com|stord|Stord_External_Career",
-  "company": "stord.wd503.myworkdayjobs.com|stord|Stord_External_Career",
+  "company": "Stord Fulfillment, LLC",
   "segment": "unclassified",
   "source": "discovery",
-  "evidence": "(discovery-cache boards_workday.json, verified 70 live jobs)"
+  "evidence": "(discovery-cache boards_workday.json, verified 70 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-31"
+ },
+ {
+  "platform": "workday",
+  "token": "livenation.wd503.myworkdayjobs.com|livenation|TMExternalSite",
+  "company": "livenation.wd503.myworkdayjobs.com|livenation|TMExternalSite",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 62 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "gorbel.wd501.myworkdayjobs.com|gorbel|gorbelcareers",
+  "company": "Gorbel®, Inc.",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 48 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-31"
+ },
+ {
+  "platform": "workday",
+  "token": "busey.wd503.myworkdayjobs.com|busey|busey",
+  "company": "Busey Bank",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 113 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2026-12-31"
  }
 ]
