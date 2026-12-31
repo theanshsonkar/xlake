@@ -95,6 +95,12 @@
   "retry_after": "2027-01-07",
   "method": 2
  },
+ "kde-season-of-kde": {
+  "outcome": "not_found",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
+  "method": 2
+ },
  "kubernetes-release-shadow": {
   "outcome": "not_found",
   "checked_on": "2026-12-24",
@@ -158,14 +164,14 @@
  },
  "open_source-hub-docs-linuxfoundation-org-lfx-mentorship-fd94c6": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "open_source-hub-egghead-io-courses-how-to-contribute-to-an-open-source-proje-fb82cf": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "open_source-hub-ethereum-org-contributing-translation-program-8fb22d": {
@@ -188,8 +194,8 @@
  },
  "open_source-hub-opensource-guide-720aa7": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "open_source-hub-summerofcode-withgoogle-com-how-it-works-a6dffc": {
@@ -230,8 +236,8 @@
  },
  "open_source-hub-www-microsoft-com-en-us-research-1513c4": {
   "outcome": "not_found",
-  "checked_on": "2026-12-17",
-  "retry_after": "2026-12-31",
+  "checked_on": "2026-12-31",
+  "retry_after": "2027-01-14",
   "method": 2
  },
  "open_source-hub-www-millenniumfellows-org-702885": {
