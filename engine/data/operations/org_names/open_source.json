@@ -292,6 +292,21 @@
    "state": "fetch_failed",
    "url": "https://lf-decentralized-trust-mentorships.github.io/"
   },
+  "lfnetworking.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://lfnetworking.org/wp-content/uploads/sites/7/2022/03/LFN-Logo-Color.svg"
+   },
+   "name": "LF Networking",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://lfnetworking.org/"
+  },
   "lfx.linuxfoundation.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -664,6 +679,20 @@
    "rules": 3,
    "state": "no_name",
    "url": "https://lf-hyperledger.atlassian.net/wiki"
+  },
+  "wiki.lfnetworking.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "rejected": {
+     "https://lf-networking.atlassian.net/wiki/s/-2055648093/6452/4fc6b308eb910e6772fcdbfed166c66d296d3290/1/_/favicon-update.ico": "too_large"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-02",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://lf-networking.atlassian.net/wiki"
   },
   "x.org": {
    "checked_at": "2026-12-20",
