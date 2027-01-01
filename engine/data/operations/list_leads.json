@@ -33148,17 +33148,17 @@
    "tech_word": "any_field",
    "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1985"
   },
-  "scholarships.unsw.edu.au/scholarships/id/1986": {
+  "scholarships.unsw.edu.au/scholarships/id/1986/7467": {
    "db": "unsw",
    "incoming": true,
    "name": "Scientia Scholarship - Term 1, 2027",
-   "read_at": "2026-12-25",
+   "read_at": "2027-01-01",
    "rule": "commencing",
    "rules": 4,
    "snippet": "Commencing Undergraduate",
    "tech": false,
    "tech_word": "not_tech",
-   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1986"
+   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/1986/7467"
   },
   "scholarships.unsw.edu.au/scholarships/id/1995/7297": {
    "db": "unsw",
@@ -33273,17 +33273,17 @@
    "tech_word": "engineering",
    "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2010/7353"
   },
-  "scholarships.unsw.edu.au/scholarships/id/2011": {
+  "scholarships.unsw.edu.au/scholarships/id/2011/7404": {
    "db": "unsw",
    "incoming": true,
    "name": "UNSW Academic Excellence Award",
-   "read_at": "2026-12-19",
+   "read_at": "2027-01-01",
    "rule": "commencing",
-   "rules": 3,
+   "rules": 4,
    "snippet": "Commencing Undergraduate",
    "tech": true,
    "tech_word": "engineering",
-   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2011"
+   "url": "https://www.scholarships.unsw.edu.au/scholarships/id/2011/7404"
   },
   "scholarships.unsw.edu.au/scholarships/id/2012/7398": {
    "db": "unsw",
@@ -38393,6 +38393,18 @@
    "tech": false,
    "tech_word": "not_tech"
   },
+  "surrey.ac.uk/fees-and-funding/scholarships-and-bursaries/european-transition-award": {
+   "db": "surrey",
+   "incoming": true,
+   "name": "European Transition Award",
+   "read_at": "2027-01-01",
+   "rule": "starting",
+   "rules": 4,
+   "snippet": "The European Transition Award is a tuition fee discount for eligible students starting their first year at Surrey in September 2027.",
+   "tech": false,
+   "tech_word": "not_tech",
+   "url": "https://www.surrey.ac.uk/fees-and-funding/scholarships-and-bursaries/european-transition-award"
+  },
   "surrey.ac.uk/fees-and-funding/scholarships-and-bursaries/fluor-scholarship": {
    "db": "surrey",
    "incoming": true,
@@ -39062,6 +39074,15 @@
    "tech": false,
    "tech_word": "not_tech"
   },
+  "surrey.ac.uk/fees-and-funding/studentships/gravitational-wave-recoil-and-massive-black-hole-spins-preparing-lisa-euclid": {
+   "db": "surrey",
+   "incoming": false,
+   "read_at": "2027-01-01",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": true,
+   "tech_word": "astrophysics"
+  },
   "surrey.ac.uk/fees-and-funding/studentships/integrating-experimental-advances-machine-learning-digital-transformation-materials-performance-1": {
    "db": "surrey",
    "incoming": false,
@@ -39093,6 +39114,15 @@
    "db": "surrey",
    "incoming": false,
    "read_at": "2026-12-19",
+   "rule": "no_incoming_signal",
+   "rules": 4,
+   "tech": true,
+   "tech_word": "machine learning"
+  },
+  "surrey.ac.uk/fees-and-funding/studentships/measuring-milky-ways-deforming-dark-matter-halo-stellar-streams": {
+   "db": "surrey",
+   "incoming": false,
+   "read_at": "2027-01-01",
    "rule": "no_incoming_signal",
    "rules": 4,
    "tech": true,
@@ -81276,30 +81306,6 @@
    "tech_why": "none",
    "url": "https://create-x.gatech.edu/launch/startup-launch"
   },
-  "create-x.gatech.edu/learn/startup-lab": {
-   "audience": "unknown",
-   "db": "gatech-create-x",
-   "name": "CREATE-X: Startup Lab",
-   "programme": true,
-   "read_at": "2026-12-30",
-   "rule": "apply",
-   "rules": 2,
-   "tech": false,
-   "tech_why": "none",
-   "url": "https://create-x.gatech.edu/learn/startup-lab"
-  },
-  "create-x.gatech.edu/quadrant-i-startup-launch": {
-   "audience": "unknown",
-   "db": "gatech-create-x",
-   "name": "CREATE-X: Quadrant-i Startup Launch",
-   "programme": true,
-   "read_at": "2026-12-30",
-   "rule": "apply",
-   "rules": 2,
-   "tech": false,
-   "tech_why": "none",
-   "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
-  },
   "csac.ca.gov/cal-grant": {
    "audience": "unknown",
    "db": "csac-programs",
@@ -98748,7 +98754,7 @@
     "rmit": 382,
     "royalholloway": 41,
     "stirling": 64,
-    "surrey": 93,
+    "surrey": 96,
     "swinburne": 80,
     "sydney": 1115,
     "ucalgary": 217,
@@ -98762,12 +98768,12 @@
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6975,
-   "read_at": "2026-12-31"
+   "leads": 6978,
+   "read_at": "2027-01-01"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2026-12-31"
+   "read_at": "2027-01-01"
   },
   "daad": {
    "leads": 145,
@@ -98775,11 +98781,11 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2026-12-31"
+   "read_at": "2027-01-01"
   },
   "eu_cascade": {
-   "leads": 165,
-   "read_at": "2026-12-31"
+   "leads": 161,
+   "read_at": "2027-01-01"
   },
   "hubs": {
    "dbs": {
@@ -98816,7 +98822,7 @@
     "fossunited-grants": 4,
     "fulbright-us-student": 325,
     "gafutures-state-aid": 8,
-    "gatech-create-x": 4,
+    "gatech-create-x": 2,
     "google-for-startups": 53,
     "google-research-faculty": 3,
     "google-research-programs-sitemap": 18,
@@ -98896,8 +98902,8 @@
     "wv-cfwv-state-aid": 8,
     "wyoming-cf-scholarships": 33
    },
-   "leads": 1966,
-   "read_at": "2026-12-31"
+   "leads": 1964,
+   "read_at": "2027-01-01"
   }
  }
 }
