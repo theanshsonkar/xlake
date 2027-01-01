@@ -887,22 +887,6 @@
  },
  {
   "allowed_path_hints": [
-   "undergraduate/research-experience-for-undergraduates-program-at-dartmouth"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2242514",
-  "fact_policy": "strong",
-  "official_url": "https://engineering.dartmouth.edu/undergraduate/research-experience-for-undergraduates-program-at-dartmouth",
-  "organizer": "Dartmouth College",
-  "programme_id": "research-reu-2242514-engineering-dartmouth-edu",
-  "programme_name": "REU Site: Materials Make the World, A Dartmouth College REU Site in Materials Science",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2242514",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
    "research-and-impact/undergraduate-research/nanoengineering-summer-reu"
   ],
   "check_cadence": "monthly",
@@ -2215,21 +2199,6 @@
   "region_hint": "US",
   "seed_origin": "nsf_reu_lead",
   "source_id": "reu-2548115",
-  "source_kind": "official"
- },
- {
-  "allowed_path_hints": [
-   "physics-resources/physics-reu"
-  ],
-  "check_cadence": "monthly",
-  "discovered_from": "nsf_award:2244795",
-  "official_url": "https://sites.bu.edu/physics-resources/physics-reu/",
-  "organizer": "Trustees of Boston University",
-  "programme_id": "research-reu-2244795-sites-bu-edu",
-  "programme_name": "REU Site: BU-PRO: Boston University Physics Research Opportunities",
-  "region_hint": "US",
-  "seed_origin": "nsf_reu_lead",
-  "source_id": "reu-2244795",
   "source_kind": "official"
  },
  {
