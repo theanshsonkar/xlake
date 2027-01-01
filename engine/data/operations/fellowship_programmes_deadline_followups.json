@@ -722,8 +722,8 @@
  },
  "fellowship-imprs-for-astronomy-and-cosmic-physics": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.imprs-hd.mpg.de/3192/Application"
  },
@@ -1149,8 +1149,8 @@
  },
  "fellowship-nieman-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://nieman.harvard.edu/fellowships/faq/"
  },
@@ -1322,8 +1322,8 @@
  },
  "fellowship-packard": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "fellowship-pew-biomedical": {
@@ -2365,6 +2365,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "fellowships-hub-amgenscholars-com-46ac14": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
+  "method": 2
+ },
  "fellowships-hub-antarafoundation-org-the-fellowship-78c776": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2465,8 +2471,8 @@
  },
  "fellowships-hub-beta-nsf-gov-funding-opportunities-f73206": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.nsf.gov/funding/information/faq-faculty-early-career-development-career-program"
  },
@@ -2569,8 +2575,8 @@
  },
  "fellowships-hub-clarkedsfellowship-org-42c9aa": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://clarkedsfellowship.org/how-to-apply/"
  },
@@ -2904,8 +2910,8 @@
  },
  "fellowships-hub-justicecorps-org-justice-fellowship-b69c88": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://justicecorps.org/faqs-justice-fellowship/"
  },
@@ -3574,10 +3580,10 @@
  },
  "fellowships-hub-www-bifonds-de-fellowships-grants-travel-grants-html-292386": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
-  "url": "https://travelgrant.bifonds.de/"
+  "url": "https://online-applications.bifonds.de"
  },
  "fellowships-hub-www-bits-pilani-ac-in-goa-bgsrp-c368b7": {
   "outcome": "not_found",
@@ -3655,8 +3661,8 @@
  },
  "fellowships-hub-www-cmu-edu-ini-admissions-bd3d47": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.cmu.edu/ini/admissions/howtoapply.html"
  },
@@ -3871,8 +3877,8 @@
  },
  "fellowships-hub-www-fulbright-ca-programs-killam-fellowships-73f049": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.fulbright.ca/programs/apply-now"
  },
@@ -4805,6 +4811,13 @@
   "retry_after": "2027-01-03",
   "method": 2,
   "fail_count": 4
+ },
+ "fellowships-hub-www-stsci-edu-opportunities-space-astronomy-summer-program-7a36d9": {
+  "outcome": "found",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
+  "method": 2,
+  "url": "https://www.stsci.edu/opportunities/space-astronomy-summer-program/application-information"
  },
  "fellowships-hub-www-theaftd-org-for-researchers-funding-opportunities-4f68c5": {
   "outcome": "not_found",
