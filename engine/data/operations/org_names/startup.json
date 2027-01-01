@@ -3695,6 +3695,21 @@
    "state": "named",
    "url": "https://www.healthcapital.de/"
   },
+  "healthwildcatters.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/63e15579a08795186bedfb3e/ea1cc205-eb33-4565-9cd1-935e59c5b3cc/favicon.ico?format=100w"
+   },
+   "name": "Health Wildcatters",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.healthwildcatters.com/"
+  },
   "hello-tomorrow.org": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3710,6 +3725,36 @@
    "state": "named",
    "url": "https://www.hello-tomorrow.org/"
   },
+  "helpscout.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.helpscout.com/images/favicon/android-chrome-512x512.png"
+   },
+   "name": "Help Scout",
+   "retry_after": "2027-06-30",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.helpscout.com/"
+  },
+  "heroforstartups.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 295,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.heroforstartups.com/content/dam/aem-eds-website/super-splendor-xtec-2-0/homepage/homepage-navigation.png"
+   },
+   "name": "Hero For Startups",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.heroforstartups.com/"
+  },
   "hightechxl.com": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -3724,6 +3769,13 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.hightechxl.com/"
+  },
+  "hiringourheroes.org": {
+   "fail_count": 1,
+   "last_attempt": "2027-01-01",
+   "retry_after": "2027-01-02",
+   "state": "fetch_failed",
+   "url": "https://www.hiringourheroes.org/"
   },
   "hkstp.org": {
    "checked_at": "2026-12-28",
@@ -3785,6 +3837,20 @@
    "state": "named",
    "url": "https://www.hub71.com/"
   },
+  "hubraum.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.hubraum.com/wp-content/uploads/2026/01/hubraum-logo_only.svg"
+   },
+   "retry_after": "2027-03-02",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.hubraum.com/"
+  },
   "hubventures.org": {
    "checked_at": "2026-12-20",
    "logo": {
@@ -3827,6 +3893,21 @@
    "state": "no_name",
    "url": "https://i-venture.org/"
   },
+  "i2e.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 1614,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://i2e.org/wp-content/uploads/2021/02/i2E-300dpi-Trans.png"
+   },
+   "name": "i2E",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://i2e.org/"
+  },
   "i3p.it": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -3841,6 +3922,65 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://www.i3p.it/"
+  },
+  "ibb.de": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ibb.de/media/global-ibb/favicon/apple_touch_icon.png"
+   },
+   "name": "Investitionsbank Berlin (IBB)",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.ibb.de/de/startseite/startseite.html"
+  },
+  "ibizafrica.strathmore.edu": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 1285,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ibizafrica.strathmore.edu/wp-content/uploads/2026/09/cropped-iBiz-Logo-Black.png"
+   },
+   "retry_after": "2027-03-02",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://ibizafrica.strathmore.edu/"
+  },
+  "ic.iiitb.ac.in": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://ic.iiitb.ac.in/wp-content/uploads/2020/09/cropped-IIITBorg-logo-180x180.jpg"
+   },
+   "name": "IIITB Innovation Centre",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ic.iiitb.ac.in/"
+  },
+  "iciitp.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iciitp.com/wp-content/uploads/2019/07/cropped-Incubation-Center-IIT-Patna-Logo-Original-Colors-180x180.png"
+   },
+   "name": "IC IITP",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iciitp.com/"
   },
   "icreate.org.in": {
    "checked_at": "2026-12-19",
@@ -3872,12 +4012,71 @@
    "state": "named",
    "url": "https://www.ideavillage.org/"
   },
+  "ideon.se": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 512,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "http://ideon.se/wp-content/uploads/2024/08/ideon-rm-logo.jpg"
+   },
+   "name": "Ideon Science Park",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ideon.se/"
+  },
   "idex.gov.in": {
    "fail_count": 4,
    "last_attempt": "2026-12-25",
    "retry_after": "2027-01-02",
    "state": "fetch_failed",
    "url": "https://idex.gov.in/"
+  },
+  "ies.ed.gov": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 150,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://ies.ed.gov/themes/custom/ies_material_v1/favicon.ico"
+   },
+   "name": "Institute of Education Sciences (IES)",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://ies.ed.gov/"
+  },
+  "ifbhh.de": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.ifbhh.de/resource/crblob/1186/708a1a8b9e325abaea687f863c04a39f/apple-touch-icon-png-data.png"
+   },
+   "retry_after": "2027-03-02",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://www.ifbhh.de/"
+  },
+  "ignite.org.pk": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 146,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://ignite.org.pk/wp-content/uploads/2024/09/Ignite-Final-Logo-1-1.webp"
+   },
+   "name": "Ignite",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ignite.org.pk/"
   },
   "ihubgujarat.in": {
    "checked_at": "2026-12-18",
@@ -3893,6 +4092,20 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://ihubgujarat.in/"
+  },
+  "iie.smu.edu.sg": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iie.smu.edu.sg/themes/smubase_5g/assets/favicon/apple-touch-icon.png"
+   },
+   "retry_after": "2027-03-02",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://iie.smu.edu.sg/"
   },
   "iiitdic.in": {
    "checked_at": "2026-12-28",
@@ -3939,6 +4152,81 @@
    "state": "named",
    "url": "https://iimcip.org/"
   },
+  "iimklive.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/36a416_0f1ba1d87fc44ced83cd89bc0c31f284%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/36a416_0f1ba1d87fc44ced83cd89bc0c31f284%7Emv2.jpg"
+   },
+   "name": "IIMK Live",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.iimklive.org/"
+  },
+  "iimleic.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 300,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iimleic.com/assets/images/iiml-logo.png"
+   },
+   "name": "IIML",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iimleic.com/"
+  },
+  "iimuic.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://iimuic.org/wp-content/uploads/2025/10/IIM-U-IC-Fav-300x300.webp"
+   },
+   "name": "IIMU Incubation Centre",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iimuic.org/"
+  },
+  "iitgtic.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://iitgtic.com/brand/tic-symbol-color.svg"
+   },
+   "name": "IITG-TIC",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://iitgtic.com/"
+  },
+  "iitmandicatalyst.in": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 4084,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://iitmandicatalyst.in/images/logo-black.png"
+   },
+   "name": "IIT Mandi Catalyst",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://iitmandicatalyst.in/"
+  },
   "ikpknowledgepark.com": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -3961,6 +4249,35 @@
    "state": "fetch_failed",
    "url": "https://illumina.com/"
   },
+  "imec-int.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.imec-int.com/assets/img/imec-logo.svg"
+   },
+   "name": "imec",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.imec-int.com/en"
+  },
+  "impel.lbl.gov": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 118,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQejTeZvMEVDbozqEOE07bsDb-_OLUGCV265I8qmEPp6daDLk0WrIpuOTKb8nx6m1qNTJ08A_twNxX54cylVPqzxbsy05QzO2KC_NE5QRxlmAs-sDIMbRPgyDgEWcHA4iw_ml9DMLI1shZfbXb6omM_WtIo6tdr6-xgopcg7pxl_IfYgewuuKgNGMnQ3JfOkbhruSz5gupRpZm92V7xUAAY"
+   },
+   "retry_after": "2027-03-02",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://impel.lbl.gov/"
+  },
   "imperialenterpriselab.com": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -3979,6 +4296,69 @@
    "state": "named",
    "url": "https://www.imperialenterpriselab.com/"
   },
+  "in-icorps.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 1135,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.in-icorps.org/wp-content/uploads/2022/10/interior-northeast-i-corps-horizontal-black.png"
+   },
+   "name": "I-Corps Hub",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.in-icorps.org/"
+  },
+  "in2ecosystem.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 152,
+    "rejected": {
+     "https://in2ecosystem.com/wp-content/uploads/2025/04/favicon-57.png": "small_57"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://in2ecosystem.com/wp-content/uploads/2025/04/favicon-152.png"
+   },
+   "name": "Innovation Incubator",
+   "retry_after": "2027-06-30",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://in2ecosystem.com/"
+  },
+  "incuballiance.fr": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.incuballiance.fr/wp-content/uploads/2025/04/logo-incuballiance.svg"
+   },
+   "name": "IncubAlliance",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.incuballiance.fr/"
+  },
+  "incubauc.cl": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://centrodeinnovacion.uc.cl/assets/uploads/2023/07/cropped-Logo-RGB-isotipo-sin-parche-blanco-1-180x180.png"
+   },
+   "name": "Incuba UC",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://centrodeinnovacion.uc.cl/incuba-uc/"
+  },
   "india.antler.co": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -3993,6 +4373,69 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://india.antler.co/"
+  },
+  "indiebio.co": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 1200,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://indiebio.co/wp-content/uploads/2025/05/indie-bio-1200x630-1.jpg"
+   },
+   "name": "IndieBio",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://indiebio.co/"
+  },
+  "inits.at": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 126,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.inits.at/wp-content/uploads/2019/10/inits_logo-dark-1.png"
+   },
+   "name": "INiTS",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.inits.at/en/viennas-high-tech-incubator/"
+  },
+  "injini.africa": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/65c4d44fc37bc8bad2dd4cf1/6626354fe72726f60850de4f_Injini%20full%20logo.svg"
+   },
+   "name": "Injini",
+   "retry_after": "2027-06-30",
+   "source": "home_ld_org",
+   "state": "named",
+   "url": "https://www.injini.africa/"
+  },
+  "innoenergy.com": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "rejected": {
+     "https://innoenergy.com/wp-content/uploads/2025/03/InnoEnergy-Logo-RGB-4K-Black.png": "http_404"
+    },
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://innoenergy.com/favicon.svg"
+   },
+   "name": "InnoEnergy",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://innoenergy.com/"
   },
   "innovate.ms": {
    "checked_at": "2026-12-28",
@@ -4024,6 +4467,66 @@
    "state": "named",
    "url": "https://innovatealabama.org/"
   },
+  "innovatewithin.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/6b0c83ef9c96aa49c4b0ba58/6b13896d268547223d1dee67_App%20Icon.png"
+   },
+   "name": "StartedUp Foundation",
+   "retry_after": "2027-06-30",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://startedupeducation.org/challenge"
+  },
+  "innovation.utdallas.edu": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 67,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/e/1228/files/2022/11/Favicon-01.png"
+   },
+   "name": "Institute for Innovation and Entrepreneurship",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://innovation.utdallas.edu/"
+  },
+  "innovationdepot.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 106,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://innovationdepot.org/wp-content/uploads/2024/08/favicon.png"
+   },
+   "name": "Innovation Depot",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://innovationdepot.org/"
+  },
+  "innovationfactory.ca": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 2037,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://innovationfactory.ca/wp-content/uploads/2023/04/iF-Logo_colour-1.png"
+   },
+   "name": "Innovation Factory",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://innovationfactory.ca/"
+  },
   "innovationsask.ca": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -4038,6 +4541,21 @@
    "source": "home_og_site_name",
    "state": "named",
    "url": "https://innovationsask.ca/"
+  },
+  "innovationspace.org": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://innovationspace.org/wp-content/uploads/2022/03/FullColor-Horizontal.svg"
+   },
+   "name": "The Innovation Space",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://innovationspace.org/"
   },
   "innovationsstarter.com": {
    "checked_at": "2026-12-22",
@@ -4071,6 +4589,39 @@
    "state": "no_name",
    "url": "https://inovacionifond.rs/cir/"
   },
+  "inovastartups.com.br": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 64,
+    "rejected": {
+     "https://inovastartups.com.br/assets/marca/logo-inova-startups.png": "too_large"
+    },
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://inovastartups.com.br/favicon.png"
+   },
+   "name": "Inova Startups",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://inovastartups.com.br/"
+  },
+  "inovativa.online": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://inovativa.online/wp-content/uploads/2021/10/A.svg"
+   },
+   "name": "InovAtiva",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://inovativa.online/"
+  },
   "inspace.gov.in": {
    "fail_count": 4,
    "last_attempt": "2026-12-25",
@@ -4092,6 +4643,51 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.invent.org/"
+  },
+  "invest.cg.gov.in": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "rejected": {
+     "https://invest.cg.gov.in/assets/img/cg-logo.png": "too_large",
+     "https://invest.cg.gov.in/favicon.ico": "unreadable"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-02",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://invest.cg.gov.in/"
+  },
+  "investment.nsw.gov.au": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.nsw.gov.au/themes/custom/dcs_theme/favicons/sets/standard/favicon.svg"
+   },
+   "name": "NSW Government",
+   "retry_after": "2027-06-30",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.nsw.gov.au/departments-and-agencies/investment-nsw"
+  },
+  "investnovascotia.ca": {
+   "checked_at": "2027-01-01",
+   "logo": {
+    "checked_at": "2027-01-01",
+    "rejected": {
+     "https://investnovascotia.ca/themes/custom/ins/favicon.ico": "small_48"
+    },
+    "state": "none"
+   },
+   "name": "Invest Nova Scotia, Canada",
+   "retry_after": "2027-06-30",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://investnovascotia.ca/"
   },
   "iuk-business-connect.org.uk": {
    "checked_at": "2026-12-22",

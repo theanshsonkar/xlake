@@ -152,8 +152,8 @@
  },
  "startup-entrepreneurs-first": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://apply.joinef.com"
  },
@@ -328,8 +328,8 @@
  },
  "startup-nsrcel-circular-bharat": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "startup-nsrcel-climate-hub": {
@@ -680,8 +680,8 @@
  },
  "startup_founder-found-28digital-eu-6f6619c5": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://28digital.eu/fileadmin/2026/cca/28DIGITAL_Co-Creation_Accelerator_2026-2027_Cut-Off_1.pdf"
  },
@@ -771,10 +771,10 @@
  },
  "startup_founder-found-anii-org-uy-f97a1ecb": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-apply-for-innovation-funding-service-gov-63f7865c": {
   "outcome": "not_found",
@@ -946,10 +946,10 @@
  },
  "startup_founder-found-chalmersventures-com-7864db65": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-cie-iiit-ac-in-3ac585b6": {
   "outcome": "not_found",
@@ -971,10 +971,10 @@
  },
  "startup_founder-found-clickup-com-efa2c382": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-climaccelerator-climate-kic-org-280c4420": {
   "outcome": "not_found",
@@ -984,8 +984,8 @@
  },
  "startup_founder-found-climatelaunchpad-org-eb6e1d5c": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://climatelaunchpad.org/application-form/"
  },
@@ -1063,10 +1063,10 @@
  },
  "startup_founder-found-dcamp-kr-32bfc2dc": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-dceo-illinois-gov-8ccf2f6a": {
   "outcome": "not_found",
@@ -1142,10 +1142,10 @@
  },
  "startup_founder-found-elevenlabs-io-8d9f797a": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-enterprisehub-raeng-org-uk-c7f35dd6": {
   "outcome": "not_found",
@@ -1361,10 +1361,10 @@
  },
  "startup_founder-found-iiitdic-in-43987b5d": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-iiitdic-in-4eaa3633": {
   "outcome": "not_found",
@@ -1470,10 +1470,10 @@
  },
  "startup_founder-found-inits-at-d897d4ad": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-innoenergy-com-26a149c7": {
   "outcome": "not_found",
@@ -1537,10 +1537,10 @@
  },
  "startup_founder-found-laincubator-org-a42208c4": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-lanzadera-es-f91fe167": {
   "outcome": "not_found",
@@ -1724,10 +1724,16 @@
  },
  "startup_founder-found-openrouter-ai-c3de672a": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
+ },
+ "startup_founder-found-orangecorners-com-f9d19dc6": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
+  "method": 2
  },
  "startup_founder-found-ore-catapult-org-uk-70778a8e": {
   "outcome": "not_found",
@@ -1948,8 +1954,8 @@
  },
  "startup_founder-found-startout-org-fd0b4808": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://startout.org/apply-to-growth-lab/?utm_source=hq_website&utm_medium=hq_outreach&utm_campaign=sgl_cohort19&utm_id=sgl_cohort19"
  },
@@ -2010,10 +2016,10 @@
  },
  "startup_founder-found-startupmanipur-in-8f2d7006": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-startupmission-kerala-gov-in-31a5aa1a": {
   "outcome": "not_found",
@@ -2240,8 +2246,8 @@
  },
  "startup_founder-found-wisconsinctc-org-98e76e06": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://wisconsinctc.org/wp-content/uploads/sites/3/2026/12/SBIR-Advance-Phase-I-Guidelines-2027.pdf"
  },
@@ -2272,10 +2278,10 @@
  },
  "startup_founder-found-www-algolia-com-ed5fe597": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-alibabacloud-com-8a4fd033": {
   "outcome": "not_found",
@@ -2523,6 +2529,12 @@
   "retry_after": "2027-01-11",
   "method": 2
  },
+ "startup_founder-found-www-developpp-de-27a66c38": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
+  "method": 2
+ },
  "startup_founder-found-www-dhs-gov-9d920fc2": {
   "outcome": "not_found",
   "checked_on": "2026-12-28",
@@ -2730,10 +2742,10 @@
  },
  "startup_founder-found-www-heroforstartups-com-39aa8982": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-hkstp-org-0a3fe877": {
   "outcome": "not_found",
@@ -2809,24 +2821,24 @@
  },
  "startup_founder-found-www-ihubgujarat-in-3ff66027": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-ihubgujarat-in-d6acca90": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-ihubgujarat-in-db47baa1": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-iitgtic-com-e03bfe4d": {
   "outcome": "not_found",
@@ -2878,8 +2890,8 @@
  },
  "startup_founder-found-www-jbs-cam-ac-uk-fbce4e58": {
   "outcome": "found",
-  "checked_on": "2026-12-30",
-  "retry_after": "2026-12-31",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.jbs.cam.ac.uk/entrepreneurship/programmes/accelerate-cambridge/programme/apply/"
  },
@@ -3149,24 +3161,24 @@
  },
  "startup_founder-found-www-sabfoundation-co-za-2e18ed39": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-sabfoundation-co-za-7bd0cba3": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-sabfoundation-co-za-c1f4f134": {
   "outcome": "blocked",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "startup_founder-found-www-sanity-io-c125af5b": {
   "outcome": "not_found",
