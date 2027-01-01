@@ -68806,5 +68806,13 @@
   "evidence": "(discovery-cache boards_workday.json, verified 113 live jobs)",
   "name_source": "workday-hiring-org",
   "name_checked": "2026-12-31"
+ },
+ {
+  "platform": "workday",
+  "token": "surescripts.wd503.myworkdayjobs.com|surescripts|surescriptscareers",
+  "company": "surescripts.wd503.myworkdayjobs.com|surescripts|surescriptscareers",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 37 live jobs)"
  }
 ]
