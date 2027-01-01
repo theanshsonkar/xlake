@@ -84,6 +84,12 @@
   "retry_after": "2027-01-15",
   "method": 2
  },
+ "scholarship-afcea-oracle-leadership-scholarship": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
+  "method": 2
+ },
  "scholarship-afcea-rotc-scholarships": {
   "outcome": "not_found",
   "checked_on": "2027-01-01",
@@ -116,8 +122,8 @@
  },
  "scholarship-afrotc": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.afrotc.com/scholarships/enlisted/application/"
  },
@@ -508,6 +514,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-30",
   "retry_after": "2027-01-13",
+  "method": 2
+ },
+ "scholarship-asabe-student-awards-competitions-and-scholarships": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "scholarship-asia-hkust": {
@@ -1109,8 +1121,8 @@
  },
  "scholarship-cybercorps-scholarship-for-service-at-pennsylvania-state-university": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://sites.google.com/view/psu-sfs/application"
  },
@@ -1538,8 +1550,8 @@
  },
  "scholarship-davidson": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.davidsongifted.org/gifted-programs/fellows-scholarship/eligibility/how-to-apply/"
  },
@@ -1996,8 +2008,8 @@
  },
  "scholarship-emjm-emai": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.upf.edu:443/web/emai/home/-/asset_publisher/5sY4Fac9VVho/content/applications-now-open-for-the-fifth-cohort/maximized"
  },
@@ -2183,8 +2195,8 @@
  },
  "scholarship-emjm-glofor": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://globalforestry.eu/applications/fees/"
  },
@@ -2251,8 +2263,8 @@
  },
  "scholarship-emjm-imlex": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.imlex.org/how-to-apply/"
  },
@@ -2264,8 +2276,8 @@
  },
  "scholarship-emjm-imsoglo": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "scholarship-emjm-islands": {
@@ -3468,8 +3480,8 @@
  },
  "scholarship-in-vgu-scholarships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-16",
-  "retry_after": "2026-12-30",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "scholarship-in-woxsen-university-scholarships": {
@@ -3693,8 +3705,8 @@
  },
  "scholarship-jefferson": {
   "outcome": "not_found",
-  "checked_on": "2026-12-12",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "scholarship-jkc-college": {
@@ -4630,8 +4642,8 @@
  },
  "scholarship-padua-international-excellence-scholarship-programme": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://wwwassets.unipd.it/sites/default/files/2026-12/Avviso-di-selezione_ENG_27-28.pdf"
  },
@@ -5393,8 +5405,8 @@
  },
  "scholarship-tum-scholarships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-15",
-  "retry_after": "2026-12-29",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "scholarship-turkiye": {
@@ -5857,8 +5869,8 @@
  },
  "scholarship-upes-scholarships": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.upes.ac.in/admissions/important-dates"
  },
@@ -6100,8 +6112,8 @@
  },
  "scholarship-vlir-uos": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.vliruos.be/get-funded/calls/icp-connect-scholarships-2026-2027"
  },
@@ -6709,8 +6721,8 @@
  },
  "scholarships-found-fundforeducationabroad-org-1c46899b": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://fundforeducationabroad.org/apply/"
  },
@@ -7597,8 +7609,8 @@
  },
  "scholarships-hub-www-jackierobinson-org-ac3f12": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://jackierobinson.org/apply/"
  },
@@ -7872,8 +7884,8 @@
  },
  "scholarships-hub-www-sumnersfoundation-org-scholarships-at-large-4b3650": {
   "outcome": "found",
-  "checked_on": "2026-12-25",
-  "retry_after": "2026-12-26",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.sumnersfoundation.org/grants/faq/"
  },
