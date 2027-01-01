@@ -222,8 +222,8 @@
  },
  "fellowship-burroughs-wellcome": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.bwfund.org/upcoming-deadlines/"
  },
@@ -242,10 +242,10 @@
  },
  "fellowship-capes-humboldt-research-fellowship": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-30",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-05",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "fellowship-carnegie-corporation-fellows": {
   "outcome": "not_found",
@@ -918,8 +918,8 @@
  },
  "fellowship-john-s-knight-journalism-fellowships": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://jsk.stanford.edu/become-a-fellow/faq"
  },
@@ -968,8 +968,8 @@
  },
  "fellowship-knight-science-journalism": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://ksj.mit.edu/fellowship/applying/"
  },
@@ -1014,8 +1014,8 @@
  },
  "fellowship-mats": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.matsprogram.org/program/summer-2027"
  },
@@ -1415,8 +1415,8 @@
  },
  "fellowship-reagan-fascell-democracy-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "http://www.ned.org/fellowships/reagan-fascell-democracy-fellows-program/applying-for-a-fellowship/"
  },
@@ -1571,8 +1571,8 @@
  },
  "fellowship-shastri-maple-bridge-research-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-22",
-  "retry_after": "2026-12-23",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://shastriinstitute.org/maple-bridge-research-fellowship-2026-27"
  },
@@ -1670,8 +1670,8 @@
  },
  "fellowship-tarbell-fellowship": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.tarbellcenter.org/careers"
  },
@@ -1757,8 +1757,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-ai-for-the-environment-intelligent-earth": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://intelligent-earth.ox.ac.uk/how-apply"
  },
@@ -1795,8 +1795,8 @@
  },
  "fellowship-ukri-ai-centre-for-doctoral-training-in-lifelong-safety-assurance-of-ai-enabled-autonomous-systems-saints": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.york.ac.uk/study/postgraduate-research/centres-doctoral-training/safe-ai-training/safe-ai-phd/"
  },
@@ -2800,8 +2800,8 @@
  },
  "fellowships-hub-hearstfellowships-com-586f92": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://hearstfellowships.com/faq/"
  },
@@ -2884,6 +2884,12 @@
   "retry_after": "2027-01-02",
   "method": 2
  },
+ "fellowships-hub-joinus-slaughterandmay-com-v2-viewvacancy-852ceb": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
+  "method": 2
+ },
  "fellowships-hub-jspsusa-org-wp-fellowship-0d6a17": {
   "outcome": "not_found",
   "checked_on": "2026-12-19",
@@ -2918,8 +2924,8 @@
  },
  "fellowships-hub-lalorfound-org-postdoctoral-fellowship-program-ec7cdd": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://lalorfound.org/postdoctoral-fellowship-program/application-instructions/"
  },
@@ -2931,8 +2937,8 @@
  },
  "fellowships-hub-leakeyfoundation-org-grants-30d20c": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://leakeyfoundation.org/grant/research/"
  },
@@ -3252,8 +3258,8 @@
  },
  "fellowships-hub-sloan-org-fellowships-fc726f": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://sloan.org/fellowships/faq"
  },
@@ -3459,8 +3465,8 @@
  },
  "fellowships-hub-www-americanantiquarian-org-a14103": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.americanantiquarian.org/fellowships/how-apply-fellowship"
  },
@@ -3587,8 +3593,8 @@
  },
  "fellowships-hub-www-cancerresearch-org-83ef0c": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.cancerresearch.org/apply-for-grants"
  },
@@ -5275,8 +5281,8 @@
  },
  "fellowships-list-hub-msr-academic-programs-sitemap-microsoft-research-microsoft-productivit-03070266": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "fellowships-list-hub-newberry-fellowships-scholars-in-residence-94ebb94a": {
