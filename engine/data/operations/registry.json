@@ -68814,5 +68814,15 @@
   "segment": "unclassified",
   "source": "discovery",
   "evidence": "(discovery-cache boards_workday.json, verified 37 live jobs)"
+ },
+ {
+  "platform": "workday",
+  "token": "thejacksonlaboratory.wd503.myworkdayjobs.com|thejacksonlaboratory|External_JAX",
+  "company": "The Jackson Laboratory",
+  "segment": "unclassified",
+  "source": "discovery",
+  "evidence": "(discovery-cache boards_workday.json, verified 80 live jobs)",
+  "name_source": "workday-hiring-org",
+  "name_checked": "2027-01-01"
  }
 ]
