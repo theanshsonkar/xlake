@@ -1518,8 +1518,8 @@
  },
  "research-hub-hsrpkm-bwh-harvard-edu-dd832a": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://hsrpkm.bwh.harvard.edu/program/"
  },
@@ -1641,8 +1641,8 @@
  },
  "research-hub-med-miami-edu-graduate-studies-miamisurf-c80a2d": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://med.miami.edu/graduate-studies/miamisurf/application-requirements"
  },
@@ -1897,8 +1897,8 @@
  },
  "research-hub-sfp-caltech-edu-undergraduate-research-programs-5622a9": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://sfp.caltech.edu/undergraduate-research/programs/wavefellows/application_information"
  },
@@ -1922,8 +1922,8 @@
  },
  "research-hub-stonecenter-unc-edu-moore-undergraduate-research-apprentice-fc2f52": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://stonecenter.unc.edu/moore-undergraduate-research-apprentice-program/moore-undergraduate-research-apprentice-program-faqs/"
  },
@@ -2968,8 +2968,8 @@
  },
  "research-hub-www-ualberta-ca-admissions-programs-visiting-student-and-int-f66b68": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://www.ualberta.ca/en/admissions-programs/visiting-student-and-internship-programs/research-internships/ualberta-research-experience/important-dates.html"
  },
@@ -3403,10 +3403,10 @@
  },
  "research-international-computer-vision-summer-school-icvss": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-24",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2,
-  "fail_count": 4
+  "fail_count": 5
  },
  "research-international-hpc-summer-school": {
   "outcome": "not_found",
@@ -3452,8 +3452,8 @@
  },
  "research-ista-internships": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://phd.pages.ista.ac.at/apply/"
  },
@@ -3750,8 +3750,8 @@
  },
  "research-list-hub-cra-wp-programs-cra-wp-grad-cohort-workshop-4b961812": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-list-hub-icts-academic-icts-summer-courses-8afcd44e": {
@@ -3781,8 +3781,8 @@
  },
  "research-llnl-data-science-summer-institute-dssi": {
   "outcome": "found",
-  "checked_on": "2026-12-29",
-  "retry_after": "2026-12-30",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://data-science.llnl.gov/dssi/apply"
  },
@@ -4242,8 +4242,8 @@
  },
  "research-reu-2150301-www-chem-fsu-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2150515-london-ucdavis-edu": {
@@ -4273,8 +4273,8 @@
  },
  "research-reu-2244024-phys-ufl-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2244031-hajim-rochester-edu": {
@@ -4485,8 +4485,8 @@
  },
  "research-reu-2349300-physics-howard-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2349313-sites-google-com": {
@@ -4534,8 +4534,8 @@
  },
  "research-reu-2349439-creol-ucf-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2349451-btiscience-org": {
@@ -4547,8 +4547,8 @@
  },
  "research-reu-2349507-www-vanderbilt-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2349534-www-math-emory-edu": {
@@ -4623,8 +4623,8 @@
  },
  "research-reu-2445014-biology-washu-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2446653-hajim-rochester-edu": {
@@ -4648,14 +4648,14 @@
  },
  "research-reu-2447096-www-wpi-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2447188-www-umassd-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2447229-summerreu-wp-txstate-edu": {
@@ -4678,8 +4678,8 @@
  },
  "research-reu-2447323-wisp-physics-wisc-edu": {
   "outcome": "not_found",
-  "checked_on": "2026-12-18",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-15",
   "method": 2
  },
  "research-reu-2447342-dimacs-rutgers-edu": {
@@ -4777,8 +4777,8 @@
  },
  "research-reu-2547627-tunl-duke-edu": {
   "outcome": "found",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-01",
+  "checked_on": "2027-01-01",
+  "retry_after": "2027-01-02",
   "method": 2,
   "url": "https://tunl.duke.edu/education/reu/apply"
  },
