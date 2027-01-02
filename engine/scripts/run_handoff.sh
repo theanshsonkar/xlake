@@ -5,9 +5,9 @@
 #
 #   run_handoff.sh put  <group> <name> <dir>    pack, upload, read back and compare; a missing folder is not sent
 #   run_handoff.sh get  <group> <name> <dir>    into a new folder; exit 44 when this run handed over none
-#   run_handoff.sh same <group> <parent> <name>...
-#                                               <parent>/<name> (as downloaded from the artifacts) and S3 hold the
-#                                               same files, or neither has the name; exit 1 and an error otherwise
+#   run_handoff.sh gather <group> <parent> <name>...
+#                                               get each into <parent>/<name>; one this run did not hand over is
+#                                               a warning, a failed read is an error and exit 1
 #
 # Keys: handoff/<group>/<name>.tar.gz. Needs AWS_S3_BUCKET and GITHUB_RUN_ID.
 set -euo pipefail
@@ -45,30 +45,26 @@ get() {
   rm -rf "$work/in"; mkdir -p "$work/in"
   aws s3 cp "$(url "$1" "$2")" "$work/in.tar.gz" --only-show-errors || return 1
   tar -xzf "$work/in.tar.gz" -C "$work/in" || return 1
-  [ "$(cat "$work/in/RUN_ID")" = "$GITHUB_RUN_ID" ] || return "$NOT_THIS_RUN"
-  mkdir -p "$(dirname "$dir")"
-  mv "$work/in/files" "$dir"
+  local from
+  from=$(cat "$work/in/RUN_ID" 2>/dev/null) || from=unknown
+  if [ "$from" != "$GITHUB_RUN_ID" ]; then
+    echo "refused $2: handed over by run $from, not by this run ($GITHUB_RUN_ID)" >&2
+    return "$NOT_THIS_RUN"
+  fi
+  mkdir -p "$(dirname "$dir")" && mv "$work/in/files" "$dir" || return 1
+  echo "took $2 ($(find "$dir" -type f | wc -l) files)"
 }
 
-same() {
+gather() {
   local group=$1 parent=$2 name code failed=0
   shift 2
   for name in "$@"; do
     code=0
-    rm -rf "$work/copy"
-    get "$group" "$name" "$work/copy" || code=$?
-    if [ "$code" = "$NOT_THIS_RUN" ] && [ ! -d "$parent/$name" ]; then
-      echo "$name: in neither place"
-    elif [ "$code" = "$NOT_THIS_RUN" ]; then
-      echo "::error::$name: not in S3 for this run"; failed=1
+    get "$group" "$name" "$parent/$name" || code=$?
+    if [ "$code" = "$NOT_THIS_RUN" ]; then
+      echo "::warning::$name: not handed over by this run"
     elif [ "$code" != 0 ]; then
-      echo "::error::$name: could not be read from S3"; failed=1
-    elif [ ! -d "$parent/$name" ]; then
-      echo "::error::$name: in S3 but not in the artifacts"; failed=1
-    elif diff -rq "$parent/$name" "$work/copy"; then
-      echo "$name: $(find "$work/copy" -type f | wc -l) files match"
-    else
-      echo "::error::$name: the two copies differ"; failed=1
+      echo "::error::$name: could not be read"; failed=1
     fi
   done
   return "$failed"
@@ -77,7 +73,7 @@ same() {
 case "${1:-}:$#" in
   put:4) put "$2" "$3" "$4" ;;
   get:4) get "$2" "$3" "$4" ;;
-  same:[0-3]) echo "usage: run_handoff.sh same <group> <parent> <name>..." >&2; exit 2 ;;
-  same:*) shift; same "$@" ;;
-  *) echo "usage: run_handoff.sh put|get <group> <name> <dir> | same <group> <parent> <name>..." >&2; exit 2 ;;
+  gather:[0-3]) echo "usage: run_handoff.sh gather <group> <parent> <name>..." >&2; exit 2 ;;
+  gather:*) shift; gather "$@" ;;
+  *) echo "usage: run_handoff.sh put|get <group> <name> <dir> | gather <group> <parent> <name>..." >&2; exit 2 ;;
 esac

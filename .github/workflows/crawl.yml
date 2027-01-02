@@ -1,6 +1,6 @@
 name: crawl
 
-# General crawler, run in parallel legs. Output: the workflow ARTIFACT always. The S3
+# General crawler, run in parallel legs. Output: the merged result, handed to the publish job. The S3
 # archive (lake/crawler/runs/<ts>/) and the D1 `pages` table (in xlake-community) are written only
 # when the repo variable CRAWL_PUBLISH_LIVE is 'true' (scheduled runs, or manual runs
 # with publish=live); otherwise the publish job is a dry run. No Supabase, no commits.
@@ -13,14 +13,14 @@ name: crawl
 # - Stage 1 "seeds": crawl only seed/feed hosts, everything else stays queued in the
 #   saved frontier. Stage 2 "legs": 8 machines, each crawls one frontier part (hash of
 #   the registered domain), so a site lives in exactly one leg and a crash loses one
-#   leg only. Stage 3 "merge": combine whatever leg artifacts exist.
+#   leg only. Stage 3 "merge": combine whatever legs handed over.
 # - Every 6 hours, plus manual dispatch. The crawler has MEMORY: the merged
 #   frontier is saved in the actions cache (engine/out/memory, key crawl-memory-<run>)
 #   and restored by the next run's seeds stage, which re-queues feeds, budget-skipped
 #   items and stale opportunity pages (liveness re-check), then spreads to new sites
 #   through off-site opportunity links.
-# The jobs still hand their folders over as artifacts; each also goes to private S3 (scripts/run_handoff.sh),
-# and the compare job fails the run when the two copies differ or one cannot be read. Only those steps get the keys.
+# The jobs hand their folders over through private S3 (scripts/run_handoff.sh): one object per folder,
+# replaced by each run, and only this run's is taken. Only those copy steps get the keys.
 on:
   schedule:
     - cron: "23 2,8,14,20 * * *"   # every 6 hours; per-site caps per run keep it polite
@@ -80,16 +80,8 @@ jobs:
           --max-pages "$SEED_PAGES" --workers "$WORKERS" --max-minutes 50
           --frontier-in out/memory --out out/seeds
 
-      - uses: actions/upload-artifact@v4
+      - name: Hand over
         if: always()
-        with:
-          name: crawl-seeds
-          path: engine/out/seeds
-          retention-days: 14
-
-      - name: Hand over through S3 too
-        if: always()
-        continue-on-error: true  # the compare job reports it
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -115,10 +107,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/download-artifact@v4
-        with:
-          name: crawl-seeds
-          path: engine/out/seeds
+      - name: Take this run's seeds
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: bash scripts/run_handoff.sh get crawl crawl-seeds out/seeds
 
       - name: Crawl this leg's part
         env:
@@ -131,17 +126,8 @@ jobs:
           --max-pages "$LEG_PAGES" --workers "$WORKERS" --max-minutes 105
           --out "out/leg-$PART"
 
-      - uses: actions/upload-artifact@v4
+      - name: Hand over
         if: always()
-        with:
-          name: crawl-leg-${{ matrix.part }}
-          path: engine/out/leg-${{ matrix.part }}
-          retention-days: 14
-          if-no-files-found: ignore
-
-      - name: Hand over through S3 too
-        if: always()
-        continue-on-error: true  # the compare job reports it
         env:
           PART: ${{ matrix.part }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -165,23 +151,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: crawl-leg-*
-          path: engine/out/legs
-          merge-multiple: false
-
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: crawl-seeds
-          path: engine/out/seeds
+      # A leg that crashed before handing over is a warning here and listed in the summary's legs_missing.
+      - name: Take this run's folders
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: |
+          bash scripts/run_handoff.sh get crawl crawl-seeds out/seeds
+          bash scripts/run_handoff.sh gather crawl out/legs crawl-leg-0 crawl-leg-1 crawl-leg-2 crawl-leg-3 crawl-leg-4 crawl-leg-5 crawl-leg-6 crawl-leg-7
 
       - name: Merge
         run: |
-          mkdir -p out/legs out/seeds
-          python3 -m pipeline.crawl_merge --in out/seeds out/legs/* --out out/result --parts 8
+          python3 -m pipeline.crawl_merge --in out/seeds out/legs/crawl-leg-{0..7} --out out/result --parts 8
+
+      # Before the memory is saved: a result that could not be handed over is crawled again.
+      - name: Hand over
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: bash scripts/run_handoff.sh put crawl "crawl-result" "out/result"
 
       - name: Stage memory for the next run
         run: |
@@ -207,22 +199,6 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: crawl-result
-          path: engine/out/result
-          retention-days: 30
-
-      - name: Hand over through S3 too
-        if: always()
-        continue-on-error: true  # the compare job reports it
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-          AWS_DEFAULT_REGION: ap-south-1
-        run: bash scripts/run_handoff.sh put crawl "crawl-result" "out/result"
-
   publish:
     needs: [merge]
     if: always() && needs.merge.result == 'success'
@@ -240,10 +216,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - uses: actions/download-artifact@v4
-        with:
-          name: crawl-result
-          path: engine/out/result
+      - name: Take this run's result
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: bash scripts/run_handoff.sh get crawl crawl-result out/result
 
       - name: Archive run to S3
         if: env.LIVE == 'true'
@@ -291,32 +270,3 @@ jobs:
         with:
           path: engine/out/pending
           key: crawl-pending-${{ github.run_id }}
-
-  # Do the artifacts and private S3 hold the same folders? Nothing waits for this job.
-  compare:
-    needs: [seeds, legs, merge]
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: engine
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: crawl-*
-          path: engine/out/artifacts
-          merge-multiple: false
-
-      - name: Compare both places
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-          AWS_DEFAULT_REGION: ap-south-1
-        run: >
-          bash scripts/run_handoff.sh same crawl out/artifacts crawl-seeds
-          crawl-leg-0 crawl-leg-1 crawl-leg-2 crawl-leg-3 crawl-leg-4 crawl-leg-5 crawl-leg-6 crawl-leg-7
-          crawl-result
