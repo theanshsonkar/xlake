@@ -1295,8 +1295,8 @@
  },
  "internship-ornl-graduate-research-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "internship-ornl-legal-internship-program": {
@@ -1482,16 +1482,16 @@
  },
  "internship-stripe-internships": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "internship-susquehanna-interns-and-co-ops-program": {
   "outcome": "fetch_failed",
-  "checked_on": "2026-12-31",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-06",
   "method": 2,
-  "fail_count": 2
+  "fail_count": 3
  },
  "internship-tower-research-capital-internship-program": {
   "outcome": "not_found",
@@ -1669,8 +1669,8 @@
  },
  "internship_programmes-bench-www-whitehouse-gov-a16c75": {
   "outcome": "found",
-  "checked_on": "2027-01-01",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-03",
   "method": 2,
   "url": "https://whitehouse.gov/internships/apply"
  },
@@ -1694,14 +1694,14 @@
  },
  "internship_programmes-cc-calteach-berkeley-edu-8fdbe42c": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "internship_programmes-cc-career-engineering-asu-edu-b5b5205b": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "internship_programmes-cc-cyber-uq-edu-au-d89815d4": {
@@ -1712,14 +1712,14 @@
  },
  "internship_programmes-cc-ece-hkust-edu-hk-b9509c69": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "internship_programmes-cc-fau-edu-b9d75cb2": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "internship_programmes-found-isid-org-in-594d3cd7": {
