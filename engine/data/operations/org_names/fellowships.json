@@ -946,6 +946,13 @@
    "state": "no_name",
    "url": "https://apps.grad.illinois.edu/"
   },
+  "aps.org": {
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
+   "state": "fetch_failed",
+   "url": "https://www.aps.org:443/"
+  },
   "apsanet.org": {
    "checked_at": "2026-12-19",
    "logo": {
@@ -2401,9 +2408,9 @@
    "url": "https://conchologistsofamerica.org/"
   },
   "connect.wooster.edu": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://wooster.edu/Admissions-and-Financial-Aid"
   },
@@ -2664,9 +2671,9 @@
    "url": "https://csirnet.nta.ac.in/"
   },
   "csiro.au": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://www.csiro.au/"
   },
@@ -2730,25 +2737,49 @@
    "url": "https://cyber.harvard.edu/"
   },
   "daad.de": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
-   "state": "fetch_failed",
-   "url": "https://daad.de/"
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.daad-interim.de/wp-content/themes/daad/assets/images/favicon.svg"
+   },
+   "name": "DAAD",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.daad-interim.de/de/"
   },
   "daad.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
-   "state": "fetch_failed",
-   "url": "https://daad.in/"
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.daad-interim.de/wp-content/themes/daad/assets/images/favicon.svg"
+   },
+   "name": "DAAD",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.daad-interim.de/de/"
   },
   "daad.org": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
-   "state": "fetch_failed",
-   "url": "https://daad.org/"
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.daad-interim.de/wp-content/themes/daad/assets/images/favicon.svg"
+   },
+   "name": "DAAD",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.daad-interim.de/de/"
   },
   "dalailamafellows.org": {
    "checked_at": "2026-12-23",
@@ -3585,9 +3616,9 @@
    "url": "https://www.femmefirst.org/"
   },
   "fftf.slb.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://fftf.slb.com/"
   },
@@ -4586,9 +4617,9 @@
    "url": "https://hesc.ny.gov/"
   },
   "hfsp.org": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://hfsp.org/"
   },
@@ -5045,9 +5076,9 @@
    "url": "https://www.iiserb.ac.in/"
   },
   "iisermohali.ac.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://iisermohali.ac.in/"
   },
@@ -5097,11 +5128,19 @@
    "url": "https://www.iisertvm.ac.in/"
   },
   "iitbbs.ac.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
-   "state": "fetch_failed",
-   "url": "https://new.iitbbs.ac.in/"
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 1200,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.iitbbs.ac.in/wp-content/uploads/2023/06/iitb_bhubaneswar_logo.png"
+   },
+   "name": "IIT Bhubaneswar",
+   "retry_after": "2027-07-01",
+   "source": "home_copyright",
+   "state": "named",
+   "url": "https://www.iitbbs.ac.in/"
   },
   "iitbhu.ac.in": {
    "checked_at": "2026-12-22",
@@ -5280,9 +5319,9 @@
    "url": "https://www.imprs-hd.mpg.de/"
   },
   "imprs-ls.opencampus.net": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://imprs-ls.opencampus.net/"
   },
@@ -5657,9 +5696,9 @@
    "url": "https://www.iterative.vc/"
   },
   "itri.org.tw": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://itri.org.tw/"
   },
@@ -5863,9 +5902,9 @@
    "url": "https://jsk.stanford.edu/"
   },
   "jsps.go.jp": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://jsps.go.jp/"
   },
@@ -5928,9 +5967,9 @@
    "url": "https://www.kanthari.org/"
   },
   "kasf.org": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://kasf.org/"
   },
@@ -6296,9 +6335,9 @@
    "url": "https://leadlikegandhi.org/"
   },
   "leslie.dartmouth.edu": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://leslie.dartmouth.edu/"
   },
@@ -6317,9 +6356,9 @@
    "url": "https://www.lgtvp.com/en"
   },
   "limeconnect.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://limeconnect.com/"
   },
@@ -6472,9 +6511,9 @@
    "url": "https://www.lungcancerresearchfoundation.org/"
   },
   "lwtsquad.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://lwtsquad.com/"
   },
@@ -6567,9 +6606,9 @@
    "url": "https://marshallscholarship.org/"
   },
   "massey.ac.nz": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://massey.ac.nz/"
   },
@@ -6739,9 +6778,9 @@
    "url": "https://www.metp.olemiss.edu/"
   },
   "michigan.gov": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://michigan.gov/"
   },
@@ -7463,9 +7502,9 @@
    "url": "https://novagamesfoundation.org/"
   },
   "novartis.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://novartis.com/"
   },
@@ -8716,9 +8755,9 @@
    "url": "https://reutersinstitute.politics.ox.ac.uk/"
   },
   "rhodeshouse.ox.ac.uk": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://rhodeshouse.ox.ac.uk/"
   },
@@ -8738,9 +8777,9 @@
    "url": "https://rig-internships.de/"
   },
   "riken.jp": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://riken.jp/"
   },
@@ -8877,9 +8916,9 @@
    "url": "https://royalsociety.org/"
   },
   "rri.res.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://rri.res.in/"
   },
@@ -8946,9 +8985,9 @@
    "url": "https://santafe.edu/"
   },
   "schev.edu": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://www.schev.edu/"
   },
@@ -9120,9 +9159,9 @@
    "url": "https://seagrant.wisc.edu/"
   },
   "servicenow.swoogo.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://servicenow.swoogo.com/"
   },
@@ -9270,9 +9309,9 @@
    "url": "https://siteprogram.wixsite.com/"
   },
   "sites.nationalacademies.org": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://sites.nationalacademies.org/"
   },
@@ -9291,9 +9330,9 @@
    "url": "https://www.smithfellows.org/"
   },
   "snapresearchfs.splashthat.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://snapresearchfs.splashthat.com/"
   },
@@ -9378,9 +9417,9 @@
    "url": "https://solve.mit.edu/"
   },
   "sony.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://www.sony.com:443/"
   },
@@ -9591,9 +9630,9 @@
    "url": "https://stemfellowships.org/"
   },
   "stripe.events": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://stripe.events/"
   },
@@ -9659,9 +9698,9 @@
    "url": "https://www.sustain-cdt.ai/"
   },
   "swinburne.edu.au": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://swinburne.edu.au/"
   },
@@ -10159,9 +10198,9 @@
    "url": "https://udall.gov/"
   },
   "ugc.ac.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://ugc.ac.in/"
   },
@@ -10674,11 +10713,19 @@
    "url": "https://www.wvspacegrant.org/"
   },
   "www2.daad.de": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
-   "state": "fetch_failed",
-   "url": "https://www2.daad.de/"
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.daad-interim.de/wp-content/themes/daad/assets/images/favicon.svg"
+   },
+   "name": "DAAD",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.daad-interim.de/de/"
   },
   "yali.state.gov": {
    "checked_at": "2026-12-22",
