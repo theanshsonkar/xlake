@@ -3,6 +3,7 @@ name: reads-check
 # Can the programme reads in private S3 be read, and does each `latest` give the same answers as the stored
 # runs (core/programme_reads)? A category still in both places is compared with its repo file too. Fails, so
 # GitHub emails the owner, on any difference or failed read. Reads S3 only, unless a new whole copy is asked for.
+# Also compares the stored rendered-page cache with the repo folder (scripts/rendered_cache.sh).
 on:
   schedule:
     - cron: "41 20 * * *"   # after the daily category runs
@@ -47,3 +48,8 @@ jobs:
         env:
           LAKE_S3_READ_ONLY: "1"
         run: python3 -u -m pipeline.programme_reads_store check --wait 180
+      - name: Compare the rendered pages
+        if: ${{ !cancelled() }}
+        env:
+          LAKE_S3_READ_ONLY: "1"
+        run: bash scripts/rendered_cache.sh same data/operations/rendered_cache

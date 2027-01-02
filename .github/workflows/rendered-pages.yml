@@ -3,13 +3,14 @@ name: rendered-pages
 # Weekly headless render of JS-heavy official pages (engine/render/render_pages.mjs).
 # Honest: robots.txt obeyed, bot challenges treated as blocked (never bypassed),
 # one page at a time, >=3s between pages. Cache is read by core/rendered.py.
+# The folder is committed and also stored in private S3 (scripts/rendered_cache.sh); only that step gets the keys.
 on:
   schedule:
     - cron: "23 5 * * 1"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Render only: do not commit the cache"
+        description: "Render only: do not commit or store the cache"
         required: false
         type: boolean
         default: false
@@ -52,3 +53,13 @@ jobs:
         run: |
           python3 -m pipeline.commit_owned --owner rendered-pages -m "rendered-pages: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
 
+      # After the commit, so the stored copy is the folder as committed (commit_owned may edit a file).
+      - name: Store the cache in S3
+        if: ${{ !inputs.dry_run }}
+        working-directory: engine
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+          AWS_DEFAULT_REGION: ap-south-1
+        run: bash scripts/rendered_cache.sh save data/operations/rendered_cache

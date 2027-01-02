@@ -98,6 +98,8 @@ jobs:
       CAT: ${{ inputs.category }}
       DRY_RUN: ${{ inputs.dry_run }}
       XLAKE_RECHECK_ALL: ${{ inputs.recheck_all && '1' || '' }}
+      # 'true': read the rendered pages from private S3 instead of the repo folder.
+      RENDERED_FROM_S3: 'false'
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
@@ -168,6 +170,13 @@ jobs:
               touch data/lake/slugs/.restore_failed
             fi
           fi
+
+      # core/rendered takes a missing cache for "not rendered", so a cache that cannot be loaded fails here.
+      - name: Load rendered pages from S3
+        if: ${{ env.RENDERED_FROM_S3 == 'true' }}
+        run: |
+          bash scripts/rendered_cache.sh load "$RUNNER_TEMP/rendered_cache"
+          echo "XLAKE_RENDERED_CACHE=$RUNNER_TEMP/rendered_cache" >> "$GITHUB_ENV"
 
       # Each collector applies the hand verifications itself, with this run's recheck
       # (flags and auto-reconfirmations); a second --apply-verifications pass would re-fetch.
