@@ -37235,15 +37235,6 @@
    "tech": false,
    "tech_word": "not_tech"
   },
-  "scholarships.uq.edu.au/scholarship/uq-ramsay-merit-scholarship": {
-   "db": "uq",
-   "incoming": false,
-   "read_at": "2026-12-19",
-   "rule": "no_incoming_signal",
-   "rules": 4,
-   "tech": false,
-   "tech_word": "not_tech"
-  },
   "scholarships.uq.edu.au/scholarship/uq-refugee-and-humanitarian-scholarship": {
    "db": "uq",
    "incoming": false,
@@ -81306,6 +81297,30 @@
    "tech_why": "none",
    "url": "https://create-x.gatech.edu/launch/startup-launch"
   },
+  "create-x.gatech.edu/learn/startup-lab": {
+   "audience": "unknown",
+   "db": "gatech-create-x",
+   "name": "CREATE-X: Startup Lab",
+   "programme": true,
+   "read_at": "2027-01-02",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://create-x.gatech.edu/learn/startup-lab"
+  },
+  "create-x.gatech.edu/quadrant-i-startup-launch": {
+   "audience": "unknown",
+   "db": "gatech-create-x",
+   "name": "CREATE-X: Quadrant-i Startup Launch",
+   "programme": true,
+   "read_at": "2027-01-02",
+   "rule": "apply",
+   "rules": 2,
+   "tech": false,
+   "tech_why": "none",
+   "url": "https://create-x.gatech.edu/quadrant-i-startup-launch"
+  },
   "csac.ca.gov/cal-grant": {
    "audience": "unknown",
    "db": "csac-programs",
@@ -98763,17 +98778,17 @@
     "unb": 764,
     "unsw": 88,
     "uow": 57,
-    "uq": 416,
+    "uq": 415,
     "uts": 174,
     "vu": 19,
     "westernsydney": 141
    },
-   "leads": 6978,
-   "read_at": "2027-01-01"
+   "leads": 6977,
+   "read_at": "2027-01-02"
   },
   "campusbourses": {
    "leads": 378,
-   "read_at": "2027-01-01"
+   "read_at": "2027-01-02"
   },
   "daad": {
    "leads": 145,
@@ -98781,11 +98796,11 @@
   },
   "emjm": {
    "leads": 200,
-   "read_at": "2027-01-01"
+   "read_at": "2027-01-02"
   },
   "eu_cascade": {
    "leads": 161,
-   "read_at": "2027-01-01"
+   "read_at": "2027-01-02"
   },
   "hubs": {
    "dbs": {
@@ -98822,7 +98837,7 @@
     "fossunited-grants": 4,
     "fulbright-us-student": 325,
     "gafutures-state-aid": 8,
-    "gatech-create-x": 2,
+    "gatech-create-x": 4,
     "google-for-startups": 53,
     "google-research-faculty": 3,
     "google-research-programs-sitemap": 18,
@@ -98902,8 +98917,8 @@
     "wv-cfwv-state-aid": 8,
     "wyoming-cf-scholarships": 33
    },
-   "leads": 1964,
-   "read_at": "2027-01-01"
+   "leads": 1966,
+   "read_at": "2027-01-02"
   }
  }
 }
