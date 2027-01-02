@@ -115,7 +115,7 @@ class OwnerTests(unittest.TestCase):
 class SameCategoryAndCrossHostTests(unittest.TestCase):
     def test_same_category_same_host_similar_name_hidden(self):
         a = row("fellowship", "fellowship-thiel-fellowship", "https://thielfellowship.org/", "Thiel Fellowship")
-        a["deadline"] = "2027-01-01"
+        a["deadline"] = "2035-01-01"
         b = row("fellowship", "fellowship-thiel", "https://thielfellowship.org/apply", "The Thiel Fellowship Program")
         self.assertEqual(core.dedupe_within_category([a, b], NOW), 1)
         self.assertEqual(b["hidden_reason"], "duplicate_same_category")

@@ -174,7 +174,7 @@ class WorkdayRereadTest(unittest.TestCase):
 
     def test_real_changes_are_updates(self):
         later = T0 + timedelta(days=4)
-        for change in ({"title": "Software Engineering Intern"}, {"deadline": "2026-12-31"},
+        for change in ({"title": "Software Engineering Intern"}, {"deadline": "2035-12-31"},
                        {"location": "Bengaluru"}):
             with self.subTest(change=change):
                 self.c = FakeClient(ratio=D1)
@@ -936,13 +936,13 @@ class MinimalUpdateTest(unittest.TestCase):
         self.run_sync([job(1)])
         self.c.chunks = []
         later = T0 + timedelta(days=4)
-        s = self.run_sync([job(1, deadline="2026-12-31", last_seen=later)], now=later)
+        s = self.run_sync([job(1, deadline="2035-12-31", last_seen=later)], now=later)
         (line,) = self.updates()
         self.assertIn("deadline", self.set_cols(line))
         self.assertIn("last_checked", self.set_cols(line))
         self.assertEqual(s.est, 2)  # row + ix_deadline_checked (deadline and last_checked)
         self.assertEqual(self.c.q("xlake-jobs", "SELECT deadline, last_checked FROM opportunities"),
-                         [("2026-12-31", later.isoformat())])
+                         [("2035-12-31", later.isoformat())])
 
     def test_set_columns(self):
         cost = sync_d1.table_cost(None, "xlake-jobs")
