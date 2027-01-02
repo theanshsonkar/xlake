@@ -1858,9 +1858,9 @@
    "url": "https://www.csaccelerator.com/"
   },
   "cta.tech": {
-   "fail_count": 2,
-   "last_attempt": "2026-12-31",
-   "retry_after": "2027-01-02",
+   "fail_count": 3,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-06",
    "state": "fetch_failed",
    "url": "https://cta.tech/"
   },
@@ -2241,9 +2241,9 @@
    "url": "https://dormroomfund.com/"
   },
   "dsir.gov.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://www.dsir.gov.in/"
   },
@@ -3771,9 +3771,9 @@
    "url": "https://www.hightechxl.com/"
   },
   "hiringourheroes.org": {
-   "fail_count": 1,
-   "last_attempt": "2027-01-01",
-   "retry_after": "2027-01-02",
+   "fail_count": 2,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-04",
    "state": "fetch_failed",
    "url": "https://www.hiringourheroes.org/"
   },
@@ -4028,9 +4028,9 @@
    "url": "https://ideon.se/"
   },
   "idex.gov.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://idex.gov.in/"
   },
@@ -4243,9 +4243,9 @@
    "url": "https://ikpknowledgepark.com/"
   },
   "illumina.com": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://illumina.com/"
   },
@@ -4623,9 +4623,9 @@
    "url": "https://inovativa.online/"
   },
   "inspace.gov.in": {
-   "fail_count": 4,
-   "last_attempt": "2026-12-25",
-   "retry_after": "2027-01-02",
+   "fail_count": 5,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-18",
    "state": "fetch_failed",
    "url": "https://inspace.gov.in/"
   },
@@ -4689,6 +4689,22 @@
    "state": "named",
    "url": "https://investnovascotia.ca/"
   },
+  "itucekirdek.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "rejected": {
+     "https://itucekirdek.com/apple-touch-icon.png": "http_415",
+     "https://itucekirdek.com/favicon.ico": "http_415",
+     "https://itucekirdek.com/wp-content/uploads/2018/01/cekirdek-favicon.png": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-03",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://itucekirdek.com/"
+  },
   "iuk-business-connect.org.uk": {
    "checked_at": "2026-12-22",
    "logo": {
@@ -4736,6 +4752,21 @@
    "source": "home_ld_org",
    "state": "named",
    "url": "https://ivmf.syracuse.edu/"
+  },
+  "jasiri.org": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://jasiri.org/wp-content/uploads/2023/08/cropped-Jasiri-favicon-180x180.png"
+   },
+   "name": "JASIRI",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://jasiri.org/"
   },
   "jbs.cam.ac.uk": {
    "checked_at": "2026-12-22",
@@ -4795,6 +4826,96 @@
    "state": "no_name",
    "url": "https://joinodf.com/"
   },
+  "joulesaccelerator.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/shapes/b59af8_03fb1efb188f4b6abeb445ef5ec7c53a.svg"
+   },
+   "name": "Joules Accelerator",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.joulesaccelerator.com/"
+  },
+  "kansascommerce.gov": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 600,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.kansascommerce.gov/wp-content/uploads/2020/07/kdc_logo.png"
+   },
+   "name": "Kansas Commerce",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.kansascommerce.gov/"
+  },
+  "kathmandu.impacthub.net": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "rejected": {
+     "https://kathmandu.impacthub.net/wp-content/uploads/2023/05/IHK_HD.png": "too_large"
+    },
+    "state": "none"
+   },
+   "name": "Impact Hub Kathmandu",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://kathmandu.impacthub.net/"
+  },
+  "khalifafund.ae": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://www.khalifafund.ae/wp-content/uploads/favicon-n-300x300.png"
+   },
+   "name": "Khalifa Fund",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.khalifafund.ae/"
+  },
+  "kickoffventures.nl": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://www.kickoffventures.nl/icon.svg?v=kv-20261201"
+   },
+   "name": "Kickoff Ventures",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.kickoffventures.nl/"
+  },
+  "kiitincubator.in": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 300,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://kiitincubator.in/wp-content/uploads/2021/05/Logo-500x-300x300.jpg"
+   },
+   "name": "KIIT",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://kiitincubator.in/"
+  },
   "kiro.dev": {
    "checked_at": "2026-12-18",
    "logo": {
@@ -4828,6 +4949,191 @@
    "state": "named",
    "url": "https://kiuas.com/"
   },
+  "kosgeb.gov.tr": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 152,
+    "rejected": {
+     "https://kosgeb.gov.tr/content/favicon/apple-icon-180x180.png": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://kosgeb.gov.tr/content/favicon/apple-icon-152x152.png"
+   },
+   "retry_after": "2027-03-03",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://kosgeb.gov.tr/"
+  },
+  "ksef.kstc.org": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://static.wixstatic.com/media/c9ded4_65a0629083814d20bee565f97a0dccc3%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/c9ded4_65a0629083814d20bee565f97a0dccc3%7Emv2.png"
+   },
+   "name": "KY Science & Engineering Foundation",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://ksef.kstc.org/"
+  },
+  "kyinnovation.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "rejected": {
+     "https://kyinnovation.com/apple-touch-icon.png": "http_415",
+     "https://kyinnovation.com/favicon.ico": "http_415",
+     "https://www.kyinnovation.com/wp-content/themes/kyinnotheme/images/favicon/apple-touch-icon.png": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-03",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://kyinnovation.com/"
+  },
+  "laincubator.org": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 180,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://laincubator.org/wp-content/uploads/2024/01/cropped-laci-site-icon-180x180.png"
+   },
+   "retry_after": "2027-03-03",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://laincubator.org/"
+  },
+  "langchain.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 256,
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69a17e4f0c916c644f4de1cd_webclip%20lg.png"
+   },
+   "name": "LangChain",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.langchain.com/"
+  },
+  "lanzadera.es": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "rejected": {
+     "https://lanzadera.es/apple-touch-icon.png": "http_415",
+     "https://lanzadera.es/favicon.ico": "http_415",
+     "https://lanzadera.es/wp-content/uploads/2015/03/cropped-favicon-180x180.png": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-03",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://lanzadera.es/"
+  },
+  "launchalaska.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 100,
+    "source": "plain_icon",
+    "state": "crisp",
+    "url": "https://images.squarespace-cdn.com/content/v1/64a6eece11654f26ba5e74a9/a5f874e7-b844-4497-bb74-1e7eef5d2c99/favicon.ico?format=100w"
+   },
+   "name": "Launch Alaska",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.launchalaska.com/"
+  },
+  "launchkc.org": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 1392,
+    "source": "header_img",
+    "state": "crisp",
+    "url": "https://www.launchkc.org/wp-content/uploads/2019/05/LAUNCH_KC_Horiz_Color_Alt4.png"
+   },
+   "name": "Launch KC",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.launchkc.org/"
+  },
+  "launchlab.co.za": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "rejected": {
+     "https://launchlab.co.za/apple-touch-icon.png": "http_415",
+     "https://launchlab.co.za/favicon.ico": "http_415",
+     "https://www.launchlab.co.za/wp-content/uploads/2024/06/LaunchLab-SU-logo3.svg": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-03",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://launchlab.co.za/"
+  },
+  "launchvt.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://lccvermont.org/images/favicons/favicon.svg"
+   },
+   "name": "Entrepreneurship // LaunchVT",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://lccvermont.org/launchvt"
+  },
+  "launchwisconsin.biz": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "rejected": {
+     "https://launchwisconsin.biz/apple-touch-icon.png": "http_415",
+     "https://launchwisconsin.biz/favicon.ico": "http_415",
+     "https://launchwisconsin.biz/wp-content/uploads/2026/04/Launch-Wisconsin-ICO.png": "http_415"
+    },
+    "state": "none"
+   },
+   "retry_after": "2027-03-03",
+   "rules": 3,
+   "state": "no_name",
+   "url": "https://launchwisconsin.biz/"
+  },
+  "lead.se": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://lead.se/wp-content/uploads/2025/11/logo.svg"
+   },
+   "name": "LEAD",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://lead.se/"
+  },
   "lhoft.com": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -4843,6 +5149,51 @@
    "state": "named",
    "url": "https://lhoft.com/"
   },
+  "linear.app": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 0,
+    "source": "svg_icon",
+    "state": "crisp",
+    "url": "https://linear.app/static/favicon.svg?v=2"
+   },
+   "name": "Linear",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://linear.app/"
+  },
+  "liveblocks.io": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 1436,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://liveblocks.io/images/logo-liveblocks-organization-schema.png"
+   },
+   "name": "Liveblocks",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://liveblocks.io/"
+  },
+  "livekit.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 180,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://livekit.com/images/livekit-apple-touch.png"
+   },
+   "name": "LiveKit",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://livekit.com/"
+  },
   "localenterprise.ie": {
    "checked_at": "2026-12-28",
    "logo": {
@@ -4857,6 +5208,92 @@
    "source": "home_title",
    "state": "named",
    "url": "https://www.localenterprise.ie/"
+  },
+  "luxinnovation.lu": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "rejected": {
+     "https://luxinnovation.lu/apple-touch-icon.png": "http_404",
+     "https://luxinnovation.lu/favicon.ico": "http_404"
+    },
+    "state": "none"
+   },
+   "name": "Luxembourg's national innovation agency",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://luxinnovation.lu/"
+  },
+  "mainetechnology.org": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 1241,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.mainetechnology.org/wp-content/uploads/MTI-logo-notag.png"
+   },
+   "name": "Maine Technology Institute",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.mainetechnology.org/"
+  },
+  "maricoinnovationfoundation.org": {
+   "fail_count": 1,
+   "last_attempt": "2027-01-02",
+   "retry_after": "2027-01-03",
+   "state": "fetch_failed",
+   "url": "https://maricoinnovationfoundation.org/"
+  },
+  "maritimeblue.org": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 180,
+    "rejected": {
+     "https://maritimeblue.org/": "too_large"
+    },
+    "source": "apple_touch",
+    "state": "crisp",
+    "url": "https://maritimeblue.org/wp-content/uploads/2025/07/cropped-MARITIME-BLUE.BLUE-LOGO_white-background-180x180.png"
+   },
+   "name": "Washington Maritime Blue",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://maritimeblue.org/"
+  },
+  "marutisuzukiinnovation.com": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 250,
+    "source": "row",
+    "state": "crisp",
+    "url": "https://www.marutisuzukiinnovation.com/adobe/assets/urn:aaid:aem:21f13146-268c-4243-81bc-52a2d8ba629b/as/logo-innovation.png?width=2000&id=1"
+   },
+   "name": "Maruti Suzuki Innovation Platform",
+   "retry_after": "2027-07-01",
+   "source": "home_title",
+   "state": "named",
+   "url": "https://www.marutisuzukiinnovation.com/"
+  },
+  "massbio.org": {
+   "checked_at": "2027-01-02",
+   "logo": {
+    "checked_at": "2027-01-02",
+    "px": 2395,
+    "source": "ld_logo",
+    "state": "crisp",
+    "url": "https://www.massbio.org/wp-content/uploads/2023/10/MassBio_Blue.png"
+   },
+   "name": "MassBio",
+   "retry_after": "2027-07-01",
+   "source": "home_og_site_name",
+   "state": "named",
+   "url": "https://www.massbio.org/"
   },
   "masscec.com": {
    "checked_at": "2026-12-28",

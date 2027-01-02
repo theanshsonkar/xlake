@@ -91,8 +91,8 @@
  },
  "startup-capital-factory-accelerator": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-cie-iiit-hyderabad": {
@@ -152,8 +152,8 @@
  },
  "startup-entrepreneurs-first": {
   "outcome": "found",
-  "checked_on": "2027-01-01",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-03",
   "method": 2,
   "url": "https://apply.joinef.com"
  },
@@ -262,8 +262,8 @@
  },
  "startup-hello-tomorrow-global-challenge": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-hult-prize": {
@@ -280,8 +280,8 @@
  },
  "startup-iima-ventures-incubation": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-iimcip": {
@@ -395,14 +395,14 @@
  },
  "startup-openai-startup-program": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-owlspark-accelerator": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-pioneer": {
@@ -431,8 +431,8 @@
  },
  "startup-seedstars-programmes": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-sequoia-surge": {
@@ -443,8 +443,8 @@
  },
  "startup-social-alpha-programmes": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-south-park-commons": {
@@ -540,8 +540,8 @@
  },
  "startup-venture-catalysts-accelerator": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-venture-center": {
@@ -565,8 +565,8 @@
  },
  "startup-villgro-incubation": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup-vit-tbi": {
@@ -601,8 +601,8 @@
  },
  "startup-zone-startups-india": {
   "outcome": "not_found",
-  "checked_on": "2026-12-19",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup_founder-bench-alchemistaccelerator-com-8af5d4": {
@@ -680,8 +680,8 @@
  },
  "startup_founder-found-28digital-eu-6f6619c5": {
   "outcome": "found",
-  "checked_on": "2027-01-01",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-03",
   "method": 2,
   "url": "https://28digital.eu/fileadmin/2026/cca/28DIGITAL_Co-Creation_Accelerator_2026-2027_Cut-Off_1.pdf"
  },
@@ -858,6 +858,18 @@
   "outcome": "not_found",
   "checked_on": "2026-12-28",
   "retry_after": "2027-01-11",
+  "method": 2
+ },
+ "startup_founder-found-berytech-org-63142865": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
+  "method": 2
+ },
+ "startup_founder-found-bioenterprise-ca-8d1540a4": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup_founder-found-birac-nic-in-479e78eb": {
@@ -1104,6 +1116,24 @@
   "retry_after": "2027-01-11",
   "method": 2
  },
+ "startup_founder-found-deshpandestartups-org-e8b5979b": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
+  "method": 2
+ },
+ "startup_founder-found-deshpandestartups-org-ec7c3628": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
+  "method": 2
+ },
+ "startup_founder-found-devigier-ch-2afa39de": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
+  "method": 2
+ },
  "startup_founder-found-dmz-torontomu-ca-6b449109": {
   "outcome": "not_found",
   "checked_on": "2026-12-28",
@@ -1151,6 +1181,12 @@
   "outcome": "not_found",
   "checked_on": "2026-12-28",
   "retry_after": "2027-01-11",
+  "method": 2
+ },
+ "startup_founder-found-envolveglobal-org-fb872607": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
   "method": 2
  },
  "startup_founder-found-esabic-andalusia-com-919b4773": {
@@ -1910,6 +1946,12 @@
   "retry_after": "2027-01-11",
   "method": 2
  },
+ "startup_founder-found-siit-ca-8fbb3801": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
+  "method": 2
+ },
  "startup_founder-found-siliconcatalyst-com-e101e088": {
   "outcome": "not_found",
   "checked_on": "2026-12-28",
@@ -1954,8 +1996,8 @@
  },
  "startup_founder-found-startout-org-fd0b4808": {
   "outcome": "found",
-  "checked_on": "2027-01-01",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-03",
   "method": 2,
   "url": "https://startout.org/apply-to-growth-lab/?utm_source=hq_website&utm_medium=hq_outreach&utm_campaign=sgl_cohort19&utm_id=sgl_cohort19"
  },
@@ -2141,6 +2183,12 @@
   "retry_after": "2027-01-11",
   "method": 2
  },
+ "startup_founder-found-thecleanfight-com-2e2a9950": {
+  "outcome": "not_found",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-16",
+  "method": 2
+ },
  "startup_founder-found-tides-iitr-ac-in-213e970e": {
   "outcome": "not_found",
   "checked_on": "2026-12-28",
@@ -2246,8 +2294,8 @@
  },
  "startup_founder-found-wisconsinctc-org-98e76e06": {
   "outcome": "found",
-  "checked_on": "2027-01-01",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-03",
   "method": 2,
   "url": "https://wisconsinctc.org/wp-content/uploads/sites/3/2026/12/SBIR-Advance-Phase-I-Guidelines-2027.pdf"
  },
@@ -2890,8 +2938,8 @@
  },
  "startup_founder-found-www-jbs-cam-ac-uk-fbce4e58": {
   "outcome": "found",
-  "checked_on": "2027-01-01",
-  "retry_after": "2027-01-02",
+  "checked_on": "2027-01-02",
+  "retry_after": "2027-01-03",
   "method": 2,
   "url": "https://www.jbs.cam.ac.uk/entrepreneurship/programmes/accelerate-cambridge/programme/apply/"
  },
