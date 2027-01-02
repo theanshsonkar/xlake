@@ -26,7 +26,7 @@ def item(name, domain, aliases=(), **kw):
 
 def row(name, url, **kw):
     r = {"record_type": "programme", "category": "scholarship", "programme_name": name,
-         "official_url": url, "programme_status": "open", "deadline": "2027-01-20",
+         "official_url": url, "programme_status": "open", "deadline": "2099-01-20",
          "last_checked_at": RECENT, "is_live": True}
     r.update(kw)
     return lake(r)

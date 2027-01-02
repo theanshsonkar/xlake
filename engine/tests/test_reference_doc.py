@@ -19,12 +19,12 @@ def prog(**kw):
         "programme_id": "fellowship-example", "programme_name": "Example Research Fellowship 2027",
         "organizer": "Example Foundation", "official_url": HOME,
         "application_url": "https://example.org/apply",
-        "programme_status": "open", "deadline": "2027-03-01", "opening_date": None,
+        "programme_status": "open", "deadline": "2099-03-01", "opening_date": None,
         "eligibility": "Open to undergraduate and PhD students.",
         "funding": "$10,000 stipend", "levels": ["undergraduate", "phd"],
         "location": "not_stated", "summary": "A research fellowship for students.",
         "official_evidence": {
-            "deadline": {"quote": "Applications close on March 1, 2027.", "url": HOME},
+            "deadline": {"quote": "Applications close on March 1, 2099.", "url": HOME},
             "eligibility": {"quote": "Open to undergraduate and PhD students.", "url": HOME},
             "funding": {"quote": "Fellows receive a $10,000 stipend.", "url": HOME},
         },
@@ -60,8 +60,8 @@ def predicted_row(**kw):
 class FactsTest(unittest.TestCase):
     def test_quoted_facts_with_evidence(self):
         d = rd.reference_doc(prog(), TODAY)
-        self.assertEqual(d["facts"]["deadline"], {"value": "2027-03-01", "url": HOME,
-                                                  "quote": "Applications close on March 1, 2027."})
+        self.assertEqual(d["facts"]["deadline"], {"value": "2099-03-01", "url": HOME,
+                                                  "quote": "Applications close on March 1, 2099."})
         self.assertEqual(d["facts"]["funding"]["value"], "$10,000 stipend")
         self.assertEqual(d["facts"]["eligibility"]["quote"], "Open to undergraduate and PhD students.")
         self.assertEqual(d["facts"]["level"]["value"], ["undergrad", "grad"])
@@ -250,7 +250,7 @@ class IndexEntryTest(unittest.TestCase):
         doc = rd.reference_doc(row, TODAY, "s")
         e = rd.index_entry(doc, row, "2026-12-08")
         self.assertEqual((e["slug"], e["state"], e["predicted"], e["deadline"], e["lastmod"]),
-                         ("s", "open", False, "2027-03-01", "2026-12-08"))
+                         ("s", "open", False, "2099-03-01", "2026-12-08"))
         self.assertEqual(e["level"], doc["facts"]["level"]["value"])
         self.assertTrue(e["level"])
         self.assertEqual(sorted(e), sorted(["slug", "id", "title", "org", "state", "predicted", "deadline",

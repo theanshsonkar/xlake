@@ -11,15 +11,15 @@ from core import aggregators as A, official_link as ol  # noqa: E402
 from pipeline import export_d1 as ex, official_links as run, publish_supabase as ps, rowshape  # noqa: E402
 from tests.liveness import lake  # noqa: E402
 
-NOW = datetime(2026, 12, 6, tzinfo=timezone.utc)
+NOW = datetime(2096, 12, 6, tzinfo=timezone.utc)
 TODAY = NOW.date()
 
 LISTING = """
 <html><head>
-<meta property="og:url" content="https://unstop.com/hackathons/codestorm-2027-acme-1">
+<meta property="og:url" content="https://unstop.com/hackathons/codestorm-2097-acme-1">
 <meta property="og:see_also" content="https://acme.dev/codestorm">
-<script type="application/ld+json">{"@type": "Event", "name": "CodeStorm 2027",
-  "url": "https://unstop.com/hackathons/codestorm-2027-acme-1",
+<script type="application/ld+json">{"@type": "Event", "name": "CodeStorm 2097",
+  "url": "https://unstop.com/hackathons/codestorm-2097-acme-1",
   "organizer": {"@type": "Organization", "name": "Acme Labs", "url": "https://www.acmelabs.io/"}}</script>
 </head><body>
 <a href="https://www.linkedin.com/company/acme">in</a>
@@ -32,10 +32,10 @@ LISTING = """
 """
 
 OFFICIAL_PAGE = """
-<html><head><title>CodeStorm 2027 | Acme</title></head><body>
-<h1>CodeStorm 2027</h1>
+<html><head><title>CodeStorm 2097 | Acme</title></head><body>
+<h1>CodeStorm 2097</h1>
 <p>CodeStorm is Acme's annual 36-hour hackathon for students.</p>
-<p>Registration deadline: January 15, 2027.</p>
+<p>Registration deadline: January 15, 2097.</p>
 </body></html>
 """
 
@@ -61,12 +61,12 @@ class Candidates(unittest.TestCase):
                              if h != "linkedin.com"), "aggregators belong in core/aggregators only")
 
     def test_ranking(self):
-        ranked = ol.rank_candidates(ol.extract_candidates(LISTING), "Acme", None, "CodeStorm 2027")
+        ranked = ol.rank_candidates(ol.extract_candidates(LISTING), "Acme", None, "CodeStorm 2097")
         self.assertEqual([c["url"] for c in ranked][:2], ["https://www.acmelabs.io/", "https://acme.dev/codestorm"])
         self.assertNotIn("https://sponsor.example.com/", [c["url"] for c in ranked])
         declared = ol.rank_candidates(ol.extract_candidates(LISTING), "Someone", "acme.dev", "x")
         self.assertEqual(declared[0]["url"], "https://acme.dev/codestorm")
-        event = ol.rank_candidates(["https://codestorm.org/"], None, None, "CodeStorm 2027")
+        event = ol.rank_candidates(["https://codestorm.org/"], None, None, "CodeStorm 2097")
         self.assertEqual([c["url"] for c in event], ["https://codestorm.org/"])
         self.assertEqual(ol.rank_candidates(["https://gmail.com/"], "Bob", "gmail.com", "x"), [])
 
@@ -81,26 +81,26 @@ class Candidates(unittest.TestCase):
 
 class Confirm(unittest.TestCase):
     def test_positive_with_quote_and_deadline(self):
-        ev = ol.confirm(OFFICIAL_PAGE, "CodeStorm 2027", "Acme", "https://acme.dev/codestorm", today=TODAY)
+        ev = ol.confirm(OFFICIAL_PAGE, "CodeStorm 2097", "Acme", "https://acme.dev/codestorm", today=TODAY)
         self.assertEqual(ev["url"], "https://acme.dev/codestorm")
         self.assertIn("CodeStorm", ev["quote"])
         self.assertLessEqual(len(ev["quote"]), 300)
         self.assertEqual(ev["organiser_basis"], "organiser_in_domain")
-        self.assertEqual(ev["deadline"]["date"], "2027-01-15")
+        self.assertEqual(ev["deadline"]["date"], "2097-01-15")
 
     def test_title_mismatch(self):
         self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "Quantum Quest", "Acme", "https://acme.dev/q"))
 
     def test_organiser_mismatch(self):
-        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2027", "Zeta Corp", "https://other.example/x"))
+        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2097", "Zeta Corp", "https://other.example/x"))
         # organiser named on the page is enough when the domain does not carry it
         page = OFFICIAL_PAGE.replace("Acme", "Zeta Corp")
-        ev = ol.confirm(page, "CodeStorm 2027", "Zeta Corp", "https://other.example/x")
+        ev = ol.confirm(page, "CodeStorm 2097", "Zeta Corp", "https://other.example/x")
         self.assertEqual(ev["organiser_basis"], "organiser_on_page")
 
     def test_aggregator_or_excluded_candidate_never_confirmed(self):
-        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2027", "Acme", "https://unstop.com/hackathons/x"))
-        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2027", "Acme", "https://forms.gle/acme"))
+        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2097", "Acme", "https://unstop.com/hackathons/x"))
+        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2097", "Acme", "https://forms.gle/acme"))
 
     def test_threshold_is_deterministic(self):
         self.assertEqual([ol._title_needed(n) for n in (1, 2, 3, 4, 5)], [1, 2, 2, 3, 3])
@@ -110,19 +110,19 @@ class Confirm(unittest.TestCase):
         self.assertIsNone(ol.confirm("<p>Acme Green news</p>", long_title, "Acme", "https://acme.dev/"))
 
     def test_event_domain_when_no_organiser(self):
-        ev = ol.confirm(OFFICIAL_PAGE, "CodeStorm 2027", None, "https://codestorm.org/")
+        ev = ol.confirm(OFFICIAL_PAGE, "CodeStorm 2097", None, "https://codestorm.org/")
         self.assertEqual(ev["organiser_basis"], "event_domain")
-        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2027", None, "https://other.example/"))
+        self.assertIsNone(ol.confirm(OFFICIAL_PAGE, "CodeStorm 2097", None, "https://other.example/"))
 
 
 def hack_row(**kw):
     r = {"record_type": "hackathon", "category": "hackathons", "source": "unstop",
-         "hackathon_id": "https://unstop.com/hackathons/codestorm-2027-acme-1", "title": "CodeStorm 2027",
-         "organizer": "Acme", "official_url": "https://unstop.com/hackathons/codestorm-2027-acme-1",
-         "application_url": "https://unstop.com/hackathons/codestorm-2027-acme-1", "source_kind": "aggregator",
-         "listed_on": [{"name": "unstop", "url": "https://unstop.com/hackathons/codestorm-2027-acme-1"}],
-         "is_live": True, "status": "open", "deadline": "2027-01-15",
-         "last_checked_at": "2026-12-06T00:00:00+00:00"}
+         "hackathon_id": "https://unstop.com/hackathons/codestorm-2097-acme-1", "title": "CodeStorm 2097",
+         "organizer": "Acme", "official_url": "https://unstop.com/hackathons/codestorm-2097-acme-1",
+         "application_url": "https://unstop.com/hackathons/codestorm-2097-acme-1", "source_kind": "aggregator",
+         "listed_on": [{"name": "unstop", "url": "https://unstop.com/hackathons/codestorm-2097-acme-1"}],
+         "is_live": True, "status": "open", "deadline": "2097-01-15",
+         "last_checked_at": "2096-12-06T00:00:00+00:00"}
     r.update(kw)
     return lake(r)
 
@@ -130,7 +130,7 @@ def hack_row(**kw):
 def intern_row(**kw):
     r = {"platform": "unstop", "is_internship": True, "is_live": True, "title": "CodeStorm Data Analyst Internship",
          "company_name": "Acme", "url": "https://unstop.com/internships/codestorm-data-analyst-acme-9",
-         "source_kind": "aggregator", "listed_on": ["unstop"], "last_checked_at": "2026-12-06T00:00:00+00:00"}
+         "source_kind": "aggregator", "listed_on": ["unstop"], "last_checked_at": "2096-12-06T00:00:00+00:00"}
     r.update(kw)
     return lake(r)
 
@@ -164,8 +164,8 @@ class Runner(unittest.TestCase):
         self.assertEqual(row["source_kind"], "official")
         rec = row["official_link"]
         self.assertEqual((rec["outcome"], rec["url"], rec["checked_at"]),
-                         ("confirmed", "https://acme.dev/codestorm", "2026-12-06T00:00:00+00:00"))
-        self.assertEqual(rec["deadline"]["date"], "2027-01-15")
+                         ("confirmed", "https://acme.dev/codestorm", "2096-12-06T00:00:00+00:00"))
+        self.assertEqual(rec["deadline"]["date"], "2097-01-15")
         self.assertNotIn("retry_after", rec)
         # serving: aggregator url -> official url, aggregator kept in listed_on, no longer aggregator_only
         self.assertFalse(A.aggregator_only(row))
@@ -202,8 +202,8 @@ class Runner(unittest.TestCase):
             "fetch_failed": {},
             "robots_blocked": {hack_row()["application_url"]: (None, "", "", "robots_disallow")},
         }
-        retry = {"no_candidate": "2027-01-05", "not_confirmed": "2027-01-05", "robots_blocked": "2027-01-05",
-                 "fetch_failed": "2026-12-07"}
+        retry = {"no_candidate": "2097-01-05", "not_confirmed": "2097-01-05", "robots_blocked": "2097-01-05",
+                 "fetch_failed": "2096-12-07"}
         for outcome, pages in cases.items():
             row = hack_row()
             counts = recover([row], pages)
@@ -215,11 +215,11 @@ class Runner(unittest.TestCase):
 
     def test_not_refetched_until_retry_date(self):
         row = hack_row(official_link={"outcome": "not_confirmed", "listing": hack_row()["application_url"],
-                                      "rules": run.EVENT_RULES, "retry_after": "2027-01-05"})
+                                      "rules": run.EVENT_RULES, "retry_after": "2097-01-05"})
         calls = []
         counts = recover([row], {}, calls)
         self.assertEqual((calls, counts["skipped_until"]), ([], 1))
-        failed = hack_row(official_link={"outcome": "fetch_failed", "retry_after": "2026-12-06"})
+        failed = hack_row(official_link={"outcome": "fetch_failed", "retry_after": "2096-12-06"})
         recover([failed], {}, calls)
         self.assertEqual(len(calls), 1)  # fetch_failed: looked at again once its backoff date is reached
 
@@ -263,7 +263,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(len(calls), 1 + run.PER_ROW)
 
     def test_closed_rows_are_skipped(self):
-        row = hack_row(is_live=False, went_dead_at="2026-11-01T00:00:00+00:00")
+        row = hack_row(is_live=False, went_dead_at="2096-11-01T00:00:00+00:00")
         calls = []
         recover([row], {}, calls)
         self.assertEqual(calls, [])
@@ -310,38 +310,38 @@ class Backoff(unittest.TestCase):
         recover([row], {})
         rec = row["official_link"]
         self.assertEqual((rec["outcome"], rec["fail_count"], rec["retry_after"], rec["reason"]),
-                         ("fetch_failed", 1, "2026-12-07", "URLError: down"))
+                         ("fetch_failed", 1, "2096-12-07", "URLError: down"))
 
     def test_consecutive_failures_double(self):
-        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 3, "retry_after": "2026-12-06",
+        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 3, "retry_after": "2096-12-06",
                                       "listing": hack_row()["application_url"]})
         recover([row], {})
         self.assertEqual((row["official_link"]["fail_count"], row["official_link"]["retry_after"]),
-                         (4, "2026-12-14"))
-        row["official_link"].update(fail_count=8, retry_after="2026-12-06")
+                         (4, "2096-12-14"))
+        row["official_link"].update(fail_count=8, retry_after="2096-12-06")
         recover([row], {})
-        self.assertEqual(row["official_link"]["retry_after"], "2027-01-05")  # capped at 30 days
+        self.assertEqual(row["official_link"]["retry_after"], "2097-01-05")  # capped at 30 days
 
     def test_other_outcome_resets_the_count(self):
-        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 4, "retry_after": "2026-12-06"})
+        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 4, "retry_after": "2096-12-06"})
         recover([row], {row["application_url"]: "<p>no links</p>"})
         self.assertEqual(row["official_link"]["outcome"], "no_candidate")
         self.assertNotIn("fail_count", row["official_link"])
-        recover([row], {}, now=datetime(2027, 1, 6, tzinfo=timezone.utc))
+        recover([row], {}, now=datetime(2097, 1, 6, tzinfo=timezone.utc))
         self.assertEqual(row["official_link"]["fail_count"], 1)
 
     def test_not_due_failures_are_counted_as_backoff_not_fetched(self):
-        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 2, "retry_after": "2026-12-08"})
+        row = hack_row(official_link={"outcome": "fetch_failed", "fail_count": 2, "retry_after": "2096-12-08"})
         calls = []
         counts = recover([row], {}, calls)
         self.assertEqual((calls, counts["retry_backoff"], counts["skipped_until"]), ([], 1, 0))
 
     def test_never_checked_rows_go_before_retries(self):
         retry = hack_row(application_url="https://unstop.com/h/retry", official_url="https://unstop.com/h/retry",
-                         deadline="2026-12-10", official_site="https://acme.dev/codestorm",
-                         official_link={"outcome": "fetch_failed", "fail_count": 1, "retry_after": "2026-12-06"})
+                         deadline="2096-12-10", official_site="https://acme.dev/codestorm",
+                         official_link={"outcome": "fetch_failed", "fail_count": 1, "retry_after": "2096-12-06"})
         fresh = hack_row(application_url="https://unstop.com/h/fresh", official_url="https://unstop.com/h/fresh",
-                         deadline="2027-03-01")
+                         deadline="2097-03-01")
         calls = []
         counts = recover([retry, fresh], {}, calls, cap=1)
         self.assertEqual((calls, counts["deferred"]), (["https://unstop.com/h/fresh"], 1))
@@ -365,7 +365,7 @@ class HostRefusal(unittest.TestCase):
         for row in rows[2:]:
             rec = row["official_link"]
             self.assertEqual((rec["outcome"], rec["reason"], rec["retry_after"]),
-                             ("no_candidate", "listing_host_blocked", "2027-01-05"))
+                             ("no_candidate", "listing_host_blocked", "2097-01-05"))
             self.assertTrue(A.aggregator_only(row))
             self.assertEqual(row["lifecycle"], "open")
 

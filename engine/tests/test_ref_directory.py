@@ -34,7 +34,7 @@ class ServedRecordsTest(unittest.TestCase):
               {"record_type": "contribution", "contribution_id": "c1", "title": "Fix a bug",
                "official_url": "https://github.com/a/b/issues/1", "lifecycle": "open"},
               {"record_type": "job", "title": "Engineer", "url": "https://acme.org/jobs/1", "lifecycle": "open"},
-              hack()]
+              hack(deadline="2099-01-10", registration_deadline="2099-01-10")]
         got = sorted(r["id"] for r in rdir.served_records(rs))
         self.assertEqual(len(got), 2)
         self.assertTrue(got[0].startswith("hackathon:"))

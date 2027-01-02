@@ -12,8 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from core import cycles, lifecycle as L  # noqa: E402
 from pipeline import export_d1, publish_supabase as ps, rowshape  # noqa: E402
 
-TODAY = date(2026, 11, 12)
-NOW = "2026-11-12T03:00:00+00:00"
+TODAY = date(2096, 11, 12)
+NOW = "2096-11-12T03:00:00+00:00"
 URL = "https://www.example-scholarship.org/apply"
 
 
@@ -21,11 +21,11 @@ def closed_row(**kw):
     """Closed by its deadline (reconcile), seen closing twice before, a year apart."""
     r = {"record_type": "programme", "programme_id": "p1", "category": "scholarship",
          "programme_name": "Example Scholarship", "official_url": URL,
-         "programme_status": "closed", "deadline": "2026-01-15",
-         "cycles": [{"opens": None, "deadline": "2024-01-15", "first_seen": "2024-01-01"},
-                    {"opens": None, "deadline": "2025-01-15", "first_seen": "2025-01-01"}],
-         "official_evidence": {"deadline": {"quote": "Applications close 15 January 2026.", "url": URL}},
-         "lifecycle": L.CLOSED, "lifecycle_at": "2026-01-15", "lifecycle_reason": "deadline_passed",
+         "programme_status": "closed", "deadline": "2096-01-15",
+         "cycles": [{"opens": None, "deadline": "2094-01-15", "first_seen": "2094-01-01"},
+                    {"opens": None, "deadline": "2095-01-15", "first_seen": "2095-01-01"}],
+         "official_evidence": {"deadline": {"quote": "Applications close 15 January 2096.", "url": URL}},
+         "lifecycle": L.CLOSED, "lifecycle_at": "2096-01-15", "lifecycle_reason": "deadline_passed",
          "hidden_reason": "closed_deadline_passed"}
     r.update(kw)
     return r
@@ -54,32 +54,32 @@ class EvidenceRuleTest(unittest.TestCase):
         p = r["cycle_prediction"]
         self.assertEqual(p["status"], "predicted")
         self.assertEqual(p["basis"], "cycle_history")
-        self.assertEqual(p["expected_deadline"], "2027-01-15")
+        self.assertEqual(p["expected_deadline"], "2097-01-15")
         self.assertIsNone(p["expected_opens"])
         self.assertEqual(p["cycles_seen"], 3)
-        self.assertEqual(p["evidence"], {"quote": "Applications close 15 January 2026.", "url": URL})
-        self.assertEqual(p["based_on"], "2026-01-15")
-        self.assertEqual(p["expires_after"], "2027-01-15")  # opening ~2026-12-16 + 30d, capped at the deadline
+        self.assertEqual(p["evidence"], {"quote": "Applications close 15 January 2096.", "url": URL})
+        self.assertEqual(p["based_on"], "2096-01-15")
+        self.assertEqual(p["expires_after"], "2097-01-15")  # opening ~2096-12-16 + 30d, capped at the deadline
         # The closed cycle's deadline is history now; expected_* are served from the prediction.
         self.assertIsNone(r["deadline"])
-        self.assertEqual(r["last_deadline"], "2026-01-15")
-        self.assertEqual((r["expected_opens"], r["expected_deadline"]), (None, "2027-01-15"))
+        self.assertEqual(r["last_deadline"], "2096-01-15")
+        self.assertEqual((r["expected_opens"], r["expected_deadline"]), (None, "2097-01-15"))
         self.assertIsNone(r["hidden_reason"])
 
     def test_history_dated_opening_moves_by_a_year(self):
         r = closed_row(cycles=[
-            {"opens": None, "deadline": "2024-01-15", "first_seen": "x"},
-            {"opens": "2024-12-01", "deadline": "2025-01-15", "first_seen": "x",
-             "opens_quote": "Applications open 1 December 2024.", "opens_url": URL}])
+            {"opens": None, "deadline": "2094-01-15", "first_seen": "x"},
+            {"opens": "2094-12-01", "deadline": "2095-01-15", "first_seen": "x",
+             "opens_quote": "Applications open 1 December 2094.", "opens_url": URL}])
         r["deadline"] = None
-        r["last_deadline"] = "2025-01-15"
-        r["cycles"].append({"opens": "2025-12-01", "deadline": "2026-01-15", "first_seen": "x",
-                            "opens_quote": "Applications open 1 December 2025.", "opens_url": URL})
+        r["last_deadline"] = "2095-01-15"
+        r["cycles"].append({"opens": "2095-12-01", "deadline": "2096-01-15", "first_seen": "x",
+                            "opens_quote": "Applications open 1 December 2095.", "opens_url": URL})
         run([r])
         p = r["cycle_prediction"]
-        self.assertEqual((p["expected_opens"], p["expected_opens_precision"]), ("2026-12-01", "month"))
-        self.assertEqual(p["evidence"]["quote"], "Applications open 1 December 2025.")
-        self.assertEqual(r["expected_opens"], "2026-12-01")
+        self.assertEqual((p["expected_opens"], p["expected_opens_precision"]), ("2096-12-01", "month"))
+        self.assertEqual(p["evidence"]["quote"], "Applications open 1 December 2095.")
+        self.assertEqual(r["expected_opens"], "2096-12-01")
 
     def test_one_cycle_alone_is_not_enough(self):
         r = closed_row(cycles=[])
@@ -93,10 +93,10 @@ class EvidenceRuleTest(unittest.TestCase):
         p = r["cycle_prediction"]
         self.assertTrue(L.is_predicted(r))
         self.assertEqual(p["basis"], "official_statement")
-        self.assertEqual(p["expected_opens"], "2027-02-01")
+        self.assertEqual(p["expected_opens"], "2097-02-01")
         self.assertIsNone(p["expected_deadline"])
         self.assertEqual(p["evidence"]["quote"], "Applications open every year on 1 February.")
-        self.assertEqual(p["expires_after"], "2027-03-03")
+        self.assertEqual(p["expires_after"], "2097-03-03")
 
     def test_no_quote_no_prediction(self):
         r = closed_row(official_evidence={})
@@ -118,17 +118,17 @@ class EvidenceRuleTest(unittest.TestCase):
 
     def test_only_closed_rows(self):
         for st in (L.OPEN, L.UNVERIFIED):
-            r = closed_row(lifecycle=st, lifecycle_reason=None, deadline="2027-02-01")
+            r = closed_row(lifecycle=st, lifecycle_reason=None, deadline="2097-02-01")
             run([r])
             self.assertEqual(r["lifecycle"], st)
             self.assertNotIn("cycle_prediction", r)
 
     def test_opening_already_past_is_not_served(self):
-        # Last opening 2025-11-01 -> expected 2026-11-01, before today: not "upcoming".
+        # Last opening 2095-11-01 -> expected 2096-11-01, before today: not "upcoming".
         r = closed_row()
-        r["cycles"][-1].update(opens="2024-11-01", opens_quote="Opens 1 November 2024.", opens_url=URL)
-        r["cycles"].append({"opens": "2025-11-01", "deadline": "2026-01-15", "first_seen": "x",
-                            "opens_quote": "Opens 1 November 2025.", "opens_url": URL})
+        r["cycles"][-1].update(opens="2094-11-01", opens_quote="Opens 1 November 2094.", opens_url=URL)
+        r["cycles"].append({"opens": "2095-11-01", "deadline": "2096-01-15", "first_seen": "x",
+                            "opens_quote": "Opens 1 November 2095.", "opens_url": URL})
         run([r])
         self.assertFalse(L.is_predicted(r))
 
@@ -137,8 +137,8 @@ class EvidenceRuleTest(unittest.TestCase):
         pred = cycles.build_prediction(r, TODAY)
         self.assertIsNotNone(pred)
         far = dict(r, cycles=[{"opens": None, "deadline": d, "first_seen": "x"}
-                              for d in ("2023-11-11", "2024-11-11", "2025-11-11")], deadline=None)
-        # Next deadline 2026-11-11 already passed -> rolled to 2027-11-11 -> opening ~2027-10-12 (within 13 months).
+                              for d in ("2093-11-11", "2094-11-11", "2095-11-11")], deadline=None)
+        # Next deadline 2096-11-11 already passed -> rolled to 2097-11-11 -> opening ~2097-10-12 (within 13 months).
         self.assertIsNotNone(cycles.build_prediction(far, TODAY))
         orig = cycles.PREDICT_HORIZON_DAYS
         try:
@@ -149,7 +149,7 @@ class EvidenceRuleTest(unittest.TestCase):
 
     def test_prediction_never_vouches_for_itself(self):
         # One past cycle + a predicted upcoming state is not "the crawler judged it recurring".
-        r = closed_row(cycles=[{"opens": None, "deadline": "2026-01-15", "first_seen": "x"}],
+        r = closed_row(cycles=[{"opens": None, "deadline": "2096-01-15", "first_seen": "x"}],
                        lifecycle=L.UPCOMING, lifecycle_basis=L.PREDICTED, deadline=None,
                        cycle_prediction={"status": "predicted"})
         self.assertIsNone(cycles.predict_next(r, TODAY))
@@ -167,14 +167,14 @@ class WhyNotTest(unittest.TestCase):
         rows = [closed_row(programme_id="a", cycles=[]),                       # one_cycle (its own deadline)
                 closed_row(programme_id="b", cycles=[], deadline=None),        # no_history
                 closed_row(programme_id="c", cycles=[                          # history_spacing
-                    {"opens": None, "deadline": "2025-03-01", "first_seen": "x"},
-                    {"opens": None, "deadline": "2025-07-01", "first_seen": "x"}]),
+                    {"opens": None, "deadline": "2095-03-01", "first_seen": "x"},
+                    {"opens": None, "deadline": "2095-07-01", "first_seen": "x"}]),
                 closed_row(programme_id="d", lifecycle_reason="source_removed"),
                 closed_row(programme_id="e", official_url="https://unstop.com/x"),
                 closed_row(programme_id="f", official_evidence={}),            # no_quote
                 closed_row(programme_id="g", discontinued=True),
                 closed_row(programme_id="h"),                                  # predicted
-                closed_row(programme_id="i", lifecycle=L.OPEN, lifecycle_reason=None, deadline="2027-02-01"),
+                closed_row(programme_id="i", lifecycle=L.OPEN, lifecycle_reason=None, deadline="2097-02-01"),
                 {"record_type": "job"}]
         s = run(rows)
         self.assertEqual(s["predicted"], 1)
@@ -187,8 +187,8 @@ class WhyNotTest(unittest.TestCase):
     def test_expired_before(self):
         r = pattern_row()
         run([r])
-        run([r], date(2027, 3, 4))
-        self.assertEqual(run([r], date(2027, 3, 5))["why_not"], {"expired_before": 1})
+        run([r], date(2097, 3, 4))
+        self.assertEqual(run([r], date(2097, 3, 5))["why_not"], {"expired_before": 1})
 
 
 class PredictionLifeTest(unittest.TestCase):
@@ -196,7 +196,7 @@ class PredictionLifeTest(unittest.TestCase):
         r = closed_row()
         run([r])
         before = copy.deepcopy(r)
-        s = run([r], date(2026, 11, 20), "2026-11-20T03:00:00+00:00")
+        s = run([r], date(2096, 11, 20), "2096-11-20T03:00:00+00:00")
         self.assertEqual((s["kept"], s["predicted"]), (1, 0))
         self.assertEqual(r["lifecycle_at"], before["lifecycle_at"])
         self.assertEqual(r["cycle_prediction"], before["cycle_prediction"])
@@ -204,54 +204,54 @@ class PredictionLifeTest(unittest.TestCase):
     def test_reconcile_keeps_prediction(self):
         r = closed_row()
         run([r])
-        L.reconcile([r], date(2026, 11, 20), "2026-11-20T03:00:00+00:00")
+        L.reconcile([r], date(2096, 11, 20), "2096-11-20T03:00:00+00:00")
         self.assertTrue(L.is_predicted(r))
 
     def test_expires_when_unseen(self):
         r = pattern_row()
         run([r])
-        s = run([r], date(2027, 3, 4), "2027-03-04T03:00:00+00:00")
+        s = run([r], date(2097, 3, 4), "2097-03-04T03:00:00+00:00")
         self.assertEqual(s["expired"], 1)
         self.assertEqual(L.state(r), L.CLOSED)
         self.assertEqual(L.reason(r), "prediction_expired")
         self.assertEqual(r["cycle_prediction"]["status"], "expired")
         # Not made again for the next year from the same evidence.
-        s = run([r], date(2027, 3, 5), "2027-03-05T03:00:00+00:00")
+        s = run([r], date(2097, 3, 5), "2097-03-05T03:00:00+00:00")
         self.assertEqual(s["predicted"], 0)
         self.assertEqual(L.state(r), L.CLOSED)
 
     def test_still_served_inside_grace(self):
         r = pattern_row()
         run([r])
-        s = run([r], date(2027, 3, 3), "2027-03-03T03:00:00+00:00")
+        s = run([r], date(2097, 3, 3), "2097-03-03T03:00:00+00:00")
         self.assertEqual(s["kept"], 1)
 
     def test_new_cycle_after_expiry_allows_a_new_prediction(self):
         r = closed_row()
         run([r])
-        run([r], date(2027, 1, 16))  # expected deadline passed unseen
+        run([r], date(2097, 1, 16))  # expected deadline passed unseen
         self.assertEqual(r["cycle_prediction"]["status"], "expired")
-        # A later read saw the 2027 cycle close (deadline recorded), so history moved on.
-        r["deadline"] = "2027-01-20"
-        L.transition(r, L.SEEN_CLOSED, "2027-02-01T00:00:00+00:00")
+        # A later read saw the 2097 cycle close (deadline recorded), so history moved on.
+        r["deadline"] = "2097-01-20"
+        L.transition(r, L.SEEN_CLOSED, "2097-02-01T00:00:00+00:00")
         r["lifecycle_reason"] = "unknown"
-        s = run([r], date(2027, 2, 1), "2027-02-01T03:00:00+00:00")
+        s = run([r], date(2097, 2, 1), "2097-02-01T03:00:00+00:00")
         self.assertEqual(s["predicted"], 1)
-        self.assertEqual(r["cycle_prediction"]["based_on"], "2027-01-20")
+        self.assertEqual(r["cycle_prediction"]["based_on"], "2097-01-20")
 
     def test_seen_open_supersedes(self):
         r = pattern_row()
         run([r])
         r["programme_status"] = "open"
-        r["deadline"] = "2027-03-01"
-        L.transition(r, L.SEEN_OPEN, "2027-02-02T00:00:00+00:00")
-        s = run([r], date(2027, 2, 2))
+        r["deadline"] = "2097-03-01"
+        L.transition(r, L.SEEN_OPEN, "2097-02-02T00:00:00+00:00")
+        s = run([r], date(2097, 2, 2))
         self.assertEqual(L.state(r), L.OPEN)
         self.assertNotIn("cycle_prediction", r)
         self.assertEqual(s["upcoming"], 0)
 
     @staticmethod
-    def _closed_read(r, when, last_deadline="2026-01-15"):
+    def _closed_read(r, when, last_deadline="2096-01-15"):
         """What merge_programmes does for a page read that still says closed."""
         r.update(programme_status="closed", deadline=None, last_deadline=last_deadline)
         L.transition(r, L.SEEN_CLOSED, when)
@@ -261,27 +261,27 @@ class PredictionLifeTest(unittest.TestCase):
         run([r])
         snap = copy.deepcopy(r)
         for day in (13, 20):  # two consecutive runs, each with a closed read
-            self._closed_read(r, "2026-11-%dT02:00:00+00:00" % day)
-            L.reconcile([r], date(2026, 11, day), "2026-11-%dT03:00:00+00:00" % day)
-            s = run([r], date(2026, 11, day), "2026-11-%dT03:00:00+00:00" % day)
+            self._closed_read(r, "2096-11-%dT02:00:00+00:00" % day)
+            L.reconcile([r], date(2096, 11, day), "2096-11-%dT03:00:00+00:00" % day)
+            s = run([r], date(2096, 11, day), "2096-11-%dT03:00:00+00:00" % day)
             self.assertEqual((s["kept"], s["predicted"]), (1, 0))
             self.assertEqual(r, snap)  # no lifecycle_at / predicted_on change
 
     def test_closed_read_with_newer_cycle_is_rejudged(self):
         r = closed_row()
         run([r])
-        self._closed_read(r, "2026-11-20T02:00:00+00:00", last_deadline="2026-11-01")
+        self._closed_read(r, "2096-11-20T02:00:00+00:00", last_deadline="2096-11-01")
         self.assertEqual(L.state(r), L.CLOSED)  # newer closed cycle: the read counts
-        L.reconcile([r], date(2026, 11, 20), "2026-11-20T03:00:00+00:00")
-        s = run([r], date(2026, 11, 20), "2026-11-20T03:00:00+00:00")
-        self.assertEqual(s["predicted"], 0)  # 2025-01 -> 2026-01 -> 2026-11 is not yearly
+        L.reconcile([r], date(2096, 11, 20), "2096-11-20T03:00:00+00:00")
+        s = run([r], date(2096, 11, 20), "2096-11-20T03:00:00+00:00")
+        self.assertEqual(s["predicted"], 0)  # 2095-01 -> 2096-01 -> 2096-11 is not yearly
         self.assertEqual(L.state(r), L.CLOSED)
         self.assertNotIn("cycle_prediction", r)
 
     def test_settle_is_idempotent(self):
         rows = [closed_row(), pattern_row(programme_id="p2"), closed_row(programme_id="p3", cycles=[]),
-                closed_row(programme_id="p4", lifecycle=L.OPEN, lifecycle_reason=None, deadline="2027-02-01")]
-        for day in (TODAY, date(2027, 3, 4)):  # predicts, then expires p2
+                closed_row(programme_id="p4", lifecycle=L.OPEN, lifecycle_reason=None, deadline="2097-02-01")]
+        for day in (TODAY, date(2097, 3, 4)):  # predicts, then expires p2
             now = day.isoformat() + "T03:00:00+00:00"
             run(rows, day, now)
             snap = copy.deepcopy(rows)
@@ -293,8 +293,8 @@ class PredictionLifeTest(unittest.TestCase):
     def test_seen_closed_after_expected_opening_expires(self):
         r = pattern_row()
         run([r])
-        L.transition(r, L.SEEN_CLOSED, "2027-02-10T00:00:00+00:00")
-        s = run([r], date(2027, 2, 10), "2027-02-10T03:00:00+00:00")
+        L.transition(r, L.SEEN_CLOSED, "2097-02-10T00:00:00+00:00")
+        s = run([r], date(2097, 2, 10), "2097-02-10T03:00:00+00:00")
         self.assertEqual(s["expired"], 1)
         self.assertEqual(L.state(r), L.CLOSED)
         self.assertEqual(r["cycle_prediction"]["status"], "expired")
@@ -303,7 +303,7 @@ class PredictionLifeTest(unittest.TestCase):
         r = closed_row()
         run([r])
         r["discontinued"] = True
-        s = run([r], date(2026, 11, 13))
+        s = run([r], date(2096, 11, 13))
         self.assertEqual(s["withdrawn"], 1)
         self.assertEqual(L.reason(r), "prediction_withdrawn")
 
@@ -311,7 +311,7 @@ class PredictionLifeTest(unittest.TestCase):
 class ProjectionTest(unittest.TestCase):
     def setUp(self):
         self.r = closed_row(title="Example Scholarship", organizer="Example Foundation",
-                            opening_date="2025-11-01", opens_quote_dated=True)
+                            opening_date="2095-11-01", opens_quote_dated=True)
         run([self.r])
 
     def test_rowshape_labels_the_prediction(self):
@@ -319,16 +319,16 @@ class ProjectionTest(unittest.TestCase):
         self.assertEqual(s["status"], "upcoming")
         self.assertIsNone(s["deadline"])
         self.assertIsNone(s["opens"])  # last cycle's opening is not served as the next one
-        self.assertEqual(s["last_deadline"], "2026-01-15")
-        self.assertTrue(s["next_cycle"].startswith("Predicted: next cycle closes around January 2027"))
-        self.assertEqual(s["proof"], {"quote": "Applications close 15 January 2026.", "url": URL,
+        self.assertEqual(s["last_deadline"], "2096-01-15")
+        self.assertTrue(s["next_cycle"].startswith("Predicted: next cycle closes around January 2097"))
+        self.assertEqual(s["proof"], {"quote": "Applications close 15 January 2096.", "url": URL,
                                       "kind": "next_cycle_prediction"})
         self.assertEqual(len(s), len(rowshape.FIELDS))
 
     def test_d1_record(self):
         rec = export_d1.to_record(self.r)
         self.assertEqual((rec["status"], rec["expected_deadline"], rec["proof_kind"]),
-                         ("upcoming", "2027-01-15", "next_cycle_prediction"))
+                         ("upcoming", "2097-01-15", "next_cycle_prediction"))
 
     def test_supabase_projection(self):
         self.assertTrue(ps.is_serving(self.r))

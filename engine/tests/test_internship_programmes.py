@@ -2,6 +2,7 @@
 import os
 import sys
 import unittest
+from unittest import mock
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 
@@ -30,6 +31,9 @@ class InternshipProgrammeCategoryTest(unittest.TestCase):
         self.assertTrue(c.verifications_path.endswith("internship_programme_verifications.json"))
 
     def test_hand_seeds_are_official_programme_pages(self):
+        # The title gate judges a year against the clock; production applies it to generated seeds only.
+        reviewed = mock.patch.object(core, "datetime", wraps=datetime,
+                                     **{"now.return_value": datetime(2027, 1, 2, tzinfo=timezone.utc)})
         ids = [s["programme_id"] for s in ip.STATIC_SOURCE_REGISTRY]
         self.assertGreaterEqual(len(ids), 6)
         self.assertEqual(len(ids), len(set(ids)))
@@ -41,7 +45,8 @@ class InternshipProgrammeCategoryTest(unittest.TestCase):
                 self.assertFalse(aggregators.is_aggregator_url(url))
                 host = urlparse(url).hostname
                 self.assertFalse(any(bad in host for bad in ("linkedin", "naukri", "internshala", "unstop")))
-                self.assertEqual(core.programme_title_ok(seed["programme_name"], url, "internship"), (True, "ok"))
+                with reviewed:
+                    self.assertEqual(core.programme_title_ok(seed["programme_name"], url, "internship"), (True, "ok"))
 
     def test_record_category_type_and_serving_route(self):
         seed = ip.STATIC_SOURCE_REGISTRY[0]

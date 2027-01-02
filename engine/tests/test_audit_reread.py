@@ -14,10 +14,10 @@ from categories import programme_core as core  # noqa: E402
 from pipeline import audit_reread as ar  # noqa: E402
 from tests.test_deadline_audit import row  # noqa: E402
 
-TODAY = date(2026, 12, 7)
-GOOD = ("2027-01-29", "Application Deadline: January 29, 2027.")
-EVENT = ("2027-03-20", "Applications due Jan 14 - Work: Jan 23 - Mar 20.")  # event_date_as_deadline
-OPENING = ("2027-01-25", "Terms and Deadlines: Spring 2027: Starts January 25th, 2027.")  # opening_date_as_deadline
+TODAY = date(2096, 12, 7)
+GOOD = ("2097-01-29", "Application Deadline: January 29, 2097.")
+EVENT = ("2097-03-20", "Applications due Jan 14 - Work: Jan 23 - Mar 20.")  # event_date_as_deadline
+OPENING = ("2097-01-25", "Terms and Deadlines: Spring 2097: Starts January 25th, 2097.")  # opening_date_as_deadline
 
 
 def prow(pid, case, **extra):
@@ -115,8 +115,8 @@ class DueSeedsIntegration(unittest.TestCase):
     """programme_core._due_seeds: audit-wrong served rows jump a recheck cadence they would otherwise wait on."""
 
     def test_wrong_row_first_hand_verified_left_on_cadence(self):
-        now = datetime(2026, 12, 7, 12, 0, tzinfo=timezone.utc)
-        recent = "2026-12-06T12:00:00+00:00"  # read yesterday, deadline far: weekly cadence, not due
+        now = datetime(2096, 12, 7, 12, 0, tzinfo=timezone.utc)
+        recent = "2096-12-06T12:00:00+00:00"  # read yesterday, deadline far: weekly cadence, not due
         rows = [prow("good", GOOD, last_checked_at=recent), prow("bad", EVENT, last_checked_at=recent),
                 prow("hv", EVENT, last_checked_at=recent, manually_verified=True)]
         seeds = [dict(seed(p), source_id=p, programme_name=p, organizer="o") for p in ("good", "bad", "hv")]

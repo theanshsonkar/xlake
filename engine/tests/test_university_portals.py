@@ -182,7 +182,7 @@ class Rule(unittest.TestCase):
 
     def portal_row(self):
         rec = next(r for r in read().records if r["official_url"] == WUE)
-        return lake(dict(rec, last_checked_at="2026-12-20T12:00:00+00:00"))
+        return lake(dict(rec, deadline="2099-01-07", last_checked_at="2026-12-20T12:00:00+00:00"))
 
     def test_own_award_is_official_and_served(self):
         r = self.portal_row()

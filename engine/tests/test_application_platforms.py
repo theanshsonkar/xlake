@@ -23,7 +23,7 @@ def seed_row(name, url, organizer=None):
     return lake({"record_type": "programme", "category": "fellowship", "programme_id": "hub-" + name[:20],
                  "programme_name": name, "title": name, "organizer": organizer or host,
                  "official_url": url, "lifecycle": "open", "programme_status": "open",
-                 "deadline": "2027-02-01", "last_checked_at": "2026-12-06T00:00:00+00:00"})
+                 "deadline": "2099-02-01", "last_checked_at": "2026-12-06T00:00:00+00:00"})
 
 
 # The five rows served live from *.academicworks.com hub seeds (fellowships, 2026-12-13).
@@ -46,7 +46,7 @@ def cbcf_row(**kw):
     r = {"record_type": "programme", "category": "scholarship", "opportunity_type": "scholarship",
          "programme_id": "cbcf-example", "programme_name": "CBCF Example Scholarship 2027",
          "organizer": "Congressional Black Caucus Foundation", "official_url": CBCF_PAGE,
-         "application_url": CBCF_APPLY, "programme_status": "open", "deadline": "2027-03-01",
+         "application_url": CBCF_APPLY, "programme_status": "open", "deadline": "2099-03-01",
          "eligibility": "Open to undergraduate students.", "funding": "$5,000", "levels": ["undergraduate"],
          "official_evidence": {
              "deadline": {"quote": "Applications close on March 1, 2027.", "url": CBCF_PAGE},

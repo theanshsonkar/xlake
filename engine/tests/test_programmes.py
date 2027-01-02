@@ -186,16 +186,17 @@ class TestGenericProgrammePipeline(unittest.TestCase):
             ),
             (False, "stale_year"),
         )
+        last_year = date.today().year - 1  # the oldest year the gate still accepts
         self.assertTrue(
             programme_title_ok(
-                "Summer Research Fellowship Programme 2026",
+                "Summer Research Fellowship Programme {}".format(last_year),
                 "https://official.example/program",
                 "fellowship",
             )[0]
         )
         self.assertTrue(
             programme_title_ok(
-                "Summer Research Fellowship Programme 2025-2026",
+                "Summer Research Fellowship Programme {}-{}".format(last_year - 1, last_year),
                 "https://official.example/program",
                 "fellowship",
             )[0]
